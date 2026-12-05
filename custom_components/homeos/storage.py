@@ -22,6 +22,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "newDevicePolicy": "ask",
             "entityOverrides": {},
             "groups": [],
+            "apps": {},
         }
     },
 }
@@ -133,6 +134,7 @@ class HomeOSStorage:
         policy = value.get("newDevicePolicy")
         overrides = value.get("entityOverrides", {})
         groups = value.get("groups", [])
+        apps = value.get("apps", {})
         if not isinstance(name, str) or not name.strip() or len(name) > 80:
             raise InvalidConfigError("Profile name must be 1 to 80 characters")
         if policy not in {"auto_include", "ask", "keep_excluded"}:
@@ -192,10 +194,59 @@ class HomeOSStorage:
             validated_groups.append(
                 {"id": group_id, "name": group_name, "entityIds": list(dict.fromkeys(entity_ids))}
             )
+        if not isinstance(apps, dict) or len(apps) > 100:
+            raise InvalidConfigError("apps must be an object with at most 100 entries")
+        validated_apps = {
+            app_id: HomeOSStorage._validate_app_config(app_id, app_config)
+            for app_id, app_config in apps.items()
+        }
         return {
             "id": profile_id,
             "name": name.strip(),
             "newDevicePolicy": policy,
             "entityOverrides": validated_overrides,
             "groups": validated_groups,
+            "apps": validated_apps,
+        }
+
+    @staticmethod
+    def _validate_app_config(app_id: Any, value: Any) -> dict[str, Any]:
+        if (
+            not isinstance(app_id, str)
+            or not app_id
+            or len(app_id) > 64
+            or not isinstance(value, dict)
+        ):
+            raise InvalidConfigError("Invalid app discovery configuration")
+        mode = value.get("inclusionMode")
+        explicit = value.get("explicitEntities", [])
+        excluded = value.get("excludedEntities", [])
+        rules = value.get("rules", [])
+        if mode not in {"automatic", "manual", "rules"}:
+            raise InvalidConfigError("Invalid inclusionMode")
+        for entity_list in (explicit, excluded):
+            if not isinstance(entity_list, list) or any(
+                not isinstance(item, str) or "." not in item for item in entity_list
+            ):
+                raise InvalidConfigError("App entity selections must contain entity IDs")
+        if not isinstance(rules, list) or len(rules) > 100:
+            raise InvalidConfigError("App rules must be a list with at most 100 entries")
+        validated_rules = []
+        for rule in rules:
+            if not isinstance(rule, dict) or not isinstance(rule.get("id"), str):
+                raise InvalidConfigError("Invalid inclusion rule")
+            validated_rule = {"id": rule["id"]}
+            for key in ("areaIds", "floorIds", "labelIds", "domains", "deviceClasses"):
+                values = rule.get(key, [])
+                if not isinstance(values, list) or any(
+                    not isinstance(item, str) for item in values
+                ):
+                    raise InvalidConfigError(f"Rule {key} must be a string list")
+                validated_rule[key] = list(dict.fromkeys(values))
+            validated_rules.append(validated_rule)
+        return {
+            "inclusionMode": mode,
+            "explicitEntities": list(dict.fromkeys(explicit)),
+            "excludedEntities": list(dict.fromkeys(excluded)),
+            "rules": validated_rules,
         }

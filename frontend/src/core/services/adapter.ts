@@ -18,7 +18,9 @@ export interface ServiceResult {
 
 export interface EntityOverride { included: boolean; displayName?: string; order: number; }
 export interface HomeOSGroup { id: string; name: string; entityIds: string[]; }
-export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; entityOverrides: Record<string, EntityOverride>; groups: HomeOSGroup[]; }
+export interface InclusionRule { id: string; areaIds: string[]; floorIds: string[]; labelIds: string[]; domains: string[]; deviceClasses: string[]; }
+export interface AppDiscoveryConfig { inclusionMode: "automatic" | "manual" | "rules"; explicitEntities: string[]; excludedEntities: string[]; rules: InclusionRule[]; }
+export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; entityOverrides: Record<string, EntityOverride>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; }
 export interface HomeOSConfiguration { schemaVersion: 2; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
 export interface ConfigurationEnvelope {
   schemaVersion: 2;

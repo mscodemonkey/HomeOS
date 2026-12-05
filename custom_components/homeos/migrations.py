@@ -25,6 +25,7 @@ def migrate_envelope(value: dict[str, Any]) -> dict[str, Any]:
                     "newDevicePolicy": "ask",
                     "entityOverrides": {},
                     "groups": [],
+                    "apps": {},
                 }
             },
         },

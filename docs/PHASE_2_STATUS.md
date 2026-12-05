@@ -28,9 +28,9 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Preserve admin permission enforcement and revision conflict handling.
 - [x] Validate schema migration and live registry rendering on the household instance.
 - [ ] Validate admin save, browser reload and Home Assistant restart persistence.
-- [ ] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
-- [ ] Add area, floor, label, domain, device-class and capability filters.
-- [ ] Add bulk actions, filtered-result selection and previewable rules.
+- [x] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
+- [ ] Add area, floor, label, domain, device-class and capability filters. (All except capability are implemented.)
+- [x] Add bulk actions, filtered-result selection and previewable rules.
 - [ ] Add stable registry references and renamed/deleted entity recovery.
 - [ ] Implement first-run discovery separately from subsequent new-device policy.
 - [ ] Add unavailable filtering and reset-individual-override actions.
@@ -48,3 +48,14 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - The manager retrieved all 1,417 permission-visible entity registry entries and rendered the first 250 rows while reporting the full result count.
 - Search, All/Included/Excluded controls, virtual-group surface, rename fields, inclusion state, ordering controls and save action rendered with correct read-only semantics for the non-admin user.
 - Live admin mutation and restart persistence remain intentionally open because the active validation session is non-admin. No Home Assistant registry data was modified.
+
+## Policy-engine increment — 2026-12-05
+
+- Added a pure discovery resolver for Automatic, Manual and Rules modes. Explicit exclusion precedes explicit selection, rules and automatic compatibility; incompatible entities are never automatically included.
+- Added area, floor, label, domain and device-class filters backed by the live registries and state attributes.
+- Added bulk include/exclude for filtered HomeOS overrides and bulk select/exclude for the active app.
+- Added rule creation from current filters and a live resolved-entity count for each app policy.
+- Added backend validation for app policies and rules, selection deduplication, and tests for precedence, multi-dimension matching, manual selection and incompatible entities.
+- Deployed HomeOS 0.2.2, passed `ha core check`, restarted Core and verified the policy surface against all 1,417 permission-visible live entities.
+- Confirmed Domain, Area, Floor, Label and Device class filters, the app and mode selectors, and the resolved Lights preview (31 entities) render from live Home Assistant data.
+- Confirmed all policy mutations remain disabled for the standard non-admin test user while discovery and previews remain readable.

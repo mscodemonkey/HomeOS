@@ -68,3 +68,31 @@ async def test_storage_validates_groups_and_entity_overrides(hass):
     saved = await storage.async_update(0, configuration)
 
     assert saved["configuration"]["profiles"]["default"]["groups"][0]["id"] == "evening"
+
+
+async def test_storage_validates_app_rules_and_deduplicates_selections(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["apps"] = {
+        "lights": {
+            "inclusionMode": "rules",
+            "explicitEntities": ["light.kitchen", "light.kitchen"],
+            "excludedEntities": ["light.garage"],
+            "rules": [
+                {
+                    "id": "ground-floor",
+                    "areaIds": [],
+                    "floorIds": ["ground"],
+                    "labelIds": [],
+                    "domains": ["light"],
+                    "deviceClasses": [],
+                }
+            ],
+        }
+    }
+
+    saved = await storage.async_update(0, configuration)
+
+    lights = saved["configuration"]["profiles"]["default"]["apps"]["lights"]
+    assert lights["explicitEntities"] == ["light.kitchen"]
+    assert lights["rules"][0]["floorIds"] == ["ground"]

@@ -18,3 +18,4 @@ All notable changes will be documented here.
 - Phase 0 closure after independently confirmed HomeOS off/on control of `light.hue_go_martin`.
 - Phase 1 responsive shell foundation with central tokens, three theme modes, three glass modes, app registry, settings, error isolation, and expanded mock fixtures.
 - Phase 2 schema migration, profile-aware entity overrides, virtual groups, and searchable entity-management foundation.
+- Phase 2 automatic/manual/rules policy resolver, precedence tests, registry filters, rule previews and filtered bulk actions.
