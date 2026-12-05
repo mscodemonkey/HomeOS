@@ -31,9 +31,9 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
 - [x] Add area, floor, label, domain, device-class and capability filters.
 - [x] Add bulk actions, filtered-result selection and previewable rules.
-- [ ] Add stable registry references and renamed/deleted entity recovery. (Rename resolution and missing-entity preservation implemented; replacement workflow remains.)
+- [x] Add stable registry references and renamed/deleted entity recovery.
 - [ ] Implement first-run discovery separately from subsequent new-device policy.
-- [ ] Add unavailable filtering and reset-individual-override actions.
+- [x] Add unavailable filtering and reset-individual-override actions.
 - [ ] Add large-list virtualisation and a 2,000-entity performance fixture.
 - [ ] Complete responsive/accessibility inspection and live persistence evidence.
 
@@ -77,3 +77,11 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Missing/deleted references are preserved and displayed in a Needs attention section; HomeOS never guesses a replacement.
 - A user-driven replacement workflow remains outstanding.
 - Deployed HomeOS 0.2.4, passed `ha core check`, restarted Core and confirmed the reference-aware manager loads all 1,417 live registry entities without creating false missing-entity warnings.
+
+## Recovery-controls increment — 2026-12-05
+
+- Added an explicit replacement picker for missing entities, limited to the same entity domain and guarded by an explanation that replacement should represent the same logical device.
+- Replacement retargets the stable reference while preserving the original HomeOS configuration key, overrides, app selections and virtual-group memberships.
+- Added All/Available/Unavailable filtering and clear unavailable badges.
+- Added per-entity Reset override, retaining a stable reference only when an app selection or group still depends on it.
+- Deployed HomeOS 0.2.5, passed `ha core check`, restarted Core and verified the live Availability filter isolates 201 unavailable entities from the 1,417-entry registry with badges and read-only reset controls.

@@ -31,4 +31,11 @@ describe("stable entity references", () => {
     const profile: HomeOSProfile = { id: "default", name: "Home", newDevicePolicy: "ask", entityOverrides: { "light.old_name": { included: false, order: 0 } }, entityReferences: {}, groups: [], apps: {} };
     expect(captureConfiguredReferences(profile, [original])).toEqual({ "light.old_name": captureReference(original) });
   });
+
+  it("lets an explicit replacement inherit the missing configuration key", () => {
+    const replacement: EntityRegistryEntry = { entity_id: "light.replacement", platform: "hue", unique_id: "stable-999" };
+    const references = { "light.old_name": captureReference(replacement) };
+    expect(resolveEntityId("light.old_name", references, [replacement])).toBe("light.replacement");
+    expect(configurationKeyForEntity(replacement, references)).toBe("light.old_name");
+  });
 });
