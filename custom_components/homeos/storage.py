@@ -20,6 +20,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "id": "default",
             "name": "Home",
             "newDevicePolicy": "ask",
+            "discoveryInitialized": False,
+            "knownEntities": [],
             "entityOverrides": {},
             "entityReferences": {},
             "groups": [],
@@ -133,6 +135,8 @@ class HomeOSStorage:
             raise InvalidConfigError("Profile id must match its profiles key")
         name = value.get("name")
         policy = value.get("newDevicePolicy")
+        discovery_initialized = value.get("discoveryInitialized", False)
+        known_entities = value.get("knownEntities", [])
         overrides = value.get("entityOverrides", {})
         references = value.get("entityReferences", {})
         groups = value.get("groups", [])
@@ -141,6 +145,14 @@ class HomeOSStorage:
             raise InvalidConfigError("Profile name must be 1 to 80 characters")
         if policy not in {"auto_include", "ask", "keep_excluded"}:
             raise InvalidConfigError("Invalid newDevicePolicy")
+        if not isinstance(discovery_initialized, bool):
+            raise InvalidConfigError("discoveryInitialized must be a boolean")
+        if not isinstance(known_entities, list) or len(known_entities) > 5000:
+            raise InvalidConfigError("knownEntities must be a list with at most 5000 entries")
+        validated_known_entities = [
+            HomeOSStorage._validate_entity_reference(reference)
+            for reference in known_entities
+        ]
         if not isinstance(overrides, dict) or len(overrides) > 5000:
             raise InvalidConfigError("entityOverrides must be an object with at most 5000 entries")
         validated_overrides: dict[str, Any] = {}
@@ -175,20 +187,9 @@ class HomeOSStorage:
                 or not isinstance(reference, dict)
             ):
                 raise InvalidConfigError("Invalid entity reference")
-            entity_id = reference.get("entityId")
-            platform = reference.get("platform")
-            unique_id = reference.get("uniqueId")
-            if not isinstance(entity_id, str) or "." not in entity_id:
-                raise InvalidConfigError("Entity reference requires a valid entityId")
-            if platform is not None and (not isinstance(platform, str) or len(platform) > 100):
-                raise InvalidConfigError("Entity reference platform must be at most 100 characters")
-            if unique_id is not None and (not isinstance(unique_id, str) or len(unique_id) > 500):
-                raise InvalidConfigError("Entity reference uniqueId must be at most 500 characters")
-            validated_references[configured_id] = {"entityId": entity_id}
-            if platform:
-                validated_references[configured_id]["platform"] = platform
-            if unique_id:
-                validated_references[configured_id]["uniqueId"] = unique_id
+            validated_references[configured_id] = HomeOSStorage._validate_entity_reference(
+                reference
+            )
         if not isinstance(groups, list) or len(groups) > 500:
             raise InvalidConfigError("groups must be a list with at most 500 entries")
         validated_groups = []
@@ -230,11 +231,33 @@ class HomeOSStorage:
             "id": profile_id,
             "name": name.strip(),
             "newDevicePolicy": policy,
+            "discoveryInitialized": discovery_initialized,
+            "knownEntities": validated_known_entities,
             "entityOverrides": validated_overrides,
             "entityReferences": validated_references,
             "groups": validated_groups,
             "apps": validated_apps,
         }
+
+    @staticmethod
+    def _validate_entity_reference(reference: Any) -> dict[str, Any]:
+        if not isinstance(reference, dict):
+            raise InvalidConfigError("Invalid entity reference")
+        entity_id = reference.get("entityId")
+        platform = reference.get("platform")
+        unique_id = reference.get("uniqueId")
+        if not isinstance(entity_id, str) or "." not in entity_id:
+            raise InvalidConfigError("Entity reference requires a valid entityId")
+        if platform is not None and (not isinstance(platform, str) or len(platform) > 100):
+            raise InvalidConfigError("Entity reference platform must be at most 100 characters")
+        if unique_id is not None and (not isinstance(unique_id, str) or len(unique_id) > 500):
+            raise InvalidConfigError("Entity reference uniqueId must be at most 500 characters")
+        validated = {"entityId": entity_id}
+        if platform:
+            validated["platform"] = platform
+        if unique_id:
+            validated["uniqueId"] = unique_id
+        return validated
 
     @staticmethod
     def _validate_app_config(app_id: Any, value: Any) -> dict[str, Any]:

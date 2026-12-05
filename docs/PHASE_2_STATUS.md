@@ -32,7 +32,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Add area, floor, label, domain, device-class and capability filters.
 - [x] Add bulk actions, filtered-result selection and previewable rules.
 - [x] Add stable registry references and renamed/deleted entity recovery.
-- [ ] Implement first-run discovery separately from subsequent new-device policy.
+- [x] Implement first-run discovery separately from subsequent new-device policy.
 - [x] Add unavailable filtering and reset-individual-override actions.
 - [ ] Add large-list virtualisation and a 2,000-entity performance fixture.
 - [ ] Complete responsive/accessibility inspection and live persistence evidence.
@@ -85,3 +85,14 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Added All/Available/Unavailable filtering and clear unavailable badges.
 - Added per-entity Reset override, retaining a stable reference only when an app selection or group still depends on it.
 - Deployed HomeOS 0.2.5, passed `ha core check`, restarted Core and verified the live Availability filter isolates 201 unavailable entities from the 1,417-entry registry with badges and read-only reset controls.
+
+## New-device policy increment — 2026-12-05
+
+- Added a first-run registry baseline so existing Home Assistant entities are accepted without generating a false new-device queue.
+- Added post-baseline Auto include, Ask before including and Keep excluded until added policies. Existing per-entity overrides take precedence and are never reset by policy reconciliation.
+- Stable platform and unique-ID identity prevents an entity rename from appearing as a new device; entity ID remains the fallback where stable identity is unavailable.
+- Persisted and validated the discovery-initialized flag and compact known-entity references with schema migration defaults and a 5,000-entry backend limit.
+- Added six focused frontend policy tests and backend persistence/validation coverage. The complete gate passes with 14 backend and 33 frontend tests.
+- Deployed HomeOS 0.2.6, passed `ha core check`, restarted Core and verified the live standard-user surface against all 1,417 registry entries.
+- Confirmed Ask before including is selected and read-only, existing entities remain included, and no first-run entities are incorrectly presented as needing a decision.
+- Baseline persistence through an admin save and subsequent Home Assistant restart remains covered by the broader outstanding admin persistence validation.

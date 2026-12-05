@@ -63,11 +63,11 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.2.5-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 2 };
+    return { version: "0.2.6-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 2 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
-    return { schemaVersion: 2, revision: this.revision, configuration: { schemaVersion: 2, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: { id: "default", name: "Home", newDevicePolicy: "ask", entityOverrides: {}, entityReferences: {}, groups: [], apps: {} } } } };
+    return { schemaVersion: 2, revision: this.revision, configuration: { schemaVersion: 2, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {} } } } };
   }
 
   async saveDiagnosticNote(expectedRevision: number, note: string): Promise<ConfigurationEnvelope> {

@@ -21,7 +21,7 @@ export interface EntityReference { entityId: string; platform?: string; uniqueId
 export interface HomeOSGroup { id: string; name: string; entityIds: string[]; }
 export interface InclusionRule { id: string; areaIds: string[]; floorIds: string[]; labelIds: string[]; domains: string[]; deviceClasses: string[]; capabilities: string[]; }
 export interface AppDiscoveryConfig { inclusionMode: "automatic" | "manual" | "rules"; explicitEntities: string[]; excludedEntities: string[]; rules: InclusionRule[]; }
-export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; entityOverrides: Record<string, EntityOverride>; entityReferences: Record<string, EntityReference>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; }
+export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; discoveryInitialized: boolean; knownEntities: EntityReference[]; entityOverrides: Record<string, EntityOverride>; entityReferences: Record<string, EntityReference>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; }
 export interface HomeOSConfiguration { schemaVersion: 2; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
 export interface ConfigurationEnvelope {
   schemaVersion: 2;

@@ -120,3 +120,28 @@ async def test_storage_preserves_stable_entity_references(hass):
             "uniqueId": "stable-123",
         }
     }
+
+
+async def test_storage_persists_discovery_baseline(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    profile = configuration["profiles"]["default"]
+    profile["discoveryInitialized"] = True
+    profile["knownEntities"] = [
+        {"entityId": "light.hall", "platform": "hue", "uniqueId": "hue-1"}
+    ]
+
+    saved = await storage.async_update(0, configuration)
+    stored_profile = saved["configuration"]["profiles"]["default"]
+
+    assert stored_profile["discoveryInitialized"] is True
+    assert stored_profile["knownEntities"] == profile["knownEntities"]
+
+
+async def test_storage_rejects_invalid_discovery_baseline(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["knownEntities"] = [{"entityId": "invalid"}]
+
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(0, configuration)
