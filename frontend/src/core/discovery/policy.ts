@@ -7,6 +7,7 @@ export interface DiscoveryCandidate {
   floorId?: string;
   labelIds: string[];
   deviceClass?: string;
+  capabilities: string[];
   compatible: boolean;
 }
 
@@ -21,8 +22,13 @@ export function isIncluded(candidate: DiscoveryCandidate, config: AppDiscoveryCo
     matches(rule.floorIds, candidate.floorId) &&
     intersects(rule.labelIds, candidate.labelIds) &&
     matches(rule.domains, candidate.domain) &&
-    matches(rule.deviceClasses, candidate.deviceClass),
+    matches(rule.deviceClasses, candidate.deviceClass) &&
+    containsAll(rule.capabilities, candidate.capabilities),
   );
+}
+
+function containsAll(required: string[], actual: string[]): boolean {
+  return required.every((value) => actual.includes(value));
 }
 
 function matches(allowed: string[], actual: string | undefined): boolean {

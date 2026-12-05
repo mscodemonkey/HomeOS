@@ -3,6 +3,7 @@ import type { AppDiscoveryConfig, ConfigurationEnvelope, HomeAssistantAdapter, H
 import type { EntityRegistryEntry, RegistrySnapshot } from "../../types/home-assistant";
 import { appRegistry } from "../../apps/registry";
 import { isIncluded, type DiscoveryCandidate } from "./policy";
+import { capabilityLabels, resolveCapabilities } from "../capabilities/resolver";
 
 type Filter = "all" | "included" | "excluded";
 
@@ -19,6 +20,7 @@ export function EntityManager({ adapter, onBack }: { adapter: HomeAssistantAdapt
   const [floorFilter, setFloorFilter] = useState("");
   const [labelFilter, setLabelFilter] = useState("");
   const [deviceClassFilter, setDeviceClassFilter] = useState("");
+  const [capabilityFilter, setCapabilityFilter] = useState("");
   const [appId, setAppId] = useState("lights");
 
   useEffect(() => {
@@ -35,9 +37,9 @@ export function EntityManager({ adapter, onBack }: { adapter: HomeAssistantAdapt
       const included = profile.entityOverrides[entity.entity_id]?.included ?? true;
       const name = displayName(entity, profile).toLowerCase();
       const metadata = getMetadata(entity, registries, adapter);
-      return (filter === "all" || (filter === "included" ? included : !included)) && (!query || name.includes(query.toLowerCase()) || entity.entity_id.includes(query.toLowerCase())) && (!domainFilter || metadata.domain === domainFilter) && (!areaFilter || metadata.areaId === areaFilter) && (!floorFilter || metadata.floorId === floorFilter) && (!labelFilter || metadata.labelIds.includes(labelFilter)) && (!deviceClassFilter || metadata.deviceClass === deviceClassFilter);
+      return (filter === "all" || (filter === "included" ? included : !included)) && (!query || name.includes(query.toLowerCase()) || entity.entity_id.includes(query.toLowerCase())) && (!domainFilter || metadata.domain === domainFilter) && (!areaFilter || metadata.areaId === areaFilter) && (!floorFilter || metadata.floorId === floorFilter) && (!labelFilter || metadata.labelIds.includes(labelFilter)) && (!deviceClassFilter || metadata.deviceClass === deviceClassFilter) && (!capabilityFilter || metadata.capabilities.includes(capabilityFilter));
     });
-  }, [adapter, areaFilter, deviceClassFilter, domainFilter, filter, floorFilter, labelFilter, profile, query, registries]);
+  }, [adapter, areaFilter, capabilityFilter, deviceClassFilter, domainFilter, filter, floorFilter, labelFilter, profile, query, registries]);
 
   const selectedApp = appRegistry.find((app) => app.id === appId)!;
   const appConfig: AppDiscoveryConfig = profile?.apps[appId] ?? { inclusionMode: "automatic", explicitEntities: [], excludedEntities: [], rules: [] };
@@ -85,7 +87,7 @@ export function EntityManager({ adapter, onBack }: { adapter: HomeAssistantAdapt
 
   const addRuleFromFilters = () => {
     if (!profile) return;
-    const rule = { id: `rule-${crypto.randomUUID()}`, areaIds: areaFilter ? [areaFilter] : [], floorIds: floorFilter ? [floorFilter] : [], labelIds: labelFilter ? [labelFilter] : [], domains: domainFilter ? [domainFilter] : [...selectedApp.domains], deviceClasses: deviceClassFilter ? [deviceClassFilter] : [] };
+    const rule = { id: `rule-${crypto.randomUUID()}`, areaIds: areaFilter ? [areaFilter] : [], floorIds: floorFilter ? [floorFilter] : [], labelIds: labelFilter ? [labelFilter] : [], domains: domainFilter ? [domainFilter] : [...selectedApp.domains], deviceClasses: deviceClassFilter ? [deviceClassFilter] : [], capabilities: capabilityFilter ? [capabilityFilter] : [] };
     updateApp({ inclusionMode: "rules", rules: [...appConfig.rules, rule] });
   };
 
@@ -124,9 +126,10 @@ export function EntityManager({ adapter, onBack }: { adapter: HomeAssistantAdapt
         <label>Floor<select value={floorFilter} onChange={(event) => setFloorFilter(event.target.value)}><option value="">All floors</option>{registries?.floors.map((floor) => <option key={floor.floor_id} value={floor.floor_id}>{floor.name ?? floor.floor_id}</option>)}</select></label>
         <label>Label<select value={labelFilter} onChange={(event) => setLabelFilter(event.target.value)}><option value="">All labels</option>{registries?.labels.map((label) => <option key={label.label_id} value={label.label_id}>{label.name ?? label.label_id}</option>)}</select></label>
         <label>Device class<select value={deviceClassFilter} onChange={(event) => setDeviceClassFilter(event.target.value)}><option value="">All device classes</option>{unique(adapter.getStates().map((entity) => typeof entity.attributes.device_class === "string" ? entity.attributes.device_class : "")).map((value) => <option key={value}>{value}</option>)}</select></label>
+        <label>Capability<select value={capabilityFilter} onChange={(event) => setCapabilityFilter(event.target.value)}><option value="">All capabilities</option>{Object.entries(capabilityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <div className="bulk-actions"><button type="button" onClick={() => bulkSet(true)} disabled={!isAdmin || entities.length === 0}>Include filtered</button><button type="button" onClick={() => bulkSet(false)} disabled={!isAdmin || entities.length === 0}>Exclude filtered</button></div>
       </section>
-      {profile && <section className="policy-editor"><div><p className="eyebrow">App discovery</p><h2>Inclusion policy</h2></div><label>App<select value={appId} onChange={(event) => setAppId(event.target.value)}>{appRegistry.filter((app) => app.id !== "settings").map((app) => <option value={app.id} key={app.id}>{app.name}</option>)}</select></label><label>Mode<select value={appConfig.inclusionMode} onChange={(event) => updateApp({ inclusionMode: event.target.value as AppDiscoveryConfig["inclusionMode"] })} disabled={!isAdmin}><option value="automatic">Automatic</option><option value="manual">Manual</option><option value="rules">Rules</option></select></label><div className="rule-preview"><strong>{rulePreview}</strong><span>entities currently resolve into {selectedApp.name}</span></div><button type="button" onClick={addRuleFromFilters} disabled={!isAdmin}>Add rule from current filters</button><div className="app-bulk"><button type="button" onClick={() => setFilteredForApp("select")} disabled={!isAdmin}>Select filtered for app</button><button type="button" onClick={() => setFilteredForApp("exclude")} disabled={!isAdmin}>Exclude filtered from app</button></div>{appConfig.rules.length > 0 && <ul>{appConfig.rules.map((rule) => <li key={rule.id}>{[...rule.domains, ...rule.areaIds, ...rule.floorIds, ...rule.labelIds, ...rule.deviceClasses].join(" · ") || "All compatible entities"}</li>)}</ul>}<p>Explicit exclusions always override rules and manual selections.</p></section>}
+      {profile && <section className="policy-editor"><div><p className="eyebrow">App discovery</p><h2>Inclusion policy</h2></div><label>App<select value={appId} onChange={(event) => setAppId(event.target.value)}>{appRegistry.filter((app) => app.id !== "settings").map((app) => <option value={app.id} key={app.id}>{app.name}</option>)}</select></label><label>Mode<select value={appConfig.inclusionMode} onChange={(event) => updateApp({ inclusionMode: event.target.value as AppDiscoveryConfig["inclusionMode"] })} disabled={!isAdmin}><option value="automatic">Automatic</option><option value="manual">Manual</option><option value="rules">Rules</option></select></label><div className="rule-preview"><strong>{rulePreview}</strong><span>entities currently resolve into {selectedApp.name}</span></div><button type="button" onClick={addRuleFromFilters} disabled={!isAdmin}>Add rule from current filters</button><div className="app-bulk"><button type="button" onClick={() => setFilteredForApp("select")} disabled={!isAdmin}>Select filtered for app</button><button type="button" onClick={() => setFilteredForApp("exclude")} disabled={!isAdmin}>Exclude filtered from app</button></div>{appConfig.rules.length > 0 && <ul>{appConfig.rules.map((rule) => <li key={rule.id}>{[...rule.domains, ...rule.areaIds, ...rule.floorIds, ...rule.labelIds, ...rule.deviceClasses, ...rule.capabilities].join(" · ") || "All compatible entities"}</li>)}</ul>}<p>Explicit exclusions always override rules and manual selections.</p></section>}
       {profile && <section className="group-editor"><div><p className="eyebrow">Virtual groups</p><h2>Independent HomeOS groups</h2></div><div className="group-create"><input aria-label="New group name" value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="e.g. Evening" disabled={!isAdmin} /><button type="button" onClick={addGroup} disabled={!isAdmin || !groupName.trim()}>Add group</button></div>{profile.groups.map((group) => <details key={group.id}><summary>{group.name} <span>{group.entityIds.length}</span></summary><div className="membership-grid">{entities.slice(0, 100).map((entity) => <label key={entity.entity_id}><input type="checkbox" checked={group.entityIds.includes(entity.entity_id)} onChange={() => toggleMembership(group, entity.entity_id)} disabled={!isAdmin} />{displayName(entity, profile)}</label>)}</div></details>)}</section>}
       <section className="entity-list" aria-label="Entities">
         {entities.length === 0 && <p className="empty-state">No entities match these filters.</p>}
@@ -159,5 +162,6 @@ function getMetadata(entity: EntityRegistryEntry, registries: RegistrySnapshot, 
     ...(areaId ? { areaId } : {}),
     ...(area?.floor_id ? { floorId: area.floor_id } : {}),
     ...(deviceClass ? { deviceClass } : {}),
+    capabilities: resolveCapabilities(state),
   };
 }

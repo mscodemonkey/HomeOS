@@ -86,6 +86,7 @@ async def test_storage_validates_app_rules_and_deduplicates_selections(hass):
                     "labelIds": [],
                     "domains": ["light"],
                     "deviceClasses": [],
+                    "capabilities": ["brightness", "brightness"],
                 }
             ],
         }
@@ -96,3 +97,4 @@ async def test_storage_validates_app_rules_and_deduplicates_selections(hass):
     lights = saved["configuration"]["profiles"]["default"]["apps"]["lights"]
     assert lights["explicitEntities"] == ["light.kitchen"]
     assert lights["rules"][0]["floorIds"] == ["ground"]
+    assert lights["rules"][0]["capabilities"] == ["brightness"]

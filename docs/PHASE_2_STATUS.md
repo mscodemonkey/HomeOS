@@ -29,7 +29,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Validate schema migration and live registry rendering on the household instance.
 - [ ] Validate admin save, browser reload and Home Assistant restart persistence.
 - [x] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
-- [ ] Add area, floor, label, domain, device-class and capability filters. (All except capability are implemented.)
+- [x] Add area, floor, label, domain, device-class and capability filters.
 - [x] Add bulk actions, filtered-result selection and previewable rules.
 - [ ] Add stable registry references and renamed/deleted entity recovery.
 - [ ] Implement first-run discovery separately from subsequent new-device policy.
@@ -59,3 +59,12 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Deployed HomeOS 0.2.2, passed `ha core check`, restarted Core and verified the policy surface against all 1,417 permission-visible live entities.
 - Confirmed Domain, Area, Floor, Label and Device class filters, the app and mode selectors, and the resolved Lights preview (31 entities) render from live Home Assistant data.
 - Confirmed all policy mutations remain disabled for the standard non-admin test user while discovery and previews remain readable.
+
+## Capability increment — 2026-12-05
+
+- Added a central, pure capability resolver for lights, climate, fans, covers, locks, alarms, media players and battery/power/energy measurements.
+- Capability discovery relies on entity domain and advertised state attributes; it does not infer brightness or colour support for on/off-only lights.
+- Added capability filtering to entity management and capability requirements to persisted inclusion rules.
+- Existing rules remain compatible because missing capability requirements validate as an empty list.
+- Added resolver and policy tests, including multi-capability matching and the basic-light acceptance case.
+- Deployed HomeOS 0.2.3, passed `ha core check`, restarted Core and verified the Capability selector and its 19 capability classes against the live 1,417-entity registry.

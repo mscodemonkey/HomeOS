@@ -236,7 +236,14 @@ class HomeOSStorage:
             if not isinstance(rule, dict) or not isinstance(rule.get("id"), str):
                 raise InvalidConfigError("Invalid inclusion rule")
             validated_rule = {"id": rule["id"]}
-            for key in ("areaIds", "floorIds", "labelIds", "domains", "deviceClasses"):
+            for key in (
+                "areaIds",
+                "floorIds",
+                "labelIds",
+                "domains",
+                "deviceClasses",
+                "capabilities",
+            ):
                 values = rule.get(key, [])
                 if not isinstance(values, list) or any(
                     not isinstance(item, str) for item in values
