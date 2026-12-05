@@ -26,6 +26,7 @@ export interface InstallationInfo {
   version: string;
   authenticated: boolean;
   userId: string;
+  isAdmin: boolean;
   phase: number;
 }
 

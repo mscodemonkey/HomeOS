@@ -20,4 +20,4 @@ The Phase 0 UI deliberately performs no automatic device commands. Registry call
 
 The adapter interfaces, configuration schema, and storage revision model are foundations. Phase 0 does not claim the product's discovery, capability, profile, grouping, app, widget, or design-system requirements are implemented.
 
-See `docs/decisions/0001-phase-0-stack-and-panel.md` and `docs/decisions/0002-versioned-storage.md`.
+See the architecture decision records in `docs/decisions/`, including the Phase 0 stack, versioned storage, and local-development deployment decisions.

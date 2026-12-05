@@ -9174,12 +9174,14 @@ function g({ adapter: e }) {
 					id: "note",
 					maxLength: 500,
 					value: c,
-					onChange: (e) => u(e.target.value)
+					onChange: (e) => u(e.target.value),
+					disabled: n?.isAdmin === !1
 				}),
+				n?.isAdmin === !1 && /* @__PURE__ */ (0, h.jsx)("p", { children: "Read-only: HomeOS configuration changes require a Home Assistant administrator." }),
 				/* @__PURE__ */ (0, h.jsxs)("button", {
 					type: "button",
 					onClick: _,
-					disabled: !o,
+					disabled: !o || n?.isAdmin === !1,
 					children: ["Save revision ", o ? o.revision + 1 : "…"]
 				})
 			]

@@ -13,3 +13,5 @@ All notable changes will be documented here.
 - Direct authenticated WebSocket service targeting and confirmed real-light control using `light.hue_go_martin`.
 - Isolated Home Assistant 2025.12.4 panel, authentication, registry, and restart-persistence validation.
 - Hassfest schema/dependency declarations and HACS-compatible integration-local brand asset placement.
+- HomeOS 0.1.1 admin enforcement for configuration writes, explicit non-admin read-only UI, and cache-busted panel loading.
+- Live non-admin registry/permission validation and manual standalone mock-browser validation.

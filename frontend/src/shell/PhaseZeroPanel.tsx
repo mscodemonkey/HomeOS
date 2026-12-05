@@ -97,8 +97,9 @@ export function PhaseZeroPanel({ adapter }: { adapter: HomeAssistantAdapter }) {
       <section aria-labelledby="storage-heading">
         <h2 id="storage-heading">Persistence probe</h2>
         <label htmlFor="note">Diagnostic note (safe, non-sensitive)</label>
-        <textarea id="note" maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} />
-        <button type="button" onClick={save} disabled={!config}>Save revision {config ? config.revision + 1 : "…"}</button>
+        <textarea id="note" maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} disabled={info?.isAdmin === false} />
+        {info?.isAdmin === false && <p>Read-only: HomeOS configuration changes require a Home Assistant administrator.</p>}
+        <button type="button" onClick={save} disabled={!config || info?.isAdmin === false}>Save revision {config ? config.revision + 1 : "…"}</button>
       </section>
 
       <section aria-labelledby="control-heading">

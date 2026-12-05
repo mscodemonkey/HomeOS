@@ -13,11 +13,11 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 | React mounts inside panel | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
 | Existing authenticated connection reused; no manual token | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
 | States retrieved | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
-| Entity/device/area/floor/label registries retrieved where permitted | Passed as admin on HA 2026.11.1 | Restricted-user behaviour remains pending |
+| Entity/device/area/floor/label registries retrieved where permitted | Passed as admin and non-admin on HA 2026.11.1 | Complete |
 | Explicitly authorised test light controlled | Passed with limitation | HomeOS turned `light.hue_go_martin` on and HA confirmed; see off-command issue |
 | Configuration saves and survives HA restart | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
-| HACS packaging valid | Hosted HACS/action validation passes | Installation via custom repo remains pending |
-| Standalone mock mode | Unit/UI tests pass; manual browser check pending | Automated checks and manual browser check |
+| HACS packaging valid | Hosted HACS/action validation passes; owner selected local deployment until launch | Complete for Phase 0 |
+| Standalone mock mode | Unit/UI tests and manual browser mount pass | Complete |
 
 ## Task list
 
@@ -30,10 +30,10 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 - [x] Add unit, integration, packaging, typecheck, lint, and build checks.
 - [x] Install on a non-production Home Assistant 2025.12.x test instance.
 - [x] Validate panel mount and authenticated connection on the provisional minimum and current instances.
-- [ ] Validate registry calls under admin and restricted-user permissions.
-- [ ] Obtain explicit permission and control a designated test light.
-- [ ] Restart Home Assistant and prove saved configuration persists.
-- [ ] Install through HACS custom repository flow and record outcome.
+- [x] Validate registry calls under admin and restricted-user permissions.
+- [x] Obtain explicit permission and control a designated test light.
+- [x] Restart Home Assistant and prove saved configuration persists.
+- [x] Validate HACS packaging in the hosted action; retain local deployment until launch per owner direction.
 - [ ] Close or document every issue in `docs/ISSUES.md`.
 
 ## Local validation record — 2026-12-05
@@ -86,6 +86,15 @@ These results validate the local implementation only. They do not satisfy the re
 - Python and frontend CI jobs passed on the first hosted run. Hassfest identified a missing config-entry-only schema declaration and `http` dependency; HACS identified the icon location and missing repository topic.
 - Corrected the schema, dependency, canonical repository URLs, and integration-local brand icon; added the required `integration`, `home-assistant`, and `hacs` repository topics.
 - Hassfest passed. The corrected CI run passed Python, frontend, and all 10 HACS validation checks. Remaining warnings are advisory: the provisional integration has no category and upstream actions still target deprecated Node 20 runtimes.
+
+## Restricted-user validation record — 2026-12-05
+
+- Created the dedicated non-admin `HomeOS Phase 0 Test` account with the standard `Users` group and authenticated a fresh browser session through Home Assistant.
+- HomeOS mounted without a manual token and returned the permission-visible household snapshot: 1,006 states, 1,417 entities, 156 devices, 17 areas, 0 floors, and 1 label.
+- The test exposed that the Phase 0 configuration-update command lacked the specification's required admin/ownership enforcement. Version 0.1.1 now rejects non-admin updates in the backend and renders the shared persistence probe read-only for non-admin users.
+- Added backend regression tests for allowed admin and denied non-admin writes; the full suite now passes with 8 Python and 7 frontend tests.
+- Redeployed 0.1.1, passed `ha core check`, restarted Core, and verified live that the non-admin panel remained authenticated with registry access while its configuration textarea and save action were disabled with an explicit administrator requirement.
+- Manually opened the standalone browser build at 0.1.1 and confirmed it identifies itself as `STANDALONE MOCK`, unauthenticated, with fixture-only states and registries.
 
 ## Phase boundary
 

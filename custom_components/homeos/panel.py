@@ -11,6 +11,7 @@ from .const import (
     PANEL_ICON,
     PANEL_URL,
     STATIC_URL,
+    VERSION,
 )
 
 
@@ -31,7 +32,7 @@ async def async_register_panel(hass: HomeAssistant) -> None:
         webcomponent_name=PANEL_ELEMENT,
         sidebar_title=NAME,
         sidebar_icon=PANEL_ICON,
-        module_url=f"{STATIC_URL}/homeos-panel.js",
+        module_url=f"{STATIC_URL}/homeos-panel.js?v={VERSION}",
         embed_iframe=False,
         trust_external=False,
         require_admin=False,

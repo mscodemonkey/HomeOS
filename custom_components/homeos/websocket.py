@@ -16,6 +16,14 @@ TYPE_CONFIG_GET = f"{DOMAIN}/config/get"
 TYPE_CONFIG_UPDATE = f"{DOMAIN}/config/update"
 
 
+def _require_admin(connection: websocket_api.ActiveConnection, msg_id: int) -> bool:
+    """Reject configuration writes from non-admin Home Assistant users."""
+    if connection.user.is_admin:
+        return True
+    connection.send_error(msg_id, "unauthorized", "Administrator access is required")
+    return False
+
+
 def async_register_commands(hass: HomeAssistant) -> None:
     """Register each command once for the integration lifetime."""
     if hass.data[DOMAIN].get("websocket_registered"):
@@ -38,6 +46,7 @@ async def websocket_info(
             "version": VERSION,
             "authenticated": True,
             "userId": connection.user.id,
+            "isAdmin": connection.user.is_admin,
             "phase": 0,
         },
     )
@@ -70,6 +79,8 @@ async def websocket_config_update(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
     """Persist a validated configuration with optimistic concurrency."""
+    if not _require_admin(connection, msg["id"]):
+        return
     storage: HomeOSStorage = hass.data[DOMAIN]["storage"]
     try:
         result = await storage.async_update(msg["expectedRevision"], msg["configuration"])

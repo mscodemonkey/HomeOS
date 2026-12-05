@@ -1,6 +1,6 @@
 [project]
 name = "homeos"
-version = "0.1.0"
+version = "0.1.1"
 description = "Phase 0 technical validation for the HomeOS Home Assistant integration"
 requires-python = ">=3.13.2,<3.14"
 dependencies = []

@@ -45,7 +45,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.1.0-mock", authenticated: false, userId: "mock-user", phase: 0 };
+    return { version: "0.1.1-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 0 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
