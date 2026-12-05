@@ -24,6 +24,7 @@ def migrate_envelope(value: dict[str, Any]) -> dict[str, Any]:
                     "name": "Home",
                     "newDevicePolicy": "ask",
                     "entityOverrides": {},
+                    "entityReferences": {},
                     "groups": [],
                     "apps": {},
                 }

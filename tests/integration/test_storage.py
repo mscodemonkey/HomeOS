@@ -98,3 +98,25 @@ async def test_storage_validates_app_rules_and_deduplicates_selections(hass):
     assert lights["explicitEntities"] == ["light.kitchen"]
     assert lights["rules"][0]["floorIds"] == ["ground"]
     assert lights["rules"][0]["capabilities"] == ["brightness"]
+
+
+async def test_storage_preserves_stable_entity_references(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["entityReferences"] = {
+        "light.old_name": {
+            "entityId": "light.old_name",
+            "platform": "hue",
+            "uniqueId": "stable-123",
+        }
+    }
+
+    saved = await storage.async_update(0, configuration)
+
+    assert saved["configuration"]["profiles"]["default"]["entityReferences"] == {
+        "light.old_name": {
+            "entityId": "light.old_name",
+            "platform": "hue",
+            "uniqueId": "stable-123",
+        }
+    }

@@ -20,3 +20,4 @@ All notable changes will be documented here.
 - Phase 2 schema migration, profile-aware entity overrides, virtual groups, and searchable entity-management foundation.
 - Phase 2 automatic/manual/rules policy resolver, precedence tests, registry filters, rule previews and filtered bulk actions.
 - Phase 2 central capability resolver and capability-aware entity and rule filtering.
+- Phase 2 stable entity references, rename resolution and missing-entity preservation.

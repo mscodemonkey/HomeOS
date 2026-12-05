@@ -31,7 +31,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
 - [x] Add area, floor, label, domain, device-class and capability filters.
 - [x] Add bulk actions, filtered-result selection and previewable rules.
-- [ ] Add stable registry references and renamed/deleted entity recovery.
+- [ ] Add stable registry references and renamed/deleted entity recovery. (Rename resolution and missing-entity preservation implemented; replacement workflow remains.)
 - [ ] Implement first-run discovery separately from subsequent new-device policy.
 - [ ] Add unavailable filtering and reset-individual-override actions.
 - [ ] Add large-list virtualisation and a 2,000-entity performance fixture.
@@ -68,3 +68,12 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Existing rules remain compatible because missing capability requirements validate as an empty list.
 - Added resolver and policy tests, including multi-capability matching and the basic-light acceptance case.
 - Deployed HomeOS 0.2.3, passed `ha core check`, restarted Core and verified the Capability selector and its 19 capability classes against the live 1,417-entity registry.
+
+## Stable-reference increment — 2026-12-05
+
+- Added entity references containing the last known entity ID plus Home Assistant platform and unique ID when available.
+- Overrides, app selections and virtual-group membership resolve renamed entities through stable registry identity while retaining their original HomeOS configuration keys.
+- Existing configured selections are backfilled from the current registry on manager load and persisted through the normal revision-checked save path.
+- Missing/deleted references are preserved and displayed in a Needs attention section; HomeOS never guesses a replacement.
+- A user-driven replacement workflow remains outstanding.
+- Deployed HomeOS 0.2.4, passed `ha core check`, restarted Core and confirmed the reference-aware manager loads all 1,417 live registry entities without creating false missing-entity warnings.
