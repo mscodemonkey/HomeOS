@@ -9060,10 +9060,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 	}
 };
 (/* @__PURE__ */ new Date()).toISOString();
-// src/shell/phase-zero.css?inline
-var p = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}", m = /* @__PURE__ */ e(((e) => {
-	var t = Symbol.for("react.transitional.element");
-	function n(e, n, r) {
+// node_modules/react/cjs/react-jsx-runtime.production.js
+var p = /* @__PURE__ */ e(((e) => {
+	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
+	function r(e, n, r) {
 		var i = null;
 		if (r !== void 0 && (i = "" + r), n.key !== void 0 && (i = "" + n.key), "key" in n) for (var a in r = {}, n) a !== "key" && (r[a] = n[a]);
 		else r = n;
@@ -9075,148 +9075,297 @@ var p = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif
 			props: r
 		};
 	}
-	e.jsx = n, e.jsxs = n;
-})), h = (/* @__PURE__ */ e(((e, t) => {
-	t.exports = m();
-})))();
-function g({ adapter: e }) {
-	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)(), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)(""), [m, g] = (0, l.useState)("Loading Phase 0 diagnostics…");
-	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
+	e.Fragment = n, e.jsx = r, e.jsxs = r;
+})), m = (/* @__PURE__ */ e(((e, t) => {
+	t.exports = p();
+})))(), h = class extends l.Component {
+	state = { failed: !1 };
+	static getDerivedStateFromError() {
+		return { failed: !0 };
+	}
+	componentDidCatch(e, t) {
+		console.error("HomeOS surface failed", e, t.componentStack);
+	}
+	render() {
+		return this.state.failed ? /* @__PURE__ */ (0, m.jsxs)("main", {
+			className: "fatal-error",
+			role: "alert",
+			children: [
+				/* @__PURE__ */ (0, m.jsx)("p", {
+					className: "eyebrow",
+					children: "HomeOS"
+				}),
+				/* @__PURE__ */ (0, m.jsx)("h1", { children: "This surface could not open" }),
+				/* @__PURE__ */ (0, m.jsx)("p", { children: "Your Home Assistant devices and dashboards are unaffected. Reload to try again." }),
+				/* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					onClick: () => window.location.reload(),
+					children: "Reload HomeOS"
+				})
+			]
+		}) : this.props.children;
+	}
+}, g = [
+	{
+		id: "lights",
+		name: "Lights",
+		description: "Lighting and ambience",
+		icon: "◉",
+		domains: ["light"],
+		phase: 4
+	},
+	{
+		id: "climate",
+		name: "Climate",
+		description: "Temperature and comfort",
+		icon: "∿",
+		domains: ["climate", "fan"],
+		phase: 4
+	},
+	{
+		id: "switches",
+		name: "Switches",
+		description: "Switches and helpers",
+		icon: "⏻",
+		domains: ["switch", "input_boolean"],
+		phase: 4
+	},
+	{
+		id: "sensors",
+		name: "Sensors",
+		description: "Live household readings",
+		icon: "◌",
+		domains: ["sensor", "binary_sensor"],
+		phase: 4
+	},
+	{
+		id: "scenes",
+		name: "Scenes",
+		description: "Set the mood",
+		icon: "✦",
+		domains: ["scene"],
+		phase: 4
+	},
+	{
+		id: "security",
+		name: "Security",
+		description: "Alarms and openings",
+		icon: "◈",
+		domains: ["alarm_control_panel"],
+		phase: 6
+	},
+	{
+		id: "cameras",
+		name: "Cameras",
+		description: "Live views and events",
+		icon: "▣",
+		domains: ["camera"],
+		phase: 6
+	},
+	{
+		id: "access",
+		name: "Access",
+		description: "Locks, gates and garages",
+		icon: "◇",
+		domains: ["lock"],
+		phase: 6
+	},
+	{
+		id: "blinds",
+		name: "Blinds",
+		description: "Covers and shades",
+		icon: "☰",
+		domains: ["cover"],
+		phase: 6
+	},
+	{
+		id: "energy",
+		name: "Energy",
+		description: "Power and energy flows",
+		icon: "≋",
+		domains: [],
+		phase: 6
+	},
+	{
+		id: "media",
+		name: "Media",
+		description: "Players and speakers",
+		icon: "▶",
+		domains: ["media_player"],
+		phase: 6
+	},
+	{
+		id: "automations",
+		name: "Automations",
+		description: "Routines and scripts",
+		icon: "⌘",
+		domains: ["automation", "script"],
+		phase: 6
+	},
+	{
+		id: "settings",
+		name: "Settings",
+		description: "Appearance and HomeOS",
+		icon: "⚙",
+		domains: [],
+		phase: 1
+	}
+];
+// src/components/GlassSurface.tsx
+function _({ children: e, className: t = "", ...n }) {
+	return /* @__PURE__ */ (0, m.jsx)("section", {
+		className: `glass-surface ${t}`.trim(),
+		...n,
+		children: e
+	});
+}
+// src/shell/phase-zero.css?inline
+var v = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+// src/shell/PhaseZeroPanel.tsx
+function y({ adapter: e, onBack: t }) {
+	let [, n] = (0, l.useState)(0), [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(""), [f, p] = (0, l.useState)(""), [h, g] = (0, l.useState)("Loading Phase 0 diagnostics…");
+	(0, l.useEffect)(() => e.subscribe(() => n((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		let t = !0;
 		return Promise.all([
 			e.getInfo(),
 			e.getRegistries(),
 			e.getConfiguration()
-		]).then(([e, n, i]) => {
-			t && (r(e), a(n), s(i), u(i.configuration.diagnosticNote), g("Diagnostics loaded."));
+		]).then(([e, n, r]) => {
+			t && (i(e), o(n), c(r), d(r.configuration.diagnosticNote), g("Diagnostics loaded."));
 		}).catch((e) => t && g(`Load failed: ${String(e)}`)), () => {
 			t = !1;
 		};
 	}, [e]);
 	let _ = async () => {
-		if (o) try {
-			let t = await e.saveDiagnosticNote(o.revision, c);
-			s(t), g(`Configuration saved at revision ${t.revision}.`);
+		if (s) try {
+			let t = await e.saveDiagnosticNote(s.revision, u);
+			c(t), g(`Configuration saved at revision ${t.revision}.`);
 		} catch (e) {
 			g(`Save failed: ${String(e)}`);
 		}
-	}, v = async (t) => {
-		if (!/^light\.[a-z0-9_]+$/.test(d)) {
+	}, y = async (t) => {
+		if (!/^light\.[a-z0-9_]+$/.test(f)) {
 			g("Enter a valid light.* entity ID.");
 			return;
 		}
 		let n = t === "turn_on" ? "turn on" : "turn off";
-		if (!window.confirm(`Explicit test permission required: ${n} ${d}?`)) return;
+		if (!window.confirm(`Explicit test permission required: ${n} ${f}?`)) return;
 		let r = await e.callService({
 			domain: "light",
 			service: t,
-			target: { entity_id: d }
+			target: { entity_id: f }
 		});
-		g(r.success ? `${t} accepted; verify confirmed state for ${d}.` : `${t} failed: ${r.error}`);
-	}, y = e.getStates(), b = e.getEntity(d);
-	return /* @__PURE__ */ (0, h.jsxs)("main", { children: [
-		/* @__PURE__ */ (0, h.jsx)("style", { children: p }),
-		/* @__PURE__ */ (0, h.jsxs)("header", { children: [
-			/* @__PURE__ */ (0, h.jsx)("p", {
+		g(r.success ? `${t} accepted; verify confirmed state for ${f}.` : `${t} failed: ${r.error}`);
+	}, b = e.getStates(), ee = e.getEntity(f);
+	return /* @__PURE__ */ (0, m.jsxs)("main", { children: [
+		/* @__PURE__ */ (0, m.jsx)("style", { children: v }),
+		/* @__PURE__ */ (0, m.jsxs)("header", { children: [
+			t && /* @__PURE__ */ (0, m.jsx)("button", {
+				type: "button",
+				className: "back-button",
+				onClick: t,
+				children: "‹ Settings"
+			}),
+			/* @__PURE__ */ (0, m.jsx)("p", {
 				className: "eyebrow",
 				children: "HomeOS · Phase 0"
 			}),
-			/* @__PURE__ */ (0, h.jsx)("h1", { children: "Technical validation" }),
-			/* @__PURE__ */ (0, h.jsx)("p", { children: "This diagnostic surface is not the product shell. Phase 1 remains gated." })
+			/* @__PURE__ */ (0, m.jsx)("h1", { children: "Technical validation" }),
+			/* @__PURE__ */ (0, m.jsx)("p", { children: "This diagnostic surface preserves the validated Phase 0 tools." })
 		] }),
-		/* @__PURE__ */ (0, h.jsxs)("div", {
+		/* @__PURE__ */ (0, m.jsxs)("div", {
 			className: `mode ${e.mode}`,
 			children: ["Mode: ", e.mode === "mock" ? "STANDALONE MOCK — no real devices" : "HOME ASSISTANT"]
 		}),
-		/* @__PURE__ */ (0, h.jsx)("p", {
+		/* @__PURE__ */ (0, m.jsx)("p", {
 			role: "status",
 			"aria-live": "polite",
 			className: "status",
-			children: m
+			children: h
 		}),
-		/* @__PURE__ */ (0, h.jsxs)("section", {
+		/* @__PURE__ */ (0, m.jsxs)("section", {
 			"aria-labelledby": "connection-heading",
-			children: [/* @__PURE__ */ (0, h.jsx)("h2", {
+			children: [/* @__PURE__ */ (0, m.jsx)("h2", {
 				id: "connection-heading",
 				children: "Connection"
-			}), /* @__PURE__ */ (0, h.jsxs)("dl", { children: [
-				/* @__PURE__ */ (0, h.jsxs)("div", { children: [/* @__PURE__ */ (0, h.jsx)("dt", { children: "Adapter" }), /* @__PURE__ */ (0, h.jsx)("dd", { children: e.mode })] }),
-				/* @__PURE__ */ (0, h.jsxs)("div", { children: [/* @__PURE__ */ (0, h.jsx)("dt", { children: "Authenticated by HA" }), /* @__PURE__ */ (0, h.jsx)("dd", { children: n?.authenticated ? "Yes" : "No / mock" })] }),
-				/* @__PURE__ */ (0, h.jsxs)("div", { children: [/* @__PURE__ */ (0, h.jsx)("dt", { children: "HomeOS version" }), /* @__PURE__ */ (0, h.jsx)("dd", { children: n?.version ?? "Loading" })] }),
-				/* @__PURE__ */ (0, h.jsxs)("div", { children: [/* @__PURE__ */ (0, h.jsx)("dt", { children: "States" }), /* @__PURE__ */ (0, h.jsx)("dd", { children: y.length })] })
+			}), /* @__PURE__ */ (0, m.jsxs)("dl", { children: [
+				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "Adapter" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: e.mode })] }),
+				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "Authenticated by HA" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: r?.authenticated ? "Yes" : "No / mock" })] }),
+				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "HomeOS version" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: r?.version ?? "Loading" })] }),
+				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "States" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: b.length })] })
 			] })]
 		}),
-		/* @__PURE__ */ (0, h.jsxs)("section", {
+		/* @__PURE__ */ (0, m.jsxs)("section", {
 			"aria-labelledby": "registry-heading",
-			children: [/* @__PURE__ */ (0, h.jsx)("h2", {
+			children: [/* @__PURE__ */ (0, m.jsx)("h2", {
 				id: "registry-heading",
 				children: "Registry metadata"
-			}), /* @__PURE__ */ (0, h.jsx)("dl", { children: [
+			}), /* @__PURE__ */ (0, m.jsx)("dl", { children: [
 				"entities",
 				"devices",
 				"areas",
 				"floors",
 				"labels"
-			].map((e) => /* @__PURE__ */ (0, h.jsxs)("div", { children: [/* @__PURE__ */ (0, h.jsx)("dt", { children: e }), /* @__PURE__ */ (0, h.jsx)("dd", { children: i?.errors[e] ? `Unavailable: ${i.errors[e]}` : i?.[e].length ?? "Loading" })] }, e)) })]
+			].map((e) => /* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: e }), /* @__PURE__ */ (0, m.jsx)("dd", { children: a?.errors[e] ? `Unavailable: ${a.errors[e]}` : a?.[e].length ?? "Loading" })] }, e)) })]
 		}),
-		/* @__PURE__ */ (0, h.jsxs)("section", {
+		/* @__PURE__ */ (0, m.jsxs)("section", {
 			"aria-labelledby": "storage-heading",
 			children: [
-				/* @__PURE__ */ (0, h.jsx)("h2", {
+				/* @__PURE__ */ (0, m.jsx)("h2", {
 					id: "storage-heading",
 					children: "Persistence probe"
 				}),
-				/* @__PURE__ */ (0, h.jsx)("label", {
+				/* @__PURE__ */ (0, m.jsx)("label", {
 					htmlFor: "note",
 					children: "Diagnostic note (safe, non-sensitive)"
 				}),
-				/* @__PURE__ */ (0, h.jsx)("textarea", {
+				/* @__PURE__ */ (0, m.jsx)("textarea", {
 					id: "note",
 					maxLength: 500,
-					value: c,
-					onChange: (e) => u(e.target.value),
-					disabled: n?.isAdmin === !1
+					value: u,
+					onChange: (e) => d(e.target.value),
+					disabled: r?.isAdmin === !1
 				}),
-				n?.isAdmin === !1 && /* @__PURE__ */ (0, h.jsx)("p", { children: "Read-only: HomeOS configuration changes require a Home Assistant administrator." }),
-				/* @__PURE__ */ (0, h.jsxs)("button", {
+				r?.isAdmin === !1 && /* @__PURE__ */ (0, m.jsx)("p", { children: "Read-only: HomeOS configuration changes require a Home Assistant administrator." }),
+				/* @__PURE__ */ (0, m.jsxs)("button", {
 					type: "button",
 					onClick: _,
-					disabled: !o || n?.isAdmin === !1,
-					children: ["Save revision ", o ? o.revision + 1 : "…"]
+					disabled: !s || r?.isAdmin === !1,
+					children: ["Save revision ", s ? s.revision + 1 : "…"]
 				})
 			]
 		}),
-		/* @__PURE__ */ (0, h.jsxs)("section", {
+		/* @__PURE__ */ (0, m.jsxs)("section", {
 			"aria-labelledby": "control-heading",
 			children: [
-				/* @__PURE__ */ (0, h.jsx)("h2", {
+				/* @__PURE__ */ (0, m.jsx)("h2", {
 					id: "control-heading",
 					children: "Explicit test-light control"
 				}),
-				/* @__PURE__ */ (0, h.jsx)("p", { children: "No entity is preselected. Use only an authorised, non-critical test light." }),
-				/* @__PURE__ */ (0, h.jsx)("label", {
+				/* @__PURE__ */ (0, m.jsx)("p", { children: "No entity is preselected. Use only an authorised, non-critical test light." }),
+				/* @__PURE__ */ (0, m.jsx)("label", {
 					htmlFor: "light-id",
 					children: "Test light entity ID"
 				}),
-				/* @__PURE__ */ (0, h.jsx)("input", {
+				/* @__PURE__ */ (0, m.jsx)("input", {
 					id: "light-id",
-					value: d,
-					onChange: (e) => f(e.target.value.trim()),
+					value: f,
+					onChange: (e) => p(e.target.value.trim()),
 					placeholder: "light.authorised_test",
 					autoComplete: "off"
 				}),
-				/* @__PURE__ */ (0, h.jsxs)("p", { children: ["Confirmed state: ", /* @__PURE__ */ (0, h.jsx)("strong", { children: b?.state ?? "not found" })] }),
-				/* @__PURE__ */ (0, h.jsxs)("div", {
+				/* @__PURE__ */ (0, m.jsxs)("p", { children: ["Confirmed state: ", /* @__PURE__ */ (0, m.jsx)("strong", { children: ee?.state ?? "not found" })] }),
+				/* @__PURE__ */ (0, m.jsxs)("div", {
 					className: "actions",
-					children: [/* @__PURE__ */ (0, h.jsx)("button", {
+					children: [/* @__PURE__ */ (0, m.jsx)("button", {
 						type: "button",
-						onClick: () => v("turn_on"),
-						disabled: !d,
+						onClick: () => y("turn_on"),
+						disabled: !f,
 						children: "Turn on…"
-					}), /* @__PURE__ */ (0, h.jsx)("button", {
+					}), /* @__PURE__ */ (0, m.jsx)("button", {
 						type: "button",
-						onClick: () => v("turn_off"),
-						disabled: !d,
+						onClick: () => y("turn_off"),
+						disabled: !f,
 						children: "Turn off…"
 					})]
 				})
@@ -9224,8 +9373,260 @@ function g({ adapter: e }) {
 		})
 	] });
 }
+// src/themes/theme.ts
+var b = {
+	theme: "system",
+	glass: "full"
+};
+function ee(e) {
+	let t = document.documentElement;
+	t.dataset.homeosTheme = e.theme, t.dataset.homeosGlass = e.glass;
+}
+// src/shell/shell.css?inline
+var te = ":root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100% - 92px);margin-left:92px;padding:clamp(24px,5vw,64px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:40px;display:flex}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (width<=599px){.sidebar{display:none}.shell-content{width:100%;margin:0;padding:28px 16px 104px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.bottom-nav{z-index:10;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:20px;grid-template-columns:1fr 1fr;padding:6px;display:grid;position:fixed;inset:auto 12px 12px;box-shadow:0 14px 40px #0008}.bottom-nav button{justify-items:center;gap:1px;padding:5px;font-size:.7rem;display:grid}.bottom-nav button span{font-size:1.2rem}.segmented{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+// src/shell/HomeOSShell.tsx
+function ne({ adapter: e }) {
+	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(b);
+	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
+		e.getInfo().then(a);
+	}, [e]), (0, l.useEffect)(() => ee(o), [o]);
+	let c = e.getStates(), u = new Set(c.map((e) => e.entity_id.split(".")[0])), d = g.filter((e) => e.id === "settings" || e.domains.some((e) => u.has(e)));
+	return n === "diagnostics" ? /* @__PURE__ */ (0, m.jsx)(y, {
+		adapter: e,
+		onBack: () => r("settings")
+	}) : /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "homeos-shell",
+		children: [
+			/* @__PURE__ */ (0, m.jsx)("style", { children: te }),
+			/* @__PURE__ */ (0, m.jsx)("a", {
+				className: "skip-link",
+				href: "#homeos-content",
+				children: "Skip to content"
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("aside", {
+				className: "sidebar",
+				"aria-label": "HomeOS navigation",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("div", {
+						className: "brand-mark",
+						"aria-label": "HomeOS",
+						children: "H"
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("nav", { children: [/* @__PURE__ */ (0, m.jsxs)("button", {
+						className: n === "home" ? "active" : "",
+						onClick: () => r("home"),
+						"aria-current": n === "home" ? "page" : void 0,
+						children: [/* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "⌂"
+						}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Home" })]
+					}), /* @__PURE__ */ (0, m.jsxs)("button", {
+						className: n === "settings" ? "active" : "",
+						onClick: () => r("settings"),
+						"aria-current": n === "settings" ? "page" : void 0,
+						children: [/* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "⚙"
+						}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Settings" })]
+					})] }),
+					/* @__PURE__ */ (0, m.jsxs)("div", {
+						className: `connection-dot ${i?.authenticated ? "online" : "mock"}`,
+						children: [/* @__PURE__ */ (0, m.jsx)("span", { "aria-hidden": "true" }), i?.authenticated ? "Connected" : "Mock mode"]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsx)("main", {
+				id: "homeos-content",
+				className: "shell-content",
+				children: n === "home" ? /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [
+					/* @__PURE__ */ (0, m.jsxs)("header", {
+						className: "hero",
+						children: [
+							/* @__PURE__ */ (0, m.jsx)("p", {
+								className: "eyebrow",
+								children: "HomeOS"
+							}),
+							/* @__PURE__ */ (0, m.jsx)("h1", { children: "Good evening" }),
+							/* @__PURE__ */ (0, m.jsx)("p", { children: e.mode === "mock" ? "Explore the responsive shell with safe fixture data." : "Your home, in one calm place." })
+						]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)(_, {
+						className: "summary",
+						"aria-labelledby": "summary-title",
+						children: [/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("p", {
+							className: "eyebrow",
+							children: "At a glance"
+						}), /* @__PURE__ */ (0, m.jsxs)("h2", {
+							id: "summary-title",
+							children: [c.length, " live entities"]
+						})] }), /* @__PURE__ */ (0, m.jsx)("span", {
+							className: "status-chip",
+							children: i?.authenticated ? "Home Assistant" : "Standalone mock"
+						})]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("section", {
+						className: "apps-section",
+						"aria-labelledby": "apps-title",
+						children: [/* @__PURE__ */ (0, m.jsxs)("div", {
+							className: "section-heading",
+							children: [/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("p", {
+								className: "eyebrow",
+								children: "Apps"
+							}), /* @__PURE__ */ (0, m.jsx)("h2", {
+								id: "apps-title",
+								children: "Your home"
+							})] }), /* @__PURE__ */ (0, m.jsxs)("span", { children: [d.length, " available"] })]
+						}), /* @__PURE__ */ (0, m.jsx)("div", {
+							className: "app-grid",
+							children: d.map((e) => /* @__PURE__ */ (0, m.jsxs)("button", {
+								className: "app-tile",
+								onClick: () => e.id === "settings" && r("settings"),
+								"aria-label": `${e.name}: ${e.description}`,
+								children: [
+									/* @__PURE__ */ (0, m.jsx)("span", {
+										className: `app-icon app-${e.id}`,
+										"aria-hidden": "true",
+										children: e.icon
+									}),
+									/* @__PURE__ */ (0, m.jsx)("span", {
+										className: "app-name",
+										children: e.name
+									}),
+									/* @__PURE__ */ (0, m.jsx)("span", {
+										className: "app-description",
+										children: e.description
+									}),
+									e.phase > 1 && /* @__PURE__ */ (0, m.jsx)("span", {
+										className: "phase-label",
+										children: "Foundation"
+									})
+								]
+							}, e.id))
+						})]
+					})
+				] }) : /* @__PURE__ */ (0, m.jsx)(re, {
+					appearance: o,
+					onChange: s,
+					onDiagnostics: () => r("diagnostics"),
+					version: i?.version
+				})
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("nav", {
+				className: "bottom-nav",
+				"aria-label": "HomeOS navigation",
+				children: [/* @__PURE__ */ (0, m.jsxs)("button", {
+					className: n === "home" ? "active" : "",
+					onClick: () => r("home"),
+					"aria-current": n === "home" ? "page" : void 0,
+					children: [/* @__PURE__ */ (0, m.jsx)("span", {
+						"aria-hidden": "true",
+						children: "⌂"
+					}), "Home"]
+				}), /* @__PURE__ */ (0, m.jsxs)("button", {
+					className: n === "settings" ? "active" : "",
+					onClick: () => r("settings"),
+					"aria-current": n === "settings" ? "page" : void 0,
+					children: [/* @__PURE__ */ (0, m.jsx)("span", {
+						"aria-hidden": "true",
+						children: "⚙"
+					}), "Settings"]
+				})]
+			})
+		]
+	});
+}
+function re({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
+	return /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "settings-shell",
+		children: [
+			/* @__PURE__ */ (0, m.jsxs)("header", {
+				className: "hero",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("p", {
+						className: "eyebrow",
+						children: "HomeOS"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("h1", { children: "Settings" }),
+					/* @__PURE__ */ (0, m.jsx)("p", { children: "Shape the interface without changing Home Assistant." })
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)(_, {
+				"aria-labelledby": "appearance-title",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("p", {
+						className: "eyebrow",
+						children: "Display"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("h2", {
+						id: "appearance-title",
+						children: "Appearance"
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("fieldset", { children: [/* @__PURE__ */ (0, m.jsx)("legend", { children: "Theme" }), /* @__PURE__ */ (0, m.jsx)("div", {
+						className: "segmented",
+						children: [
+							"system",
+							"light",
+							"dark"
+						].map((n) => /* @__PURE__ */ (0, m.jsx)("button", {
+							type: "button",
+							"aria-pressed": e.theme === n,
+							onClick: () => t({
+								...e,
+								theme: n
+							}),
+							children: n
+						}, n))
+					})] }),
+					/* @__PURE__ */ (0, m.jsxs)("fieldset", { children: [/* @__PURE__ */ (0, m.jsx)("legend", { children: "Glass quality" }), /* @__PURE__ */ (0, m.jsx)("div", {
+						className: "segmented",
+						children: [
+							"full",
+							"reduced",
+							"opaque"
+						].map((n) => /* @__PURE__ */ (0, m.jsx)("button", {
+							type: "button",
+							"aria-pressed": e.glass === n,
+							onClick: () => t({
+								...e,
+								glass: n
+							}),
+							children: n
+						}, n))
+					})] })
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)(_, {
+				"aria-labelledby": "system-title",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("p", {
+						className: "eyebrow",
+						children: "System"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("h2", {
+						id: "system-title",
+						children: "Diagnostics"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("p", { children: "Connection, registries and the Phase 0 validation tools." }),
+					/* @__PURE__ */ (0, m.jsxs)("button", {
+						className: "row-action",
+						type: "button",
+						onClick: n,
+						children: ["Open diagnostics ", /* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "›"
+						})]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("p", {
+						className: "version",
+						children: ["HomeOS ", r ?? "loading"]
+					})
+				]
+			})
+		]
+	});
+}
 // src/main.tsx
-var _ = class extends HTMLElement {
+var x = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -9236,7 +9637,7 @@ var _ = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, h.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, h.jsx)(g, { adapter: e }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(ne, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", _);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", x);

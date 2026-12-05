@@ -7,7 +7,7 @@ import type {
 } from "../core/services/adapter";
 import phaseZeroStyles from "./phase-zero.css?inline";
 
-export function PhaseZeroPanel({ adapter }: { adapter: HomeAssistantAdapter }) {
+export function PhaseZeroPanel({ adapter, onBack }: { adapter: HomeAssistantAdapter; onBack?: () => void }) {
   const [, refresh] = useState(0);
   const [info, setInfo] = useState<InstallationInfo>();
   const [registries, setRegistries] = useState<RegistrySnapshot>();
@@ -67,9 +67,10 @@ export function PhaseZeroPanel({ adapter }: { adapter: HomeAssistantAdapter }) {
     <main>
       <style>{phaseZeroStyles}</style>
       <header>
+        {onBack && <button type="button" className="back-button" onClick={onBack}>‹ Settings</button>}
         <p className="eyebrow">HomeOS · Phase 0</p>
         <h1>Technical validation</h1>
-        <p>This diagnostic surface is not the product shell. Phase 1 remains gated.</p>
+        <p>This diagnostic surface preserves the validated Phase 0 tools.</p>
       </header>
 
       <div className={`mode ${adapter.mode}`}>Mode: {adapter.mode === "mock" ? "STANDALONE MOCK — no real devices" : "HOME ASSISTANT"}</div>

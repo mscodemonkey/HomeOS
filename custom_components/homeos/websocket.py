@@ -47,7 +47,7 @@ async def websocket_info(
             "authenticated": True,
             "userId": connection.user.id,
             "isAdmin": connection.user.is_admin,
-            "phase": 0,
+            "phase": 1,
         },
     )
 

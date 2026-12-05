@@ -11,7 +11,7 @@
 7. A provisional original 256×256 HACS icon exists for technical packaging validation. It is not approved final product branding and must be reviewed or replaced before publication.
 8. Real-instance admin/non-admin validation passes on Home Assistant 2026.11.1, and isolated validation passes on Home Assistant 2025.12.4. The exact 2025.12.0 patch-zero floor was not executed.
 9. The authorised `light.hue_go_joules` test target did not transition to `on` after either HomeOS or native Home Assistant accepted `light.turn_on`. It remained `off`, with no Hue log error; this appears device-specific and should be investigated separately.
-10. HomeOS successfully turned the responsive `light.hue_go_martin` on through the authenticated WebSocket service path, with independent state confirmation. However, two HomeOS `turn_off` requests were accepted without a confirmed transition while native HA `turn_off` worked. Investigate the asymmetric command result before treating the service adapter as generally complete.
+10. Resolved for Phase 0: a clean 0.1.1 re-test successfully turned `light.hue_go_martin` off and back on through HomeOS, with the panel subscription and independent HA queries agreeing after both commands. The earlier asymmetric attempts remain historical evidence but are no longer reproducible.
 11. The first hosted hassfest/HACS findings were corrected and the rerun passed. Advisory warnings remain for the missing optional integration category and upstream actions' deprecated Node 20 runtimes.
 
 ## Decision needed after validation

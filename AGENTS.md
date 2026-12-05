@@ -18,6 +18,6 @@
 
 ## Current phase
 
-Phase 0 — Technical Validation. The only authorised implementation is the smallest vertical slice needed to validate panel registration, authenticated Home Assistant connectivity, state and registry retrieval, an explicitly authorised test-light command, configuration persistence, HACS packaging, and standalone mock mode.
+Phase 1 — Design System and Shell. Phase 0 passed with the owner-approved local-development/HACS validation approach. Implement only tokens, glass surfaces, themes, reduced motion, responsive navigation, app registry, transitions, settings shell, error boundaries, and representative mock fixtures until the Phase 1 exit criterion passes.
 
 Update `docs/PHASE_0_STATUS.md` after each validation session. A local build or mock-mode test does not satisfy a real-instance exit criterion.

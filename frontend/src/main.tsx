@@ -2,7 +2,8 @@ import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { InjectedHomeAssistantAdapter } from "./core/connection/home-assistant-adapter";
 import { MockHomeAssistantAdapter } from "./mock/mock-adapter";
-import { PhaseZeroPanel } from "./shell/PhaseZeroPanel";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { HomeOSShell } from "./shell/HomeOSShell";
 import type { HassLike } from "./types/home-assistant";
 
 class HomeOSPanelElement extends HTMLElement {
@@ -28,7 +29,7 @@ class HomeOSPanelElement extends HTMLElement {
 
   private mount(adapter: InjectedHomeAssistantAdapter | MockHomeAssistantAdapter) {
     this.root = createRoot(this);
-    this.root.render(<StrictMode><PhaseZeroPanel adapter={adapter} /></StrictMode>);
+    this.root.render(<StrictMode><ErrorBoundary><HomeOSShell adapter={adapter} /></ErrorBoundary></StrictMode>);
   }
 }
 
@@ -36,5 +37,5 @@ if (!customElements.get("homeos-panel")) customElements.define("homeos-panel", H
 
 if (__HOMEOS_MOCK_MODE__) {
   const target = document.getElementById("root");
-  if (target) createRoot(target).render(<StrictMode><PhaseZeroPanel adapter={new MockHomeAssistantAdapter()} /></StrictMode>);
+  if (target) createRoot(target).render(<StrictMode><ErrorBoundary><HomeOSShell adapter={new MockHomeAssistantAdapter()} /></ErrorBoundary></StrictMode>);
 }

@@ -28,6 +28,24 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
       last_changed: now,
       last_updated: now,
     },
+    "sensor.entry_battery": {
+      entity_id: "sensor.entry_battery", state: "68",
+      attributes: { friendly_name: "Entry sensor battery", device_class: "battery", unit_of_measurement: "%" },
+      last_changed: now, last_updated: now,
+    },
+    "climate.living_room": {
+      entity_id: "climate.living_room", state: "heat",
+      attributes: { friendly_name: "Living room", current_temperature: 21.5, temperature: 22 },
+      last_changed: now, last_updated: now,
+    },
+    "switch.garden_pump": {
+      entity_id: "switch.garden_pump", state: "off",
+      attributes: { friendly_name: "Garden pump" }, last_changed: now, last_updated: now,
+    },
+    "camera.front_door": {
+      entity_id: "camera.front_door", state: "unavailable",
+      attributes: { friendly_name: "Front door", entity_picture: null }, last_changed: now, last_updated: now,
+    },
   };
 
   getStates() { return Object.values(this.states); }
@@ -45,7 +63,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.1.1-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 0 };
+    return { version: "0.2.0-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 1 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {

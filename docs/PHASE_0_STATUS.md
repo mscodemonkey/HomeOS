@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-05 (Australia/Brisbane)
 
-**Gate: OPEN — do not start Phase 1.** Local implementation and automated checks are not evidence of successful installation or real-device operation.
+**Gate: PASSED — Phase 1 authorised on 2026-12-05.** Technical foundations were validated on real and isolated Home Assistant instances; the owner selected local deployment plus hosted HACS validation until launch preparation.
 
 ## Exit criteria
 
@@ -71,6 +71,7 @@ These results validate the local implementation only. They do not satisfy the re
 - A native HA `light.turn_on` control test produced the same result: action success with the entity remaining `off`, including after a delay. No Hue warning/error was logged. HomeOS then issued confirmed `turn_off`; final HA state is `off`.
 - The owner then explicitly authorised `light.hue_go_martin`, initially `on`. Native HA successfully changed it to `off`, proving the device was responsive. After changing the HomeOS service adapter to send the authenticated `call_service` WebSocket contract directly, HomeOS turned the device `on`; both the panel subscription and independent HA state confirmed `on`. The original state was restored.
 - Two later HomeOS `turn_off` requests for `light.hue_go_martin` returned service acceptance but the confirmed state remained `on`. This asymmetric result is recorded as an outstanding issue and was not treated as success.
+- A clean final re-test after the 0.1.1 deployment successfully turned `light.hue_go_martin` off through HomeOS. The panel subscription and an independent HA query both confirmed `off`. HomeOS then restored the original `on` state, again independently confirmed. This supersedes the two earlier failed attempts and closes the service-control gate.
 
 ## Minimum-version validation record — 2026-12-05
 
@@ -98,4 +99,4 @@ These results validate the local implementation only. They do not satisfy the re
 
 ## Phase boundary
 
-No Phase 1 design system, product shell, app implementation, discovery policy engine, home-screen editor, or production widget work is authorised while this gate is open.
+Phase 1 design-system and shell work is authorised. Discovery policy, home-screen editing, widgets, and production app functionality remain gated to their later phases.

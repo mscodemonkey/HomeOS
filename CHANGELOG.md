@@ -15,3 +15,5 @@ All notable changes will be documented here.
 - Hassfest schema/dependency declarations and HACS-compatible integration-local brand asset placement.
 - HomeOS 0.1.1 admin enforcement for configuration writes, explicit non-admin read-only UI, and cache-busted panel loading.
 - Live non-admin registry/permission validation and manual standalone mock-browser validation.
+- Phase 0 closure after independently confirmed HomeOS off/on control of `light.hue_go_martin`.
+- Phase 1 responsive shell foundation with central tokens, three theme modes, three glass modes, app registry, settings, error isolation, and expanded mock fixtures.
