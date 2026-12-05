@@ -8,15 +8,15 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 
 | Criterion | Status | Required evidence |
 |---|---|---|
-| Repository and Python/frontend environments | Local checks pass; CI pending | Clean CI run on supported versions |
-| Minimal custom panel registers and opens | Passed on HA 2026.11.1 | Repeat on provisional minimum HA |
-| React mounts inside panel | Passed after bundle compatibility fix | Repeat on provisional minimum HA |
-| Existing authenticated connection reused; no manual token | Passed on HA 2026.11.1 | Repeat on provisional minimum HA |
-| States retrieved | Passed on HA 2026.11.1 | Repeat on provisional minimum HA |
+| Repository and Python/frontend environments | Local checks pass; first hosted run exposed packaging findings | Clean corrected CI run |
+| Minimal custom panel registers and opens | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
+| React mounts inside panel | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
+| Existing authenticated connection reused; no manual token | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
+| States retrieved | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
 | Entity/device/area/floor/label registries retrieved where permitted | Passed as admin on HA 2026.11.1 | Restricted-user behaviour remains pending |
 | Explicitly authorised test light controlled | Passed with limitation | HomeOS turned `light.hue_go_martin` on and HA confirmed; see off-command issue |
-| Configuration saves and survives HA restart | Passed on HA 2026.11.1 | Repeat on provisional minimum HA |
-| HACS packaging valid | Local structure check passes; hosted checks pending | HACS/action validation against repository and installation via custom repo |
+| Configuration saves and survives HA restart | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
+| HACS packaging valid | First hosted run identified icon placement and topic requirements; icon fix prepared | Clean HACS/action validation and installation via custom repo |
 | Standalone mock mode | Unit/UI tests pass; manual browser check pending | Automated checks and manual browser check |
 
 ## Task list
@@ -28,8 +28,8 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 - [x] Implement frontend adapters for injected Home Assistant and standalone mock mode.
 - [x] Implement state/registry diagnostics and explicit test-light guard.
 - [x] Add unit, integration, packaging, typecheck, lint, and build checks.
-- [ ] Install on a non-production Home Assistant 2025.12.x test instance.
-- [ ] Validate panel mount and authenticated connection in supported browsers.
+- [x] Install on a non-production Home Assistant 2025.12.x test instance.
+- [x] Validate panel mount and authenticated connection on the provisional minimum and current instances.
 - [ ] Validate registry calls under admin and restricted-user permissions.
 - [ ] Obtain explicit permission and control a designated test light.
 - [ ] Restart Home Assistant and prove saved configuration persists.
@@ -71,6 +71,20 @@ These results validate the local implementation only. They do not satisfy the re
 - A native HA `light.turn_on` control test produced the same result: action success with the entity remaining `off`, including after a delay. No Hue warning/error was logged. HomeOS then issued confirmed `turn_off`; final HA state is `off`.
 - The owner then explicitly authorised `light.hue_go_martin`, initially `on`. Native HA successfully changed it to `off`, proving the device was responsive. After changing the HomeOS service adapter to send the authenticated `call_service` WebSocket contract directly, HomeOS turned the device `on`; both the panel subscription and independent HA state confirmed `on`. The original state was restored.
 - Two later HomeOS `turn_off` requests for `light.hue_go_martin` returned service acceptance but the confirmed state remained `on`. This asymmetric result is recorded as an outstanding issue and was not treated as success.
+
+## Minimum-version validation record — 2026-12-05
+
+- Started an isolated Home Assistant Core 2025.12.4 container on local port 18123 with a disposable configuration and user; no household configuration or credentials were reused.
+- Completed onboarding, created and loaded the HomeOS config entry, and opened the panel through Home Assistant authentication without a manually supplied token.
+- The React panel mounted in `HOME ASSISTANT` mode and reported 17 states, 18 entity registry entries, 2 devices, 3 areas, 0 floors, and 0 labels.
+- Saved the non-sensitive persistence probe at revision 1, restarted the container, reloaded the panel, and verified the exact note remained present with the next action labelled revision 2.
+- The provisional minimum `2025.12.0` remains conservative relative to the validated patch release `2025.12.4`; no compatibility defect was observed.
+
+## Hosted repository validation record — 2026-12-05
+
+- GitHub repository created at `mscodemonkey/HomeOS`; `main` is pushed and both workflows executed.
+- Python and frontend CI jobs passed on the first hosted run. Hassfest identified a missing config-entry-only schema declaration and `http` dependency; HACS identified the icon location and missing repository topic.
+- The schema, dependency, canonical repository URLs, and integration-local brand icon are corrected locally and covered by the full local validation suite. A corrected hosted run remains required.
 
 ## Phase boundary
 
