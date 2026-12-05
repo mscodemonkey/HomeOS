@@ -1,0 +1,13 @@
+{
+  "domain": "homeos",
+  "name": "HomeOS",
+  "after_dependencies": ["frontend", "panel_custom"],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/homeos/homeos",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/homeos/homeos/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

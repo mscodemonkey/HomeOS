@@ -1,0 +1,11 @@
+homeassistant:
+  name: HomeOS Phase 0 Minimum Version Test
+  unit_system: metric
+  time_zone: Australia/Brisbane
+
+default_config:
+
+logger:
+  default: warning
+  logs:
+    custom_components.homeos: debug

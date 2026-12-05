@@ -1,0 +1,17 @@
+.DS_Store
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/coverage/
+frontend/dist/
+custom_components/homeos/frontend/dist/*
+!custom_components/homeos/frontend/dist/.gitkeep
+!custom_components/homeos/frontend/dist/homeos-panel.js
+playwright-report/
+test-results/

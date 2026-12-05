@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Install HomeOS technical validation",
+        "description": "Adds the Phase 0 HomeOS panel. No credentials or long-lived access token are required."
+      }
+    },
+    "abort": {
+      "already_configured": "HomeOS is already configured."
+    }
+  }
+}

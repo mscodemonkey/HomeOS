@@ -1,0 +1,27 @@
+[project]
+name = "homeos"
+version = "0.1.0"
+description = "Phase 0 technical validation for the HomeOS Home Assistant integration"
+requires-python = ">=3.13.2,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "homeassistant==2025.12.4",
+  "litellm==1.90.7",
+  "pytest>=9,<10",
+  "pytest-asyncio>=1.2,<2",
+  "pytest-homeassistant-custom-component==0.13.301",
+  "ruff>=0.14,<0.15",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
