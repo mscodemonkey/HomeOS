@@ -16,7 +16,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - Typed registry records replace unstructured arrays at the frontend boundary.
 - Entity management provides search, All/Included/Excluded filters, per-entity inclusion, HomeOS-only display names, ordering controls, group creation and group membership.
 - Non-admin sessions can inspect the resolved configuration but cannot write it; backend admin enforcement remains authoritative.
-- The UI renders at most 250 entity rows and 100 membership choices per expanded group in this first slice to keep a large live installation responsive. Proper list virtualisation remains outstanding.
+- Entity and virtual-group membership lists retain the complete result set while rendering only a bounded visible window plus overscan.
 
 ## Task list
 
@@ -34,7 +34,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Add stable registry references and renamed/deleted entity recovery.
 - [x] Implement first-run discovery separately from subsequent new-device policy.
 - [x] Add unavailable filtering and reset-individual-override actions.
-- [ ] Add large-list virtualisation and a 2,000-entity performance fixture.
+- [x] Add large-list virtualisation and a 2,000-entity performance fixture.
 - [ ] Complete responsive/accessibility inspection and live persistence evidence.
 
 ## Scope boundary
@@ -96,3 +96,14 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Deployed HomeOS 0.2.6, passed `ha core check`, restarted Core and verified the live standard-user surface against all 1,417 registry entries.
 - Confirmed Ask before including is selected and read-only, existing entities remain included, and no first-run entities are incorrectly presented as needing a decision.
 - Baseline persistence through an admin save and subsequent Home Assistant restart remains covered by the broader outstanding admin persistence validation.
+
+## Large-list increment — 2026-12-05
+
+- Replaced the 250-row entity and 100-choice group-membership truncation with shared windowed rendering over the complete filtered collections.
+- The virtual list renders only the viewport plus four overscan rows, remains keyboard-scrollable and exposes item position and set-size metadata to assistive technology.
+- Filtering resets the window to the beginning while bulk actions, application selection and ordering continue to operate on every matching entity.
+- Added a deterministic 2,000-entity fixture spanning five domains, unavailable states and 20 areas.
+- Added range-boundary and DOM-bound regression tests proving a 2,000-item list mounts 10 rows at the start and 14 while scrolling in the middle.
+- Deployed HomeOS 0.2.7, passed `ha core check`, restarted Core and verified the live manager reports all 1,417 registry matches while mounting only 11 entity rows.
+- Confirmed changing the live Domain filter to Light resets the virtual window, reports all 31 matching lights and keeps the mounted accessibility tree bounded to 11 rows.
+- The integration bundle remains 92.72 KB compressed, below the product specification's proposed 500 KB compressed core target.
