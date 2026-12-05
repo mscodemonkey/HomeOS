@@ -12,7 +12,7 @@
 8. Real-instance admin validation passes on Home Assistant 2026.11.1, but restricted-user registry behaviour and the provisional minimum 2025.12.x compatibility run remain outstanding.
 9. The authorised `light.hue_go_joules` test target did not transition to `on` after either HomeOS or native Home Assistant accepted `light.turn_on`. It remained `off`, with no Hue log error; this appears device-specific and should be investigated separately.
 10. HomeOS successfully turned the responsive `light.hue_go_martin` on through the authenticated WebSocket service path, with independent state confirmation. However, two HomeOS `turn_off` requests were accepted without a confirmed transition while native HA `turn_off` worked. Investigate the asymmetric command result before treating the service adapter as generally complete.
-11. The first hosted hassfest/HACS run failed on explicit schema/dependency declarations, integration-local icon placement, and the missing `integration` repository topic. Code/package fixes are prepared; repository metadata and a clean rerun remain pending.
+11. The first hosted hassfest/HACS findings were corrected and the rerun passed. Advisory warnings remain for the missing optional integration category and upstream actions' deprecated Node 20 runtimes.
 
 ## Decision needed after validation
 

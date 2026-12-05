@@ -8,7 +8,7 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 
 | Criterion | Status | Required evidence |
 |---|---|---|
-| Repository and Python/frontend environments | Local checks pass; first hosted run exposed packaging findings | Clean corrected CI run |
+| Repository and Python/frontend environments | Local and hosted checks pass | Complete |
 | Minimal custom panel registers and opens | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
 | React mounts inside panel | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
 | Existing authenticated connection reused; no manual token | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
@@ -16,7 +16,7 @@ Last updated: 2026-12-05 (Australia/Brisbane)
 | Entity/device/area/floor/label registries retrieved where permitted | Passed as admin on HA 2026.11.1 | Restricted-user behaviour remains pending |
 | Explicitly authorised test light controlled | Passed with limitation | HomeOS turned `light.hue_go_martin` on and HA confirmed; see off-command issue |
 | Configuration saves and survives HA restart | Passed on HA 2025.12.4 and 2026.11.1 | Complete |
-| HACS packaging valid | First hosted run identified icon placement and topic requirements; icon fix prepared | Clean HACS/action validation and installation via custom repo |
+| HACS packaging valid | Hosted HACS/action validation passes | Installation via custom repo remains pending |
 | Standalone mock mode | Unit/UI tests pass; manual browser check pending | Automated checks and manual browser check |
 
 ## Task list
@@ -84,7 +84,8 @@ These results validate the local implementation only. They do not satisfy the re
 
 - GitHub repository created at `mscodemonkey/HomeOS`; `main` is pushed and both workflows executed.
 - Python and frontend CI jobs passed on the first hosted run. Hassfest identified a missing config-entry-only schema declaration and `http` dependency; HACS identified the icon location and missing repository topic.
-- The schema, dependency, canonical repository URLs, and integration-local brand icon are corrected locally and covered by the full local validation suite. A corrected hosted run remains required.
+- Corrected the schema, dependency, canonical repository URLs, and integration-local brand icon; added the required `integration`, `home-assistant`, and `hacs` repository topics.
+- Hassfest passed. The corrected CI run passed Python, frontend, and all 10 HACS validation checks. Remaining warnings are advisory: the provisional integration has no category and upstream actions still target deprecated Node 20 runtimes.
 
 ## Phase boundary
 
