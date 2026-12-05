@@ -1,4 +1,4 @@
-:root {
+:root, .homeos-shell, .homeos-route-root {
   font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   color: var(--text-primary);
   background: var(--wallpaper);
@@ -10,15 +10,16 @@
   --wallpaper: radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);
   color-scheme: dark;
 }
-:root[data-homeos-theme="light"] { --text-primary:#132034; --text-secondary:#3f5269; --text-muted:#65788f; --surface:rgb(255 255 255 / 62%); --surface-strong:rgb(255 255 255 / 86%); --edge:rgb(255 255 255 / 75%); --wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7); color-scheme:light; }
-@media (prefers-color-scheme: light) { :root[data-homeos-theme="system"] { --text-primary:#132034; --text-secondary:#3f5269; --text-muted:#65788f; --surface:rgb(255 255 255 / 62%); --surface-strong:rgb(255 255 255 / 86%); --edge:rgb(255 255 255 / 75%); --wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7); color-scheme:light; } }
-:root[data-homeos-glass="reduced"] { --blur: 8px; --surface: rgb(20 35 55 / 82%); }
-:root[data-homeos-glass="opaque"] { --blur: 0px; --surface: #182a41; --surface-strong:#122136; }
+:root[data-homeos-theme="light"], .homeos-shell[data-homeos-theme="light"], .homeos-route-root[data-homeos-theme="light"] { --text-primary:#132034; --text-secondary:#3f5269; --text-muted:#65788f; --surface:rgb(255 255 255 / 62%); --surface-strong:rgb(255 255 255 / 86%); --edge:rgb(255 255 255 / 75%); --wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7); color-scheme:light; }
+@media (prefers-color-scheme: light) { :root[data-homeos-theme="system"], .homeos-shell[data-homeos-theme="system"], .homeos-route-root[data-homeos-theme="system"] { --text-primary:#132034; --text-secondary:#3f5269; --text-muted:#65788f; --surface:rgb(255 255 255 / 62%); --surface-strong:rgb(255 255 255 / 86%); --edge:rgb(255 255 255 / 75%); --wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7); color-scheme:light; } }
+:root[data-homeos-glass="reduced"], .homeos-shell[data-homeos-glass="reduced"], .homeos-route-root[data-homeos-glass="reduced"] { --blur: 8px; --surface: rgb(20 35 55 / 82%); }
+:root[data-homeos-glass="opaque"], .homeos-shell[data-homeos-glass="opaque"], .homeos-route-root[data-homeos-glass="opaque"] { --blur: 0px; --surface: #182a41; --surface-strong:#122136; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
+.homeos-route-root { min-height:100vh; color:var(--text-primary); background:var(--wallpaper); }
 button, input, textarea { font: inherit; }
 button { min-height: var(--touch-target); }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .homeos-shell { min-height: 100vh; background: var(--wallpaper); background-attachment: fixed; color:var(--text-primary); transition: color var(--transition), background var(--transition); }
 .skip-link { position:fixed; z-index:20; top:8px; left:8px; padding:10px 14px; border-radius:12px; background:#fff; color:#111; transform:translateY(-160%); }
 .skip-link:focus { transform:translateY(0); }

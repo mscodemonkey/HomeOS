@@ -23,11 +23,11 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const domains = new Set(states.map((entity) => entity.entity_id.split(".")[0]));
   const availableApps = appRegistry.filter((app) => app.id === "settings" || app.domains.some((domain) => domains.has(domain)));
 
-  if (route === "diagnostics") return <PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} />;
-  if (route === "manage") return <EntityManager adapter={adapter} onBack={() => setRoute("home")} />;
+  if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /></div>;
+  if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /></div>;
 
   return (
-    <div className="homeos-shell">
+    <div className="homeos-shell" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}>
       <style>{shellStyles}</style>
       <a className="skip-link" href="#homeos-content">Skip to content</a>
       <aside className="sidebar" aria-label="HomeOS navigation">

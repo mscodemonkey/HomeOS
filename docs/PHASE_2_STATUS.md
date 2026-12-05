@@ -107,3 +107,13 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Deployed HomeOS 0.2.7, passed `ha core check`, restarted Core and verified the live manager reports all 1,417 registry matches while mounting only 11 entity rows.
 - Confirmed changing the live Domain filter to Light resets the virtual window, reports all 31 matching lights and keeps the mounted accessibility tree bounded to 11 rows.
 - The integration bundle remains 92.72 KB compressed, below the product specification's proposed 500 KB compressed core target.
+
+## Responsive and panel-style increment — 2026-12-05
+
+- Fixed a live Home Assistant integration defect where route-level early returns removed the inline stylesheet from Manage and Diagnostics.
+- Moved default, theme and glass-quality tokens onto HomeOS-owned shell and route roots so styling no longer depends on crossing Home Assistant's frontend tree boundary.
+- Added route regression tests for stylesheet retention and root-level theme/glass attributes.
+- Expanded visible keyboard focus treatment to inputs, selects and disclosure summaries alongside buttons and links; live keyboard navigation measured the focus indicator at 3 px with a 3 px offset.
+- Deployed HomeOS 0.2.8, passed `ha core check`, restarted Core and inspected the authenticated non-admin manager at 390×844 and 768×1024.
+- Confirmed a one-column phone filter layout, two-column tablet layout, correctly resolved glass surfaces (`rgba(17, 33, 55, 0.58)`), readable unavailable/read-only states and bounded virtual rows.
+- The combined responsive/accessibility/persistence task remains open only for the separate admin save/reload/restart persistence evidence.
