@@ -45,7 +45,8 @@ export class InjectedHomeAssistantAdapter implements HomeAssistantAdapter {
       Object.entries(REGISTRY_COMMANDS).map(async ([key, type]) => {
         const registry = key as keyof typeof REGISTRY_COMMANDS;
         try {
-          snapshot[registry] = await this.hass.connection.sendMessagePromise<unknown[]>({ type });
+          const result = await this.hass.connection.sendMessagePromise<unknown[]>({ type });
+          snapshot[registry] = result as never;
         } catch (error) {
           snapshot.errors[registry] = error instanceof Error ? error.message : String(error);
         }
@@ -65,11 +66,11 @@ export class InjectedHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   saveDiagnosticNote(expectedRevision: number, diagnosticNote: string) {
-    return this.hass.connection.sendMessagePromise<ConfigurationEnvelope>({
-      type: "homeos/config/update",
-      expectedRevision,
-      configuration: { schemaVersion: 1, diagnosticNote },
-    });
+    return this.getConfiguration().then((current) => this.saveConfiguration(expectedRevision, { ...current.configuration, diagnosticNote }));
+  }
+
+  saveConfiguration(expectedRevision: number, configuration: ConfigurationEnvelope["configuration"]) {
+    return this.hass.connection.sendMessagePromise<ConfigurationEnvelope>({ type: "homeos/config/update", expectedRevision, configuration });
   }
 
   async callService(request: ServiceRequest): Promise<ServiceResult> {

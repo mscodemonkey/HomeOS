@@ -8,7 +8,7 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN, MAX_DIAGNOSTIC_NOTE_LENGTH, VERSION
+from .const import DOMAIN, VERSION
 from .storage import HomeOSStorage, InvalidConfigError, RevisionConflictError
 
 TYPE_INFO = f"{DOMAIN}/info"
@@ -47,7 +47,7 @@ async def websocket_info(
             "authenticated": True,
             "userId": connection.user.id,
             "isAdmin": connection.user.is_admin,
-            "phase": 1,
+            "phase": 2,
         },
     )
 
@@ -66,12 +66,7 @@ async def websocket_config_get(
     {
         vol.Required("type"): TYPE_CONFIG_UPDATE,
         vol.Required("expectedRevision"): vol.All(int, vol.Range(min=0)),
-        vol.Required("configuration"): {
-            vol.Required("schemaVersion"): 1,
-            vol.Optional("diagnosticNote", default=""): vol.All(
-                str, vol.Length(max=MAX_DIAGNOSTIC_NOTE_LENGTH)
-            ),
-        },
+        vol.Required("configuration"): dict,
     }
 )
 @websocket_api.async_response

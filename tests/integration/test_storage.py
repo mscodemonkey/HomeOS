@@ -14,9 +14,9 @@ async def test_storage_persists_and_reloads(hass):
     initial = await storage.async_load()
     assert initial["revision"] == 0
 
-    saved = await storage.async_update(
-        0, {"schemaVersion": 1, "diagnosticNote": "phase zero"}
-    )
+    configuration = initial["configuration"]
+    configuration["diagnosticNote"] = "phase two"
+    saved = await storage.async_update(0, configuration)
     assert saved["revision"] == 1
 
     reloaded = HomeOSStorage(hass)
@@ -26,12 +26,45 @@ async def test_storage_persists_and_reloads(hass):
 
 async def test_storage_rejects_stale_revision(hass):
     storage = HomeOSStorage(hass)
-    await storage.async_update(0, {"schemaVersion": 1, "diagnosticNote": "current"})
+    configuration = (await storage.async_load())["configuration"]
+    await storage.async_update(0, configuration)
     with pytest.raises(RevisionConflictError):
-        await storage.async_update(0, {"schemaVersion": 1, "diagnosticNote": "stale"})
+        await storage.async_update(0, configuration)
 
 
 async def test_storage_rejects_unknown_schema(hass):
     storage = HomeOSStorage(hass)
     with pytest.raises(InvalidConfigError):
-        await storage.async_update(0, {"schemaVersion": 2, "diagnosticNote": "future"})
+        await storage.async_update(0, {"schemaVersion": 99, "diagnosticNote": "future"})
+
+
+async def test_storage_migrates_phase_zero_configuration(hass):
+    storage = HomeOSStorage(hass)
+    await storage._store.async_save(
+        {
+            "schemaVersion": 1,
+            "revision": 4,
+            "configuration": {"schemaVersion": 1, "diagnosticNote": "preserved"},
+        }
+    )
+
+    migrated = await storage.async_load()
+
+    assert migrated["schemaVersion"] == 2
+    assert migrated["revision"] == 4
+    assert migrated["configuration"]["diagnosticNote"] == "preserved"
+    assert migrated["configuration"]["activeProfileId"] == "default"
+
+
+async def test_storage_validates_groups_and_entity_overrides(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    profile = configuration["profiles"]["default"]
+    profile["entityOverrides"] = {
+        "light.kitchen": {"included": False, "displayName": "Ceiling", "order": 1}
+    }
+    profile["groups"] = [{"id": "evening", "name": "Evening", "entityIds": ["light.kitchen"]}]
+
+    saved = await storage.async_update(0, configuration)
+
+    assert saved["configuration"]["profiles"]["default"]["groups"][0]["id"] == "evening"

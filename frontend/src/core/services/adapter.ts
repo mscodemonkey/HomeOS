@@ -16,10 +16,14 @@ export interface ServiceResult {
   error?: string;
 }
 
+export interface EntityOverride { included: boolean; displayName?: string; order: number; }
+export interface HomeOSGroup { id: string; name: string; entityIds: string[]; }
+export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; entityOverrides: Record<string, EntityOverride>; groups: HomeOSGroup[]; }
+export interface HomeOSConfiguration { schemaVersion: 2; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
 export interface ConfigurationEnvelope {
-  schemaVersion: 1;
+  schemaVersion: 2;
   revision: number;
-  configuration: { schemaVersion: 1; diagnosticNote: string };
+  configuration: HomeOSConfiguration;
 }
 
 export interface InstallationInfo {
@@ -37,6 +41,7 @@ export interface HomeAssistantAdapter {
   getRegistries(): Promise<RegistrySnapshot>;
   getInfo(): Promise<InstallationInfo>;
   getConfiguration(): Promise<ConfigurationEnvelope>;
+  saveConfiguration(expectedRevision: number, configuration: HomeOSConfiguration): Promise<ConfigurationEnvelope>;
   saveDiagnosticNote(expectedRevision: number, note: string): Promise<ConfigurationEnvelope>;
   callService(request: ServiceRequest): Promise<ServiceResult>;
   subscribe(callback: () => void): () => void;

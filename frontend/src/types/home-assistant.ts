@@ -22,10 +22,16 @@ export interface HassLike {
 }
 
 export interface RegistrySnapshot {
-  entities: unknown[];
-  devices: unknown[];
-  areas: unknown[];
-  floors: unknown[];
-  labels: unknown[];
+  entities: EntityRegistryEntry[];
+  devices: DeviceRegistryEntry[];
+  areas: AreaRegistryEntry[];
+  floors: FloorRegistryEntry[];
+  labels: LabelRegistryEntry[];
   errors: Partial<Record<"entities" | "devices" | "areas" | "floors" | "labels", string>>;
 }
+
+export interface EntityRegistryEntry { entity_id: string; unique_id?: string; platform?: string; device_id?: string | null; area_id?: string | null; name?: string | null; original_name?: string | null; disabled_by?: string | null; hidden_by?: string | null; labels?: string[]; }
+export interface DeviceRegistryEntry { id: string; name?: string | null; name_by_user?: string | null; area_id?: string | null; labels?: string[]; }
+export interface AreaRegistryEntry { area_id: string; name?: string; floor_id?: string | null; }
+export interface FloorRegistryEntry { floor_id: string; name?: string; }
+export interface LabelRegistryEntry { label_id: string; name?: string; }

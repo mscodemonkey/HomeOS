@@ -9016,7 +9016,8 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		return await Promise.all(Object.entries(d).map(async ([t, n]) => {
 			let r = t;
 			try {
-				e[r] = await this.hass.connection.sendMessagePromise({ type: n });
+				let t = await this.hass.connection.sendMessagePromise({ type: n });
+				e[r] = t;
 			} catch (t) {
 				e.errors[r] = t instanceof Error ? t.message : String(t);
 			}
@@ -9029,13 +9030,16 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		return this.hass.connection.sendMessagePromise({ type: "homeos/config/get" });
 	}
 	saveDiagnosticNote(e, t) {
+		return this.getConfiguration().then((n) => this.saveConfiguration(e, {
+			...n.configuration,
+			diagnosticNote: t
+		}));
+	}
+	saveConfiguration(e, t) {
 		return this.hass.connection.sendMessagePromise({
 			type: "homeos/config/update",
 			expectedRevision: e,
-			configuration: {
-				schemaVersion: 1,
-				diagnosticNote: t
-			}
+			configuration: t
 		});
 	}
 	async callService(e) {
@@ -9219,10 +9223,259 @@ function _({ children: e, className: t = "", ...n }) {
 		children: e
 	});
 }
+// src/core/discovery/EntityManager.tsx
+function v({ adapter: e, onBack: t }) {
+	let [n, r] = (0, l.useState)(), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(!1), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)("all"), [p, h] = (0, l.useState)("Loading entities…"), [g, _] = (0, l.useState)("");
+	(0, l.useEffect)(() => {
+		Promise.all([
+			e.getConfiguration(),
+			e.getRegistries(),
+			e.getInfo()
+		]).then(([e, t, n]) => {
+			r(e), a(t), s(n.isAdmin), h("Ready");
+		}).catch((e) => h(`Could not load entity management: ${String(e)}`));
+	}, [e]);
+	let v = n?.configuration.profiles[n.configuration.activeProfileId], b = (0, l.useMemo)(() => !i || !v ? [] : [...i.entities].sort((e, t) => (v.entityOverrides[e.entity_id]?.order ?? 2 ** 53 - 1) - (v.entityOverrides[t.entity_id]?.order ?? 2 ** 53 - 1) || e.entity_id.localeCompare(t.entity_id)).filter((e) => {
+		let t = v.entityOverrides[e.entity_id]?.included ?? !0, n = y(e, v).toLowerCase();
+		return (d === "all" || (d === "included" ? t : !t)) && (!c || n.includes(c.toLowerCase()) || e.entity_id.includes(c.toLowerCase()));
+	}), [
+		d,
+		v,
+		c,
+		i
+	]), ee = (e) => {
+		n && r({
+			...n,
+			configuration: {
+				...n.configuration,
+				profiles: {
+					...n.configuration.profiles,
+					[e.id]: e
+				}
+			}
+		});
+	}, te = (e, t) => {
+		if (!v) return;
+		let n = v.entityOverrides[e] ?? {
+			included: !0,
+			order: Object.keys(v.entityOverrides).length
+		};
+		ee({
+			...v,
+			entityOverrides: {
+				...v.entityOverrides,
+				[e]: {
+					...n,
+					...t
+				}
+			}
+		});
+	}, ne = (e, t) => {
+		let n = b.findIndex((t) => t.entity_id === e), r = b[n + t];
+		if (!v || n < 0 || !r) return;
+		te(e, { order: n + t });
+		let i = {
+			...v,
+			entityOverrides: { ...v.entityOverrides }
+		};
+		i.entityOverrides[r.entity_id] = {
+			...i.entityOverrides[r.entity_id] ?? {
+				included: !0,
+				order: n + t
+			},
+			order: n
+		}, ee(i);
+	}, re = () => {
+		if (!v || !g.trim()) return;
+		let e = `group-${crypto.randomUUID()}`;
+		ee({
+			...v,
+			groups: [...v.groups, {
+				id: e,
+				name: g.trim(),
+				entityIds: []
+			}]
+		}), _("");
+	}, x = (e, t) => {
+		if (!v) return;
+		let n = e.entityIds.includes(t) ? e.entityIds.filter((e) => e !== t) : [...e.entityIds, t];
+		ee({
+			...v,
+			groups: v.groups.map((t) => t.id === e.id ? {
+				...t,
+				entityIds: n
+			} : t)
+		});
+	};
+	return /* @__PURE__ */ (0, m.jsxs)("main", {
+		className: "manager-shell",
+		id: "homeos-content",
+		children: [
+			/* @__PURE__ */ (0, m.jsx)("button", {
+				type: "button",
+				className: "back-button",
+				onClick: t,
+				children: "‹ Home"
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("header", {
+				className: "hero",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("p", {
+						className: "eyebrow",
+						children: "Phase 2"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("h1", { children: "Manage entities" }),
+					/* @__PURE__ */ (0, m.jsx)("p", { children: "Organise HomeOS without changing the Home Assistant registry." })
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("p", {
+				className: "manager-status",
+				role: "status",
+				children: [p, !o && n ? " · Read-only for non-admin users." : ""]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("section", {
+				className: "manager-tools",
+				"aria-label": "Entity filters",
+				children: [/* @__PURE__ */ (0, m.jsxs)("label", { children: ["Search", /* @__PURE__ */ (0, m.jsx)("input", {
+					value: c,
+					onChange: (e) => u(e.target.value),
+					placeholder: "Name or entity ID"
+				})] }), /* @__PURE__ */ (0, m.jsx)("div", {
+					className: "segmented",
+					children: [
+						"all",
+						"included",
+						"excluded"
+					].map((e) => /* @__PURE__ */ (0, m.jsx)("button", {
+						type: "button",
+						"aria-pressed": d === e,
+						onClick: () => f(e),
+						children: e
+					}, e))
+				})]
+			}),
+			v && /* @__PURE__ */ (0, m.jsxs)("section", {
+				className: "group-editor",
+				children: [
+					/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("p", {
+						className: "eyebrow",
+						children: "Virtual groups"
+					}), /* @__PURE__ */ (0, m.jsx)("h2", { children: "Independent HomeOS groups" })] }),
+					/* @__PURE__ */ (0, m.jsxs)("div", {
+						className: "group-create",
+						children: [/* @__PURE__ */ (0, m.jsx)("input", {
+							"aria-label": "New group name",
+							value: g,
+							onChange: (e) => _(e.target.value),
+							placeholder: "e.g. Evening",
+							disabled: !o
+						}), /* @__PURE__ */ (0, m.jsx)("button", {
+							type: "button",
+							onClick: re,
+							disabled: !o || !g.trim(),
+							children: "Add group"
+						})]
+					}),
+					v.groups.map((e) => /* @__PURE__ */ (0, m.jsxs)("details", { children: [/* @__PURE__ */ (0, m.jsxs)("summary", { children: [
+						e.name,
+						" ",
+						/* @__PURE__ */ (0, m.jsx)("span", { children: e.entityIds.length })
+					] }), /* @__PURE__ */ (0, m.jsx)("div", {
+						className: "membership-grid",
+						children: b.slice(0, 100).map((t) => /* @__PURE__ */ (0, m.jsxs)("label", { children: [/* @__PURE__ */ (0, m.jsx)("input", {
+							type: "checkbox",
+							checked: e.entityIds.includes(t.entity_id),
+							onChange: () => x(e, t.entity_id),
+							disabled: !o
+						}), y(t, v)] }, t.entity_id))
+					})] }, e.id))
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("section", {
+				className: "entity-list",
+				"aria-label": "Entities",
+				children: [b.length === 0 && /* @__PURE__ */ (0, m.jsx)("p", {
+					className: "empty-state",
+					children: "No entities match these filters."
+				}), b.slice(0, 250).map((e, t) => {
+					let n = v?.entityOverrides[e.entity_id], r = n?.included ?? !0;
+					return /* @__PURE__ */ (0, m.jsxs)("article", {
+						className: `entity-row ${r ? "" : "excluded"}`,
+						children: [
+							/* @__PURE__ */ (0, m.jsxs)("div", {
+								className: "entity-identity",
+								children: [/* @__PURE__ */ (0, m.jsx)("strong", { children: y(e, v) }), /* @__PURE__ */ (0, m.jsx)("code", { children: e.entity_id })]
+							}),
+							/* @__PURE__ */ (0, m.jsxs)("label", {
+								className: "rename",
+								children: ["HomeOS name", /* @__PURE__ */ (0, m.jsx)("input", {
+									value: n?.displayName ?? "",
+									onChange: (t) => te(e.entity_id, { displayName: t.target.value }),
+									placeholder: "Use HA name",
+									disabled: !o
+								})]
+							}),
+							/* @__PURE__ */ (0, m.jsx)("button", {
+								type: "button",
+								className: "include-button",
+								"aria-pressed": r,
+								onClick: () => te(e.entity_id, { included: !r }),
+								disabled: !o,
+								children: r ? "Included" : "Excluded"
+							}),
+							/* @__PURE__ */ (0, m.jsxs)("div", {
+								className: "reorder",
+								children: [/* @__PURE__ */ (0, m.jsx)("button", {
+									type: "button",
+									"aria-label": `Move ${y(e, v)} up`,
+									onClick: () => ne(e.entity_id, -1),
+									disabled: !o || t === 0,
+									children: "↑"
+								}), /* @__PURE__ */ (0, m.jsx)("button", {
+									type: "button",
+									"aria-label": `Move ${y(e, v)} down`,
+									onClick: () => ne(e.entity_id, 1),
+									disabled: !o || t === b.length - 1,
+									children: "↓"
+								})]
+							})
+						]
+					}, e.entity_id);
+				})]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("div", {
+				className: "save-bar",
+				children: [/* @__PURE__ */ (0, m.jsxs)("span", { children: [
+					b.length,
+					" shown",
+					i && i.entities.length > 250 ? " · first 250 rendered" : ""
+				] }), /* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					onClick: async () => {
+						if (n && o) {
+							h("Saving…");
+							try {
+								let t = await e.saveConfiguration(n.revision, n.configuration);
+								r(t), h(`Saved revision ${t.revision}.`);
+							} catch (e) {
+								h(`Save failed: ${String(e)}`);
+							}
+						}
+					},
+					disabled: !o || !n,
+					children: "Save changes"
+				})]
+			})
+		]
+	});
+}
+function y(e, t) {
+	return t?.entityOverrides[e.entity_id]?.displayName || e.name || e.original_name || e.entity_id;
+}
 // src/shell/phase-zero.css?inline
-var v = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+var b = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
 // src/shell/PhaseZeroPanel.tsx
-function y({ adapter: e, onBack: t }) {
+function ee({ adapter: e, onBack: t }) {
 	let [, n] = (0, l.useState)(0), [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(""), [f, p] = (0, l.useState)(""), [h, g] = (0, l.useState)("Loading Phase 0 diagnostics…");
 	(0, l.useEffect)(() => e.subscribe(() => n((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		let t = !0;
@@ -9243,7 +9496,7 @@ function y({ adapter: e, onBack: t }) {
 		} catch (e) {
 			g(`Save failed: ${String(e)}`);
 		}
-	}, y = async (t) => {
+	}, v = async (t) => {
 		if (!/^light\.[a-z0-9_]+$/.test(f)) {
 			g("Enter a valid light.* entity ID.");
 			return;
@@ -9256,9 +9509,9 @@ function y({ adapter: e, onBack: t }) {
 			target: { entity_id: f }
 		});
 		g(r.success ? `${t} accepted; verify confirmed state for ${f}.` : `${t} failed: ${r.error}`);
-	}, b = e.getStates(), ee = e.getEntity(f);
+	}, y = e.getStates(), ee = e.getEntity(f);
 	return /* @__PURE__ */ (0, m.jsxs)("main", { children: [
-		/* @__PURE__ */ (0, m.jsx)("style", { children: v }),
+		/* @__PURE__ */ (0, m.jsx)("style", { children: b }),
 		/* @__PURE__ */ (0, m.jsxs)("header", { children: [
 			t && /* @__PURE__ */ (0, m.jsx)("button", {
 				type: "button",
@@ -9292,7 +9545,7 @@ function y({ adapter: e, onBack: t }) {
 				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "Adapter" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: e.mode })] }),
 				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "Authenticated by HA" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: r?.authenticated ? "Yes" : "No / mock" })] }),
 				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "HomeOS version" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: r?.version ?? "Loading" })] }),
-				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "States" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: b.length })] })
+				/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("dt", { children: "States" }), /* @__PURE__ */ (0, m.jsx)("dd", { children: y.length })] })
 			] })]
 		}),
 		/* @__PURE__ */ (0, m.jsxs)("section", {
@@ -9359,12 +9612,12 @@ function y({ adapter: e, onBack: t }) {
 					className: "actions",
 					children: [/* @__PURE__ */ (0, m.jsx)("button", {
 						type: "button",
-						onClick: () => y("turn_on"),
+						onClick: () => v("turn_on"),
 						disabled: !f,
 						children: "Turn on…"
 					}), /* @__PURE__ */ (0, m.jsx)("button", {
 						type: "button",
-						onClick: () => y("turn_off"),
+						onClick: () => v("turn_off"),
 						disabled: !f,
 						children: "Turn off…"
 					})]
@@ -9374,30 +9627,33 @@ function y({ adapter: e, onBack: t }) {
 	] });
 }
 // src/themes/theme.ts
-var b = {
+var te = {
 	theme: "system",
 	glass: "full"
 };
-function ee(e) {
+function ne(e) {
 	let t = document.documentElement;
 	t.dataset.homeosTheme = e.theme, t.dataset.homeosGlass = e.glass;
 }
 // src/shell/shell.css?inline
-var te = ":root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100% - 92px);margin-left:92px;padding:clamp(24px,5vw,64px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:40px;display:flex}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (width<=599px){.sidebar{display:none}.shell-content{width:100%;margin:0;padding:28px 16px 104px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.bottom-nav{z-index:10;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:20px;grid-template-columns:1fr 1fr;padding:6px;display:grid;position:fixed;inset:auto 12px 12px;box-shadow:0 14px 40px #0008}.bottom-nav button{justify-items:center;gap:1px;padding:5px;font-size:.7rem;display:grid}.bottom-nav button span{font-size:1.2rem}.segmented{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+var re = ":root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100% - 92px);margin-left:92px;padding:clamp(24px,5vw,64px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (width<=599px){.sidebar{display:none}.shell-content{width:100%;margin:0;padding:28px 16px 104px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.bottom-nav{z-index:10;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:20px;grid-template-columns:repeat(3,1fr);padding:6px;display:grid;position:fixed;inset:auto 12px 12px;box-shadow:0 14px 40px #0008}.bottom-nav button{justify-items:center;gap:1px;padding:5px;font-size:.7rem;display:grid}.bottom-nav button span{font-size:1.2rem}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools{grid-template-columns:1fr}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
 // src/shell/HomeOSShell.tsx
-function ne({ adapter: e }) {
-	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(b);
+function x({ adapter: e }) {
+	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(te);
 	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		e.getInfo().then(a);
-	}, [e]), (0, l.useEffect)(() => ee(o), [o]);
+	}, [e]), (0, l.useEffect)(() => ne(o), [o]);
 	let c = e.getStates(), u = new Set(c.map((e) => e.entity_id.split(".")[0])), d = g.filter((e) => e.id === "settings" || e.domains.some((e) => u.has(e)));
-	return n === "diagnostics" ? /* @__PURE__ */ (0, m.jsx)(y, {
+	return n === "diagnostics" ? /* @__PURE__ */ (0, m.jsx)(ee, {
 		adapter: e,
 		onBack: () => r("settings")
+	}) : n === "manage" ? /* @__PURE__ */ (0, m.jsx)(v, {
+		adapter: e,
+		onBack: () => r("home")
 	}) : /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "homeos-shell",
 		children: [
-			/* @__PURE__ */ (0, m.jsx)("style", { children: te }),
+			/* @__PURE__ */ (0, m.jsx)("style", { children: re }),
 			/* @__PURE__ */ (0, m.jsx)("a", {
 				className: "skip-link",
 				href: "#homeos-content",
@@ -9412,23 +9668,33 @@ function ne({ adapter: e }) {
 						"aria-label": "HomeOS",
 						children: "H"
 					}),
-					/* @__PURE__ */ (0, m.jsxs)("nav", { children: [/* @__PURE__ */ (0, m.jsxs)("button", {
-						className: n === "home" ? "active" : "",
-						onClick: () => r("home"),
-						"aria-current": n === "home" ? "page" : void 0,
-						children: [/* @__PURE__ */ (0, m.jsx)("span", {
-							"aria-hidden": "true",
-							children: "⌂"
-						}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Home" })]
-					}), /* @__PURE__ */ (0, m.jsxs)("button", {
-						className: n === "settings" ? "active" : "",
-						onClick: () => r("settings"),
-						"aria-current": n === "settings" ? "page" : void 0,
-						children: [/* @__PURE__ */ (0, m.jsx)("span", {
-							"aria-hidden": "true",
-							children: "⚙"
-						}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Settings" })]
-					})] }),
+					/* @__PURE__ */ (0, m.jsxs)("nav", { children: [
+						/* @__PURE__ */ (0, m.jsxs)("button", {
+							className: n === "home" ? "active" : "",
+							onClick: () => r("home"),
+							"aria-current": n === "home" ? "page" : void 0,
+							children: [/* @__PURE__ */ (0, m.jsx)("span", {
+								"aria-hidden": "true",
+								children: "⌂"
+							}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Home" })]
+						}),
+						/* @__PURE__ */ (0, m.jsxs)("button", {
+							onClick: () => r("manage"),
+							children: [/* @__PURE__ */ (0, m.jsx)("span", {
+								"aria-hidden": "true",
+								children: "☷"
+							}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Manage" })]
+						}),
+						/* @__PURE__ */ (0, m.jsxs)("button", {
+							className: n === "settings" ? "active" : "",
+							onClick: () => r("settings"),
+							"aria-current": n === "settings" ? "page" : void 0,
+							children: [/* @__PURE__ */ (0, m.jsx)("span", {
+								"aria-hidden": "true",
+								children: "⚙"
+							}), /* @__PURE__ */ (0, m.jsx)("span", { children: "Settings" })]
+						})
+					] }),
 					/* @__PURE__ */ (0, m.jsxs)("div", {
 						className: `connection-dot ${i?.authenticated ? "online" : "mock"}`,
 						children: [/* @__PURE__ */ (0, m.jsx)("span", { "aria-hidden": "true" }), i?.authenticated ? "Connected" : "Mock mode"]
@@ -9462,6 +9728,15 @@ function ne({ adapter: e }) {
 						})] }), /* @__PURE__ */ (0, m.jsx)("span", {
 							className: "status-chip",
 							children: i?.authenticated ? "Home Assistant" : "Standalone mock"
+						})]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("button", {
+						type: "button",
+						className: "manage-callout",
+						onClick: () => r("manage"),
+						children: [/* @__PURE__ */ (0, m.jsxs)("span", { children: [/* @__PURE__ */ (0, m.jsx)("strong", { children: "Manage entities" }), /* @__PURE__ */ (0, m.jsx)("small", { children: "Include, exclude, rename, order and group" })] }), /* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "›"
 						})]
 					}),
 					/* @__PURE__ */ (0, m.jsxs)("section", {
@@ -9504,7 +9779,7 @@ function ne({ adapter: e }) {
 							}, e.id))
 						})]
 					})
-				] }) : /* @__PURE__ */ (0, m.jsx)(re, {
+				] }) : /* @__PURE__ */ (0, m.jsx)(ie, {
 					appearance: o,
 					onChange: s,
 					onDiagnostics: () => r("diagnostics"),
@@ -9514,28 +9789,38 @@ function ne({ adapter: e }) {
 			/* @__PURE__ */ (0, m.jsxs)("nav", {
 				className: "bottom-nav",
 				"aria-label": "HomeOS navigation",
-				children: [/* @__PURE__ */ (0, m.jsxs)("button", {
-					className: n === "home" ? "active" : "",
-					onClick: () => r("home"),
-					"aria-current": n === "home" ? "page" : void 0,
-					children: [/* @__PURE__ */ (0, m.jsx)("span", {
-						"aria-hidden": "true",
-						children: "⌂"
-					}), "Home"]
-				}), /* @__PURE__ */ (0, m.jsxs)("button", {
-					className: n === "settings" ? "active" : "",
-					onClick: () => r("settings"),
-					"aria-current": n === "settings" ? "page" : void 0,
-					children: [/* @__PURE__ */ (0, m.jsx)("span", {
-						"aria-hidden": "true",
-						children: "⚙"
-					}), "Settings"]
-				})]
+				children: [
+					/* @__PURE__ */ (0, m.jsxs)("button", {
+						className: n === "home" ? "active" : "",
+						onClick: () => r("home"),
+						"aria-current": n === "home" ? "page" : void 0,
+						children: [/* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "⌂"
+						}), "Home"]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("button", {
+						onClick: () => r("manage"),
+						children: [/* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "☷"
+						}), "Manage"]
+					}),
+					/* @__PURE__ */ (0, m.jsxs)("button", {
+						className: n === "settings" ? "active" : "",
+						onClick: () => r("settings"),
+						"aria-current": n === "settings" ? "page" : void 0,
+						children: [/* @__PURE__ */ (0, m.jsx)("span", {
+							"aria-hidden": "true",
+							children: "⚙"
+						}), "Settings"]
+					})
+				]
 			})
 		]
 	});
 }
-function re({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
+function ie({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -9626,7 +9911,7 @@ function re({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	});
 }
 // src/main.tsx
-var x = class extends HTMLElement {
+var S = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -9637,7 +9922,7 @@ var x = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(ne, { adapter: e }) }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(x, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", x);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", S);

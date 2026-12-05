@@ -18,6 +18,6 @@
 
 ## Current phase
 
-Phase 1 — Design System and Shell. Phase 0 passed with the owner-approved local-development/HACS validation approach. Implement only tokens, glass surfaces, themes, reduced motion, responsive navigation, app registry, transitions, settings shell, error boundaries, and representative mock fixtures until the Phase 1 exit criterion passes.
+Phase 2 — Discovery and Configuration. Phase 1 passed. Implement discovery, capability foundations, entity management, automatic/manual/rule inclusion, exclusions, virtual groups, overrides, versioned persistence, migrations, and new-device policy. Do not begin editable home-screen layouts, widgets, Control Centre, or production app functionality until the Phase 2 exit criterion passes.
 
 Update `docs/PHASE_0_STATUS.md` after each validation session. A local build or mock-mode test does not satisfy a real-instance exit criterion.

@@ -63,11 +63,11 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.2.0-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 1 };
+    return { version: "0.2.1-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 2 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
-    return { schemaVersion: 1, revision: this.revision, configuration: { schemaVersion: 1, diagnosticNote: this.note } };
+    return { schemaVersion: 2, revision: this.revision, configuration: { schemaVersion: 2, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: { id: "default", name: "Home", newDevicePolicy: "ask", entityOverrides: {}, groups: [] } } } };
   }
 
   async saveDiagnosticNote(expectedRevision: number, note: string): Promise<ConfigurationEnvelope> {
@@ -75,6 +75,13 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     this.revision += 1;
     this.note = note;
     return this.getConfiguration();
+  }
+
+  async saveConfiguration(expectedRevision: number, configuration: ConfigurationEnvelope["configuration"]): Promise<ConfigurationEnvelope> {
+    if (expectedRevision !== this.revision) throw new Error("Mock revision conflict");
+    this.revision += 1;
+    this.note = configuration.diagnosticNote;
+    return { schemaVersion: 2, revision: this.revision, configuration: structuredClone(configuration) };
   }
 
   async callService(request: ServiceRequest): Promise<ServiceResult> {

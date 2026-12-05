@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import type { HomeAssistantAdapter, InstallationInfo } from "../core/services/adapter";
 import { appRegistry } from "../apps/registry";
 import { GlassSurface } from "../components/GlassSurface";
+import { EntityManager } from "../core/discovery/EntityManager";
 import { PhaseZeroPanel } from "./PhaseZeroPanel";
 import { applyAppearance, defaultAppearance, type AppearancePreferences, type GlassQuality, type ThemeMode } from "../themes/theme";
 import shellStyles from "./shell.css?inline";
 
-type Route = "home" | "settings" | "diagnostics";
+type Route = "home" | "manage" | "settings" | "diagnostics";
 
 export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const [, refresh] = useState(0);
@@ -23,6 +24,7 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const availableApps = appRegistry.filter((app) => app.id === "settings" || app.domains.some((domain) => domains.has(domain)));
 
   if (route === "diagnostics") return <PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} />;
+  if (route === "manage") return <EntityManager adapter={adapter} onBack={() => setRoute("home")} />;
 
   return (
     <div className="homeos-shell">
@@ -32,6 +34,7 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
         <div className="brand-mark" aria-label="HomeOS">H</div>
         <nav>
           <button className={route === "home" ? "active" : ""} onClick={() => setRoute("home")} aria-current={route === "home" ? "page" : undefined}><span aria-hidden="true">⌂</span><span>Home</span></button>
+          <button onClick={() => setRoute("manage")}><span aria-hidden="true">☷</span><span>Manage</span></button>
           <button className={route === "settings" ? "active" : ""} onClick={() => setRoute("settings")} aria-current={route === "settings" ? "page" : undefined}><span aria-hidden="true">⚙</span><span>Settings</span></button>
         </nav>
         <div className={`connection-dot ${info?.authenticated ? "online" : "mock"}`}><span aria-hidden="true" />{info?.authenticated ? "Connected" : "Mock mode"}</div>
@@ -49,6 +52,7 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
               <div><p className="eyebrow">At a glance</p><h2 id="summary-title">{states.length} live entities</h2></div>
               <span className="status-chip">{info?.authenticated ? "Home Assistant" : "Standalone mock"}</span>
             </GlassSurface>
+            <button type="button" className="manage-callout" onClick={() => setRoute("manage")}><span><strong>Manage entities</strong><small>Include, exclude, rename, order and group</small></span><span aria-hidden="true">›</span></button>
             <section className="apps-section" aria-labelledby="apps-title">
               <div className="section-heading"><div><p className="eyebrow">Apps</p><h2 id="apps-title">Your home</h2></div><span>{availableApps.length} available</span></div>
               <div className="app-grid">
@@ -70,6 +74,7 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
 
       <nav className="bottom-nav" aria-label="HomeOS navigation">
         <button className={route === "home" ? "active" : ""} onClick={() => setRoute("home")} aria-current={route === "home" ? "page" : undefined}><span aria-hidden="true">⌂</span>Home</button>
+        <button onClick={() => setRoute("manage")}><span aria-hidden="true">☷</span>Manage</button>
         <button className={route === "settings" ? "active" : ""} onClick={() => setRoute("settings")} aria-current={route === "settings" ? "page" : undefined}><span aria-hidden="true">⚙</span>Settings</button>
       </nav>
     </div>

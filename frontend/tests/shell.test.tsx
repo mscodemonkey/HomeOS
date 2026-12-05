@@ -27,4 +27,13 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: /Open diagnostics/ }));
     expect(screen.getByRole("heading", { name: "Technical validation" })).toBeVisible();
   });
+
+  it("supports entity exclusion and revision-safe saving", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    const included = await screen.findAllByRole("button", { name: "Included" });
+    fireEvent.click(included[0]!);
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    expect(await screen.findByText("Saved revision 1.")).toBeVisible();
+  });
 });
