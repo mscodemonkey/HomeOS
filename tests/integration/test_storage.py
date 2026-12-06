@@ -50,10 +50,59 @@ async def test_storage_migrates_phase_zero_configuration(hass):
 
     migrated = await storage.async_load()
 
-    assert migrated["schemaVersion"] == 2
+    assert migrated["schemaVersion"] == 3
     assert migrated["revision"] == 4
     assert migrated["configuration"]["diagnosticNote"] == "preserved"
     assert migrated["configuration"]["activeProfileId"] == "default"
+    assert migrated["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["id"] == "main"
+
+
+async def test_storage_migrates_phase_two_layout_defaults(hass):
+    storage = HomeOSStorage(hass)
+    phase_two_profile = {
+        "id": "default", "name": "Home", "newDevicePolicy": "ask",
+        "discoveryInitialized": True, "knownEntities": [], "entityOverrides": {},
+        "entityReferences": {}, "groups": [], "apps": {},
+    }
+    await storage._store.async_save({
+        "schemaVersion": 2,
+        "revision": 9,
+        "configuration": {"schemaVersion": 2, "diagnosticNote": "kept", "activeProfileId": "default", "profiles": {"default": phase_two_profile}},
+    })
+
+    migrated = await storage.async_load()
+
+    profile = migrated["configuration"]["profiles"]["default"]
+    assert migrated["revision"] == 9
+    assert migrated["configuration"]["diagnosticNote"] == "kept"
+    assert profile["discoveryInitialized"] is True
+    assert profile["homeScreen"] == {"pages": [{"id": "main", "name": "Home", "items": []}], "dock": []}
+
+
+async def test_storage_validates_phase_three_layout(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    profile = configuration["profiles"]["default"]
+    profile["homeScreen"] = {
+        "pages": [{"id": "main", "name": "Home", "items": [
+            {"id": "lights-app", "type": "app", "appId": "lights", "position": {"x": 0, "y": 0, "width": 1, "height": 1}},
+            {"id": "clock-1", "type": "widget", "widgetType": "clock", "configuration": {"showSeconds": False}, "position": {"x": 1, "y": 0, "width": 2, "height": 1}},
+        ]}],
+        "dock": ["lights-app"],
+    }
+
+    saved = await storage.async_update(0, configuration)
+
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["dock"] == ["lights-app"]
+
+
+async def test_storage_rejects_dock_reference_to_missing_item(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["homeScreen"]["dock"] = ["missing"]
+
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(0, configuration)
 
 
 async def test_storage_validates_groups_and_entity_overrides(hass):

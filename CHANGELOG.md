@@ -6,6 +6,8 @@ All notable changes will be documented here.
 
 ### Added
 
+- Phase 3 schema 3 foundation for profile-owned appearance, pages, app/folder/widget layout items, dock references and Control Centre configuration.
+- Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
 - Architecture decisions, validation checklist, development guide, and CI checks.

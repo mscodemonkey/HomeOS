@@ -106,3 +106,4 @@ Phase 1 design-system and shell work is authorised. Discovery policy, home-scree
 - Confirmed `https://haos.fd.thestevens.au` serves the household Home Assistant instance over HTTPS and used it for the administrator-only Phase 2 persistence session.
 - Reconfirmed the injected authenticated Home Assistant connection, admin enforcement, panel registration, versioned storage, Core restart recovery and cache-busted frontend loading on Home Assistant 2026.11.1.
 - Direct local HTTP remains useful for network diagnostics, but secure-context browser validation now uses the HTTPS hostname.
+- Installed GitHub CLI 2.106.1 on the development machine at the owner's direction. Authentication remains outstanding before it can inspect private hosted workflow results.

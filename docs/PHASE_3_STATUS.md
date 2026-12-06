@@ -1,0 +1,45 @@
+# Phase 3 — Home Screen and Widgets status
+
+Last updated: 2026-12-06 (Australia/Brisbane)
+
+**Gate: IN PROGRESS — do not start Phase 4.**
+
+## Exit criterion
+
+Complete home-screen customisation—including pages, apps, folders, dock, widgets, wallpaper, badges and Control Centre—survives browser reload and Home Assistant restart. Editing must support save, cancel, undo, restore defaults, collision prevention, responsive layouts and accessible non-drag alternatives.
+
+## Dependencies
+
+- Phase 2 profile configuration, revision-safe storage and administrator enforcement.
+- App registry and responsive design tokens from Phase 1.
+- Stable entity references and capability resolution for widget configuration.
+- A deterministic layout/collision engine shared by pointer and accessible controls.
+
+## Task list
+
+- [x] Define schema 3 types for appearance, pages, app/folder/widget items, dock and Control Centre.
+- [x] Add explicit schema 2-to-3 migration without losing discovery configuration.
+- [x] Add backend validation for layout bounds, stable IDs and dock references.
+- [ ] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
+- [ ] Replace the static launcher grid with persisted pages and dock defaults.
+- [ ] Add edit mode with save, cancel, undo and restore defaults.
+- [ ] Add pointer drag/drop plus keyboard/button alternatives.
+- [ ] Add folder create, rename, reorder and delete lifecycle.
+- [ ] Add widget registry, gallery, independent instances, configuration and resizing.
+- [ ] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
+- [ ] Add wallpaper, icon size, optional labels and global/per-app badges.
+- [ ] Add persisted, accessible Control Centre editing and navigation.
+- [ ] Validate mock loading/empty/error/unavailable states and resource cleanup.
+- [ ] Validate responsive mobile/tablet/desktop layouts without collisions.
+- [ ] Validate complete customisation through browser reload and Home Assistant restart.
+
+## Increment 1 — versioned layout foundation
+
+- Owner authorised Phase 3 on 2026-12-06.
+- HomeOS 0.3.0 introduces schema 3. Each profile now owns appearance preferences, a non-empty page collection, layout items, dock references and Control Centre items.
+- App, folder and widget items use stable IDs and bounded integer grid positions. Dock entries must reference existing home-screen items.
+- The explicit schema 2-to-3 migration preserves profile discovery state, exclusions, groups, app policies, entity references and the current storage revision while adding safe defaults.
+- This increment is persistence infrastructure only. It does not represent the home-screen editor, widgets or Control Centre as complete.
+- Local validation passed with 17 backend and 42 frontend tests, ESLint, strict TypeScript, mock/integration builds and package validation.
+- Deployed HomeOS 0.3.0 to the household test instance, passed `ha core check`, loaded the existing 1,417-entity Phase 2 profile through schema 3, and saved the migrated configuration as revision 7.
+- Restarted Home Assistant Core and confirmed the authenticated panel and migrated profile loaded normally with the existing Ask new-device policy, Lights discovery preview and complete entity registry intact.

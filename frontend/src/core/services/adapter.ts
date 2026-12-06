@@ -21,10 +21,19 @@ export interface EntityReference { entityId: string; platform?: string; uniqueId
 export interface HomeOSGroup { id: string; name: string; entityIds: string[]; }
 export interface InclusionRule { id: string; areaIds: string[]; floorIds: string[]; labelIds: string[]; domains: string[]; deviceClasses: string[]; capabilities: string[]; }
 export interface AppDiscoveryConfig { inclusionMode: "automatic" | "manual" | "rules"; explicitEntities: string[]; excludedEntities: string[]; rules: InclusionRule[]; }
-export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; discoveryInitialized: boolean; knownEntities: EntityReference[]; entityOverrides: Record<string, EntityOverride>; entityReferences: Record<string, EntityReference>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; }
-export interface HomeOSConfiguration { schemaVersion: 2; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
+export interface LayoutPosition { x: number; y: number; width: number; height: number; }
+export type HomeScreenItem =
+  | { id: string; type: "app"; appId: string; position: LayoutPosition }
+  | { id: string; type: "folder"; name: string; appIds: string[]; position: LayoutPosition }
+  | { id: string; type: "widget"; widgetType: string; configuration: Record<string, unknown>; position: LayoutPosition };
+export interface HomeScreenPage { id: string; name: string; items: HomeScreenItem[]; }
+export interface HomeScreenConfiguration { pages: HomeScreenPage[]; dock: string[]; }
+export interface AppearanceConfiguration { wallpaper: string; iconSize: "small" | "medium" | "large"; showLabels: boolean; badgesEnabled: boolean; }
+export interface ControlCentreConfiguration { items: Record<string, unknown>[]; }
+export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; discoveryInitialized: boolean; knownEntities: EntityReference[]; entityOverrides: Record<string, EntityOverride>; entityReferences: Record<string, EntityReference>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; appearance: AppearanceConfiguration; homeScreen: HomeScreenConfiguration; controlCentre: ControlCentreConfiguration; }
+export interface HomeOSConfiguration { schemaVersion: 3; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
 export interface ConfigurationEnvelope {
-  schemaVersion: 2;
+  schemaVersion: 3;
   revision: number;
   configuration: HomeOSConfiguration;
 }

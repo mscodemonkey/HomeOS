@@ -7,7 +7,7 @@ const original: EntityRegistryEntry = { entity_id: "light.hall", platform: "hue"
 const added: EntityRegistryEntry = { entity_id: "switch.pump", platform: "shelly", unique_id: "shelly-1" };
 
 function profile(patch: Partial<HomeOSProfile> = {}): HomeOSProfile {
-  return { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {}, ...patch };
+  return { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {}, appearance: { wallpaper: "default-blue", iconSize: "medium", showLabels: true, badgesEnabled: true }, homeScreen: { pages: [{ id: "main", name: "Home", items: [] }], dock: [] }, controlCentre: { items: [] }, ...patch };
 }
 
 describe("new-device policy", () => {

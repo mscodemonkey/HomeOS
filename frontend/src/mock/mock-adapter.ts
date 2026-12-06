@@ -63,11 +63,11 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.2.11-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 2 };
+    return { version: "0.3.0-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 3 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
-    return { schemaVersion: 2, revision: this.revision, configuration: { schemaVersion: 2, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {} } } } };
+    return { schemaVersion: 3, revision: this.revision, configuration: { schemaVersion: 3, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: mockProfile() } } };
   }
 
   async saveDiagnosticNote(expectedRevision: number, note: string): Promise<ConfigurationEnvelope> {
@@ -81,7 +81,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     if (expectedRevision !== this.revision) throw new Error("Mock revision conflict");
     this.revision += 1;
     this.note = configuration.diagnosticNote;
-    return { schemaVersion: 2, revision: this.revision, configuration: structuredClone(configuration) };
+    return { schemaVersion: 3, revision: this.revision, configuration: structuredClone(configuration) };
   }
 
   async callService(request: ServiceRequest): Promise<ServiceResult> {
@@ -104,4 +104,8 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     this.listeners.add(callback);
     return () => this.listeners.delete(callback);
   }
+}
+
+function mockProfile() {
+  return { id: "default", name: "Home", newDevicePolicy: "ask" as const, discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {}, appearance: { wallpaper: "default-blue", iconSize: "medium" as const, showLabels: true, badgesEnabled: true }, homeScreen: { pages: [{ id: "main", name: "Home", items: [] }], dock: [] }, controlCentre: { items: [] } };
 }

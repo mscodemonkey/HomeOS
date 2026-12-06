@@ -18,6 +18,6 @@
 
 ## Current phase
 
-Phase 2 — Discovery and Configuration passed on 2026-12-06. Do not begin Phase 3 editable home-screen layouts, widgets, Control Centre, or production app functionality until the owner explicitly directs the project to proceed.
+Phase 3 — Home Screen and Widgets. Phase 2 passed and the owner authorised Phase 3 on 2026-12-06. Implement the persisted layout model and shared layout primitives before interactive editors and widgets. Do not begin Phase 4 production app functionality until every Phase 3 exit criterion passes or the owner explicitly approves a revised approach.
 
 Update `docs/PHASE_0_STATUS.md` after each validation session. A local build or mock-mode test does not satisfy a real-instance exit criterion.

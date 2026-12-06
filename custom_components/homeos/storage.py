@@ -26,6 +26,17 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "entityReferences": {},
             "groups": [],
             "apps": {},
+            "appearance": {
+                "wallpaper": "default-blue",
+                "iconSize": "medium",
+                "showLabels": True,
+                "badgesEnabled": True,
+            },
+            "homeScreen": {
+                "pages": [{"id": "main", "name": "Home", "items": []}],
+                "dock": [],
+            },
+            "controlCentre": {"items": []},
         }
     },
 }
@@ -141,6 +152,9 @@ class HomeOSStorage:
         references = value.get("entityReferences", {})
         groups = value.get("groups", [])
         apps = value.get("apps", {})
+        appearance = value.get("appearance")
+        home_screen = value.get("homeScreen")
+        control_centre = value.get("controlCentre")
         if not isinstance(name, str) or not name.strip() or len(name) > 80:
             raise InvalidConfigError("Profile name must be 1 to 80 characters")
         if policy not in {"auto_include", "ask", "keep_excluded"}:
@@ -227,6 +241,9 @@ class HomeOSStorage:
             app_id: HomeOSStorage._validate_app_config(app_id, app_config)
             for app_id, app_config in apps.items()
         }
+        validated_appearance = HomeOSStorage._validate_appearance(appearance)
+        validated_home_screen = HomeOSStorage._validate_home_screen(home_screen)
+        validated_control_centre = HomeOSStorage._validate_control_centre(control_centre)
         return {
             "id": profile_id,
             "name": name.strip(),
@@ -237,7 +254,110 @@ class HomeOSStorage:
             "entityReferences": validated_references,
             "groups": validated_groups,
             "apps": validated_apps,
+            "appearance": validated_appearance,
+            "homeScreen": validated_home_screen,
+            "controlCentre": validated_control_centre,
         }
+
+    @staticmethod
+    def _validate_appearance(value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise InvalidConfigError("appearance must be an object")
+        wallpaper = value.get("wallpaper")
+        icon_size = value.get("iconSize")
+        show_labels = value.get("showLabels")
+        badges_enabled = value.get("badgesEnabled")
+        if not isinstance(wallpaper, str) or not wallpaper or len(wallpaper) > 100:
+            raise InvalidConfigError("appearance wallpaper must be 1 to 100 characters")
+        if icon_size not in {"small", "medium", "large"}:
+            raise InvalidConfigError("appearance iconSize is invalid")
+        if not isinstance(show_labels, bool) or not isinstance(badges_enabled, bool):
+            raise InvalidConfigError("appearance label and badge settings must be booleans")
+        return {"wallpaper": wallpaper, "iconSize": icon_size, "showLabels": show_labels, "badgesEnabled": badges_enabled}
+
+    @staticmethod
+    def _validate_home_screen(value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise InvalidConfigError("homeScreen must be an object")
+        pages = value.get("pages")
+        dock = value.get("dock")
+        if not isinstance(pages, list) or not pages or len(pages) > 20:
+            raise InvalidConfigError("homeScreen requires 1 to 20 pages")
+        if not isinstance(dock, list) or len(dock) > 8:
+            raise InvalidConfigError("homeScreen dock must contain at most 8 item IDs")
+        if any(not isinstance(item_id, str) or not item_id or len(item_id) > 64 for item_id in dock):
+            raise InvalidConfigError("homeScreen dock item IDs are invalid")
+        page_ids: set[str] = set()
+        item_ids: set[str] = set()
+        validated_pages = []
+        for page in pages:
+            if not isinstance(page, dict):
+                raise InvalidConfigError("Invalid home screen page")
+            page_id, name, items = page.get("id"), page.get("name"), page.get("items")
+            if not isinstance(page_id, str) or not page_id or len(page_id) > 64 or page_id in page_ids:
+                raise InvalidConfigError("Home screen page IDs must be unique")
+            if not isinstance(name, str) or not name.strip() or len(name) > 80:
+                raise InvalidConfigError("Home screen page name must be 1 to 80 characters")
+            if not isinstance(items, list) or len(items) > 500:
+                raise InvalidConfigError("Home screen page items must contain at most 500 entries")
+            validated_items = []
+            for item in items:
+                validated_item = HomeOSStorage._validate_layout_item(item)
+                if validated_item["id"] in item_ids:
+                    raise InvalidConfigError("Home screen item IDs must be unique across pages")
+                item_ids.add(validated_item["id"])
+                validated_items.append(validated_item)
+            page_ids.add(page_id)
+            validated_pages.append({"id": page_id, "name": name.strip(), "items": validated_items})
+        if any(item_id not in item_ids for item_id in dock):
+            raise InvalidConfigError("Dock items must reference home screen items")
+        return {"pages": validated_pages, "dock": list(dict.fromkeys(dock))}
+
+    @staticmethod
+    def _validate_layout_item(value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise InvalidConfigError("Invalid home screen item")
+        item_id, item_type, position = value.get("id"), value.get("type"), value.get("position")
+        if not isinstance(item_id, str) or not item_id or len(item_id) > 64:
+            raise InvalidConfigError("Home screen item ID is invalid")
+        if item_type not in {"app", "folder", "widget"} or not isinstance(position, dict):
+            raise InvalidConfigError("Home screen item type or position is invalid")
+        coordinates = {key: position.get(key) for key in ("x", "y", "width", "height")}
+        if any(not isinstance(number, int) for number in coordinates.values()):
+            raise InvalidConfigError("Home screen item position requires integer coordinates")
+        if coordinates["x"] < 0 or coordinates["y"] < 0 or not 1 <= coordinates["width"] <= 12 or not 1 <= coordinates["height"] <= 12:
+            raise InvalidConfigError("Home screen item position is outside supported bounds")
+        validated = {"id": item_id, "type": item_type, "position": coordinates}
+        if item_type == "app":
+            app_id = value.get("appId")
+            if not isinstance(app_id, str) or not app_id or len(app_id) > 64:
+                raise InvalidConfigError("App item requires appId")
+            validated["appId"] = app_id
+        elif item_type == "folder":
+            name, app_ids = value.get("name"), value.get("appIds")
+            if not isinstance(name, str) or not name.strip() or len(name) > 80:
+                raise InvalidConfigError("Folder item requires a valid name")
+            if not isinstance(app_ids, list) or len(app_ids) > 100 or any(not isinstance(app_id, str) or not app_id for app_id in app_ids):
+                raise InvalidConfigError("Folder appIds are invalid")
+            validated.update({"name": name.strip(), "appIds": list(dict.fromkeys(app_ids))})
+        else:
+            widget_type = value.get("widgetType")
+            configuration = value.get("configuration", {})
+            if not isinstance(widget_type, str) or not widget_type or len(widget_type) > 64 or not isinstance(configuration, dict):
+                raise InvalidConfigError("Widget item requires widgetType and configuration")
+            if len(str(configuration)) > 20_000:
+                raise InvalidConfigError("Widget configuration is too large")
+            validated.update({"widgetType": widget_type, "configuration": deepcopy(configuration)})
+        return validated
+
+    @staticmethod
+    def _validate_control_centre(value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict) or not isinstance(value.get("items"), list):
+            raise InvalidConfigError("controlCentre items must be a list")
+        items = value["items"]
+        if len(items) > 100 or any(not isinstance(item, dict) for item in items):
+            raise InvalidConfigError("controlCentre contains invalid items")
+        return {"items": deepcopy(items)}
 
     @staticmethod
     def _validate_entity_reference(reference: Any) -> dict[str, Any]:

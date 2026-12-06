@@ -28,7 +28,7 @@ describe("stable entity references", () => {
   });
 
   it("backfills references for existing configured selections", () => {
-    const profile: HomeOSProfile = { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: true, knownEntities: [], entityOverrides: { "light.old_name": { included: false, order: 0 } }, entityReferences: {}, groups: [], apps: {} };
+    const profile: HomeOSProfile = { id: "default", name: "Home", newDevicePolicy: "ask", discoveryInitialized: true, knownEntities: [], entityOverrides: { "light.old_name": { included: false, order: 0 } }, entityReferences: {}, groups: [], apps: {}, appearance: { wallpaper: "default-blue", iconSize: "medium", showLabels: true, badgesEnabled: true }, homeScreen: { pages: [{ id: "main", name: "Home", items: [] }], dock: [] }, controlCentre: { items: [] } };
     expect(captureConfiguredReferences(profile, [original])).toEqual({ "light.old_name": captureReference(original) });
   });
 
