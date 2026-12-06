@@ -96,3 +96,12 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Local validation passes with 20 backend and 65 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
 - On the household instance, two Clock instances were added and one was configured for seconds and resized to 2 × 2. Revision 18 survived browser reload and Home Assistant Core restart with both independent instances and their distinct settings intact.
 - Removing the first Clock saved revision 19 and left the configured Clock intact after reload. Removing the second saved revision 20 and restored the original widget-free household layout.
+
+## Increment 8 — entity-bound read-only widgets
+
+- HomeOS 0.3.8 adds shared entity binding through the authenticated adapter plus Generic Entity, Sensor and Battery widgets. ADR 0015 records the connection, filtering and recovery model; widgets open no independent connection and infer no units.
+- Widget definitions filter the editor to compatible live entities. Sensor accepts sensor and binary-sensor domains, Battery requires Home Assistant's battery device class, and Generic Entity accepts any current entity. Each supports an optional presentation-only custom name and 2 × 1 or 2 × 2 layouts.
+- Entity widgets render live state and Home Assistant-provided units, retain an editable empty selection, and explicitly distinguish missing, unknown and unavailable entities. They remain read-only in this increment; capability-aware controls are reserved for the Light, Climate and Scene widget work.
+- Server validation enforces exact entity-widget configuration keys, bounded names, plausible entity IDs and supported sizes. Local validation passes with 21 backend and 66 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
+- On the household instance, a Battery widget displayed Martin iPhone Battery Level at 100%, while a Sensor widget displayed Corridor Motion Sensor Temperature at 26.12 °C, accepted the custom name Hallway temperature and resized to 2 × 2. Revision 21 survived browser reload and Home Assistant Core restart; during integration restoration the sensor correctly rendered Unknown instead of a stale value.
+- Both validation widgets were removed and the original widget-free household layout saved as revision 22. The initial widget-set task remains open because Light, Climate and Scene widgets are not yet implemented.

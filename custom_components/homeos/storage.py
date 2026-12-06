@@ -405,6 +405,18 @@ class HomeOSStorage:
                     (4, 1),
                 }:
                     raise InvalidConfigError("Clock widget size is unsupported")
+            if widget_type in {"sensor", "battery", "generic"}:
+                entity_id, name = configuration.get("entityId"), configuration.get("name")
+                if (
+                    set(configuration) != {"entityId", "name"}
+                    or not isinstance(entity_id, str)
+                    or (entity_id and "." not in entity_id)
+                    or not isinstance(name, str)
+                    or len(name) > 80
+                ):
+                    raise InvalidConfigError("Entity widget configuration is invalid")
+                if (coordinates["width"], coordinates["height"]) not in {(2, 1), (2, 2)}:
+                    raise InvalidConfigError("Entity widget size is unsupported")
             validated.update({"widgetType": widget_type, "configuration": deepcopy(configuration)})
         return validated
 

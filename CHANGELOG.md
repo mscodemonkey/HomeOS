@@ -14,6 +14,7 @@ All notable changes will be documented here.
 - Non-destructive home-screen page creation, renaming, ordering and deletion, plus collision-safe launcher moves between pages.
 - Non-destructive app folders with stable launcher membership, member ordering, accessible editing and server-validated invariants.
 - Trusted typed widget registry and gallery with independent instances, error isolation, validated configuration, collision-safe resizing and a functional clock widget.
+- Shared entity-bound widget presentation with capability-filtered Generic Entity, Sensor and Battery widgets, live state/unit display, custom names and explicit missing/unavailable states.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
 - Architecture decisions, validation checklist, development guide, and CI checks.

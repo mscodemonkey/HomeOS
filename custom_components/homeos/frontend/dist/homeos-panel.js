@@ -10668,40 +10668,130 @@ function Ke({ configuration: e }) {
 		}).format(r) })]
 	});
 }
-var qe = [{
-	id: "clock",
-	name: "Clock",
-	description: "Local time and date",
-	icon: "◷",
-	defaultSize: {
-		width: 2,
-		height: 1
-	},
-	supportedSizes: [
-		{
-			width: 2,
-			height: 1
-		},
-		{
-			width: 2,
-			height: 2
-		},
-		{
-			width: 4,
-			height: 1
-		}
-	],
-	defaultConfiguration: {
-		showSeconds: !1,
-		hour12: !0
-	},
-	validateConfiguration: (e) => typeof e.showSeconds == "boolean" && typeof e.hour12 == "boolean",
-	component: Ke
-}];
-function Je(e) {
-	return qe.find((t) => t.id === e);
+function qe({ configuration: e, adapter: t }) {
+	let n = typeof e.entityId == "string" ? e.entityId : "", r = t.getEntity(n), i = typeof e.name == "string" ? e.name.trim() : "";
+	if (!r) return /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "entity-widget-state widget-error",
+		role: "status",
+		children: [/* @__PURE__ */ (0, m.jsx)("strong", { children: i || n || "Entity" }), /* @__PURE__ */ (0, m.jsx)("span", { children: n ? "Entity not found" : "Choose an entity" })]
+	});
+	let a = i || Je(r);
+	if (r.state === "unavailable" || r.state === "unknown") return /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "entity-widget-state unavailable",
+		role: "status",
+		children: [/* @__PURE__ */ (0, m.jsx)("strong", { children: a }), /* @__PURE__ */ (0, m.jsx)("span", { children: r.state === "unknown" ? "Unknown" : "Unavailable" })]
+	});
+	let o = typeof r.attributes.unit_of_measurement == "string" ? r.attributes.unit_of_measurement : "";
+	return /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "entity-widget-state",
+		children: [/* @__PURE__ */ (0, m.jsx)("strong", { children: a }), /* @__PURE__ */ (0, m.jsxs)("span", {
+			className: "entity-widget-value",
+			children: [r.state, o && /* @__PURE__ */ (0, m.jsxs)("small", { children: [" ", o] })]
+		})]
+	});
 }
-var Ye = class extends l.Component {
+function Je(e) {
+	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
+}
+function Ye(e) {
+	return typeof e.entityId == "string" && (!e.entityId || e.entityId.includes(".")) && typeof e.name == "string" && e.name.length <= 80;
+}
+var Xe = [{
+	width: 2,
+	height: 1
+}, {
+	width: 2,
+	height: 2
+}], Ze = [
+	{
+		id: "clock",
+		name: "Clock",
+		description: "Local time and date",
+		icon: "◷",
+		defaultSize: {
+			width: 2,
+			height: 1
+		},
+		supportedSizes: [
+			{
+				width: 2,
+				height: 1
+			},
+			{
+				width: 2,
+				height: 2
+			},
+			{
+				width: 4,
+				height: 1
+			}
+		],
+		defaultConfiguration: {
+			showSeconds: !1,
+			hour12: !0
+		},
+		validateConfiguration: (e) => typeof e.showSeconds == "boolean" && typeof e.hour12 == "boolean",
+		component: Ke
+	},
+	{
+		id: "sensor",
+		name: "Sensor",
+		description: "Live sensor reading",
+		icon: "◉",
+		defaultSize: {
+			width: 2,
+			height: 1
+		},
+		supportedSizes: [...Xe],
+		defaultConfiguration: {
+			entityId: "",
+			name: ""
+		},
+		validateConfiguration: Ye,
+		supportsEntity: (e) => e.entity_id.startsWith("sensor.") || e.entity_id.startsWith("binary_sensor."),
+		component: qe
+	},
+	{
+		id: "battery",
+		name: "Battery",
+		description: "Battery level and status",
+		icon: "▰",
+		defaultSize: {
+			width: 2,
+			height: 1
+		},
+		supportedSizes: [...Xe],
+		defaultConfiguration: {
+			entityId: "",
+			name: ""
+		},
+		validateConfiguration: Ye,
+		supportsEntity: (e) => e.attributes.device_class === "battery",
+		component: qe
+	},
+	{
+		id: "generic",
+		name: "Generic Entity",
+		description: "State from any entity",
+		icon: "◇",
+		defaultSize: {
+			width: 2,
+			height: 1
+		},
+		supportedSizes: [...Xe],
+		defaultConfiguration: {
+			entityId: "",
+			name: ""
+		},
+		validateConfiguration: Ye,
+		supportsEntity: () => !0,
+		component: qe
+	}
+];
+function Qe(e) {
+	return Ze.find((t) => t.id === e);
+}
+var $e = class extends l.Component {
 	state = { failed: !1 };
 	static getDerivedStateFromError() {
 		return { failed: !0 };
@@ -10716,7 +10806,7 @@ var Ye = class extends l.Component {
 	}
 };
 // src/widgets/widget-management.ts
-function Xe(e, t, n, r, i) {
+function et(e, t, n, r, i) {
 	let a = e.pages.find((e) => e.id === t);
 	if (!a || a.items.some((e) => e.id === n)) return e;
 	let o = {
@@ -10730,30 +10820,30 @@ function Xe(e, t, n, r, i) {
 		configuration: structuredClone(r.defaultConfiguration),
 		position: o
 	}, c = P(a.items, s, o, i);
-	return tt(e, t, [...a.items, c]);
+	return at(e, t, [...a.items, c]);
 }
-function Ze(e, t, n, r, i) {
-	return i.validateConfiguration(r) ? et(e, t, n, (e) => ({
+function tt(e, t, n, r, i) {
+	return i.validateConfiguration(r) ? it(e, t, n, (e) => ({
 		...e,
 		configuration: structuredClone(r)
 	})) : e;
 }
-function Qe(e, t, n, r, i, a, o) {
+function nt(e, t, n, r, i, a, o) {
 	if (!a.supportedSizes.some((e) => e.width === r && e.height === i)) return e;
 	let s = e.pages.find((e) => e.id === t);
 	if (!s) return e;
 	let c = Fe(s.items, n, r, i, o);
-	return c.every((e, t) => e === s.items[t]) ? e : tt(e, t, c);
+	return c.every((e, t) => e === s.items[t]) ? e : at(e, t, c);
 }
-function $e(e, t, n) {
+function rt(e, t, n) {
 	let r = e.pages.find((e) => e.id === t);
-	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : tt(e, t, r.items.filter((e) => e.id !== n));
+	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : at(e, t, r.items.filter((e) => e.id !== n));
 }
-function et(e, t, n, r) {
+function it(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t);
-	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : tt(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
+	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : at(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
 }
-function tt(e, t, n) {
+function at(e, t, n) {
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === t ? {
@@ -10763,13 +10853,13 @@ function tt(e, t, n) {
 	};
 }
 // src/home-screen/HomeScreen.tsx
-function nt({ adapter: e, apps: t, onOpenApp: n }) {
+function ot({ adapter: e, apps: t, onOpenApp: n }) {
 	let [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(!1), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(), [f, p] = (0, l.useState)([]), [h, g] = (0, l.useState)("main"), [_, v] = (0, l.useState)(!1), [y, b] = (0, l.useState)("Loading layout…"), [ee, te] = (0, l.useState)(() => window.innerWidth), [ne, re] = (0, l.useState)(), [x, ie] = (0, l.useState)(""), [S, C] = (0, l.useState)(""), [w, ae] = (0, l.useState)(""), [oe, se] = (0, l.useState)([]), [ce, le] = (0, l.useState)(), [ue, de] = (0, l.useState)(""), [fe, pe] = (0, l.useState)(), T = (0, l.useRef)(null), he = (0, l.useRef)(void 0), ge = (0, l.useMemo)(() => Be(t), [t]);
 	if ((0, l.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
 			let n = e.configuration.profiles[e.configuration.activeProfileId], r = n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : ge;
 			i(e), o(t.isAdmin), c(structuredClone(r)), d(structuredClone(r)), g(r.pages[0]?.id ?? "main"), C(r.pages[0]?.name ?? "Home"), b(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
-		}).catch((e) => b(`Could not load layout: ${lt(e)}`));
+		}).catch((e) => b(`Could not load layout: ${mt(e)}`));
 	}, [e, ge]), (0, l.useEffect)(() => {
 		let e = () => te(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
@@ -10828,7 +10918,7 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 			}, o = await e.saveConfiguration(r.revision, a);
 			i(o), d(structuredClone(s)), p([]), v(!1), b(`Layout saved at revision ${o.revision}.`);
 		} catch (e) {
-			b(`Layout save failed: ${lt(e)}`);
+			b(`Layout save failed: ${mt(e)}`);
 		}
 	}, Ee = () => {
 		u && c(structuredClone(u)), p([]), v(!1), b("Layout changes cancelled.");
@@ -10851,11 +10941,11 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 	}, Le = E.items.find((e) => e.id === ce && e.type === "folder"), Re = O(E), ze = E.items.filter((e) => e.type === "app" && !ye.has(e.id) && !Re.has(e.appId)), Ke = () => {
 		let e = me("folder"), t = Ce(s, E.id, e, w, oe);
 		t !== s && (D(t), le(e), de(w.trim()), ae(""), se([]));
-	}, Ye = E.items.find((e) => e.id === fe && e.type === "widget"), Ze = (e) => {
-		let t = Je(e);
+	}, qe = E.items.find((e) => e.id === fe && e.type === "widget"), Je = (e) => {
+		let t = Qe(e);
 		if (!t) return;
 		let n = me("widget");
-		D(Xe(s, E.id, n, t, 4)), pe(n);
+		D(et(s, E.id, n, t, 4)), pe(n);
 	};
 	return /* @__PURE__ */ (0, m.jsxs)("section", {
 		className: `home-layout ${_ ? "editing" : ""}`,
@@ -11001,7 +11091,7 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 						disabled: !w.trim() || oe.length === 0,
 						children: "Add folder"
 					}),
-					Le && /* @__PURE__ */ (0, m.jsx)(ot, {
+					Le && /* @__PURE__ */ (0, m.jsx)(dt, {
 						folder: Le,
 						apps: t,
 						pageItems: E.items,
@@ -11026,9 +11116,9 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 					}), /* @__PURE__ */ (0, m.jsx)("h3", { children: "Add a widget" })] }),
 					/* @__PURE__ */ (0, m.jsx)("div", {
 						className: "widget-gallery-grid",
-						children: qe.map((e) => /* @__PURE__ */ (0, m.jsxs)("button", {
+						children: Ze.map((e) => /* @__PURE__ */ (0, m.jsxs)("button", {
 							type: "button",
-							onClick: () => Ze(e.id),
+							onClick: () => Je(e.id),
 							children: [
 								/* @__PURE__ */ (0, m.jsx)("span", {
 									"aria-hidden": "true",
@@ -11039,13 +11129,14 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 							]
 						}, e.id))
 					}),
-					Ye && /* @__PURE__ */ (0, m.jsx)(it, {
-						item: Ye,
+					qe && /* @__PURE__ */ (0, m.jsx)(ct, {
+						item: qe,
+						adapter: e,
 						configuration: s,
 						pageId: E.id,
 						onUpdate: D,
 						onDelete: () => {
-							D($e(s, E.id, Ye.id)), pe(void 0);
+							D(rt(s, E.id, qe.id)), pe(void 0);
 						}
 					})
 				]
@@ -11054,30 +11145,31 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 				ref: T,
 				className: `home-grid ${ne ? "is-dragging" : ""}`,
 				style: { "--home-columns": _e },
-				children: be.map((e) => e.type === "folder" ? /* @__PURE__ */ (0, m.jsx)(at, {
-					item: e,
+				children: be.map((r) => r.type === "folder" ? /* @__PURE__ */ (0, m.jsx)(ut, {
+					item: r,
 					apps: t,
 					editing: _,
 					onOpenApp: n,
 					onSelect: () => {
-						le(e.id), de(e.name);
+						le(r.id), de(r.name);
 					},
 					onMove: we
-				}, e.id) : e.type === "widget" ? /* @__PURE__ */ (0, m.jsx)(rt, {
-					item: e,
+				}, r.id) : r.type === "widget" ? /* @__PURE__ */ (0, m.jsx)(st, {
+					item: r,
+					adapter: e,
 					editing: _,
-					dragging: ne === e.id,
-					onSelect: () => pe(e.id),
+					dragging: ne === r.id,
+					onSelect: () => pe(r.id),
 					onMove: we,
 					onPointerDown: Te,
 					onPointerMove: j,
 					onPointerUp: M,
 					onPointerCancel: M
-				}, e.id) : /* @__PURE__ */ (0, m.jsx)(st, {
-					item: e,
+				}, r.id) : /* @__PURE__ */ (0, m.jsx)(ft, {
+					item: r,
 					apps: t,
 					editing: _,
-					dragging: ne === e.id,
+					dragging: ne === r.id,
 					pages: s.pages.filter((e) => e.id !== E.id),
 					onOpenApp: n,
 					onMove: we,
@@ -11086,7 +11178,7 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 					onPointerMove: j,
 					onPointerUp: M,
 					onPointerCancel: M
-				}, e.id))
+				}, r.id))
 			}),
 			!_ && Le && /* @__PURE__ */ (0, m.jsxs)("div", {
 				className: "folder-contents",
@@ -11118,7 +11210,7 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 			Se.length > 0 && /* @__PURE__ */ (0, m.jsx)("div", {
 				className: "home-dock",
 				"aria-label": "Dock",
-				children: Se.map((e) => /* @__PURE__ */ (0, m.jsx)(st, {
+				children: Se.map((e) => /* @__PURE__ */ (0, m.jsx)(ft, {
 					item: e,
 					apps: t,
 					editing: _,
@@ -11130,127 +11222,166 @@ function nt({ adapter: e, apps: t, onOpenApp: n }) {
 		]
 	});
 }
-function rt({ item: e, editing: t, dragging: n, onSelect: r, onMove: i, onPointerDown: a, onPointerMove: o, onPointerUp: s, onPointerCancel: c }) {
-	let l = Je(e.widgetType);
-	if (!l) return /* @__PURE__ */ (0, m.jsxs)("div", {
+function st({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove: a, onPointerDown: o, onPointerMove: s, onPointerUp: c, onPointerCancel: l }) {
+	let u = Qe(e.widgetType);
+	if (!u) return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "home-widget widget-error",
-		style: ct(e),
+		style: pt(e),
 		role: "alert",
 		children: [
 			"Unknown widget: ",
 			e.widgetType,
-			t && /* @__PURE__ */ (0, m.jsx)("button", {
+			n && /* @__PURE__ */ (0, m.jsx)("button", {
 				type: "button",
 				className: "widget-edit",
-				onClick: r,
+				onClick: i,
 				children: "Manage unavailable widget"
 			})
 		]
 	});
-	let u = l.component;
+	let d = u.component;
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
-		className: `home-widget ${n ? "dragging" : ""}`,
-		style: ct(e),
-		onPointerDown: (t) => a(e.id, t),
-		onPointerMove: o,
-		onPointerUp: s,
-		onPointerCancel: c,
-		children: [/* @__PURE__ */ (0, m.jsx)(Ye, {
-			name: l.name,
-			children: /* @__PURE__ */ (0, m.jsx)(u, { configuration: e.configuration })
-		}), t && /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [/* @__PURE__ */ (0, m.jsxs)("button", {
+		className: `home-widget ${r ? "dragging" : ""}`,
+		style: pt(e),
+		onPointerDown: (t) => o(e.id, t),
+		onPointerMove: s,
+		onPointerUp: c,
+		onPointerCancel: l,
+		children: [/* @__PURE__ */ (0, m.jsx)($e, {
+			name: u.name,
+			children: /* @__PURE__ */ (0, m.jsx)(d, {
+				configuration: e.configuration,
+				adapter: t
+			})
+		}), n && /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [/* @__PURE__ */ (0, m.jsxs)("button", {
 			type: "button",
 			className: "widget-edit",
-			onClick: r,
-			children: ["Configure ", l.name]
+			onClick: i,
+			children: ["Configure ", u.name]
 		}), /* @__PURE__ */ (0, m.jsxs)("div", {
 			className: "launcher-moves",
-			"aria-label": `Move ${l.name} widget`,
+			"aria-label": `Move ${u.name} widget`,
 			children: [
 				/* @__PURE__ */ (0, m.jsx)("button", {
 					type: "button",
-					"aria-label": `Move ${l.name} widget left`,
-					onClick: () => i(e.id, "left"),
+					"aria-label": `Move ${u.name} widget left`,
+					onClick: () => a(e.id, "left"),
 					children: "←"
 				}),
 				/* @__PURE__ */ (0, m.jsx)("button", {
 					type: "button",
-					"aria-label": `Move ${l.name} widget up`,
-					onClick: () => i(e.id, "up"),
+					"aria-label": `Move ${u.name} widget up`,
+					onClick: () => a(e.id, "up"),
 					children: "↑"
 				}),
 				/* @__PURE__ */ (0, m.jsx)("button", {
 					type: "button",
-					"aria-label": `Move ${l.name} widget down`,
-					onClick: () => i(e.id, "down"),
+					"aria-label": `Move ${u.name} widget down`,
+					onClick: () => a(e.id, "down"),
 					children: "↓"
 				}),
 				/* @__PURE__ */ (0, m.jsx)("button", {
 					type: "button",
-					"aria-label": `Move ${l.name} widget right`,
-					onClick: () => i(e.id, "right"),
+					"aria-label": `Move ${u.name} widget right`,
+					onClick: () => a(e.id, "right"),
 					children: "→"
 				})
 			]
 		})] })]
 	});
 }
-function it({ item: e, configuration: t, pageId: n, onUpdate: r, onDelete: i }) {
-	let a = Je(e.widgetType);
-	return a ? /* @__PURE__ */ (0, m.jsxs)("div", {
-		className: "selected-widget-editor",
-		children: [
-			/* @__PURE__ */ (0, m.jsxs)("h4", { children: ["Configure ", a.name] }),
-			a.id === "clock" && /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [/* @__PURE__ */ (0, m.jsxs)("label", { children: [/* @__PURE__ */ (0, m.jsx)("input", {
-				type: "checkbox",
-				checked: e.configuration.showSeconds === !0,
-				onChange: (i) => r(Ze(t, n, e.id, {
-					...e.configuration,
-					showSeconds: i.target.checked
-				}, a))
-			}), "Show seconds"] }), /* @__PURE__ */ (0, m.jsxs)("label", { children: [/* @__PURE__ */ (0, m.jsx)("input", {
-				type: "checkbox",
-				checked: e.configuration.hour12 !== !1,
-				onChange: (i) => r(Ze(t, n, e.id, {
-					...e.configuration,
-					hour12: i.target.checked
-				}, a))
-			}), "Use 12-hour time"] })] }),
-			/* @__PURE__ */ (0, m.jsx)("div", {
-				className: "widget-sizes",
-				"aria-label": `${a.name} widget sizes`,
-				children: a.supportedSizes.map((i) => /* @__PURE__ */ (0, m.jsxs)("button", {
-					type: "button",
-					"aria-pressed": e.position.width === i.width && e.position.height === i.height,
-					onClick: () => r(Qe(t, n, e.id, i.width, i.height, a, 4)),
-					children: [
-						i.width,
-						" × ",
-						i.height
-					]
-				}, `${i.width}x${i.height}`))
-			}),
-			/* @__PURE__ */ (0, m.jsx)("button", {
-				type: "button",
-				onClick: i,
-				children: "Remove widget"
-			})
-		]
-	}) : /* @__PURE__ */ (0, m.jsxs)("div", {
+function ct({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onDelete: a }) {
+	let o = Qe(e.widgetType);
+	if (!o) return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "selected-widget-editor",
 		role: "alert",
 		children: ["This widget type is unavailable.", /* @__PURE__ */ (0, m.jsx)("button", {
 			type: "button",
-			onClick: i,
+			onClick: a,
 			children: "Remove widget"
 		})]
 	});
+	let s = o.supportsEntity ? t.getStates().filter(o.supportsEntity).sort((e, t) => lt(e).localeCompare(lt(t))) : [];
+	return /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: "selected-widget-editor",
+		children: [
+			/* @__PURE__ */ (0, m.jsxs)("h4", { children: ["Configure ", o.name] }),
+			o.id === "clock" && /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [/* @__PURE__ */ (0, m.jsxs)("label", { children: [/* @__PURE__ */ (0, m.jsx)("input", {
+				type: "checkbox",
+				checked: e.configuration.showSeconds === !0,
+				onChange: (t) => i(tt(n, r, e.id, {
+					...e.configuration,
+					showSeconds: t.target.checked
+				}, o))
+			}), "Show seconds"] }), /* @__PURE__ */ (0, m.jsxs)("label", { children: [/* @__PURE__ */ (0, m.jsx)("input", {
+				type: "checkbox",
+				checked: e.configuration.hour12 !== !1,
+				onChange: (t) => i(tt(n, r, e.id, {
+					...e.configuration,
+					hour12: t.target.checked
+				}, o))
+			}), "Use 12-hour time"] })] }),
+			o.supportsEntity && /* @__PURE__ */ (0, m.jsxs)(m.Fragment, { children: [
+				/* @__PURE__ */ (0, m.jsxs)("label", { children: ["Entity", /* @__PURE__ */ (0, m.jsxs)("select", {
+					"aria-label": `${o.name} entity`,
+					value: typeof e.configuration.entityId == "string" ? e.configuration.entityId : "",
+					onChange: (t) => i(tt(n, r, e.id, {
+						...e.configuration,
+						entityId: t.target.value
+					}, o)),
+					children: [/* @__PURE__ */ (0, m.jsx)("option", {
+						value: "",
+						disabled: !0,
+						children: "Choose an entity…"
+					}), s.map((e) => /* @__PURE__ */ (0, m.jsx)("option", {
+						value: e.entity_id,
+						children: lt(e)
+					}, e.entity_id))]
+				})] }),
+				/* @__PURE__ */ (0, m.jsxs)("label", { children: ["Custom name", /* @__PURE__ */ (0, m.jsx)("input", {
+					"aria-label": `${o.name} custom name`,
+					maxLength: 80,
+					value: typeof e.configuration.name == "string" ? e.configuration.name : "",
+					onChange: (t) => i(tt(n, r, e.id, {
+						...e.configuration,
+						name: t.target.value
+					}, o))
+				})] }),
+				s.length === 0 && /* @__PURE__ */ (0, m.jsx)("p", {
+					role: "status",
+					children: "No compatible entities are available."
+				})
+			] }),
+			/* @__PURE__ */ (0, m.jsx)("div", {
+				className: "widget-sizes",
+				"aria-label": `${o.name} widget sizes`,
+				children: o.supportedSizes.map((t) => /* @__PURE__ */ (0, m.jsxs)("button", {
+					type: "button",
+					"aria-pressed": e.position.width === t.width && e.position.height === t.height,
+					onClick: () => i(nt(n, r, e.id, t.width, t.height, o, 4)),
+					children: [
+						t.width,
+						" × ",
+						t.height
+					]
+				}, `${t.width}x${t.height}`))
+			}),
+			/* @__PURE__ */ (0, m.jsx)("button", {
+				type: "button",
+				onClick: a,
+				children: "Remove widget"
+			})
+		]
+	});
 }
-function at({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
+function lt(e) {
+	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
+}
+function ut({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
 	let o = e.appIds.map((e) => t.find((t) => t.id === e)).filter((e) => !!e);
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "home-launcher folder-launcher",
-		style: ct(e),
+		style: pt(e),
 		children: [/* @__PURE__ */ (0, m.jsxs)("button", {
 			type: "button",
 			className: "launcher-button",
@@ -11296,7 +11427,7 @@ function at({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a
 		})]
 	});
 }
-function ot({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
+function dt({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
 	let l = n.filter((t) => t.type === "app" && !e.appIds.includes(t.appId) && !i.dock.includes(t.id));
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "selected-folder-editor",
@@ -11366,16 +11497,16 @@ function ot({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 		]
 	});
 }
-function st({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], onOpenApp: a, onMove: o, onMoveToPage: s, onPointerDown: c, onPointerMove: l, onPointerUp: u, onPointerCancel: d, dock: f = !1 }) {
+function ft({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], onOpenApp: a, onMove: o, onMoveToPage: s, onPointerDown: c, onPointerMove: l, onPointerUp: u, onPointerCancel: d, dock: f = !1 }) {
 	if (e.type !== "app") return /* @__PURE__ */ (0, m.jsx)("div", {
 		className: "home-placeholder",
-		style: f ? void 0 : ct(e),
+		style: f ? void 0 : pt(e),
 		children: e.type === "folder" ? e.name : e.widgetType
 	});
 	let p = t.find((t) => t.id === e.appId);
 	return p ? /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: `home-launcher ${f ? "dock-launcher" : ""} ${r ? "dragging" : ""}`,
-		style: f ? void 0 : ct(e),
+		style: f ? void 0 : pt(e),
 		onPointerDown: (t) => c?.(e.id, t),
 		onPointerMove: l,
 		onPointerUp: u,
@@ -11449,13 +11580,13 @@ function st({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], onO
 		] })]
 	}) : null;
 }
-function ct(e) {
+function pt(e) {
 	return {
 		gridColumn: `${e.position.x + 1} / span ${e.position.width}`,
 		gridRow: `${e.position.y + 1} / span ${e.position.height}`
 	};
 }
-function lt(e) {
+function mt(e) {
 	if (e instanceof Error) return e.message;
 	if (typeof e == "object" && e) {
 		let t = e, n = typeof t.message == "string" ? t.message : void 0, r = typeof t.code == "string" ? t.code : void 0;
@@ -11465,7 +11596,7 @@ function lt(e) {
 	return String(e);
 }
 // src/shell/HomeOSShell.tsx
-function ut({ adapter: e }) {
+function ht({ adapter: e }) {
 	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(xe);
 	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		e.getInfo().then(a);
@@ -11581,12 +11712,12 @@ function ut({ adapter: e }) {
 							children: "›"
 						})]
 					}),
-					/* @__PURE__ */ (0, m.jsx)(nt, {
+					/* @__PURE__ */ (0, m.jsx)(ot, {
 						adapter: e,
 						apps: d,
 						onOpenApp: (e) => e === "settings" && r("settings")
 					})
-				] }) : /* @__PURE__ */ (0, m.jsx)(dt, {
+				] }) : /* @__PURE__ */ (0, m.jsx)(gt, {
 					appearance: o,
 					onChange: s,
 					onDiagnostics: () => r("diagnostics"),
@@ -11627,7 +11758,7 @@ function ut({ adapter: e }) {
 		]
 	});
 }
-function dt({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
+function gt({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -11718,7 +11849,7 @@ function dt({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	});
 }
 // src/main.tsx
-var ft = class extends HTMLElement {
+var _t = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -11729,7 +11860,7 @@ var ft = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(ut, { adapter: e }) }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(ht, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", ft);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", _t);

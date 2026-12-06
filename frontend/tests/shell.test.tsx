@@ -137,4 +137,24 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Remove widget" }));
     expect(screen.queryByRole("button", { name: "Configure Clock" })).not.toBeInTheDocument();
   });
+
+  it("configures capability-filtered sensor and battery widgets with live values", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: /SensorLive sensor reading/ }));
+    const sensorPicker = screen.getByRole("combobox", { name: "Sensor entity" });
+    expect(screen.getByRole("option", { name: "Mock Temperature" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "Garden pump" })).not.toBeInTheDocument();
+    fireEvent.change(sensorPicker, { target: { value: "sensor.mock_temperature" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Sensor custom name" }), { target: { value: "Kitchen temperature" } });
+    expect(screen.getByText("Kitchen temperature")).toBeVisible();
+    expect(screen.getByText(/22.4/)).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: /BatteryBattery level and status/ }));
+    const batteryPicker = screen.getByRole("combobox", { name: "Battery entity" });
+    expect(batteryPicker.querySelectorAll("option")).toHaveLength(2);
+    fireEvent.change(batteryPicker, { target: { value: "sensor.entry_battery" } });
+    expect(screen.getByText(/68/)).toBeVisible();
+  });
 });

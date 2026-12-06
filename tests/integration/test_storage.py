@@ -238,6 +238,34 @@ async def test_storage_validates_clock_widget_configuration_and_size(hass):
     with pytest.raises(InvalidConfigError):
         await storage.async_update(1, configuration)
 
+
+async def test_storage_validates_entity_widget_configuration_and_size(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    widget = {
+        "id": "sensor-1",
+        "type": "widget",
+        "widgetType": "sensor",
+        "configuration": {"entityId": "sensor.temperature", "name": "Room"},
+        "position": {"x": 0, "y": 0, "width": 2, "height": 1},
+    }
+    configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"] = [widget]
+
+    saved = await storage.async_update(0, configuration)
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
+        "items"
+    ][0]["configuration"] == {"entityId": "sensor.temperature", "name": "Room"}
+
+    widget["configuration"]["entityId"] = "invalid"
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
+
+    widget["configuration"]["entityId"] = "sensor.temperature"
+    widget["position"]["width"] = 4
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
+
+
 async def test_storage_validates_groups_and_entity_overrides(hass):
     storage = HomeOSStorage(hass)
     configuration = (await storage.async_load())["configuration"]
