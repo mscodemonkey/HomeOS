@@ -1,0 +1,98 @@
+import type { LayoutPosition } from "../core/services/adapter";
+
+export interface PositionedItem {
+  id: string;
+  position: LayoutPosition;
+}
+
+export type MoveDirection = "up" | "down" | "left" | "right";
+
+export function columnsForWidth(width: number): number {
+  if (width < 600) return 4;
+  if (width < 1024) return 6;
+  if (width < 1440) return 8;
+  return 12;
+}
+
+export function positionsOverlap(a: LayoutPosition, b: LayoutPosition): boolean {
+  return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+}
+
+export function isPositionAvailable<T extends PositionedItem>(items: readonly T[], position: LayoutPosition, columns: number, ignoredId?: string): boolean {
+  return isWithinBounds(position, columns) && !items.some((item) => item.id !== ignoredId && positionsOverlap(item.position, position));
+}
+
+export function placeAtNearestSlot<T extends PositionedItem>(items: readonly T[], item: T, preferred: LayoutPosition, columns: number, excludedPosition?: LayoutPosition): T {
+  const normalized = normalizePosition(preferred, columns);
+  if (!samePosition(normalized, excludedPosition) && isPositionAvailable(items, normalized, columns, item.id)) return withPosition(item, normalized);
+
+  const maxRow = Math.max(normalized.y + items.length * 4 + 8, 16);
+  for (let distance = 1; distance <= maxRow + columns; distance += 1) {
+    const candidates: LayoutPosition[] = [];
+    for (let y = 0; y <= maxRow; y += 1) {
+      for (let x = 0; x <= columns - normalized.width; x += 1) {
+        if (Math.abs(x - normalized.x) + Math.abs(y - normalized.y) === distance) candidates.push({ ...normalized, x, y });
+      }
+    }
+    candidates.sort((a, b) => a.y - b.y || a.x - b.x);
+    const available = candidates.find((position) => !samePosition(position, excludedPosition) && isPositionAvailable(items, position, columns, item.id));
+    if (available) return withPosition(item, available);
+  }
+
+  return withPosition(item, { ...normalized, x: 0, y: maxRow + 1 });
+}
+
+export function projectLayout<T extends PositionedItem>(items: readonly T[], sourceColumns: number, targetColumns: number): T[] {
+  const ordered = [...items].sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x || a.id.localeCompare(b.id));
+  return ordered.reduce<T[]>((placed, item) => {
+    const width = Math.min(item.position.width, targetColumns);
+    const maxSourceX = Math.max(1, sourceColumns - item.position.width);
+    const maxTargetX = Math.max(0, targetColumns - width);
+    const scaledX = Math.round((item.position.x / maxSourceX) * maxTargetX);
+    return [...placed, placeAtNearestSlot(placed, item, { ...item.position, x: scaledX, width }, targetColumns)];
+  }, []);
+}
+
+export function moveItem<T extends PositionedItem>(items: readonly T[], itemId: string, direction: MoveDirection, columns: number): T[] {
+  const item = items.find((candidate) => candidate.id === itemId);
+  if (!item) return [...items];
+  const delta = direction === "left" ? [-1, 0] : direction === "right" ? [1, 0] : direction === "up" ? [0, -1] : [0, 1];
+  const preferred = { ...item.position, x: item.position.x + delta[0]!, y: item.position.y + delta[1]! };
+  const moved = placeAtNearestSlot(items, item, preferred, columns, item.position);
+  return items.map((candidate) => candidate.id === itemId ? moved : candidate);
+}
+
+export function resizeItem<T extends PositionedItem>(items: readonly T[], itemId: string, width: number, height: number, columns: number): T[] {
+  const item = items.find((candidate) => candidate.id === itemId);
+  if (!item) return [...items];
+  const preferred = normalizePosition({ ...item.position, width, height }, columns);
+  if (!isPositionAvailable(items, preferred, columns, itemId)) return [...items];
+  return items.map((candidate) => candidate.id === itemId ? withPosition(item, preferred) : candidate);
+}
+
+export function hasLayoutCollisions(items: readonly PositionedItem[], columns: number): boolean {
+  return items.some((item, index) => !isWithinBounds(item.position, columns) || items.slice(index + 1).some((other) => positionsOverlap(item.position, other.position)));
+}
+
+function normalizePosition(position: LayoutPosition, columns: number): LayoutPosition {
+  const width = Math.max(1, Math.min(Math.trunc(position.width), columns));
+  const height = Math.max(1, Math.min(Math.trunc(position.height), 12));
+  return {
+    x: Math.max(0, Math.min(Math.trunc(position.x), columns - width)),
+    y: Math.max(0, Math.trunc(position.y)),
+    width,
+    height,
+  };
+}
+
+function isWithinBounds(position: LayoutPosition, columns: number): boolean {
+  return Number.isInteger(position.x) && Number.isInteger(position.y) && Number.isInteger(position.width) && Number.isInteger(position.height) && position.x >= 0 && position.y >= 0 && position.width >= 1 && position.height >= 1 && position.x + position.width <= columns;
+}
+
+function withPosition<T extends PositionedItem>(item: T, position: LayoutPosition): T {
+  return { ...item, position };
+}
+
+function samePosition(a: LayoutPosition, b: LayoutPosition | undefined): boolean {
+  return Boolean(b && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height);
+}

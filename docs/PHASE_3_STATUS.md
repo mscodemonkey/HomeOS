@@ -20,7 +20,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Define schema 3 types for appearance, pages, app/folder/widget items, dock and Control Centre.
 - [x] Add explicit schema 2-to-3 migration without losing discovery configuration.
 - [x] Add backend validation for layout bounds, stable IDs and dock references.
-- [ ] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
+- [x] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
 - [ ] Replace the static launcher grid with persisted pages and dock defaults.
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
 - [ ] Add pointer drag/drop plus keyboard/button alternatives.
@@ -44,3 +44,11 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Deployed HomeOS 0.3.0 to the household test instance, passed `ha core check`, loaded the existing 1,417-entity Phase 2 profile through schema 3, and saved the migrated configuration as revision 7.
 - Restarted Home Assistant Core and confirmed the authenticated panel and migrated profile loaded normally with the existing Ask new-device policy, Lights discovery preview and complete entity registry intact.
 - Hosted Home Assistant validation passed on the initial Phase 3 push. General CI exposed Python line-length formatting missed by the earlier local command sequence; the files were reformatted with Ruff and the full Python lint/test gate was rerun successfully before the corrective push.
+
+## Increment 2 — responsive layout engine
+
+- Added a pure home-screen layout engine with the specified four-column mobile and six-column tablet breakpoints, plus eight-column desktop and twelve-column expanded projections.
+- Layout projection preserves stable item ordering, clamps item dimensions to the target grid and places collisions in the deterministic nearest free slot.
+- Shared movement and resize operations enforce grid bounds and collision rules. Directional movement is suitable for keyboard/button alternatives and deliberately uses the same placement path intended for pointer editing.
+- Added focused tests for breakpoints, rectangle edges, deterministic placement, desktop-to-mobile projection, collision-safe directional movement and resize rejection/acceptance.
+- Frontend validation passes with 11 test files and 48 tests, plus ESLint, strict TypeScript and the mock production build.

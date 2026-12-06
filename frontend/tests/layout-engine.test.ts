@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { columnsForWidth, hasLayoutCollisions, moveItem, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, type PositionedItem } from "../src/home-screen/layout-engine";
+
+const item = (id: string, x: number, y: number, width = 1, height = 1): PositionedItem => ({ id, position: { x, y, width, height } });
+
+describe("home-screen layout engine", () => {
+  it("uses the specified responsive column policies", () => {
+    expect(columnsForWidth(390)).toBe(4);
+    expect(columnsForWidth(600)).toBe(6);
+    expect(columnsForWidth(1024)).toBe(8);
+    expect(columnsForWidth(1440)).toBe(12);
+  });
+
+  it("uses edge-touching rectangles without reporting a collision", () => {
+    expect(positionsOverlap(item("a", 0, 0).position, item("b", 1, 0).position)).toBe(false);
+    expect(positionsOverlap(item("a", 0, 0, 2, 2).position, item("b", 1, 1).position)).toBe(true);
+  });
+
+  it("finds a deterministic nearest free slot", () => {
+    const existing = [item("a", 0, 0), item("b", 1, 0), item("c", 0, 1)];
+    const placed = placeAtNearestSlot(existing, item("new", 0, 0), { x: 0, y: 0, width: 1, height: 1 }, 4);
+    expect(placed.position).toEqual({ x: 2, y: 0, width: 1, height: 1 });
+  });
+
+  it("projects a desktop layout onto mobile without overlap", () => {
+    const desktop = [item("a", 0, 0, 4, 2), item("b", 4, 0, 4, 2), item("c", 8, 0, 4, 2), item("d", 0, 2, 6, 1)];
+    const mobile = projectLayout(desktop, 12, 4);
+    expect(hasLayoutCollisions(mobile, 4)).toBe(false);
+    expect(mobile.map((entry) => entry.id)).toEqual(["a", "b", "c", "d"]);
+    expect(mobile.every((entry) => entry.position.x + entry.position.width <= 4)).toBe(true);
+  });
+
+  it("moves through the same collision-safe placement used by pointer editing", () => {
+    const layout = [item("a", 0, 0), item("b", 1, 0), item("c", 2, 0)];
+    const moved = moveItem(layout, "a", "right", 4);
+    expect(moved.find((entry) => entry.id === "a")?.position).toEqual({ x: 1, y: 1, width: 1, height: 1 });
+    expect(hasLayoutCollisions(moved, 4)).toBe(false);
+  });
+
+  it("rejects a resize collision and accepts an available resize", () => {
+    const layout = [item("a", 0, 0), item("b", 1, 0)];
+    expect(resizeItem(layout, "a", 2, 1, 4)).toEqual(layout);
+    const resized = resizeItem(layout, "b", 2, 1, 4);
+    expect(resized.find((entry) => entry.id === "b")?.position.width).toBe(2);
+    expect(hasLayoutCollisions(resized, 4)).toBe(false);
+  });
+});
