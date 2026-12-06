@@ -40,4 +40,29 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     expect(await screen.findByText("Saved revision 1.")).toBeVisible();
   });
+
+  it("supports the full virtual-group lifecycle", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    const name = await screen.findByRole("textbox", { name: "New group name" });
+    fireEvent.change(name, { target: { value: "Evening" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add group" }));
+    fireEvent.click(screen.getByText("Evening"));
+    const rename = screen.getByRole("textbox", { name: "Name for Evening" });
+    fireEvent.change(rename, { target: { value: "Night" } });
+    expect(screen.getByText("Night")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Delete group" }));
+    expect(screen.queryByText("Night")).not.toBeInTheDocument();
+  });
+
+  it("reorders adjacent unconfigured entities without skipping a neighbour", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    const firstDown = (await screen.findAllByRole("button", { name: /Move .* down/ }))[0]!;
+    const before = screen.getAllByRole("article").map((row) => row.textContent);
+    fireEvent.click(firstDown);
+    const after = screen.getAllByRole("article").map((row) => row.textContent);
+    expect(after[0]).toBe(before[1]);
+    expect(after[1]).toBe(before[0]);
+  });
 });

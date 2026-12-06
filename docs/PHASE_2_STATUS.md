@@ -1,8 +1,8 @@
 # Phase 2 — Discovery and Configuration status
 
-Last updated: 2026-12-05 (Australia/Brisbane)
+Last updated: 2026-12-06 (Australia/Brisbane)
 
-**Gate: IN PROGRESS — do not start Phase 3.**
+**Gate: PASSED — Phase 2 exit criteria validated on 2026-12-06. Do not start Phase 3 without owner direction.**
 
 ## Exit criterion
 
@@ -27,7 +27,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Add independent manual virtual groups and membership controls.
 - [x] Preserve admin permission enforcement and revision conflict handling.
 - [x] Validate schema migration and live registry rendering on the household instance.
-- [ ] Validate admin save, browser reload and Home Assistant restart persistence.
+- [x] Validate admin save, browser reload and Home Assistant restart persistence.
 - [x] Add app-specific automatic/manual/rules inclusion and explicit-exclusion precedence.
 - [x] Add area, floor, label, domain, device-class and capability filters.
 - [x] Add bulk actions, filtered-result selection and previewable rules.
@@ -35,7 +35,7 @@ Real entities can be included, excluded, renamed, reordered and regrouped entire
 - [x] Implement first-run discovery separately from subsequent new-device policy.
 - [x] Add unavailable filtering and reset-individual-override actions.
 - [x] Add large-list virtualisation and a 2,000-entity performance fixture.
-- [ ] Complete responsive/accessibility inspection and live persistence evidence.
+- [x] Complete responsive/accessibility inspection and live persistence evidence.
 
 ## Scope boundary
 
@@ -116,4 +116,16 @@ The manager changes HomeOS presentation configuration only. It never writes Home
 - Expanded visible keyboard focus treatment to inputs, selects and disclosure summaries alongside buttons and links; live keyboard navigation measured the focus indicator at 3 px with a 3 px offset.
 - Deployed HomeOS 0.2.8, passed `ha core check`, restarted Core and inspected the authenticated non-admin manager at 390×844 and 768×1024.
 - Confirmed a one-column phone filter layout, two-column tablet layout, correctly resolved glass surfaces (`rgba(17, 33, 55, 0.58)`), readable unavailable/read-only states and bounded virtual rows.
-- The combined responsive/accessibility/persistence task remains open only for the separate admin save/reload/restart persistence evidence.
+- The responsive and accessibility inspection was combined with the administrator persistence session below to close the remaining exit evidence.
+
+## Admin persistence and closure validation — 2026-12-06
+
+- Created and retained the owner-approved dedicated `HomeOS Validation Admin` account, and validated all administrator-only configuration writes through the authenticated Home Assistant panel at `https://haos.fd.thestevens.au/homeos`.
+- HomeOS 0.2.9 fixed local ID creation for browsers where `crypto.randomUUID()` is unavailable, while retaining UUID use in secure contexts. Group and rule IDs remain local to HomeOS configuration.
+- Renamed and excluded `light.hue_go_martin`, created an independent virtual group, added that entity as its member and saved revision 2. The name, exclusion and membership survived both a browser reload and a Home Assistant Core restart.
+- HomeOS 0.2.10 added virtual-group rename and delete controls plus orphaned-reference cleanup. The live administrator session created, renamed and deleted the validation group entirely within HomeOS.
+- Live ordering validation exposed a shared fallback-rank defect for entities without explicit order values. HomeOS 0.2.11 now derives a deterministic registry baseline and swaps both adjacent entities atomically.
+- The corrected ordering moved `light.hue_go_martin` by exactly one adjacent position, saved revision 5 and survived a browser reload. Both generated order overrides were then reset and revision 6 restored the original order.
+- The temporary entity rename, exclusion, group, membership and order overrides were removed. The final live configuration contains no Phase 2 validation group and `light.hue_go_martin` is included with its Home Assistant name and default order.
+- Final local gates passed: 14 backend tests, 42 frontend tests, ESLint, strict TypeScript, mock build and integration build. The integration bundle is 93.19 KB compressed, below the proposed 500 KB compressed core target.
+- Deployment passed `ha core check` before restart. Loading, filtered-empty, unavailable, read-only, save, error and bounded-list states remain covered by implementation and tests; phone and tablet inspection plus keyboard focus/reduced-motion behavior were validated in the preceding increment.

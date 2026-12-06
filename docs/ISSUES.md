@@ -17,3 +17,8 @@
 ## Decision needed after validation
 
 - Whether the panel should remain a custom integration panel or use a different supported presentation mechanism if real-instance testing exposes unacceptable frontend coupling.
+
+## Phase 2 follow-up
+
+- No Phase 2 exit blocker remains. HomeOS 0.2.11 passed live administrator save, reload, Core-restart, virtual-group lifecycle and adjacent-order persistence validation on 2026-12-06.
+- The Vite `inlineDynamicImports` deprecation warning is build-tool maintenance work; current mock and integration builds pass and produce a single panel module as intended.

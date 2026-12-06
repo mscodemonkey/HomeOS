@@ -1,6 +1,6 @@
 # Phase 0 — Technical Validation status
 
-Last updated: 2026-12-05 (Australia/Brisbane)
+Last updated: 2026-12-06 (Australia/Brisbane)
 
 **Gate: PASSED — Phase 1 authorised on 2026-12-05.** Technical foundations were validated on real and isolated Home Assistant instances; the owner selected local deployment plus hosted HACS validation until launch preparation.
 
@@ -100,3 +100,9 @@ These results validate the local implementation only. They do not satisfy the re
 ## Phase boundary
 
 Phase 1 design-system and shell work is authorised. Discovery policy, home-screen editing, widgets, and production app functionality remain gated to their later phases.
+
+## Secure-endpoint validation session — 2026-12-06
+
+- Confirmed `https://haos.fd.thestevens.au` serves the household Home Assistant instance over HTTPS and used it for the administrator-only Phase 2 persistence session.
+- Reconfirmed the injected authenticated Home Assistant connection, admin enforcement, panel registration, versioned storage, Core restart recovery and cache-busted frontend loading on Home Assistant 2026.11.1.
+- Direct local HTTP remains useful for network diagnostics, but secure-context browser validation now uses the HTTPS hostname.

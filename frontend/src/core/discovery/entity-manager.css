@@ -1,0 +1,40 @@
+.group-actions {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  padding-top: 12px;
+}
+
+.group-actions label {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.group-actions input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #0002;
+  color: var(--text-primary);
+}
+
+.group-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #9d2d3d33;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+@media (max-width: 599px) {
+  .group-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

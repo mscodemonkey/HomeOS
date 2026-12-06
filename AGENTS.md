@@ -18,6 +18,6 @@
 
 ## Current phase
 
-Phase 2 — Discovery and Configuration. Phase 1 passed. Implement discovery, capability foundations, entity management, automatic/manual/rule inclusion, exclusions, virtual groups, overrides, versioned persistence, migrations, and new-device policy. Do not begin editable home-screen layouts, widgets, Control Centre, or production app functionality until the Phase 2 exit criterion passes.
+Phase 2 — Discovery and Configuration passed on 2026-12-06. Do not begin Phase 3 editable home-screen layouts, widgets, Control Centre, or production app functionality until the owner explicitly directs the project to proceed.
 
 Update `docs/PHASE_0_STATUS.md` after each validation session. A local build or mock-mode test does not satisfy a real-instance exit criterion.

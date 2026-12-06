@@ -25,3 +25,6 @@ All notable changes will be documented here.
 - Phase 2 first-run discovery baseline and subsequent auto-include, ask, or keep-excluded new-device policies.
 - Phase 2 bounded entity and group-membership list virtualisation with a 2,000-entity performance fixture.
 - Phase 2 route-stable panel styling and expanded keyboard focus treatment for responsive accessibility.
+- Phase 2 HTTP-compatible local ID generation for virtual groups and discovery rules.
+- Phase 2 virtual-group rename/delete controls with orphaned-reference cleanup.
+- Atomic entity reordering so both sides of a move persist together.
