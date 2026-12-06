@@ -7,7 +7,7 @@ describe("HomeOSShell", () => {
   it("renders a navigable mock shell from the app registry", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     expect(await screen.findByRole("heading", { name: "Good evening" })).toBeVisible();
-    expect(screen.getByRole("button", { name: /Lights:/ })).toBeVisible();
+    expect(await screen.findByRole("button", { name: /Lights:/ })).toBeVisible();
     fireEvent.click(screen.getAllByRole("button", { name: /Settings/ })[0]!);
     expect(screen.getByRole("heading", { name: "Settings" })).toBeVisible();
   });
@@ -64,5 +64,16 @@ describe("HomeOSShell", () => {
     const after = screen.getAllByRole("article").map((row) => row.textContent);
     expect(after[0]).toBe(before[1]);
     expect(after[1]).toBe(before[0]);
+  });
+
+  it("edits, undoes and saves the recommended home layout", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    expect(await screen.findByText("Recommended layout ready to save.")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Move Sensors down" }));
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    expect(await screen.findByText("Layout saved at revision 1.")).toBeVisible();
   });
 });

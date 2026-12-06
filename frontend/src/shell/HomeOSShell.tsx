@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { HomeAssistantAdapter, InstallationInfo } from "../core/services/adapter";
 import { appRegistry } from "../apps/registry";
 import { GlassSurface } from "../components/GlassSurface";
@@ -6,6 +6,7 @@ import { EntityManager } from "../core/discovery/EntityManager";
 import { PhaseZeroPanel } from "./PhaseZeroPanel";
 import { applyAppearance, defaultAppearance, type AppearancePreferences, type GlassQuality, type ThemeMode } from "../themes/theme";
 import shellStyles from "./shell.css?inline";
+import { HomeScreen } from "../home-screen/HomeScreen";
 
 type Route = "home" | "manage" | "settings" | "diagnostics";
 
@@ -21,7 +22,11 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
 
   const states = adapter.getStates();
   const domains = new Set(states.map((entity) => entity.entity_id.split(".")[0]));
-  const availableApps = appRegistry.filter((app) => app.id === "settings" || app.domains.some((domain) => domains.has(domain)));
+  const domainKey = [...domains].sort().join("|");
+  const availableApps = useMemo(() => {
+    const currentDomains = new Set(domainKey.split("|").filter(Boolean));
+    return appRegistry.filter((app) => app.id === "settings" || app.domains.some((domain) => currentDomains.has(domain)));
+  }, [domainKey]);
 
   if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /></div>;
   if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /></div>;
@@ -53,19 +58,7 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
               <span className="status-chip">{info?.authenticated ? "Home Assistant" : "Standalone mock"}</span>
             </GlassSurface>
             <button type="button" className="manage-callout" onClick={() => setRoute("manage")}><span><strong>Manage entities</strong><small>Include, exclude, rename, order and group</small></span><span aria-hidden="true">›</span></button>
-            <section className="apps-section" aria-labelledby="apps-title">
-              <div className="section-heading"><div><p className="eyebrow">Apps</p><h2 id="apps-title">Your home</h2></div><span>{availableApps.length} available</span></div>
-              <div className="app-grid">
-                {availableApps.map((app) => (
-                  <button key={app.id} className="app-tile" onClick={() => app.id === "settings" && setRoute("settings")} aria-label={`${app.name}: ${app.description}`}>
-                    <span className={`app-icon app-${app.id}`} aria-hidden="true">{app.icon}</span>
-                    <span className="app-name">{app.name}</span>
-                    <span className="app-description">{app.description}</span>
-                    {app.phase > 1 && <span className="phase-label">Foundation</span>}
-                  </button>
-                ))}
-              </div>
-            </section>
+            <HomeScreen adapter={adapter} apps={availableApps} onOpenApp={(appId) => appId === "settings" && setRoute("settings")} />
           </>
         ) : (
           <SettingsShell appearance={appearance} onChange={setAppearance} onDiagnostics={() => setRoute("diagnostics")} version={info?.version} />

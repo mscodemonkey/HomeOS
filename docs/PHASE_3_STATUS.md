@@ -21,7 +21,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Add explicit schema 2-to-3 migration without losing discovery configuration.
 - [x] Add backend validation for layout bounds, stable IDs and dock references.
 - [x] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
-- [ ] Replace the static launcher grid with persisted pages and dock defaults.
+- [x] Replace the static launcher grid with persisted pages and dock defaults.
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
 - [ ] Add pointer drag/drop plus keyboard/button alternatives.
 - [ ] Add folder create, rename, reorder and delete lifecycle.
@@ -52,3 +52,12 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Shared movement and resize operations enforce grid bounds and collision rules. Directional movement is suitable for keyboard/button alternatives and deliberately uses the same placement path intended for pointer editing.
 - Added focused tests for breakpoints, rectangle edges, deterministic placement, desktop-to-mobile projection, collision-safe directional movement and resize rejection/acceptance.
 - Frontend validation passes with 11 test files and 48 tests, plus ESLint, strict TypeScript and the mock production build.
+
+## Increment 3 — persisted home-screen surface
+
+- HomeOS 0.3.1 replaces the static launcher grid with the schema-backed active page and dock. Existing empty schema 3 profiles receive a capability-compatible recommended layout without hard-coded entity IDs.
+- Added an initial accessible edit surface with save, cancel, undo, restore defaults and directional move buttons backed by the shared collision engine. The broader edit-mode criterion remains open until pointer drag/drop and the remaining item lifecycles are complete.
+- Added loading, error and administrator read-only handling around configuration access. Layout writes continue to use revision-safe profile persistence.
+- Local validation passed with 17 backend and 49 frontend tests, Ruff, ESLint, strict TypeScript, mock and integration builds, package validation and `git diff --check`.
+- Deployed 0.3.1 to the household test instance and passed `ha core check`. In the authenticated HTTPS panel, the recommended page and four-item dock rendered correctly; directional move and undo worked; the layout saved as revision 8.
+- Confirmed the saved layout reported `Layout loaded.` after a browser reload and again after a Home Assistant Core restart. Home Assistant was still restoring integrations during the restart check, so the live entity/app set correctly reflected temporarily unavailable domains rather than a stale snapshot.

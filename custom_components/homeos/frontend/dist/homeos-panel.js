@@ -10375,13 +10375,318 @@ function Te(e) {
 }
 // src/shell/shell.css?inline
 var Ee = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100% - 92px);margin-left:92px;padding:clamp(24px,5vw,64px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.sidebar{display:none}.shell-content{width:100%;margin:0;padding:28px 16px 104px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.bottom-nav{z-index:10;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:20px;grid-template-columns:repeat(3,1fr);padding:6px;display:grid;position:fixed;inset:auto 12px 12px;box-shadow:0 14px 40px #0008}.bottom-nav button{justify-items:center;gap:1px;padding:5px;font-size:.7rem;display:grid}.bottom-nav button span{font-size:1.2rem}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
+// src/home-screen/layout-engine.ts
+function w(e) {
+	return e < 600 ? 4 : e < 1024 ? 6 : e < 1440 ? 8 : 12;
+}
+function T(e, t) {
+	return e.x < t.x + t.width && e.x + e.width > t.x && e.y < t.y + t.height && e.y + e.height > t.y;
+}
+function De(e, t, n, r) {
+	return O(t, n) && !e.some((e) => e.id !== r && T(e.position, t));
+}
+function Oe(e, t, n, r, i) {
+	let a = D(n, r);
+	if (!Ae(a, i) && De(e, a, r, t.id)) return k(t, a);
+	let o = Math.max(a.y + e.length * 4 + 8, 16);
+	for (let n = 1; n <= o + r; n += 1) {
+		let s = [];
+		for (let e = 0; e <= o; e += 1) for (let t = 0; t <= r - a.width; t += 1) Math.abs(t - a.x) + Math.abs(e - a.y) === n && s.push({
+			...a,
+			x: t,
+			y: e
+		});
+		s.sort((e, t) => e.y - t.y || e.x - t.x);
+		let c = s.find((n) => !Ae(n, i) && De(e, n, r, t.id));
+		if (c) return k(t, c);
+	}
+	return k(t, {
+		...a,
+		x: 0,
+		y: o + 1
+	});
+}
+function E(e, t, n) {
+	return [...e].sort((e, t) => e.position.y - t.position.y || e.position.x - t.position.x || e.id.localeCompare(t.id)).reduce((e, r) => {
+		let i = Math.min(r.position.width, n), a = Math.max(1, t - r.position.width), o = Math.max(0, n - i), s = Math.round(r.position.x / a * o);
+		return [...e, Oe(e, r, {
+			...r.position,
+			x: s,
+			width: i
+		}, n)];
+	}, []);
+}
+function ke(e, t, n, r) {
+	let i = e.find((e) => e.id === t);
+	if (!i) return [...e];
+	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = Oe(e, i, {
+		...i.position,
+		x: i.position.x + a[0],
+		y: i.position.y + a[1]
+	}, r, i.position);
+	return e.map((e) => e.id === t ? o : e);
+}
+function D(e, t) {
+	let n = Math.max(1, Math.min(Math.trunc(e.width), t)), r = Math.max(1, Math.min(Math.trunc(e.height), 12));
+	return {
+		x: Math.max(0, Math.min(Math.trunc(e.x), t - n)),
+		y: Math.max(0, Math.trunc(e.y)),
+		width: n,
+		height: r
+	};
+}
+function O(e, t) {
+	return Number.isInteger(e.x) && Number.isInteger(e.y) && Number.isInteger(e.width) && Number.isInteger(e.height) && e.x >= 0 && e.y >= 0 && e.width >= 1 && e.height >= 1 && e.x + e.width <= t;
+}
+function k(e, t) {
+	return {
+		...e,
+		position: t
+	};
+}
+function Ae(e, t) {
+	return !!(t && e.x === t.x && e.y === t.y && e.width === t.width && e.height === t.height);
+}
+function je(e) {
+	let t = e.map((e, t) => ({
+		id: `app-${e.id}`,
+		type: "app",
+		appId: e.id,
+		position: {
+			x: t % 4,
+			y: Math.floor(t / 4),
+			width: 1,
+			height: 1
+		}
+	})), n = [
+		"lights",
+		"climate",
+		"switches",
+		"settings"
+	].map((e) => `app-${e}`).filter((e) => t.some((t) => t.id === e));
+	return {
+		pages: [{
+			id: "main",
+			name: "Home",
+			items: t
+		}],
+		dock: n
+	};
+}
+// src/home-screen/HomeScreen.tsx
+function Me({ adapter: e, apps: t, onOpenApp: n }) {
+	let [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(!1), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(), [f, p] = (0, l.useState)([]), [h, g] = (0, l.useState)("main"), [_, v] = (0, l.useState)(!1), [y, b] = (0, l.useState)("Loading layout…"), [ee, te] = (0, l.useState)(() => window.innerWidth), ne = (0, l.useMemo)(() => je(t), [t]);
+	if ((0, l.useEffect)(() => {
+		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : ne;
+			i(e), o(t.isAdmin), c(structuredClone(r)), d(structuredClone(r)), g(r.pages[0]?.id ?? "main"), b(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
+		}).catch((e) => b(`Could not load layout: ${String(e)}`));
+	}, [e, ne]), (0, l.useEffect)(() => {
+		let e = () => te(window.innerWidth);
+		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
+	}, []), !s) return /* @__PURE__ */ (0, m.jsx)("p", {
+		className: "home-layout-status",
+		role: "status",
+		children: y
+	});
+	let re = s.pages.find((e) => e.id === h) ?? s.pages[0], x = w(ee), ie = E(re.items, 4, x), S = new Set(s.dock), ae = ie.filter((e) => !S.has(e.id)), C = s.dock.map((e) => re.items.find((t) => t.id === e)).filter((e) => !!e), oe = (e) => {
+		p((e) => [...e.slice(-19), structuredClone(s)]), c(e);
+	}, se = (e, t) => {
+		let n = s.pages.map((n) => n.id === re.id ? {
+			...n,
+			items: ke(n.items, e, t, 4)
+		} : n);
+		oe({
+			...s,
+			pages: n
+		});
+	}, ce = async () => {
+		if (!r || !a) return;
+		b("Saving layout…");
+		let t = r.configuration.activeProfileId, n = r.configuration.profiles[t];
+		if (n) try {
+			let a = {
+				...r.configuration,
+				profiles: {
+					...r.configuration.profiles,
+					[t]: {
+						...n,
+						homeScreen: s
+					}
+				}
+			}, o = await e.saveConfiguration(r.revision, a);
+			i(o), d(structuredClone(s)), p([]), v(!1), b(`Layout saved at revision ${o.revision}.`);
+		} catch (e) {
+			b(`Layout save failed: ${String(e)}`);
+		}
+	};
+	return /* @__PURE__ */ (0, m.jsxs)("section", {
+		className: `home-layout ${_ ? "editing" : ""}`,
+		"aria-labelledby": "home-layout-title",
+		children: [
+			/* @__PURE__ */ (0, m.jsxs)("div", {
+				className: "section-heading",
+				children: [/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("p", {
+					className: "eyebrow",
+					children: "Home screen"
+				}), /* @__PURE__ */ (0, m.jsx)("h2", {
+					id: "home-layout-title",
+					children: re.name
+				})] }), /* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					className: "edit-layout",
+					onClick: () => v(!0),
+					disabled: _ || !a,
+					children: "Edit"
+				})]
+			}),
+			/* @__PURE__ */ (0, m.jsxs)("p", {
+				className: "home-layout-status",
+				role: "status",
+				children: [y, a ? "" : " Read-only for non-admin users."]
+			}),
+			s.pages.length > 1 && /* @__PURE__ */ (0, m.jsx)("div", {
+				className: "page-tabs",
+				role: "tablist",
+				"aria-label": "Home screen pages",
+				children: s.pages.map((e) => /* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					role: "tab",
+					"aria-selected": e.id === re.id,
+					onClick: () => g(e.id),
+					children: e.name
+				}, e.id))
+			}),
+			_ && /* @__PURE__ */ (0, m.jsxs)("div", {
+				className: "edit-toolbar",
+				"aria-label": "Layout editing controls",
+				children: [
+					/* @__PURE__ */ (0, m.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							let e = f.at(-1);
+							e && (c(e), p((e) => e.slice(0, -1)));
+						},
+						disabled: f.length === 0,
+						children: "Undo"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("button", {
+						type: "button",
+						onClick: () => oe(ne),
+						children: "Restore defaults"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("button", {
+						type: "button",
+						onClick: () => {
+							u && c(structuredClone(u)), p([]), v(!1), b("Layout changes cancelled.");
+						},
+						children: "Cancel"
+					}),
+					/* @__PURE__ */ (0, m.jsx)("button", {
+						type: "button",
+						className: "primary",
+						onClick: () => void ce(),
+						children: "Save layout"
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, m.jsx)("div", {
+				className: "home-grid",
+				style: { "--home-columns": x },
+				children: ae.map((e) => /* @__PURE__ */ (0, m.jsx)(Ne, {
+					item: e,
+					apps: t,
+					editing: _,
+					onOpenApp: n,
+					onMove: se
+				}, e.id))
+			}),
+			C.length > 0 && /* @__PURE__ */ (0, m.jsx)("div", {
+				className: "home-dock",
+				"aria-label": "Dock",
+				children: C.map((e) => /* @__PURE__ */ (0, m.jsx)(Ne, {
+					item: e,
+					apps: t,
+					editing: _,
+					onOpenApp: n,
+					onMove: se,
+					dock: !0
+				}, e.id))
+			})
+		]
+	});
+}
+function Ne({ item: e, apps: t, editing: n, onOpenApp: r, onMove: i, dock: a = !1 }) {
+	if (e.type !== "app") return /* @__PURE__ */ (0, m.jsx)("div", {
+		className: "home-placeholder",
+		style: a ? void 0 : A(e),
+		children: e.type === "folder" ? e.name : e.widgetType
+	});
+	let o = t.find((t) => t.id === e.appId);
+	return o ? /* @__PURE__ */ (0, m.jsxs)("div", {
+		className: `home-launcher ${a ? "dock-launcher" : ""}`,
+		style: a ? void 0 : A(e),
+		children: [/* @__PURE__ */ (0, m.jsxs)("button", {
+			type: "button",
+			className: "launcher-button",
+			onClick: () => !n && r(o.id),
+			"aria-label": `${o.name}: ${o.description}`,
+			children: [/* @__PURE__ */ (0, m.jsx)("span", {
+				className: `app-icon app-${o.id}`,
+				"aria-hidden": "true",
+				children: o.icon
+			}), /* @__PURE__ */ (0, m.jsx)("span", {
+				className: "launcher-name",
+				children: o.name
+			})]
+		}), n && !a && /* @__PURE__ */ (0, m.jsxs)("div", {
+			className: "launcher-moves",
+			"aria-label": `Move ${o.name}`,
+			children: [
+				/* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					"aria-label": `Move ${o.name} left`,
+					onClick: () => i(e.id, "left"),
+					children: "←"
+				}),
+				/* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					"aria-label": `Move ${o.name} up`,
+					onClick: () => i(e.id, "up"),
+					children: "↑"
+				}),
+				/* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					"aria-label": `Move ${o.name} down`,
+					onClick: () => i(e.id, "down"),
+					children: "↓"
+				}),
+				/* @__PURE__ */ (0, m.jsx)("button", {
+					type: "button",
+					"aria-label": `Move ${o.name} right`,
+					onClick: () => i(e.id, "right"),
+					children: "→"
+				})
+			]
+		})]
+	}) : null;
+}
+function A(e) {
+	return {
+		gridColumn: `${e.position.x + 1} / span ${e.position.width}`,
+		gridRow: `${e.position.y + 1} / span ${e.position.height}`
+	};
+}
 // src/shell/HomeOSShell.tsx
-function w({ adapter: e }) {
+function Pe({ adapter: e }) {
 	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(we);
 	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		e.getInfo().then(a);
 	}, [e]), (0, l.useEffect)(() => Te(o), [o]);
-	let c = e.getStates(), u = new Set(c.map((e) => e.entity_id.split(".")[0])), d = g.filter((e) => e.id === "settings" || e.domains.some((e) => u.has(e)));
+	let c = e.getStates(), u = [...new Set(c.map((e) => e.entity_id.split(".")[0]))].sort().join("|"), d = (0, l.useMemo)(() => {
+		let e = new Set(u.split("|").filter(Boolean));
+		return g.filter((t) => t.id === "settings" || t.domains.some((t) => e.has(t)));
+	}, [u]);
 	return n === "diagnostics" ? /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "homeos-route-root",
 		"data-homeos-theme": o.theme,
@@ -10489,47 +10794,12 @@ function w({ adapter: e }) {
 							children: "›"
 						})]
 					}),
-					/* @__PURE__ */ (0, m.jsxs)("section", {
-						className: "apps-section",
-						"aria-labelledby": "apps-title",
-						children: [/* @__PURE__ */ (0, m.jsxs)("div", {
-							className: "section-heading",
-							children: [/* @__PURE__ */ (0, m.jsxs)("div", { children: [/* @__PURE__ */ (0, m.jsx)("p", {
-								className: "eyebrow",
-								children: "Apps"
-							}), /* @__PURE__ */ (0, m.jsx)("h2", {
-								id: "apps-title",
-								children: "Your home"
-							})] }), /* @__PURE__ */ (0, m.jsxs)("span", { children: [d.length, " available"] })]
-						}), /* @__PURE__ */ (0, m.jsx)("div", {
-							className: "app-grid",
-							children: d.map((e) => /* @__PURE__ */ (0, m.jsxs)("button", {
-								className: "app-tile",
-								onClick: () => e.id === "settings" && r("settings"),
-								"aria-label": `${e.name}: ${e.description}`,
-								children: [
-									/* @__PURE__ */ (0, m.jsx)("span", {
-										className: `app-icon app-${e.id}`,
-										"aria-hidden": "true",
-										children: e.icon
-									}),
-									/* @__PURE__ */ (0, m.jsx)("span", {
-										className: "app-name",
-										children: e.name
-									}),
-									/* @__PURE__ */ (0, m.jsx)("span", {
-										className: "app-description",
-										children: e.description
-									}),
-									e.phase > 1 && /* @__PURE__ */ (0, m.jsx)("span", {
-										className: "phase-label",
-										children: "Foundation"
-									})
-								]
-							}, e.id))
-						})]
+					/* @__PURE__ */ (0, m.jsx)(Me, {
+						adapter: e,
+						apps: d,
+						onOpenApp: (e) => e === "settings" && r("settings")
 					})
-				] }) : /* @__PURE__ */ (0, m.jsx)(T, {
+				] }) : /* @__PURE__ */ (0, m.jsx)(Fe, {
 					appearance: o,
 					onChange: s,
 					onDiagnostics: () => r("diagnostics"),
@@ -10570,7 +10840,7 @@ function w({ adapter: e }) {
 		]
 	});
 }
-function T({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
+function Fe({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	return /* @__PURE__ */ (0, m.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -10661,7 +10931,7 @@ function T({ appearance: e, onChange: t, onDiagnostics: n, version: r }) {
 	});
 }
 // src/main.tsx
-var De = class extends HTMLElement {
+var Ie = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -10672,7 +10942,7 @@ var De = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(w, { adapter: e }) }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, m.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, m.jsx)(h, { children: /* @__PURE__ */ (0, m.jsx)(Pe, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", De);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", Ie);
