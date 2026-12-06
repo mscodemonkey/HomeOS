@@ -43,3 +43,4 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Local validation passed with 17 backend and 42 frontend tests, ESLint, strict TypeScript, mock/integration builds and package validation.
 - Deployed HomeOS 0.3.0 to the household test instance, passed `ha core check`, loaded the existing 1,417-entity Phase 2 profile through schema 3, and saved the migrated configuration as revision 7.
 - Restarted Home Assistant Core and confirmed the authenticated panel and migrated profile loaded normally with the existing Ask new-device policy, Lights discovery preview and complete entity registry intact.
+- Hosted Home Assistant validation passed on the initial Phase 3 push. General CI exposed Python line-length formatting missed by the earlier local command sequence; the files were reformatted with Ruff and the full Python lint/test gate was rerun successfully before the corrective push.

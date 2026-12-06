@@ -164,8 +164,7 @@ class HomeOSStorage:
         if not isinstance(known_entities, list) or len(known_entities) > 5000:
             raise InvalidConfigError("knownEntities must be a list with at most 5000 entries")
         validated_known_entities = [
-            HomeOSStorage._validate_entity_reference(reference)
-            for reference in known_entities
+            HomeOSStorage._validate_entity_reference(reference) for reference in known_entities
         ]
         if not isinstance(overrides, dict) or len(overrides) > 5000:
             raise InvalidConfigError("entityOverrides must be an object with at most 5000 entries")
@@ -273,7 +272,12 @@ class HomeOSStorage:
             raise InvalidConfigError("appearance iconSize is invalid")
         if not isinstance(show_labels, bool) or not isinstance(badges_enabled, bool):
             raise InvalidConfigError("appearance label and badge settings must be booleans")
-        return {"wallpaper": wallpaper, "iconSize": icon_size, "showLabels": show_labels, "badgesEnabled": badges_enabled}
+        return {
+            "wallpaper": wallpaper,
+            "iconSize": icon_size,
+            "showLabels": show_labels,
+            "badgesEnabled": badges_enabled,
+        }
 
     @staticmethod
     def _validate_home_screen(value: Any) -> dict[str, Any]:
@@ -285,7 +289,9 @@ class HomeOSStorage:
             raise InvalidConfigError("homeScreen requires 1 to 20 pages")
         if not isinstance(dock, list) or len(dock) > 8:
             raise InvalidConfigError("homeScreen dock must contain at most 8 item IDs")
-        if any(not isinstance(item_id, str) or not item_id or len(item_id) > 64 for item_id in dock):
+        if any(
+            not isinstance(item_id, str) or not item_id or len(item_id) > 64 for item_id in dock
+        ):
             raise InvalidConfigError("homeScreen dock item IDs are invalid")
         page_ids: set[str] = set()
         item_ids: set[str] = set()
@@ -294,7 +300,12 @@ class HomeOSStorage:
             if not isinstance(page, dict):
                 raise InvalidConfigError("Invalid home screen page")
             page_id, name, items = page.get("id"), page.get("name"), page.get("items")
-            if not isinstance(page_id, str) or not page_id or len(page_id) > 64 or page_id in page_ids:
+            if (
+                not isinstance(page_id, str)
+                or not page_id
+                or len(page_id) > 64
+                or page_id in page_ids
+            ):
                 raise InvalidConfigError("Home screen page IDs must be unique")
             if not isinstance(name, str) or not name.strip() or len(name) > 80:
                 raise InvalidConfigError("Home screen page name must be 1 to 80 characters")
@@ -325,7 +336,12 @@ class HomeOSStorage:
         coordinates = {key: position.get(key) for key in ("x", "y", "width", "height")}
         if any(not isinstance(number, int) for number in coordinates.values()):
             raise InvalidConfigError("Home screen item position requires integer coordinates")
-        if coordinates["x"] < 0 or coordinates["y"] < 0 or not 1 <= coordinates["width"] <= 12 or not 1 <= coordinates["height"] <= 12:
+        if (
+            coordinates["x"] < 0
+            or coordinates["y"] < 0
+            or not 1 <= coordinates["width"] <= 12
+            or not 1 <= coordinates["height"] <= 12
+        ):
             raise InvalidConfigError("Home screen item position is outside supported bounds")
         validated = {"id": item_id, "type": item_type, "position": coordinates}
         if item_type == "app":
@@ -337,13 +353,22 @@ class HomeOSStorage:
             name, app_ids = value.get("name"), value.get("appIds")
             if not isinstance(name, str) or not name.strip() or len(name) > 80:
                 raise InvalidConfigError("Folder item requires a valid name")
-            if not isinstance(app_ids, list) or len(app_ids) > 100 or any(not isinstance(app_id, str) or not app_id for app_id in app_ids):
+            if (
+                not isinstance(app_ids, list)
+                or len(app_ids) > 100
+                or any(not isinstance(app_id, str) or not app_id for app_id in app_ids)
+            ):
                 raise InvalidConfigError("Folder appIds are invalid")
             validated.update({"name": name.strip(), "appIds": list(dict.fromkeys(app_ids))})
         else:
             widget_type = value.get("widgetType")
             configuration = value.get("configuration", {})
-            if not isinstance(widget_type, str) or not widget_type or len(widget_type) > 64 or not isinstance(configuration, dict):
+            if (
+                not isinstance(widget_type, str)
+                or not widget_type
+                or len(widget_type) > 64
+                or not isinstance(configuration, dict)
+            ):
                 raise InvalidConfigError("Widget item requires widgetType and configuration")
             if len(str(configuration)) > 20_000:
                 raise InvalidConfigError("Widget configuration is too large")

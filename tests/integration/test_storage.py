@@ -54,21 +54,36 @@ async def test_storage_migrates_phase_zero_configuration(hass):
     assert migrated["revision"] == 4
     assert migrated["configuration"]["diagnosticNote"] == "preserved"
     assert migrated["configuration"]["activeProfileId"] == "default"
-    assert migrated["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["id"] == "main"
+    assert (
+        migrated["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["id"] == "main"
+    )
 
 
 async def test_storage_migrates_phase_two_layout_defaults(hass):
     storage = HomeOSStorage(hass)
     phase_two_profile = {
-        "id": "default", "name": "Home", "newDevicePolicy": "ask",
-        "discoveryInitialized": True, "knownEntities": [], "entityOverrides": {},
-        "entityReferences": {}, "groups": [], "apps": {},
+        "id": "default",
+        "name": "Home",
+        "newDevicePolicy": "ask",
+        "discoveryInitialized": True,
+        "knownEntities": [],
+        "entityOverrides": {},
+        "entityReferences": {},
+        "groups": [],
+        "apps": {},
     }
-    await storage._store.async_save({
-        "schemaVersion": 2,
-        "revision": 9,
-        "configuration": {"schemaVersion": 2, "diagnosticNote": "kept", "activeProfileId": "default", "profiles": {"default": phase_two_profile}},
-    })
+    await storage._store.async_save(
+        {
+            "schemaVersion": 2,
+            "revision": 9,
+            "configuration": {
+                "schemaVersion": 2,
+                "diagnosticNote": "kept",
+                "activeProfileId": "default",
+                "profiles": {"default": phase_two_profile},
+            },
+        }
+    )
 
     migrated = await storage.async_load()
 
@@ -76,7 +91,10 @@ async def test_storage_migrates_phase_two_layout_defaults(hass):
     assert migrated["revision"] == 9
     assert migrated["configuration"]["diagnosticNote"] == "kept"
     assert profile["discoveryInitialized"] is True
-    assert profile["homeScreen"] == {"pages": [{"id": "main", "name": "Home", "items": []}], "dock": []}
+    assert profile["homeScreen"] == {
+        "pages": [{"id": "main", "name": "Home", "items": []}],
+        "dock": [],
+    }
 
 
 async def test_storage_validates_phase_three_layout(hass):
@@ -84,10 +102,27 @@ async def test_storage_validates_phase_three_layout(hass):
     configuration = (await storage.async_load())["configuration"]
     profile = configuration["profiles"]["default"]
     profile["homeScreen"] = {
-        "pages": [{"id": "main", "name": "Home", "items": [
-            {"id": "lights-app", "type": "app", "appId": "lights", "position": {"x": 0, "y": 0, "width": 1, "height": 1}},
-            {"id": "clock-1", "type": "widget", "widgetType": "clock", "configuration": {"showSeconds": False}, "position": {"x": 1, "y": 0, "width": 2, "height": 1}},
-        ]}],
+        "pages": [
+            {
+                "id": "main",
+                "name": "Home",
+                "items": [
+                    {
+                        "id": "lights-app",
+                        "type": "app",
+                        "appId": "lights",
+                        "position": {"x": 0, "y": 0, "width": 1, "height": 1},
+                    },
+                    {
+                        "id": "clock-1",
+                        "type": "widget",
+                        "widgetType": "clock",
+                        "configuration": {"showSeconds": False},
+                        "position": {"x": 1, "y": 0, "width": 2, "height": 1},
+                    },
+                ],
+            }
+        ],
         "dock": ["lights-app"],
     }
 
@@ -176,9 +211,7 @@ async def test_storage_persists_discovery_baseline(hass):
     configuration = (await storage.async_load())["configuration"]
     profile = configuration["profiles"]["default"]
     profile["discoveryInitialized"] = True
-    profile["knownEntities"] = [
-        {"entityId": "light.hall", "platform": "hue", "uniqueId": "hue-1"}
-    ]
+    profile["knownEntities"] = [{"entityId": "light.hall", "platform": "hue", "uniqueId": "hue-1"}]
 
     saved = await storage.async_update(0, configuration)
     stored_profile = saved["configuration"]["profiles"]["default"]

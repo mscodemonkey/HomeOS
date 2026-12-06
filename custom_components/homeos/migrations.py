@@ -28,18 +28,37 @@ def migrate_envelope(value: dict[str, Any]) -> dict[str, Any]:
         configuration["profiles"] = {
             profile_id: {
                 **profile,
-                "appearance": {"wallpaper": "default-blue", "iconSize": "medium", "showLabels": True, "badgesEnabled": True},
+                "appearance": {
+                    "wallpaper": "default-blue",
+                    "iconSize": "medium",
+                    "showLabels": True,
+                    "badgesEnabled": True,
+                },
                 "homeScreen": {"pages": [{"id": "main", "name": "Home", "items": []}], "dock": []},
                 "controlCentre": {"items": []},
             }
             for profile_id, profile in profiles.items()
         }
-        migrated = {"schemaVersion": 3, "revision": migrated.get("revision", 0), "configuration": configuration}
+        migrated = {
+            "schemaVersion": 3,
+            "revision": migrated.get("revision", 0),
+            "configuration": configuration,
+        }
     return migrated
 
 
 def _phase_two_profile() -> dict[str, Any]:
-    return {"id": "default", "name": "Home", "newDevicePolicy": "ask", "discoveryInitialized": False, "knownEntities": [], "entityOverrides": {}, "entityReferences": {}, "groups": [], "apps": {}}
+    return {
+        "id": "default",
+        "name": "Home",
+        "newDevicePolicy": "ask",
+        "discoveryInitialized": False,
+        "knownEntities": [],
+        "entityOverrides": {},
+        "entityReferences": {},
+        "groups": [],
+        "apps": {},
+    }
 
 
 def copy_migrated(value: dict[str, Any]) -> dict[str, Any]:
