@@ -17,8 +17,12 @@
 .edit-toolbar .primary { background:var(--accent-strong); color:white; }
 .page-tabs { display:flex; gap:8px; margin-bottom:16px; }
 .page-tabs button[aria-selected="true"] { background:var(--accent-strong); }
+.page-editor { display:grid; grid-template-columns:minmax(150px,1fr) repeat(4,auto); gap:8px; margin:0 0 16px; padding:12px; border:1px solid var(--edge); border-radius:18px; background:var(--surface); }
+.page-editor label { display:grid; gap:4px; color:var(--text-muted); font-size:.72rem; font-weight:800; }
+.page-editor input,.page-editor button,.move-page-select { min-height:36px; border:1px solid var(--edge); border-radius:10px; background:var(--surface-strong); color:var(--text-primary); padding:7px 10px; }
+.move-page-select { position:absolute; z-index:3; right:4px; bottom:4px; left:4px; width:calc(100% - 8px); font-size:.7rem; }
 .home-dock { display:flex; justify-content:center; gap:12px; width:min(520px,100%); margin:22px auto 0; padding:12px; border:1px solid var(--edge); border-radius:24px; background:var(--surface-strong); backdrop-filter:blur(var(--blur)); }
 .dock-launcher { flex:0 1 96px; height:88px; }
 .dock-launcher .launcher-name { display:none; }
 .home-placeholder { display:grid; place-items:center; border:1px solid var(--edge); border-radius:22px; background:var(--surface); color:var(--text-secondary); }
-@media (max-width:599px) { .home-grid { --home-row-height:96px; gap:10px; }.launcher-button .app-icon { width:50px; height:50px; }.home-dock { position:relative; margin-bottom:14px; }.edit-toolbar { flex-wrap:wrap; }.edit-toolbar button { flex:1; } }
+@media (max-width:599px) { .home-grid { --home-row-height:96px; gap:10px; }.launcher-button .app-icon { width:50px; height:50px; }.home-dock { position:relative; margin-bottom:14px; }.edit-toolbar { flex-wrap:wrap; }.edit-toolbar button { flex:1; }.page-editor { grid-template-columns:1fr 1fr; }.page-editor label { grid-column:1 / -1; } }

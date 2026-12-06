@@ -90,4 +90,22 @@ describe("HomeOSShell", () => {
     expect(screen.getByText("Layout changed. Save to keep it.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
   });
+
+  it("creates, renames and moves a launcher between home-screen pages", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "New page name" }), { target: { value: "Upstairs" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add page" }));
+    expect(screen.getByRole("tab", { name: "Upstairs" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.change(screen.getByRole("textbox", { name: "Current page name" }), { target: { value: "Bedrooms" } });
+    fireEvent.click(screen.getByRole("button", { name: "Rename" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Home" }));
+    const move = screen.getByRole("combobox", { name: "Move Sensors to page" }) as HTMLSelectElement;
+    const bedroomsId = [...move.options].find((option) => option.text === "Bedrooms")!.value;
+    fireEvent.change(move, { target: { value: bedroomsId } });
+    expect(screen.queryByRole("button", { name: /Sensors:/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Bedrooms" }));
+    expect(screen.getByRole("button", { name: /Sensors:/ })).toBeVisible();
+  });
 });

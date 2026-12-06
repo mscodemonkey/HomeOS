@@ -22,6 +22,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Add backend validation for layout bounds, stable IDs and dock references.
 - [x] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
 - [x] Replace the static launcher grid with persisted pages and dock defaults.
+- [x] Add page create, rename, reorder and non-destructive delete, plus launcher moves between pages.
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
 - [x] Add pointer drag/drop plus keyboard/button alternatives.
 - [ ] Add folder create, rename, reorder and delete lifecycle.
@@ -69,3 +70,11 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Added pure tests for pointer placement, responsive-to-canonical mapping and CSS/measured row geometry fallback, plus a shell-level pointer gesture test. Local validation passes with 17 backend and 53 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
 - Real-instance validation exposed that `grid-auto-rows` can resolve to a non-numeric CSS value in the Home Assistant panel. The original fallback treated pixels as rows and produced a valid but incorrect large row index. The implementation now reads an explicit row-height token and falls back to measured launcher height; the saved regression probe placed Sensors at canonical `{x: 3, y: 2}` rather than row 28.
 - The corrected pointer layout saved as revision 12 after the earlier revision 9 persistence probe survived browser reload and a Home Assistant Core restart. The household profile was then restored to the complete recommended layout and saved as revision 13.
+
+## Increment 5 — non-destructive page management
+
+- HomeOS 0.3.5 adds page creation, renaming, reordering and deletion, plus an accessible per-launcher page selector. Stable page and item IDs are preserved through every operation.
+- Deleting a page collision-safely merges all of its items into the first remaining page; the final page cannot be deleted. Dock items cannot be moved through the page selector and dock references survive page deletion. ADR 0012 records the non-destructive lifecycle.
+- Pure page-management tests cover add/rename/reorder, collision-safe cross-page moves, dock protection and delete merging. The shell test exercises create, rename and a real launcher move. Local validation passes with 17 backend and 57 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
+- On the household test instance, a Test page was created, renamed to Validation and received the Sensors launcher. The layout saved as revision 14; the page and launcher survived browser reload and Home Assistant Core restart.
+- Deleting Validation returned Sensors to Home without removing the launcher or changing the dock. The clean single-page household layout saved as revision 15.

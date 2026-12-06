@@ -11,4 +11,4 @@ def test_manifest_is_versioned_and_has_no_runtime_dependencies():
     assert manifest["domain"] == "homeos"
     assert manifest["config_flow"] is True
     assert manifest["requirements"] == []
-    assert manifest["version"] == "0.3.4"
+    assert manifest["version"] == "0.3.5"
