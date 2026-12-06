@@ -108,4 +108,20 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Bedrooms" }));
     expect(screen.getByRole("button", { name: /Sensors:/ })).toBeVisible();
   });
+
+  it("creates, edits and deletes a non-destructive app folder", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "New folder name" }), { target: { value: "Monitoring" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Sensors" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Cameras" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add folder" }));
+    expect(screen.getByRole("button", { name: "Monitoring folder, 2 apps" })).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox", { name: "Name for Monitoring folder" }), { target: { value: "Status" } });
+    fireEvent.click(screen.getByRole("button", { name: "Rename folder" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete folder" }));
+    expect(screen.getByRole("button", { name: /Sensors:/ })).toBeVisible();
+    expect(screen.getByRole("button", { name: /Cameras:/ })).toBeVisible();
+  });
 });

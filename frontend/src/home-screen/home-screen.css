@@ -21,6 +21,17 @@
 .page-editor label { display:grid; gap:4px; color:var(--text-muted); font-size:.72rem; font-weight:800; }
 .page-editor input,.page-editor button,.move-page-select { min-height:36px; border:1px solid var(--edge); border-radius:10px; background:var(--surface-strong); color:var(--text-primary); padding:7px 10px; }
 .move-page-select { position:absolute; z-index:3; right:4px; bottom:4px; left:4px; width:calc(100% - 8px); font-size:.7rem; }
+.folder-editor,.folder-contents { margin:0 0 16px; padding:14px; border:1px solid var(--edge); border-radius:20px; background:var(--surface); }
+.folder-editor { display:grid; gap:10px; }
+.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button { min-height:36px; border:1px solid var(--edge); border-radius:10px; background:var(--surface-strong); color:var(--text-primary); padding:7px 10px; }
+.folder-candidates { display:flex; flex-wrap:wrap; gap:10px; }
+.folder-candidates label { display:flex; align-items:center; gap:6px; }
+.folder-icon { display:grid; grid-template-columns:repeat(2,22px); grid-auto-rows:22px; gap:3px; padding:7px; border-radius:14px; background:var(--accent-soft); font-size:.9rem; }
+.selected-folder-editor { display:grid; grid-template-columns:1fr auto auto; gap:8px; padding-top:10px; border-top:1px solid var(--edge); }
+.selected-folder-editor h4,.selected-folder-editor ol { grid-column:1 / -1; }
+.selected-folder-editor li { display:grid; grid-template-columns:1fr auto auto auto; gap:6px; align-items:center; margin-bottom:6px; }
+.folder-apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:10px; }
+.folder-apps button { display:grid; place-items:center; gap:6px; }
 .home-dock { display:flex; justify-content:center; gap:12px; width:min(520px,100%); margin:22px auto 0; padding:12px; border:1px solid var(--edge); border-radius:24px; background:var(--surface-strong); backdrop-filter:blur(var(--blur)); }
 .dock-launcher { flex:0 1 96px; height:88px; }
 .dock-launcher .launcher-name { display:none; }

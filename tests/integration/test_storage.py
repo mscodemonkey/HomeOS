@@ -140,6 +140,79 @@ async def test_storage_rejects_dock_reference_to_missing_item(hass):
         await storage.async_update(0, configuration)
 
 
+async def test_storage_validates_folder_membership(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["homeScreen"] = {
+        "pages": [
+            {
+                "id": "main",
+                "name": "Home",
+                "items": [
+                    {
+                        "id": "sensors-app",
+                        "type": "app",
+                        "appId": "sensors",
+                        "position": {"x": 0, "y": 0, "width": 1, "height": 1},
+                    },
+                    {
+                        "id": "monitoring-folder",
+                        "type": "folder",
+                        "name": "Monitoring",
+                        "appIds": ["sensors"],
+                        "position": {"x": 0, "y": 0, "width": 1, "height": 1},
+                    },
+                ],
+            }
+        ],
+        "dock": [],
+    }
+
+    saved = await storage.async_update(0, configuration)
+
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
+        "items"
+    ][1]["appIds"] == ["sensors"]
+
+
+async def test_storage_rejects_missing_or_docked_folder_members(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    configuration["profiles"]["default"]["homeScreen"] = {
+        "pages": [
+            {
+                "id": "main",
+                "name": "Home",
+                "items": [
+                    {
+                        "id": "sensors-app",
+                        "type": "app",
+                        "appId": "sensors",
+                        "position": {"x": 0, "y": 0, "width": 1, "height": 1},
+                    },
+                    {
+                        "id": "monitoring-folder",
+                        "type": "folder",
+                        "name": "Monitoring",
+                        "appIds": ["missing"],
+                        "position": {"x": 0, "y": 0, "width": 1, "height": 1},
+                    },
+                ],
+            }
+        ],
+        "dock": [],
+    }
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(0, configuration)
+
+    configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"][1][
+        "appIds"
+    ] = ["sensors"]
+    configuration["profiles"]["default"]["homeScreen"]["dock"] = ["sensors-app"]
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(0, configuration)
+
+
 async def test_storage_validates_groups_and_entity_overrides(hass):
     storage = HomeOSStorage(hass)
     configuration = (await storage.async_load())["configuration"]

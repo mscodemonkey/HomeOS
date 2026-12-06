@@ -25,7 +25,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Add page create, rename, reorder and non-destructive delete, plus launcher moves between pages.
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
 - [x] Add pointer drag/drop plus keyboard/button alternatives.
-- [ ] Add folder create, rename, reorder and delete lifecycle.
+- [x] Add folder create, rename, member reorder and delete lifecycle.
 - [ ] Add widget registry, gallery, independent instances, configuration and resizing.
 - [ ] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
 - [ ] Add wallpaper, icon size, optional labels and global/per-app badges.
@@ -78,3 +78,12 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Pure page-management tests cover add/rename/reorder, collision-safe cross-page moves, dock protection and delete merging. The shell test exercises create, rename and a real launcher move. Local validation passes with 17 backend and 57 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
 - On the household test instance, a Test page was created, renamed to Validation and received the Sensors launcher. The layout saved as revision 14; the page and launcher survived browser reload and Home Assistant Core restart.
 - Deleting Validation returned Sensors to Home without removing the launcher or changing the dock. The clean single-page household layout saved as revision 15.
+
+## Increment 6 — non-destructive app folders
+
+- HomeOS 0.3.6 adds folder creation, opening, renaming, member addition/removal/reordering, grid movement and deletion. Folder contents expose their apps through accessible buttons.
+- App launchers retain their stable items while folder membership hides them from page projection. Removing a member or deleting a folder reveals the original launcher with its ID, position and configuration intact. ADR 0013 records this model.
+- Server validation now requires every folder member to reference an app item on the same page, permits only one folder membership per app on that page and rejects dock apps as folder members.
+- Local validation passes with 19 backend and 61 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
+- On the household instance, Monitoring was created with Security and Cameras, renamed to Status, reordered, had Security removed and Sensors added, and saved as revision 16. The folder, member order and launcher visibility survived browser reload and Home Assistant Core restart.
+- Deleting Status immediately restored the original Cameras and Sensors launchers. The clean layout saved as revision 17; direct storage inspection confirmed zero folders, all eleven original stable app item IDs and the unchanged four-item dock.

@@ -295,6 +295,7 @@ class HomeOSStorage:
             raise InvalidConfigError("homeScreen dock item IDs are invalid")
         page_ids: set[str] = set()
         item_ids: set[str] = set()
+        folder_member_item_ids: set[str] = set()
         validated_pages = []
         for page in pages:
             if not isinstance(page, dict):
@@ -318,10 +319,30 @@ class HomeOSStorage:
                     raise InvalidConfigError("Home screen item IDs must be unique across pages")
                 item_ids.add(validated_item["id"])
                 validated_items.append(validated_item)
+            page_apps = {
+                item["appId"]: item["id"]
+                for item in validated_items
+                if item["type"] == "app"
+            }
+            page_app_ids = set(page_apps)
+            page_folder_members: set[str] = set()
+            for item in validated_items:
+                if item["type"] == "folder":
+                    members = set(item["appIds"])
+                    if not members.issubset(page_app_ids):
+                        raise InvalidConfigError(
+                            "Folder members must reference app items on the same page"
+                        )
+                    if page_folder_members.intersection(members):
+                        raise InvalidConfigError("An app can belong to only one folder per page")
+                    page_folder_members.update(members)
+                    folder_member_item_ids.update(page_apps[app_id] for app_id in members)
             page_ids.add(page_id)
             validated_pages.append({"id": page_id, "name": name.strip(), "items": validated_items})
         if any(item_id not in item_ids for item_id in dock):
             raise InvalidConfigError("Dock items must reference home screen items")
+        if set(dock).intersection(folder_member_item_ids):
+            raise InvalidConfigError("Dock apps cannot also be folder members")
         return {"pages": validated_pages, "dock": list(dict.fromkeys(dock))}
 
     @staticmethod

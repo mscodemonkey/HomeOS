@@ -12,6 +12,7 @@ All notable changes will be documented here.
 - Schema-backed home-screen page and dock rendering with recommended defaults, revision-safe saving, and initial accessible save/cancel/undo/restore/directional edit controls.
 - Pointer drag/drop mapped from responsive grids into the shared canonical collision-safe layout engine.
 - Non-destructive home-screen page creation, renaming, ordering and deletion, plus collision-safe launcher moves between pages.
+- Non-destructive app folders with stable launcher membership, member ordering, accessible editing and server-validated invariants.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
 - Architecture decisions, validation checklist, development guide, and CI checks.

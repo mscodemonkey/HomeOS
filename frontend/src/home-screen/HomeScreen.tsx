@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import type { AppDefinition } from "../apps/registry";
 import type { ConfigurationEnvelope, HomeAssistantAdapter, HomeScreenConfiguration, HomeScreenItem } from "../core/services/adapter";
 import { createLocalId } from "../core/ids/local-id";
+import { addFolderMember, createFolder, deleteFolder, folderMemberAppIds, removeFolderMember, renameFolder, reorderFolderMember, visiblePageItems } from "./folder-management";
 import { canonicalDropPosition, columnsForWidth, moveItem, moveItemToPosition, projectLayout, resolveRowStep, type MoveDirection } from "./layout-engine";
 import { CANONICAL_COLUMNS, createDefaultHomeScreen } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
@@ -20,6 +21,10 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   const [draggingId, setDraggingId] = useState<string>();
   const [newPageName, setNewPageName] = useState("");
   const [pageName, setPageName] = useState("");
+  const [newFolderName, setNewFolderName] = useState("");
+  const [newFolderApps, setNewFolderApps] = useState<string[]>([]);
+  const [selectedFolderId, setSelectedFolderId] = useState<string>();
+  const [folderName, setFolderName] = useState("");
   const gridRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ itemId: string; pointerId: number; startX: number; startY: number; active: boolean } | undefined>(undefined);
 
@@ -48,7 +53,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   if (!draft) return <p className="home-layout-status" role="status">{status}</p>;
   const activePage = draft.pages.find((page) => page.id === activePageId) ?? draft.pages[0]!;
   const columns = columnsForWidth(viewportWidth);
-  const projectedItems = projectLayout(activePage.items, CANONICAL_COLUMNS, columns);
+  const projectedItems = projectLayout(visiblePageItems(activePage), CANONICAL_COLUMNS, columns);
   const dockIds = new Set(draft.dock);
   const pageItems = projectedItems.filter((item) => !dockIds.has(item.id));
   const allItems = draft.pages.flatMap((page) => page.items);
@@ -158,6 +163,21 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
     setStatus("Launcher moved. Save to keep it.");
   };
 
+  const selectedFolder = activePage.items.find((item): item is Extract<HomeScreenItem, { type: "folder" }> => item.id === selectedFolderId && item.type === "folder");
+  const groupedAppIds = folderMemberAppIds(activePage);
+  const folderCandidates = activePage.items.filter((item): item is Extract<HomeScreenItem, { type: "app" }> => item.type === "app" && !dockIds.has(item.id) && !groupedAppIds.has(item.appId));
+
+  const makeFolder = () => {
+    const id = createLocalId("folder");
+    const next = createFolder(draft, activePage.id, id, newFolderName, newFolderApps);
+    if (next === draft) return;
+    updateLayout(next);
+    setSelectedFolderId(id);
+    setFolderName(newFolderName.trim());
+    setNewFolderName("");
+    setNewFolderApps([]);
+  };
+
   return (
     <section className={`home-layout ${editing ? "editing" : ""}`} aria-labelledby="home-layout-title">
       <div className="section-heading"><div><p className="eyebrow">Home screen</p><h2 id="home-layout-title">{activePage.name}</h2></div><button type="button" className="edit-layout" onClick={() => setEditing(true)} disabled={editing || !isAdmin}>Edit</button></div>
@@ -165,12 +185,24 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
       {(editing || draft.pages.length > 1) && <div className="page-tabs" role="tablist" aria-label="Home screen pages">{draft.pages.map((page) => <button type="button" role="tab" aria-selected={page.id === activePage.id} key={page.id} onClick={() => selectPage(page.id)}>{page.name}</button>)}</div>}
       {editing && <div className="edit-toolbar" aria-label="Layout editing controls"><button type="button" onClick={undo} disabled={history.length === 0}>Undo</button><button type="button" onClick={() => updateLayout(defaults)}>Restore defaults</button><button type="button" onClick={cancel}>Cancel</button><button type="button" className="primary" onClick={() => void save()}>Save layout</button></div>}
       {editing && <div className="page-editor" aria-label="Page editing controls"><label>Page name<input aria-label="Current page name" value={pageName} maxLength={80} onChange={(event) => setPageName(event.target.value)} /></label><button type="button" onClick={() => updateLayout(renamePage(draft, activePage.id, pageName))} disabled={!pageName.trim() || pageName.trim() === activePage.name}>Rename</button><button type="button" onClick={() => updateLayout(reorderPage(draft, activePage.id, "left"))} disabled={draft.pages[0]?.id === activePage.id}>Move page left</button><button type="button" onClick={() => updateLayout(reorderPage(draft, activePage.id, "right"))} disabled={draft.pages.at(-1)?.id === activePage.id}>Move page right</button><button type="button" onClick={removePage} disabled={draft.pages.length === 1}>Delete page</button><label>New page<input aria-label="New page name" value={newPageName} maxLength={80} onChange={(event) => setNewPageName(event.target.value)} /></label><button type="button" onClick={createPage} disabled={!newPageName.trim() || draft.pages.length >= 20}>Add page</button></div>}
+      {editing && <section className="folder-editor" aria-label="Folder editing controls"><div><p className="eyebrow">Folders</p><h3>Group app launchers</h3></div><label>New folder name<input aria-label="New folder name" value={newFolderName} maxLength={80} onChange={(event) => setNewFolderName(event.target.value)} /></label><div className="folder-candidates">{folderCandidates.map((item) => { const app = apps.find((candidate) => candidate.id === item.appId); return app && <label key={item.id}><input type="checkbox" checked={newFolderApps.includes(item.appId)} onChange={() => setNewFolderApps((current) => current.includes(item.appId) ? current.filter((id) => id !== item.appId) : [...current, item.appId])} />{app.name}</label>; })}</div><button type="button" onClick={makeFolder} disabled={!newFolderName.trim() || newFolderApps.length === 0}>Add folder</button>{selectedFolder && <FolderEditor folder={selectedFolder} apps={apps} pageItems={activePage.items} name={folderName || selectedFolder.name} onNameChange={setFolderName} onUpdate={(next) => updateLayout(next)} configuration={draft} pageId={activePage.id} onDelete={() => { updateLayout(deleteFolder(draft, activePage.id, selectedFolder.id)); setSelectedFolderId(undefined); setFolderName(""); }} />}</section>}
       <div ref={gridRef} className={`home-grid ${draggingId ? "is-dragging" : ""}`} style={{ "--home-columns": columns } as CSSProperties}>
-        {pageItems.map((item) => <Launcher key={item.id} item={item} apps={apps} editing={editing} dragging={draggingId === item.id} pages={draft.pages.filter((page) => page.id !== activePage.id)} onOpenApp={onOpenApp} onMove={move} onMoveToPage={moveToPage} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} />)}
+        {pageItems.map((item) => item.type === "folder" ? <FolderLauncher key={item.id} item={item} apps={apps} editing={editing} onOpenApp={onOpenApp} onSelect={() => { setSelectedFolderId(item.id); setFolderName(item.name); }} onMove={move} /> : <Launcher key={item.id} item={item} apps={apps} editing={editing} dragging={draggingId === item.id} pages={draft.pages.filter((page) => page.id !== activePage.id)} onOpenApp={onOpenApp} onMove={move} onMoveToPage={moveToPage} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} />)}
       </div>
+      {!editing && selectedFolder && <div className="folder-contents" aria-label={`${selectedFolder.name} folder`}><div className="section-heading"><h3>{selectedFolder.name}</h3><button type="button" onClick={() => setSelectedFolderId(undefined)}>Close folder</button></div><div className="folder-apps">{selectedFolder.appIds.map((appId) => { const app = apps.find((candidate) => candidate.id === appId); return app && <button type="button" key={appId} onClick={() => onOpenApp(app.id)} aria-label={`${app.name}: ${app.description}`}><span className={`app-icon app-${app.id}`} aria-hidden="true">{app.icon}</span><span>{app.name}</span></button>; })}</div></div>}
       {dockItems.length > 0 && <div className="home-dock" aria-label="Dock">{dockItems.map((item) => <Launcher key={item.id} item={item} apps={apps} editing={editing} onOpenApp={onOpenApp} onMove={move} dock />)}</div>}
     </section>
   );
+}
+
+function FolderLauncher({ item, apps, editing, onOpenApp, onSelect, onMove }: { item: Extract<HomeScreenItem, { type: "folder" }>; apps: AppDefinition[]; editing: boolean; onOpenApp: (appId: string) => void; onSelect: () => void; onMove: (itemId: string, direction: MoveDirection) => void }) {
+  const members = item.appIds.map((id) => apps.find((app) => app.id === id)).filter((app): app is AppDefinition => Boolean(app));
+  return <div className="home-launcher folder-launcher" style={gridStyle(item)}><button type="button" className="launcher-button" onClick={() => editing ? onSelect() : members.length === 1 ? onOpenApp(members[0]!.id) : onSelect()} aria-label={`${item.name} folder, ${members.length} apps`}><span className="folder-icon" aria-hidden="true">{members.slice(0, 4).map((app) => <span key={app.id}>{app.icon}</span>)}</span><span className="launcher-name">{item.name}</span></button>{editing && <div className="launcher-moves" aria-label={`Move ${item.name}`}><button type="button" aria-label={`Move ${item.name} left`} onClick={() => onMove(item.id, "left")}>←</button><button type="button" aria-label={`Move ${item.name} up`} onClick={() => onMove(item.id, "up")}>↑</button><button type="button" aria-label={`Move ${item.name} down`} onClick={() => onMove(item.id, "down")}>↓</button><button type="button" aria-label={`Move ${item.name} right`} onClick={() => onMove(item.id, "right")}>→</button></div>}</div>;
+}
+
+function FolderEditor({ folder, apps, pageItems, name, configuration, pageId, onNameChange, onUpdate, onDelete }: { folder: Extract<HomeScreenItem, { type: "folder" }>; apps: AppDefinition[]; pageItems: HomeScreenItem[]; name: string; configuration: HomeScreenConfiguration; pageId: string; onNameChange: (name: string) => void; onUpdate: (configuration: HomeScreenConfiguration) => void; onDelete: () => void }) {
+  const available = pageItems.filter((item): item is Extract<HomeScreenItem, { type: "app" }> => item.type === "app" && !folder.appIds.includes(item.appId) && !configuration.dock.includes(item.id));
+  return <div className="selected-folder-editor"><h4>Edit {folder.name}</h4><label>Folder name<input aria-label={`Name for ${folder.name} folder`} value={name} maxLength={80} onChange={(event) => onNameChange(event.target.value)} /></label><button type="button" onClick={() => onUpdate(renameFolder(configuration, pageId, folder.id, name))} disabled={!name.trim() || name.trim() === folder.name}>Rename folder</button><button type="button" onClick={onDelete}>Delete folder</button><ol>{folder.appIds.map((appId, index) => { const app = apps.find((candidate) => candidate.id === appId); return <li key={appId}><span>{app?.name ?? appId}</span><button type="button" aria-label={`Move ${app?.name ?? appId} up in ${folder.name}`} disabled={index === 0} onClick={() => onUpdate(reorderFolderMember(configuration, pageId, folder.id, appId, "up"))}>↑</button><button type="button" aria-label={`Move ${app?.name ?? appId} down in ${folder.name}`} disabled={index === folder.appIds.length - 1} onClick={() => onUpdate(reorderFolderMember(configuration, pageId, folder.id, appId, "down"))}>↓</button><button type="button" aria-label={`Remove ${app?.name ?? appId} from ${folder.name}`} onClick={() => onUpdate(removeFolderMember(configuration, pageId, folder.id, appId))}>Remove</button></li>; })}</ol>{available.length > 0 && <label>Add app<select aria-label={`Add app to ${folder.name}`} defaultValue="" onChange={(event) => { if (event.target.value) onUpdate(addFolderMember(configuration, pageId, folder.id, event.target.value)); event.target.value = ""; }}><option value="" disabled>Choose app…</option>{available.map((item) => { const app = apps.find((candidate) => candidate.id === item.appId); return app && <option key={item.id} value={item.appId}>{app.name}</option>; })}</select></label>}</div>;
 }
 
 function Launcher({ item, apps, editing, dragging = false, pages = [], onOpenApp, onMove, onMoveToPage, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, dock = false }: { item: HomeScreenItem; apps: AppDefinition[]; editing: boolean; dragging?: boolean; pages?: { id: string; name: string }[]; onOpenApp: (appId: string) => void; onMove: (itemId: string, direction: MoveDirection) => void; onMoveToPage?: (itemId: string, pageId: string) => void; onPointerDown?: (itemId: string, event: ReactPointerEvent<HTMLDivElement>) => void; onPointerMove?: (event: ReactPointerEvent<HTMLDivElement>) => void; onPointerUp?: (event: ReactPointerEvent<HTMLDivElement>) => void; onPointerCancel?: (event: ReactPointerEvent<HTMLDivElement>) => void; dock?: boolean }) {
