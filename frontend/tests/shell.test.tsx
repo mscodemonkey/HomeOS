@@ -124,4 +124,17 @@ describe("HomeOSShell", () => {
     expect(screen.getByRole("button", { name: /Sensors:/ })).toBeVisible();
     expect(screen.getByRole("button", { name: /Cameras:/ })).toBeVisible();
   });
+
+  it("adds, configures, resizes and removes an independent clock widget", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: /ClockLocal time and date/ }));
+    expect(screen.getByRole("button", { name: "Configure Clock" })).toBeVisible();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show seconds" }));
+    fireEvent.click(screen.getByRole("button", { name: "2 × 2" }));
+    expect(screen.getByRole("button", { name: "2 × 2" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Remove widget" }));
+    expect(screen.queryByRole("button", { name: "Configure Clock" })).not.toBeInTheDocument();
+  });
 });

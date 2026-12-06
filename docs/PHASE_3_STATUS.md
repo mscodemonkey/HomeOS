@@ -26,7 +26,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
 - [x] Add pointer drag/drop plus keyboard/button alternatives.
 - [x] Add folder create, rename, member reorder and delete lifecycle.
-- [ ] Add widget registry, gallery, independent instances, configuration and resizing.
+- [x] Add widget registry, gallery, independent instances, configuration and resizing.
 - [ ] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
 - [ ] Add wallpaper, icon size, optional labels and global/per-app badges.
 - [ ] Add persisted, accessible Control Centre editing and navigation.
@@ -87,3 +87,12 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Local validation passes with 19 backend and 61 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
 - On the household instance, Monitoring was created with Security and Cameras, renamed to Status, reordered, had Security removed and Sensors added, and saved as revision 16. The folder, member order and launcher visibility survived browser reload and Home Assistant Core restart.
 - Deleting Status immediately restored the original Cameras and Sensors launchers. The clean layout saved as revision 17; direct storage inspection confirmed zero folders, all eleven original stable app item IDs and the unchanged four-item dock.
+
+## Increment 7 — trusted widget registry foundation
+
+- HomeOS 0.3.7 adds a typed, local-only widget registry and gallery, stable independent widget instances, validated configuration, supported-size selection, collision-safe placement/resizing and removal. ADR 0014 records the trusted-registry boundary; unknown persisted widget types remain visible and removable but are never executed.
+- The Clock reference widget provides 12/24-hour and seconds options across 2 × 1, 2 × 2 and 4 × 1 sizes. Its timer adapts to the selected precision and is cleaned up on unmount; a per-widget error boundary isolates render failures.
+- Server validation enforces the Clock configuration keys, boolean value types and supported sizes. Pure management tests cover independent instances, configuration, resizing, collisions and selective removal; the shell lifecycle test covers add, configure, resize and remove.
+- Local validation passes with 20 backend and 65 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
+- On the household instance, two Clock instances were added and one was configured for seconds and resized to 2 × 2. Revision 18 survived browser reload and Home Assistant Core restart with both independent instances and their distinct settings intact.
+- Removing the first Clock saved revision 19 and left the configured Clock intact after reload. Removing the second saved revision 20 and restored the original widget-free household layout.

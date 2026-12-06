@@ -393,6 +393,18 @@ class HomeOSStorage:
                 raise InvalidConfigError("Widget item requires widgetType and configuration")
             if len(str(configuration)) > 20_000:
                 raise InvalidConfigError("Widget configuration is too large")
+            if widget_type == "clock":
+                if set(configuration) != {"showSeconds", "hour12"} or any(
+                    not isinstance(configuration[key], bool)
+                    for key in ("showSeconds", "hour12")
+                ):
+                    raise InvalidConfigError("Clock widget configuration is invalid")
+                if (coordinates["width"], coordinates["height"]) not in {
+                    (2, 1),
+                    (2, 2),
+                    (4, 1),
+                }:
+                    raise InvalidConfigError("Clock widget size is unsupported")
             validated.update({"widgetType": widget_type, "configuration": deepcopy(configuration)})
         return validated
 

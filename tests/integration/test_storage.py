@@ -117,7 +117,7 @@ async def test_storage_validates_phase_three_layout(hass):
                         "id": "clock-1",
                         "type": "widget",
                         "widgetType": "clock",
-                        "configuration": {"showSeconds": False},
+                        "configuration": {"showSeconds": False, "hour12": True},
                         "position": {"x": 1, "y": 0, "width": 2, "height": 1},
                     },
                 ],
@@ -138,7 +138,6 @@ async def test_storage_rejects_dock_reference_to_missing_item(hass):
 
     with pytest.raises(InvalidConfigError):
         await storage.async_update(0, configuration)
-
 
 async def test_storage_validates_folder_membership(hass):
     storage = HomeOSStorage(hass)
@@ -212,6 +211,32 @@ async def test_storage_rejects_missing_or_docked_folder_members(hass):
     with pytest.raises(InvalidConfigError):
         await storage.async_update(0, configuration)
 
+
+async def test_storage_validates_clock_widget_configuration_and_size(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    widget = {
+        "id": "clock-1",
+        "type": "widget",
+        "widgetType": "clock",
+        "configuration": {"showSeconds": False, "hour12": True},
+        "position": {"x": 0, "y": 0, "width": 2, "height": 1},
+    }
+    configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"] = [widget]
+
+    saved = await storage.async_update(0, configuration)
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
+        "items"
+    ][0]["widgetType"] == "clock"
+
+    widget["configuration"]["showSeconds"] = "yes"
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
+
+    widget["configuration"]["showSeconds"] = False
+    widget["position"]["width"] = 3
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
 
 async def test_storage_validates_groups_and_entity_overrides(hass):
     storage = HomeOSStorage(hass)
