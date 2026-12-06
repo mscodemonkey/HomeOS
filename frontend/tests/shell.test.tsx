@@ -76,4 +76,18 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
     expect(await screen.findByText("Layout saved at revision 1.")).toBeVisible();
   });
+
+  it("supports pointer drag placement and keeps undo available", async () => {
+    const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    const grid = container.querySelector(".home-grid")!;
+    Object.defineProperty(grid, "getBoundingClientRect", { value: () => ({ left: 0, top: 0, width: 800, height: 500, right: 800, bottom: 500, x: 0, y: 0, toJSON: () => ({}) }) });
+    const sensors = screen.getByRole("button", { name: /Sensors:/ }).closest(".home-launcher")!;
+    fireEvent.pointerDown(sensors, { pointerId: 1, clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
+    fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
+    expect(screen.getByText("Layout changed. Save to keep it.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+  });
 });

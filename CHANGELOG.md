@@ -10,6 +10,7 @@ All notable changes will be documented here.
 - Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.
 - Pure responsive grid projection, collision placement, directional movement and resize constraints for the Phase 3 editor.
 - Schema-backed home-screen page and dock rendering with recommended defaults, revision-safe saving, and initial accessible save/cancel/undo/restore/directional edit controls.
+- Pointer drag/drop mapped from responsive grids into the shared canonical collision-safe layout engine.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
 - Architecture decisions, validation checklist, development guide, and CI checks.

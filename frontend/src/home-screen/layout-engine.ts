@@ -62,6 +62,28 @@ export function moveItem<T extends PositionedItem>(items: readonly T[], itemId: 
   return items.map((candidate) => candidate.id === itemId ? moved : candidate);
 }
 
+export function moveItemToPosition<T extends PositionedItem>(items: readonly T[], itemId: string, x: number, y: number, columns: number): T[] {
+  const item = items.find((candidate) => candidate.id === itemId);
+  if (!item) return [...items];
+  const preferred = { ...item.position, x, y };
+  const moved = placeAtNearestSlot(items, item, preferred, columns, item.position);
+  return items.map((candidate) => candidate.id === itemId ? moved : candidate);
+}
+
+export function canonicalDropPosition(clientX: number, clientY: number, bounds: { left: number; top: number; width: number }, targetColumns: number, canonicalColumns: number, rowStep: number): { x: number; y: number } {
+  const projectedX = Math.max(0, Math.min(targetColumns - 1, Math.floor(((clientX - bounds.left) / Math.max(bounds.width, 1)) * targetColumns)));
+  const x = targetColumns === 1 ? 0 : Math.round((projectedX / (targetColumns - 1)) * (canonicalColumns - 1));
+  const safeRowStep = Number.isFinite(rowStep) && rowStep > 0 ? rowStep : 1;
+  const y = Math.max(0, Math.floor((clientY - bounds.top) / safeRowStep));
+  return { x, y };
+}
+
+export function resolveRowStep(configuredHeight: number, measuredHeight: number, gap: number): number {
+  const height = Number.isFinite(configuredHeight) && configuredHeight > 0 ? configuredHeight : measuredHeight;
+  const safeHeight = Number.isFinite(height) && height > 0 ? height : 1;
+  return safeHeight + (Number.isFinite(gap) && gap > 0 ? gap : 0);
+}
+
 export function resizeItem<T extends PositionedItem>(items: readonly T[], itemId: string, width: number, height: number, columns: number): T[] {
   const item = items.find((candidate) => candidate.id === itemId);
   if (!item) return [...items];

@@ -2,12 +2,15 @@
 .home-layout .section-heading { align-items: center; }
 .edit-layout,.edit-toolbar button,.page-tabs button { border:1px solid var(--edge); border-radius:14px; background:var(--surface); color:var(--text-primary); padding:8px 14px; }
 .home-layout-status { min-height:1.3em; color:var(--text-muted); font-size:.78rem; }
-.home-grid { display:grid; grid-template-columns:repeat(var(--home-columns),minmax(0,1fr)); grid-auto-rows:112px; gap:14px; min-height:112px; }
+.home-grid { --home-row-height:112px; display:grid; grid-template-columns:repeat(var(--home-columns),minmax(0,1fr)); grid-auto-rows:var(--home-row-height); gap:14px; min-height:112px; }
 .home-launcher { position:relative; min-width:0; }
 .launcher-button { width:100%; height:100%; display:grid; place-items:center; align-content:center; gap:7px; border:0; border-radius:22px; background:var(--surface); color:var(--text-primary); backdrop-filter:blur(var(--blur)); }
 .launcher-button .app-icon { width:58px; height:58px; margin:0; }
 .launcher-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:.76rem; font-weight:800; white-space:nowrap; }
 .home-layout.editing .launcher-button { border:1px dashed var(--focus); }
+.home-layout.editing .home-launcher:not(.dock-launcher) { cursor:grab; touch-action:none; }
+.home-layout.editing .home-launcher.dragging { z-index:4; cursor:grabbing; opacity:.62; transform:scale(.96); }
+.home-grid.is-dragging { outline:2px solid var(--focus); outline-offset:6px; border-radius:18px; }
 .launcher-moves { position:absolute; z-index:2; inset:4px; display:grid; grid-template-columns:repeat(2,1fr); gap:2px; pointer-events:none; }
 .launcher-moves button { min-height:32px; border:0; border-radius:9px; background:var(--surface-strong); color:var(--text-primary); pointer-events:auto; opacity:.9; }
 .edit-toolbar { position:sticky; z-index:8; top:12px; display:flex; justify-content:flex-end; gap:8px; margin:0 0 16px; padding:10px; border:1px solid var(--edge); border-radius:18px; background:var(--surface-strong); backdrop-filter:blur(var(--blur)); }
@@ -18,4 +21,4 @@
 .dock-launcher { flex:0 1 96px; height:88px; }
 .dock-launcher .launcher-name { display:none; }
 .home-placeholder { display:grid; place-items:center; border:1px solid var(--edge); border-radius:22px; background:var(--surface); color:var(--text-secondary); }
-@media (max-width:599px) { .home-grid { grid-auto-rows:96px; gap:10px; }.launcher-button .app-icon { width:50px; height:50px; }.home-dock { position:relative; margin-bottom:14px; }.edit-toolbar { flex-wrap:wrap; }.edit-toolbar button { flex:1; } }
+@media (max-width:599px) { .home-grid { --home-row-height:96px; gap:10px; }.launcher-button .app-icon { width:50px; height:50px; }.home-dock { position:relative; margin-bottom:14px; }.edit-toolbar { flex-wrap:wrap; }.edit-toolbar button { flex:1; } }

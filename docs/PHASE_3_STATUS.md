@@ -23,7 +23,7 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
 - [x] Replace the static launcher grid with persisted pages and dock defaults.
 - [ ] Add edit mode with save, cancel, undo and restore defaults.
-- [ ] Add pointer drag/drop plus keyboard/button alternatives.
+- [x] Add pointer drag/drop plus keyboard/button alternatives.
 - [ ] Add folder create, rename, reorder and delete lifecycle.
 - [ ] Add widget registry, gallery, independent instances, configuration and resizing.
 - [ ] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
@@ -61,3 +61,11 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Local validation passed with 17 backend and 49 frontend tests, Ruff, ESLint, strict TypeScript, mock and integration builds, package validation and `git diff --check`.
 - Deployed 0.3.1 to the household test instance and passed `ha core check`. In the authenticated HTTPS panel, the recommended page and four-item dock rendered correctly; directional move and undo worked; the layout saved as revision 8.
 - Confirmed the saved layout reported `Layout loaded.` after a browser reload and again after a Home Assistant Core restart. Home Assistant was still restoring integrations during the restart check, so the live entity/app set correctly reflected temporarily unavailable domains rather than a stale snapshot.
+
+## Increment 4 — collision-safe pointer editing
+
+- HomeOS 0.3.4 adds pointer drag/drop for non-dock launchers. Pointer coordinates map from the responsive rendered grid back to the four-column canonical layout and then use the same nearest-slot collision engine as the accessible directional buttons.
+- Added an eight-pixel drag threshold, pointer capture, edit-mode touch handling, visible drag state and screen-reader guidance for the directional alternative. ADR 0011 records why responsive projection remains presentation-only.
+- Added pure tests for pointer placement, responsive-to-canonical mapping and CSS/measured row geometry fallback, plus a shell-level pointer gesture test. Local validation passes with 17 backend and 53 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
+- Real-instance validation exposed that `grid-auto-rows` can resolve to a non-numeric CSS value in the Home Assistant panel. The original fallback treated pixels as rows and produced a valid but incorrect large row index. The implementation now reads an explicit row-height token and falls back to measured launcher height; the saved regression probe placed Sensors at canonical `{x: 3, y: 2}` rather than row 28.
+- The corrected pointer layout saved as revision 12 after the earlier revision 9 persistence probe survived browser reload and a Home Assistant Core restart. The household profile was then restored to the complete recommended layout and saved as revision 13.

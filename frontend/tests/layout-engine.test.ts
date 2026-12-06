@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnsForWidth, hasLayoutCollisions, moveItem, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, type PositionedItem } from "../src/home-screen/layout-engine";
+import { canonicalDropPosition, columnsForWidth, hasLayoutCollisions, moveItem, moveItemToPosition, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, type PositionedItem } from "../src/home-screen/layout-engine";
 
 const item = (id: string, x: number, y: number, width = 1, height = 1): PositionedItem => ({ id, position: { x, y, width, height } });
 
@@ -35,6 +35,24 @@ describe("home-screen layout engine", () => {
     const moved = moveItem(layout, "a", "right", 4);
     expect(moved.find((entry) => entry.id === "a")?.position).toEqual({ x: 1, y: 1, width: 1, height: 1 });
     expect(hasLayoutCollisions(moved, 4)).toBe(false);
+  });
+
+  it("places pointer drops through the collision-safe canonical grid", () => {
+    const layout = [item("a", 0, 0), item("b", 1, 0), item("c", 2, 0)];
+    const moved = moveItemToPosition(layout, "a", 1, 0, 4);
+    expect(moved.find((entry) => entry.id === "a")?.position).toEqual({ x: 1, y: 1, width: 1, height: 1 });
+    expect(hasLayoutCollisions(moved, 4)).toBe(false);
+  });
+
+  it("maps responsive pointer coordinates back to canonical positions", () => {
+    expect(canonicalDropPosition(750, 250, { left: 100, top: 100, width: 800 }, 8, 4, 120)).toEqual({ x: 3, y: 1 });
+    expect(canonicalDropPosition(-20, -10, { left: 0, top: 0, width: 400 }, 4, 4, 100)).toEqual({ x: 0, y: 0 });
+    expect(canonicalDropPosition(200, 20, { left: 0, top: 0, width: 400 }, 4, 4, Number.NaN)).toEqual({ x: 2, y: 20 });
+  });
+
+  it("uses a measured row height when the configured CSS value is unavailable", () => {
+    expect(resolveRowStep(Number.NaN, 96, 10)).toBe(106);
+    expect(resolveRowStep(112, 96, 14)).toBe(126);
   });
 
   it("rejects a resize collision and accepts an available resize", () => {

@@ -108,3 +108,4 @@ Phase 1 design-system and shell work is authorised. Discovery policy, home-scree
 - Direct local HTTP remains useful for network diagnostics, but secure-context browser validation now uses the HTTPS hostname.
 - Installed GitHub CLI 2.106.1 on the development machine at the owner's direction and authenticated it as `mscodemonkey`; private hosted workflow results are now directly inspectable.
 - Reused the secure endpoint for HomeOS 0.3.1 Phase 3 validation. The authenticated schema-backed home screen saved revision 8 and reloaded successfully both before and after a Home Assistant Core restart, reconfirming panel authentication, versioned storage and restart recovery.
+- Reused the secure endpoint for HomeOS 0.3.4 pointer-editing validation. A dragged layout saved, reloaded and survived Core restart; a corrected canonical row-geometry probe was independently inspected in Home Assistant storage before the recommended layout was restored at revision 13.
