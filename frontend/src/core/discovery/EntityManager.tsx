@@ -8,7 +8,7 @@ import { captureConfiguredReferences, captureReference, configurationKeyForEntit
 import { acknowledgeEntity, reconcileDiscovery } from "./new-devices";
 import { VirtualList } from "../../components/VirtualList";
 import { createLocalId } from "../ids/local-id";
-import "./entity-manager.css";
+import entityManagerStyles from "./entity-manager.css?inline";
 
 type Filter = "all" | "included" | "excluded";
 type AvailabilityFilter = "all" | "available" | "unavailable";
@@ -209,6 +209,7 @@ export function EntityManager({ adapter, onBack }: { adapter: HomeAssistantAdapt
 
   return (
     <main className="manager-shell" id="homeos-content">
+      <style data-homeos-styles="entity-manager">{entityManagerStyles}</style>
       <button type="button" className="back-button" onClick={onBack}>‹ Home</button>
       <header className="hero"><p className="eyebrow">Phase 2</p><h1>Manage entities</h1><p>Organise HomeOS without changing the Home Assistant registry.</p></header>
       <p className="manager-status" role="status">{message}{!isAdmin && envelope ? " · Read-only for non-admin users." : ""}</p>

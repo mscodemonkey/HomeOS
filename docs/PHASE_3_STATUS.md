@@ -105,3 +105,10 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Server validation enforces exact entity-widget configuration keys, bounded names, plausible entity IDs and supported sizes. Local validation passes with 21 backend and 66 frontend tests, Ruff, ESLint, strict TypeScript, mock/integration builds, package validation and `git diff --check`.
 - On the household instance, a Battery widget displayed Martin iPhone Battery Level at 100%, while a Sensor widget displayed Corridor Motion Sensor Temperature at 26.12 °C, accepted the custom name Hallway temperature and resized to 2 × 2. Revision 21 survived browser reload and Home Assistant Core restart; during integration restoration the sensor correctly rendered Unknown instead of a stale value.
 - Both validation widgets were removed and the original widget-free household layout saved as revision 22. The initial widget-set task remains open because Light, Climate and Scene widgets are not yet implemented.
+
+## Increment 9 — production panel style delivery fix
+
+- HomeOS 0.3.9 fixes a production-only style delivery defect identified from the owner's screenshot: Vite extracted the home-screen stylesheet, but the Home Assistant custom panel registered only the JavaScript module. Home-screen layout and widget markup therefore rendered without its grid, surfaces, borders or spacing.
+- Home-screen and entity-manager styles now follow the established panel-safe inline injection path used by the shell and diagnostic view. The integration bundle contains all panel CSS and produces no orphaned stylesheet dependency.
+- A regression test requires both inline style hosts. Local validation passes with 21 backend and 67 frontend tests, lint, strict TypeScript, mock/integration builds, package validation and a production-bundle CSS check.
+- Deployed 0.3.9, passed `ha core check`, restarted Core and visually confirmed the owner's existing 2 × 2 Clock widget renders inside a bordered translucent tile with centred, separated time and date. The owner's revision 23 widget configuration was preserved unchanged.

@@ -8,7 +8,7 @@ import { CANONICAL_COLUMNS, createDefaultHomeScreen } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
 import { getWidgetDefinition, WidgetErrorBoundary, widgetRegistry } from "../widgets/registry";
 import { addWidget, configureWidget, removeWidget, resizeWidget } from "../widgets/widget-management";
-import "./home-screen.css";
+import homeScreenStyles from "./home-screen.css?inline";
 
 export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistantAdapter; apps: AppDefinition[]; onOpenApp: (appId: string) => void }) {
   const [envelope, setEnvelope] = useState<ConfigurationEnvelope>();
@@ -191,6 +191,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
 
   return (
     <section className={`home-layout ${editing ? "editing" : ""}`} aria-labelledby="home-layout-title">
+      <style data-homeos-styles="home-screen">{homeScreenStyles}</style>
       <div className="section-heading"><div><p className="eyebrow">Home screen</p><h2 id="home-layout-title">{activePage.name}</h2></div><button type="button" className="edit-layout" onClick={() => setEditing(true)} disabled={editing || !isAdmin}>Edit</button></div>
       <p className="home-layout-status" role="status">{status}{!isAdmin ? " Read-only for non-admin users." : ""}</p>
       {(editing || draft.pages.length > 1) && <div className="page-tabs" role="tablist" aria-label="Home screen pages">{draft.pages.map((page) => <button type="button" role="tab" aria-selected={page.id === activePage.id} key={page.id} onClick={() => selectPage(page.id)}>{page.name}</button>)}</div>}

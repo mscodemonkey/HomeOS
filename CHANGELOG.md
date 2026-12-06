@@ -15,6 +15,10 @@ All notable changes will be documented here.
 - Non-destructive app folders with stable launcher membership, member ordering, accessible editing and server-validated invariants.
 - Trusted typed widget registry and gallery with independent instances, error isolation, validated configuration, collision-safe resizing and a functional clock widget.
 - Shared entity-bound widget presentation with capability-filtered Generic Entity, Sensor and Battery widgets, live state/unit display, custom names and explicit missing/unavailable states.
+
+### Fixed
+
+- Inline the home-screen stylesheet in the Home Assistant custom panel so launcher grids, glass widget surfaces, spacing and edit controls render in production instead of relying on an unreferenced extracted CSS asset.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
 - Architecture decisions, validation checklist, development guide, and CI checks.

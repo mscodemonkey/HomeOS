@@ -39,6 +39,7 @@ describe("HomeOSShell", () => {
     fireEvent.click(included[0]!);
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     expect(await screen.findByText("Saved revision 1.")).toBeVisible();
+    expect(container.querySelector('style[data-homeos-styles="entity-manager"]')).toBeInTheDocument();
   });
 
   it("supports the full virtual-group lifecycle", async () => {
@@ -136,6 +137,12 @@ describe("HomeOSShell", () => {
     expect(screen.getByRole("button", { name: "2 × 2" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Remove widget" }));
     expect(screen.queryByRole("button", { name: "Configure Clock" })).not.toBeInTheDocument();
+  });
+
+  it("injects home-screen and widget styles into the custom-panel document", async () => {
+    const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    expect(container.querySelector('style[data-homeos-styles="home-screen"]')).toBeInTheDocument();
   });
 
   it("configures capability-filtered sensor and battery widgets with live values", async () => {
