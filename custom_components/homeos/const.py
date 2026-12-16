@@ -4,7 +4,7 @@ from pathlib import Path
 
 DOMAIN = "homeos"
 NAME = "HomeOS"
-VERSION = "0.4.21"
+VERSION = "0.4.22"
 PANEL_URL = "homeos"
 PANEL_ELEMENT = "homeos-panel"
 PANEL_ICON = "mdi:home-assistant"

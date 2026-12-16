@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import styles from "./app-frame.css?inline";
 
 export function AppFrame({ title, subtitle, onBack, actions, children }: { title: string; subtitle: string; onBack: () => void; actions?: ReactNode; children: ReactNode }) {
-  return <main className="core-app"><header className="core-app-header"><button type="button" className="back-button" onClick={onBack}>← Home</button><div><p className="eyebrow">HomeOS app</p><h1>{title}</h1><p>{subtitle}</p></div>{actions && <div className="core-app-actions">{actions}</div>}</header>{children}</main>;
+  return <main className="core-app"><style>{styles}</style><header className="core-app-header"><button type="button" className="back-button" onClick={onBack}>← Home</button><div><p className="eyebrow">HomeOS app</p><h1>{title}</h1><p>{subtitle}</p></div>{actions && <div className="core-app-actions">{actions}</div>}</header>{children}</main>;
 }
 
 export function EmptyState({ title, children }: { title: string; children: ReactNode }) {

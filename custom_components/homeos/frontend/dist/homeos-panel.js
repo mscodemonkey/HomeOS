@@ -49,8 +49,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		A: null,
 		T: null,
 		S: null
-	}, te = Object.prototype.hasOwnProperty;
-	function T(e, n, r) {
+	}, T = Object.prototype.hasOwnProperty;
+	function E(e, n, r) {
 		var i = r.ref;
 		return {
 			$$typeof: t,
@@ -60,13 +60,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			props: r
 		};
 	}
-	function E(e, t) {
-		return T(e.type, t, e.props);
+	function D(e, t) {
+		return E(e.type, t, e.props);
 	}
-	function ne(e) {
+	function te(e) {
 		return typeof e == "object" && !!e && e.$$typeof === t;
 	}
-	function re(e) {
+	function ne(e) {
 		var t = {
 			"=": "=0",
 			":": "=2"
@@ -75,11 +75,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			return t[e];
 		});
 	}
-	var ie = /\/+/g;
-	function D(e, t) {
-		return typeof e == "object" && e && e.key != null ? re("" + e.key) : t.toString(36);
+	var re = /\/+/g;
+	function O(e, t) {
+		return typeof e == "object" && e && e.key != null ? ne("" + e.key) : t.toString(36);
 	}
-	function ae(e) {
+	function ie(e) {
 		switch (e.status) {
 			case "fulfilled": return e.value;
 			case "rejected": throw e.reason;
@@ -94,7 +94,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		throw e;
 	}
-	function oe(e, r, i, a, o) {
+	function ae(e, r, i, a, o) {
 		var s = typeof e;
 		(s === "undefined" || s === "boolean") && (e = null);
 		var c = !1;
@@ -110,30 +110,30 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				case n:
 					c = !0;
 					break;
-				case d: return c = e._init, oe(c(e._payload), r, i, a, o);
+				case d: return c = e._init, ae(c(e._payload), r, i, a, o);
 			}
 		}
-		if (c) return o = o(e), c = a === "" ? "." + D(e, 0) : a, ee(o) ? (i = "", c != null && (i = c.replace(ie, "$&/") + "/"), oe(o, r, i, "", function(e) {
+		if (c) return o = o(e), c = a === "" ? "." + O(e, 0) : a, ee(o) ? (i = "", c != null && (i = c.replace(re, "$&/") + "/"), ae(o, r, i, "", function(e) {
 			return e;
-		})) : o != null && (ne(o) && (o = E(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(ie, "$&/") + "/") + c)), r.push(o)), 1;
+		})) : o != null && (te(o) && (o = D(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(re, "$&/") + "/") + c)), r.push(o)), 1;
 		c = 0;
 		var l = a === "" ? "." : a + ":";
-		if (ee(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + D(a, u), c += oe(a, r, i, s, o);
-		else if (u = h(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + D(a, u++), c += oe(a, r, i, s, o);
+		if (ee(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + O(a, u), c += ae(a, r, i, s, o);
+		else if (u = h(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + O(a, u++), c += ae(a, r, i, s, o);
 		else if (s === "object") {
-			if (typeof e.then == "function") return oe(ae(e), r, i, a, o);
+			if (typeof e.then == "function") return ae(ie(e), r, i, a, o);
 			throw r = String(e), Error("Objects are not valid as a React child (found: " + (r === "[object Object]" ? "object with keys {" + Object.keys(e).join(", ") + "}" : r) + "). If you meant to render a collection of children, use an array instead.");
 		}
 		return c;
 	}
-	function O(e, t, n) {
+	function k(e, t, n) {
 		if (e == null) return e;
 		var r = [], i = 0;
-		return oe(e, r, "", "", function(e) {
+		return ae(e, r, "", "", function(e) {
 			return t.call(n, e, i++);
 		}), r;
 	}
-	function se(e) {
+	function A(e) {
 		if (e._status === -1) {
 			var t = (0, e._result)();
 			t.then(function(n) {
@@ -145,7 +145,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (e._status === 1) return e._result.default;
 		throw e._result;
 	}
-	var ce = typeof reportError == "function" ? reportError : function(e) {
+	var oe = typeof reportError == "function" ? reportError : function(e) {
 		if (typeof window == "object" && typeof window.ErrorEvent == "function") {
 			var t = new window.ErrorEvent("error", {
 				bubbles: !0,
@@ -160,54 +160,54 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		console.error(e);
 	};
-	function le(e) {
+	function se(e) {
 		var t = w.T, n = {};
 		n.types = t === null ? null : t.types, w.T = n;
 		try {
 			var r = e(), i = w.S;
-			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(C, ce);
+			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(C, oe);
 		} catch (e) {
-			ce(e);
+			oe(e);
 		} finally {
 			t !== null && n.types !== null && (t.types = n.types), w.T = t;
 		}
 	}
-	function ue(e) {
+	function j(e) {
 		var t = w.T;
 		if (t !== null) {
 			var n = t.types;
 			n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e);
-		} else le(ue.bind(null, e));
+		} else se(j.bind(null, e));
 	}
-	var k = {
-		map: O,
+	var ce = {
+		map: k,
 		forEach: function(e, t, n) {
-			O(e, function() {
+			k(e, function() {
 				t.apply(this, arguments);
 			}, n);
 		},
 		count: function(e) {
 			var t = 0;
-			return O(e, function() {
+			return k(e, function() {
 				t++;
 			}), t;
 		},
 		toArray: function(e) {
-			return O(e, function(e) {
+			return k(e, function(e) {
 				return e;
 			}) || [];
 		},
 		only: function(e) {
-			if (!ne(e)) throw Error("React.Children.only expected to receive a single React element child.");
+			if (!te(e)) throw Error("React.Children.only expected to receive a single React element child.");
 			return e;
 		}
 	};
-	e.Activity = f, e.Children = k, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = x, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = w, e.__COMPILER_RUNTIME = {
+	e.Activity = f, e.Children = ce, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = x, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = w, e.__COMPILER_RUNTIME = {
 		__proto__: null,
 		c: function(e) {
 			return w.H.useMemoCache(e);
 		}
-	}, e.addTransitionType = ue, e.cache = function(e) {
+	}, e.addTransitionType = j, e.cache = function(e) {
 		return function() {
 			return e.apply(null, arguments);
 		};
@@ -216,14 +216,14 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}, e.cloneElement = function(e, t, n) {
 		if (e == null) throw Error("The argument must be a React element, but you passed " + e + ".");
 		var r = _({}, e.props), i = e.key;
-		if (t != null) for (a in t.key !== void 0 && (i = "" + t.key), t) !te.call(t, a) || a === "key" || a === "__self" || a === "__source" || a === "ref" && t.ref === void 0 || (r[a] = t[a]);
+		if (t != null) for (a in t.key !== void 0 && (i = "" + t.key), t) !T.call(t, a) || a === "key" || a === "__self" || a === "__source" || a === "ref" && t.ref === void 0 || (r[a] = t[a]);
 		var a = arguments.length - 2;
 		if (a === 1) r.children = n;
 		else if (1 < a) {
 			for (var o = Array(a), s = 0; s < a; s++) o[s] = arguments[s + 2];
 			r.children = o;
 		}
-		return T(e.type, i, r);
+		return E(e.type, i, r);
 	}, e.createContext = function(e) {
 		return e = {
 			$$typeof: s,
@@ -238,7 +238,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}, e;
 	}, e.createElement = function(e, t, n) {
 		var r, i = {}, a = null;
-		if (t != null) for (r in t.key !== void 0 && (a = "" + t.key), t) te.call(t, r) && r !== "key" && r !== "__self" && r !== "__source" && (i[r] = t[r]);
+		if (t != null) for (r in t.key !== void 0 && (a = "" + t.key), t) T.call(t, r) && r !== "key" && r !== "__self" && r !== "__source" && (i[r] = t[r]);
 		var o = arguments.length - 2;
 		if (o === 1) i.children = n;
 		else if (1 < o) {
@@ -246,7 +246,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			i.children = s;
 		}
 		if (e && e.defaultProps) for (r in o = e.defaultProps, o) i[r] === void 0 && (i[r] = o[r]);
-		return T(e, a, i);
+		return E(e, a, i);
 	}, e.createRef = function() {
 		return { current: null };
 	}, e.forwardRef = function(e) {
@@ -254,14 +254,14 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			$$typeof: c,
 			render: e
 		};
-	}, e.isValidElement = ne, e.lazy = function(e) {
+	}, e.isValidElement = te, e.lazy = function(e) {
 		return {
 			$$typeof: d,
 			_payload: {
 				_status: -1,
 				_result: e
 			},
-			_init: se
+			_init: A
 		};
 	}, e.memo = function(e, t) {
 		return {
@@ -269,7 +269,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			type: e,
 			compare: t === void 0 ? null : t
 		};
-	}, e.startTransition = le, e.unstable_useCacheRefresh = function() {
+	}, e.startTransition = se, e.unstable_useCacheRefresh = function() {
 		return w.H.useCacheRefresh();
 	}, e.use = function(e) {
 		return w.H.use(e);
@@ -362,18 +362,18 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}
 	function x(e) {
 		if (h = !1, b(e), !m) {
-			if (n(c) !== null) m = !0, S || (S = !0, E());
+			if (n(c) !== null) m = !0, S || (S = !0, D());
 			else {
 				var t = n(l);
-				t !== null && ie(x, t.startTime - e);
+				t !== null && re(x, t.startTime - e);
 			}
 		}
 	}
 	var S = !1, ee = -1, C = 5, w = -1;
-	function te() {
+	function T() {
 		return g ? !0 : !(e.unstable_now() - w < C);
 	}
-	function T() {
+	function E() {
 		if (g = !1, S) {
 			var t = e.unstable_now();
 			w = t;
@@ -384,7 +384,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					var a = f;
 					try {
 						t: {
-							for (b(t), d = n(c); d !== null && !(d.expirationTime > t && te());) {
+							for (b(t), d = n(c); d !== null && !(d.expirationTime > t && T());) {
 								var o = d.callback;
 								if (typeof o == "function") {
 									d.callback = null, f = d.priorityLevel;
@@ -400,7 +400,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 							if (d !== null) i = !0;
 							else {
 								var u = n(l);
-								u !== null && ie(x, u.startTime - t), i = !1;
+								u !== null && re(x, u.startTime - t), i = !1;
 							}
 						}
 						break e;
@@ -410,23 +410,23 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					i = void 0;
 				}
 			} finally {
-				i ? E() : S = !1;
+				i ? D() : S = !1;
 			}
 		}
 	}
-	var E;
-	if (typeof y == "function") E = function() {
-		y(T);
+	var D;
+	if (typeof y == "function") D = function() {
+		y(E);
 	};
 	else if (typeof MessageChannel < "u") {
-		var ne = new MessageChannel(), re = ne.port2;
-		ne.port1.onmessage = T, E = function() {
-			re.postMessage(null);
+		var te = new MessageChannel(), ne = te.port2;
+		te.port1.onmessage = E, D = function() {
+			ne.postMessage(null);
 		};
-	} else E = function() {
-		_(T, 0);
+	} else D = function() {
+		_(E, 0);
 	};
-	function ie(t, n) {
+	function re(t, n) {
 		ee = _(function() {
 			t(e.unstable_now());
 		}, n);
@@ -495,8 +495,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			startTime: a,
 			expirationTime: s,
 			sortIndex: -1
-		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(ee), ee = -1) : h = !0, ie(x, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, S || (S = !0, E()))), r;
-	}, e.unstable_shouldYield = te, e.unstable_wrapCallback = function(e) {
+		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(ee), ee = -1) : h = !0, re(x, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, S || (S = !0, D()))), r;
+	}, e.unstable_shouldYield = T, e.unstable_wrapCallback = function(e) {
 		var t = f;
 		return function() {
 			var n = f;
@@ -806,7 +806,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		while (e && e.tag !== 5 && e.tag !== 27 && e.tag !== 3);
 		return e || null;
 	}
-	function te(e, t, n) {
+	function T(e, t, n) {
 		for (var r = 0, i = e; i; i = n(i)) r++;
 		i = 0;
 		for (var a = t; a; a = n(a)) i++;
@@ -818,36 +818,36 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		return null;
 	}
-	var T = Object.assign, E = Symbol.for("react.element"), ne = Symbol.for("react.transitional.element"), re = Symbol.for("react.portal"), ie = Symbol.for("react.fragment"), D = Symbol.for("react.strict_mode"), ae = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), O = Symbol.for("react.context"), se = Symbol.for("react.forward_ref"), ce = Symbol.for("react.suspense"), le = Symbol.for("react.suspense_list"), ue = Symbol.for("react.memo"), k = Symbol.for("react.lazy"), A = Symbol.for("react.activity"), de = Symbol.for("react.legacy_hidden"), fe = Symbol.for("react.memo_cache_sentinel"), pe = Symbol.for("react.view_transition"), me = Symbol.for("react.recoverable"), he = Symbol.iterator;
-	function ge(e) {
-		return typeof e != "object" || !e ? null : (e = he && e[he] || e["@@iterator"], typeof e == "function" ? e : null);
+	var E = Object.assign, D = Symbol.for("react.element"), te = Symbol.for("react.transitional.element"), ne = Symbol.for("react.portal"), re = Symbol.for("react.fragment"), O = Symbol.for("react.strict_mode"), ie = Symbol.for("react.profiler"), ae = Symbol.for("react.consumer"), k = Symbol.for("react.context"), A = Symbol.for("react.forward_ref"), oe = Symbol.for("react.suspense"), se = Symbol.for("react.suspense_list"), j = Symbol.for("react.memo"), ce = Symbol.for("react.lazy"), le = Symbol.for("react.activity"), ue = Symbol.for("react.legacy_hidden"), de = Symbol.for("react.memo_cache_sentinel"), fe = Symbol.for("react.view_transition"), pe = Symbol.for("react.recoverable"), me = Symbol.iterator;
+	function he(e) {
+		return typeof e != "object" || !e ? null : (e = me && e[me] || e["@@iterator"], typeof e == "function" ? e : null);
 	}
-	var j = Symbol.for("react.client.reference");
-	function M(e) {
+	var M = Symbol.for("react.client.reference");
+	function ge(e) {
 		if (e == null) return null;
-		if (typeof e == "function") return e.$$typeof === j ? null : e.displayName || e.name || null;
+		if (typeof e == "function") return e.$$typeof === M ? null : e.displayName || e.name || null;
 		if (typeof e == "string") return e;
 		switch (e) {
-			case ie: return "Fragment";
-			case ae: return "Profiler";
-			case D: return "StrictMode";
-			case ce: return "Suspense";
-			case le: return "SuspenseList";
-			case A: return "Activity";
-			case pe: return "ViewTransition";
+			case re: return "Fragment";
+			case ie: return "Profiler";
+			case O: return "StrictMode";
+			case oe: return "Suspense";
+			case se: return "SuspenseList";
+			case le: return "Activity";
+			case fe: return "ViewTransition";
 		}
 		if (typeof e == "object") switch (e.$$typeof) {
-			case re: return "Portal";
-			case O: return e.displayName || "Context";
-			case oe: return (e._context.displayName || "Context") + ".Consumer";
-			case se:
+			case ne: return "Portal";
+			case k: return e.displayName || "Context";
+			case ae: return (e._context.displayName || "Context") + ".Consumer";
+			case A:
 				var t = e.render;
 				return e = e.displayName, e ||= (e = t.displayName || t.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
-			case ue: return t = e.displayName || null, t === null ? M(e.type) || "Memo" : t;
-			case k:
+			case j: return t = e.displayName || null, t === null ? ge(e.type) || "Memo" : t;
+			case ce:
 				t = e._payload, e = e._init;
 				try {
-					return M(e(t));
+					return ge(e(t));
 				} catch {}
 		}
 		return null;
@@ -899,20 +899,20 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function ke(e) {
 		Ce.current === e && (xe(Se), xe(Ce)), Te.current === e && (xe(Te), sh._currentValue = ve);
 	}
-	var Ae, L;
-	function je(e) {
+	var Ae, je;
+	function Me(e) {
 		if (Ae === void 0) try {
 			throw Error();
 		} catch (e) {
 			var t = e.stack.trim().match(/\n( *(at )?)/);
-			Ae = t && t[1] || "", L = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
+			Ae = t && t[1] || "", je = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
 		}
-		return "\n" + Ae + e + L;
+		return "\n" + Ae + e + je;
 	}
-	var Me = !1;
-	function Ne(e, t) {
-		if (!e || Me) return "";
-		Me = !0;
+	var Ne = !1;
+	function Pe(e, t) {
+		if (!e || Ne) return "";
+		Ne = !0;
 		var n = Error.prepareStackTrace;
 		Error.prepareStackTrace = void 0;
 		try {
@@ -983,24 +983,24 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				}
 			}
 		} finally {
-			Me = !1, Error.prepareStackTrace = n;
+			Ne = !1, Error.prepareStackTrace = n;
 		}
-		return (n = e ? e.displayName || e.name : "") ? je(n) : "";
+		return (n = e ? e.displayName || e.name : "") ? Me(n) : "";
 	}
-	function Pe(e, t) {
+	function L(e, t) {
 		switch (e.tag) {
 			case 26:
 			case 27:
-			case 5: return je(e.type);
-			case 16: return je("Lazy");
-			case 13: return e.child !== t && t !== null ? je("Suspense Fallback") : je("Suspense");
-			case 19: return je("SuspenseList");
+			case 5: return Me(e.type);
+			case 16: return Me("Lazy");
+			case 13: return e.child !== t && t !== null ? Me("Suspense Fallback") : Me("Suspense");
+			case 19: return Me("SuspenseList");
 			case 0:
-			case 15: return Ne(e.type, !1);
-			case 11: return Ne(e.type.render, !1);
-			case 1: return Ne(e.type, !0);
-			case 31: return je("Activity");
-			case 30: return je("ViewTransition");
+			case 15: return Pe(e.type, !1);
+			case 11: return Pe(e.type.render, !1);
+			case 1: return Pe(e.type, !0);
+			case 31: return Me("Activity");
+			case 30: return Me("ViewTransition");
 			default: return "";
 		}
 	}
@@ -1008,7 +1008,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		try {
 			var t = "", n = null;
 			do
-				t += Pe(e, n), n = e, e = e.return;
+				t += L(e, n), n = e, e = e.return;
 			while (e);
 			return t;
 		} catch (e) {
@@ -1016,16 +1016,16 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 	}
 	var Ie = Object.prototype.hasOwnProperty, Le = t.unstable_scheduleCallback, Re = t.unstable_cancelCallback, ze = t.unstable_shouldYield, Be = t.unstable_requestPaint, Ve = t.unstable_now, He = t.unstable_getCurrentPriorityLevel, Ue = t.unstable_ImmediatePriority, We = t.unstable_UserBlockingPriority, Ge = t.unstable_NormalPriority, Ke = t.unstable_LowPriority, qe = t.unstable_IdlePriority, Je = t.log, Ye = t.unstable_setDisableYieldValue, Xe = null, Ze = null;
-	function R(e) {
+	function Qe(e) {
 		if (typeof Je == "function" && Ye(e), Ze && typeof Ze.setStrictMode == "function") try {
 			Ze.setStrictMode(Xe, e);
 		} catch {}
 	}
-	var z = Math.clz32 ? Math.clz32 : et, Qe = Math.log, $e = Math.LN2;
-	function et(e) {
-		return e >>>= 0, e === 0 ? 32 : 31 - (Qe(e) / $e | 0) | 0;
+	var $e = Math.clz32 ? Math.clz32 : R, et = Math.log, tt = Math.LN2;
+	function R(e) {
+		return e >>>= 0, e === 0 ? 32 : 31 - (et(e) / tt | 0) | 0;
 	}
-	var tt = 256, nt = 262144, rt = 4194304;
+	var z = 256, nt = 262144, rt = 4194304;
 	function it(e) {
 		var t = e & 42;
 		if (t !== 0) return t;
@@ -1079,7 +1079,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		t & 8 && (t |= t & 32);
 		var n = e.entangledLanes;
 		if (n !== 0) for (e = e.entanglements, n &= t; 0 < n;) {
-			var r = 31 - z(n), i = 1 << r;
+			var r = 31 - $e(n), i = 1 << r;
 			t |= e[r], n &= ~i;
 		}
 		return t;
@@ -1127,7 +1127,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		e.pendingLanes = n, e.suspendedLanes = 0, e.pingedLanes = 0, e.warmLanes = 0, e.expiredLanes &= n, e.entangledLanes &= n, e.errorRecoveryDisabledLanes &= n, e.shellSuspendCounter = 0;
 		var s = e.entanglements, c = e.expirationTimes, l = e.hiddenUpdates;
 		for (n = o & ~n; 0 < n;) {
-			var u = 31 - z(n), d = 1 << u;
+			var u = 31 - $e(n), d = 1 << u;
 			s[u] = 0, c[u] = -1;
 			var f = l[u];
 			if (f !== null) for (l[u] = null, u = 0; u < f.length; u++) {
@@ -1140,13 +1140,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}
 	function pt(e, t, n) {
 		e.pendingLanes |= t, e.suspendedLanes &= ~t;
-		var r = 31 - z(t);
+		var r = 31 - $e(t);
 		e.entangledLanes |= t, e.entanglements[r] = e.entanglements[r] | 0x40000000 | n & 261930;
 	}
 	function mt(e, t) {
 		var n = e.entangledLanes |= t;
 		for (e = e.entanglements; n;) {
-			var r = 31 - z(n), i = 1 << r;
+			var r = 31 - $e(n), i = 1 << r;
 			i & t | e[r] & t && (e[r] |= t), n &= ~i;
 		}
 	}
@@ -1644,7 +1644,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			for (var o in this._reactName = t, this._targetInst = r, this.type = n, this.nativeEvent = i, this.target = a, this.currentTarget = null, e) e.hasOwnProperty(o) && (t = e[o], this[o] = t ? t(i) : i[o]);
 			return this.isDefaultPrevented = (i.defaultPrevented == null ? !1 === i.returnValue : i.defaultPrevented) ? Pn : Fn, this.isPropagationStopped = Fn, this;
 		}
-		return T(t.prototype, {
+		return E(t.prototype, {
 			preventDefault: function() {
 				this.defaultPrevented = !0;
 				var e = this.nativeEvent;
@@ -1667,10 +1667,10 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		},
 		defaultPrevented: 0,
 		isTrusted: 0
-	}, Rn = In(Ln), zn = T({}, Ln, {
+	}, Rn = In(Ln), zn = E({}, Ln, {
 		view: 0,
 		detail: 0
-	}), Bn = In(zn), Vn, Hn, Un, Wn = T({}, zn, {
+	}), Bn = In(zn), Vn, Hn, Un, Wn = E({}, zn, {
 		screenX: 0,
 		screenY: 0,
 		clientX: 0,
@@ -1693,13 +1693,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		movementY: function(e) {
 			return "movementY" in e ? e.movementY : Hn;
 		}
-	}), Gn = In(Wn), Kn = In(T({}, Wn, { dataTransfer: 0 })), qn = In(T({}, zn, { relatedTarget: 0 })), Jn = In(T({}, Ln, {
+	}), Gn = In(Wn), Kn = In(E({}, Wn, { dataTransfer: 0 })), qn = In(E({}, zn, { relatedTarget: 0 })), Jn = In(E({}, Ln, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), Yn = In(T({}, Ln, { clipboardData: function(e) {
+	})), Yn = In(E({}, Ln, { clipboardData: function(e) {
 		return "clipboardData" in e ? e.clipboardData : window.clipboardData;
-	} })), Xn = In(T({}, Ln, { data: 0 })), Zn = {
+	} })), Xn = In(E({}, Ln, { data: 0 })), Zn = {
 		Esc: "Escape",
 		Spacebar: " ",
 		Left: "ArrowLeft",
@@ -1762,7 +1762,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function tr() {
 		return er;
 	}
-	var nr = In(T({}, zn, {
+	var nr = In(E({}, zn, {
 		key: function(e) {
 			if (e.key) {
 				var t = Zn[e.key] || e.key;
@@ -1788,7 +1788,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		which: function(e) {
 			return e.type === "keypress" ? Nn(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 		}
-	})), rr = In(T({}, Wn, {
+	})), rr = In(E({}, Wn, {
 		pointerId: 0,
 		width: 0,
 		height: 0,
@@ -1799,7 +1799,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		twist: 0,
 		pointerType: 0,
 		isPrimary: 0
-	})), ir = In(T({}, Ln, { submitter: 0 })), ar = In(T({}, zn, {
+	})), ir = In(E({}, Ln, { submitter: 0 })), ar = In(E({}, zn, {
 		touches: 0,
 		targetTouches: 0,
 		changedTouches: 0,
@@ -1808,11 +1808,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		ctrlKey: 0,
 		shiftKey: 0,
 		getModifierState: tr
-	})), or = In(T({}, Ln, {
+	})), or = In(E({}, Ln, {
 		propertyName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), sr = In(T({}, Wn, {
+	})), sr = In(E({}, Wn, {
 		deltaX: function(e) {
 			return "deltaX" in e ? e.deltaX : "wheelDeltaX" in e ? -e.wheelDeltaX : 0;
 		},
@@ -1821,7 +1821,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		},
 		deltaZ: 0,
 		deltaMode: 0
-	})), cr = In(T({}, Ln, {
+	})), cr = In(E({}, Ln, {
 		newState: 0,
 		oldState: 0,
 		source: 0
@@ -2122,7 +2122,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		var r = e.alternate;
 		r !== null && (r.lanes |= n);
 		for (var i = !1, a = e.return; a !== null;) a.childLanes |= n, r = a.alternate, r !== null && (r.childLanes |= n), a.tag === 22 && (e = a.stateNode, e === null || e._visibility & 1 || (i = !0)), e = a, a = a.return;
-		return e.tag === 3 ? (a = e.stateNode, i && t !== null && (i = 31 - z(n), e = a.hiddenUpdates, r = e[i], r === null ? e[i] = [t] : r.push(t), t.lane = n | 536870912), a) : null;
+		return e.tag === 3 ? (a = e.stateNode, i && t !== null && (i = 31 - $e(n), e = a.hiddenUpdates, r = e[i], r === null ? e[i] = [t] : r.push(t), t.lane = n | 536870912), a) : null;
 	}
 	function Oi(e) {
 		if (50 < kd) throw kd = 0, Ad = null, Error(i(185));
@@ -2159,16 +2159,16 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (r = e, typeof r == "function") Mi(r) && (s = 1);
 		else if (typeof r == "string") s = qm(e, n, Se.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (r) {
-			case A: return e = ji(31, n, t, a), e.elementType = A, e.lanes = o, e;
-			case ie: return Ii(n.children, a, o, t);
-			case D:
+			case le: return e = ji(31, n, t, a), e.elementType = le, e.lanes = o, e;
+			case re: return Ii(n.children, a, o, t);
+			case O:
 				s = 8, a |= 24;
 				break;
-			case ae: return e = ji(12, n, t, a | 2), e.elementType = ae, e.lanes = o, e;
-			case ce: return e = ji(13, n, t, a), e.elementType = ce, e.lanes = o, e;
-			case le: return e = ji(19, n, t, a), e.elementType = le, e.lanes = o, e;
-			case de:
-			case pe: return e = a | 32, e = ji(30, n, t, e), e.elementType = pe, e.lanes = o, e.stateNode = {
+			case ie: return e = ji(12, n, t, a | 2), e.elementType = ie, e.lanes = o, e;
+			case oe: return e = ji(13, n, t, a), e.elementType = oe, e.lanes = o, e;
+			case se: return e = ji(19, n, t, a), e.elementType = se, e.lanes = o, e;
+			case ue:
+			case fe: return e = a | 32, e = ji(30, n, t, e), e.elementType = fe, e.lanes = o, e.stateNode = {
 				autoName: null,
 				paired: null,
 				clones: null,
@@ -2176,19 +2176,19 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			}, e;
 			default:
 				if (typeof r == "object" && r) switch (r.$$typeof) {
-					case O:
+					case k:
 						s = 10;
 						break e;
-					case oe:
+					case ae:
 						s = 9;
 						break e;
-					case se:
+					case A:
 						s = 11;
 						break e;
-					case ue:
+					case j:
 						s = 14;
 						break e;
-					case k:
+					case ce:
 						s = 16, r = null;
 						break e;
 				}
@@ -2237,12 +2237,12 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		Ki[qi++] = Yi, Ki[qi++] = Xi, Ki[qi++] = Ji, Ji = e;
 		var r = Yi;
 		e = Xi;
-		var i = 32 - z(r) - 1;
+		var i = 32 - $e(r) - 1;
 		r &= ~(1 << i), n += 1;
-		var a = 32 - z(t) + i;
+		var a = 32 - $e(t) + i;
 		if (30 < a) {
 			var o = i - i % 5;
-			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, Yi = 1 << 32 - z(t) + i | n << i | r, Xi = a + e;
+			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, Yi = 1 << 32 - $e(t) + i | n << i | r, Xi = a + e;
 		} else Yi = 1 << a | n << i | r, Xi = e;
 	}
 	function $i(e) {
@@ -2447,7 +2447,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			});
 		};
 	}, Da = t.unstable_scheduleCallback, Oa = t.unstable_NormalPriority, ka = {
-		$$typeof: O,
+		$$typeof: k,
 		Consumer: null,
 		Provider: null,
 		_currentValue: null,
@@ -2604,7 +2604,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		t = t.props.ref, e.ref = t === void 0 ? null : t;
 	}
 	function so(e, t) {
-		throw t.$$typeof === E ? Error(i(525)) : (e = Object.prototype.toString.call(t), Error(i(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e)));
+		throw t.$$typeof === D ? Error(i(525)) : (e = Object.prototype.toString.call(t), Error(i(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e)));
 	}
 	function co(e) {
 		function t(t, n) {
@@ -2636,7 +2636,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		function l(e, t, n, r) {
 			var i = n.type;
-			return i === ie ? (e = d(e, t, n.props.children, r, n.key), oo(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === k && $a(i) === t.type) ? (t = a(t, n.props), oo(t, n), t.return = e, t) : (t = Fi(n.type, n.key, n.props, null, e.mode, r), oo(t, n), t.return = e, t);
+			return i === re ? (e = d(e, t, n.props.children, r, n.key), oo(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === ce && $a(i) === t.type) ? (t = a(t, n.props), oo(t, n), t.return = e, t) : (t = Fi(n.type, n.key, n.props, null, e.mode, r), oo(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
 			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = zi(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
@@ -2648,13 +2648,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = Li("" + t, e.mode, n), t.return = e, t;
 			if (typeof t == "object" && t) {
 				switch (t.$$typeof) {
-					case ne: return n = Fi(t.type, t.key, t.props, null, e.mode, n), oo(n, t), n.return = e, n;
-					case re: return t = zi(t, e.mode, n), t.return = e, t;
-					case k: return t = $a(t), f(e, t, n);
+					case te: return n = Fi(t.type, t.key, t.props, null, e.mode, n), oo(n, t), n.return = e, n;
+					case ne: return t = zi(t, e.mode, n), t.return = e, t;
+					case ce: return t = $a(t), f(e, t, n);
 				}
-				if (_e(t) || ge(t)) return t = Ii(t, e.mode, n, null), t.return = e, t;
+				if (_e(t) || he(t)) return t = Ii(t, e.mode, n, null), t.return = e, t;
 				if (typeof t.then == "function") return f(e, ao(t), n);
-				if (t.$$typeof === O) return f(e, wa(e, t), n);
+				if (t.$$typeof === k) return f(e, wa(e, t), n);
 				so(e, t);
 			}
 			return null;
@@ -2664,13 +2664,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			if (typeof n == "string" && n !== "" || typeof n == "number" || typeof n == "bigint") return i === null ? c(e, t, "" + n, r) : null;
 			if (typeof n == "object" && n) {
 				switch (n.$$typeof) {
-					case ne: return n.key === i ? l(e, t, n, r) : null;
-					case re: return n.key === i ? u(e, t, n, r) : null;
-					case k: return n = $a(n), p(e, t, n, r);
+					case te: return n.key === i ? l(e, t, n, r) : null;
+					case ne: return n.key === i ? u(e, t, n, r) : null;
+					case ce: return n = $a(n), p(e, t, n, r);
 				}
-				if (_e(n) || ge(n)) return i === null ? d(e, t, n, r, null) : null;
+				if (_e(n) || he(n)) return i === null ? d(e, t, n, r, null) : null;
 				if (typeof n.then == "function") return p(e, t, ao(n), r);
-				if (n.$$typeof === O) return p(e, t, wa(e, n), r);
+				if (n.$$typeof === k) return p(e, t, wa(e, n), r);
 				so(e, n);
 			}
 			return null;
@@ -2679,13 +2679,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			if (typeof r == "string" && r !== "" || typeof r == "number" || typeof r == "bigint") return e = e.get(n) || null, c(t, e, "" + r, i);
 			if (typeof r == "object" && r) {
 				switch (r.$$typeof) {
-					case ne: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
-					case re: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
-					case k: return r = $a(r), m(e, t, n, r, i);
+					case te: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
+					case ne: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
+					case ce: return r = $a(r), m(e, t, n, r, i);
 				}
-				if (_e(r) || ge(r)) return e = e.get(n) || null, d(t, e, r, i, null);
+				if (_e(r) || he(r)) return e = e.get(n) || null, d(t, e, r, i, null);
 				if (typeof r.then == "function") return m(e, t, n, ao(r), i);
-				if (r.$$typeof === O) return m(e, t, n, wa(t, r), i);
+				if (r.$$typeof === k) return m(e, t, n, wa(t, r), i);
 				so(t, r);
 			}
 			return null;
@@ -2732,18 +2732,18 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			}), H && Zi(a, g), u;
 		}
 		function _(e, r, o, c) {
-			if (typeof o == "object" && o && o.type === ie && o.key === null && o.props.ref === void 0 && (o = o.props.children), typeof o == "object" && o) {
+			if (typeof o == "object" && o && o.type === re && o.key === null && o.props.ref === void 0 && (o = o.props.children), typeof o == "object" && o) {
 				switch (o.$$typeof) {
-					case ne:
+					case te:
 						e: {
 							for (var l = o.key; r !== null;) {
 								if (r.key === l) {
-									if (l = o.type, l === ie) {
+									if (l = o.type, l === re) {
 										if (r.tag === 7) {
 											n(e, r.sibling), c = a(r, o.props.children), oo(c, o), c.return = e, e = c;
 											break e;
 										}
-									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === k && $a(l) === r.type) {
+									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === ce && $a(l) === r.type) {
 										n(e, r.sibling), c = a(r, o.props), oo(c, o), c.return = e, e = c;
 										break e;
 									}
@@ -2752,10 +2752,10 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 								}
 								t(e, r), r = r.sibling;
 							}
-							o.type === ie ? (c = Ii(o.props.children, e.mode, c, o.key), oo(c, o), c.return = e, e = c) : (c = Fi(o.type, o.key, o.props, null, e.mode, c), oo(c, o), c.return = e, e = c);
+							o.type === re ? (c = Ii(o.props.children, e.mode, c, o.key), oo(c, o), c.return = e, e = c) : (c = Fi(o.type, o.key, o.props, null, e.mode, c), oo(c, o), c.return = e, e = c);
 						}
 						return s(e);
-					case re:
+					case ne:
 						e: {
 							for (l = o.key; r !== null;) {
 								if (r.key === l) {
@@ -2771,15 +2771,15 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 							c = zi(o, e.mode, c), c.return = e, e = c;
 						}
 						return s(e);
-					case k: return o = $a(o), _(e, r, o, c);
+					case ce: return o = $a(o), _(e, r, o, c);
 				}
 				if (_e(o)) return h(e, r, o, c);
-				if (ge(o)) {
-					if (l = ge(o), typeof l != "function") throw Error(i(150));
+				if (he(o)) {
+					if (l = he(o), typeof l != "function") throw Error(i(150));
 					return o = l.call(o), g(e, r, o, c);
 				}
 				if (typeof o.then == "function") return _(e, r, ao(o), c);
-				if (o.$$typeof === O) return _(e, r, wa(e, o), c);
+				if (o.$$typeof === k) return _(e, r, wa(e, o), c);
 				so(e, o);
 			}
 			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = Li(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
@@ -2916,7 +2916,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 							case 3: m.flags = m.flags & -65537 | 128;
 							case 0:
 								if (m = h.payload, f = typeof m == "function" ? m.call(g, d, f) : m, f == null) break e;
-								d = T({}, d, f);
+								d = E({}, d, f);
 								break e;
 							case 2: fo = !0;
 						}
@@ -3095,8 +3095,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function cs(e) {
 		if (typeof e == "object" && e) {
 			if (typeof e.then == "function") return ss(e);
-			if (e.$$typeof === me) return;
-			if (e.$$typeof === O) return Ca(e);
+			if (e.$$typeof === pe) return;
+			if (e.$$typeof === k) return Ca(e);
 		}
 		throw Error(i(438, String(e)));
 	}
@@ -3114,7 +3114,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (t ??= {
 			data: [],
 			index: 0
-		}, n === null && (n = os(), U.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = fe;
+		}, n === null && (n = os(), U.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = de;
 		return t.index++, n;
 	}
 	function us(e, t) {
@@ -3242,11 +3242,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (typeof e == "function") {
 			var n = e;
 			if (e = n(), Wo) {
-				R(!0);
+				Qe(!0);
 				try {
 					n();
 				} finally {
-					R(!1);
+					Qe(!1);
 				}
 			}
 		}
@@ -3483,11 +3483,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		var r = n.memoizedState;
 		if (t !== null && Xo(t, r[1])) return r[0];
 		if (r = e(), Wo) {
-			R(!0);
+			Qe(!0);
 			try {
 				e();
 			} finally {
-				R(!1);
+				Qe(!1);
 			}
 		}
 		return n.memoizedState = [r, t], r;
@@ -3692,11 +3692,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			t = t === void 0 ? null : t;
 			var r = e();
 			if (Wo) {
-				R(!0);
+				Qe(!0);
 				try {
 					e();
 				} finally {
-					R(!1);
+					Qe(!1);
 				}
 			}
 			return n.memoizedState = [r, t], r;
@@ -3706,11 +3706,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			if (n !== void 0) {
 				var i = n(t);
 				if (Wo) {
-					R(!0);
+					Qe(!0);
 					try {
 						n(t);
 					} finally {
-						R(!1);
+						Qe(!1);
 					}
 				}
 			} else i = t;
@@ -3759,7 +3759,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			var e = is(), t = q.identifierPrefix;
 			if (H) {
 				var n = Xi, r = Yi;
-				n = (r & ~(1 << 32 - z(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Go++, 0 < n && (t += "H" + n.toString(32)), t += "_";
+				n = (r & ~(1 << 32 - $e(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Go++, 0 < n && (t += "H" + n.toString(32)), t += "_";
 			} else n = Jo++, t = "_" + t + "r_" + n.toString(32) + "_";
 			return e.memoizedState = t;
 		},
@@ -3861,7 +3861,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		useEffectEvent: Vs
 	};
 	function _c(e, t, n, r) {
-		t = e.memoizedState, n = n(r, t), n = n == null ? t : T({}, t, n), e.memoizedState = n, e.lanes === 0 && (e.updateQueue.baseState = n);
+		t = e.memoizedState, n = n(r, t), n = n == null ? t : E({}, t, n), e.memoizedState = n, e.lanes === 0 && (e.updateQueue.baseState = n);
 	}
 	var vc = {
 		enqueueSetState: function(e, t, n) {
@@ -3889,7 +3889,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function xc(e, t) {
 		var n = t;
 		if ("ref" in t) for (var r in n = {}, t) r !== "ref" && (n[r] = t[r]);
-		if (e = e.defaultProps) for (var i in n === t && (n = T({}, n)), e) n[i] === void 0 && (n[i] = e[i]);
+		if (e = e.defaultProps) for (var i in n === t && (n = E({}, n)), e) n[i] === void 0 && (n[i] = e[i]);
 		return n;
 	}
 	function Sc(e) {
@@ -4382,20 +4382,20 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					else {
 						if (e != null) {
 							var a = e.$$typeof;
-							if (a === se) {
+							if (a === A) {
 								t.tag = 11, t = Pc(null, t, e, r, n);
 								break e;
 							}
-							if (a === ue) {
+							if (a === j) {
 								t.tag = 14, t = Fc(null, t, e, r, n);
 								break e;
 							}
-							if (a === O) {
+							if (a === k) {
 								t.tag = 10, t.type = e, t = sl(null, t, n);
 								break e;
 							}
 						}
-						throw t = M(e) || e, Error(i(306, t, ""));
+						throw t = ge(e) || e, Error(i(306, t, ""));
 					}
 				}
 				return t;
@@ -6124,7 +6124,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function Rd(e, t, n, r) {
 		t = st(e, t), t &= ~cd, t &= ~sd, e.suspendedLanes |= t, e.pingedLanes &= ~t, r && (e.warmLanes |= t), r = e.expirationTimes;
 		for (var i = t; 0 < i;) {
-			var a = 31 - z(i), o = 1 << a;
+			var a = 31 - $e(i), o = 1 << a;
 			r[a] = -1, i &= ~o;
 		}
 		n !== 0 && pt(e, n, t);
@@ -6569,7 +6569,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 							if (i === 0) var a = 0;
 							else {
 								var o = r.suspendedLanes, s = r.pingedLanes;
-								a = (1 << 31 - z(42 | e) + 1) - 1, a &= i & ~(o & ~s), a = a & 0xc000095 ? a & 0xc000095 | 1 : a ? a | 2 : 0;
+								a = (1 << 31 - $e(42 | e) + 1) - 1, a &= i & ~(o & ~s), a = a & 0xc000095 ? a & 0xc000095 | 1 : a ? a | 2 : 0;
 							}
 							a !== 0 && (n = !0, Mf(r, a));
 						} else a = Y, a = at(r, r === q ? a : 0, r.cancelPendingCommit !== null || r.timeoutHandle !== -1), !(a & 3) || ot(r, a) || (n = !0, Mf(r, a));
@@ -6595,7 +6595,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}
 	function Af(e, t) {
 		for (var n = e.suspendedLanes, r = e.pingedLanes, i = e.expirationTimes, a = e.pendingLanes & -62914561; 0 < a;) {
-			var o = 31 - z(a), s = 1 << o, c = i[o];
+			var o = 31 - $e(a), s = 1 << o, c = i[o];
 			c === -1 ? ((s & n) === 0 || (s & r) !== 0) && (i[o] = ct(s, t)) : c <= t && (e.expiredLanes |= s), a &= ~s;
 		}
 		if (t = q, n = Y, n = at(e, e === t ? n : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r = e.callbackNode, n === 0 || e === t && (X === 2 || X === 9) || e.cancelPendingCommit !== null) return r !== null && r !== null && Re(r), e.callbackNode = null, e.callbackPriority = 0;
@@ -6637,7 +6637,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	function Pf() {
 		if (Tf === 0) {
 			var e = La;
-			e === 0 && (e = tt, tt <<= 1, !(tt & 261888) && (tt = 256)), Tf = e;
+			e === 0 && (e = z, z <<= 1, !(z & 261888) && (z = 256)), Tf = e;
 		}
 		return Tf;
 	}
@@ -6878,7 +6878,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			if (!(t & 7)) {
 				e: {
 					if (l = e === "mouseover" || e === "pointerover", s = e === "mouseout" || e === "pointerout", l && n !== vn && (u = n.relatedTarget || n.fromElement) && (jt(u) || u[Ct])) break e;
-					(s || l) && (u = i.window === i ? i : (l = i.ownerDocument) ? l.defaultView || l.parentWindow : window, s ? (l = n.relatedTarget || n.toElement, s = r, l = l ? jt(l) : null, l !== null && (f = c(l), d = l.tag, l !== f || d !== 5 && d !== 27 && d !== 6) && (l = null)) : (s = null, l = r), s !== l && (d = Gn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = rr, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = s == null ? u : Nt(s), h = l == null ? u : Nt(l), u = new d(g, m + "leave", s, n, i), u.target = f, u.relatedTarget = h, g = null, jt(i) === r && (d = new d(p, m + "enter", l, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, d = s && l ? te(s, l, Yf) : null, s !== null && Xf(o, u, s, d, !1), l !== null && f !== null && Xf(o, f, l, d, !0)));
+					(s || l) && (u = i.window === i ? i : (l = i.ownerDocument) ? l.defaultView || l.parentWindow : window, s ? (l = n.relatedTarget || n.toElement, s = r, l = l ? jt(l) : null, l !== null && (f = c(l), d = l.tag, l !== f || d !== 5 && d !== 27 && d !== 6) && (l = null)) : (s = null, l = r), s !== l && (d = Gn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = rr, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = s == null ? u : Nt(s), h = l == null ? u : Nt(l), u = new d(g, m + "leave", s, n, i), u.target = f, u.relatedTarget = h, g = null, jt(i) === r && (d = new d(p, m + "enter", l, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, d = s && l ? T(s, l, Yf) : null, s !== null && Xf(o, u, s, d, !1), l !== null && f !== null && Xf(o, f, l, d, !0)));
 				}
 				e: {
 					if (s = r ? Nt(r) : window, l = s.nodeName && s.nodeName.toLowerCase(), l === "select" || l === "input" && s.type === "file") var _ = Or;
@@ -7694,7 +7694,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		this._scope = document.documentElement, this._selector = "::view-transition-" + e + "(" + t + ")";
 	}
 	Np.prototype.animate = function(e, t) {
-		return t = typeof t == "number" ? { duration: t } : T({}, t), t.pseudoElement = this._selector, this._scope.animate(e, t);
+		return t = typeof t == "number" ? { duration: t } : E({}, t), t.pseudoElement = this._selector, this._scope.animate(e, t);
 	}, Np.prototype.getAnimations = function() {
 		for (var e = this._scope, t = this._selector, n = e.getAnimations({ subtree: !0 }), r = [], i = 0; i < n.length; i++) {
 			var a = n[i].effect;
@@ -7917,7 +7917,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			}
 			return a;
 		}
-		return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = te(n, a, w), t === null ? t = !1 : (h(t, !0, ee, a, n), a = x, x = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = te(r, a, w), t === null ? t = !1 : (h(t, !0, C, a, r), a = x, S = x = null, t = a !== null)), t) : !1;
+		return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = T(n, a, w), t === null ? t = !1 : (h(t, !0, ee, a, n), a = x, x = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = T(r, a, w), t === null ? t = !1 : (h(t, !0, C, a, r), a = x, S = x = null, t = a !== null)), t) : !1;
 	}
 	function Zp(e, t) {
 		var n = e.ownerDocument.createRange();
@@ -8194,7 +8194,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					break;
 				case "script": a = Rm(e);
 			}
-			if (!(vm.has(a) || (e = T({
+			if (!(vm.has(a) || (e = E({
 				rel: "preload",
 				href: t === "image" && n && n.imageSrcSet ? void 0 : e,
 				as: t
@@ -8219,7 +8219,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				case "worker":
 				case "script": a = Rm(e);
 			}
-			if (!vm.has(a) && (e = T({
+			if (!vm.has(a) && (e = E({
 				rel: "modulepreload",
 				href: e
 			}, t), vm.set(a, e), n.querySelector(i) === null)) {
@@ -8249,7 +8249,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				};
 				if (o = r.querySelector(Fm(a))) s.loading = 5;
 				else {
-					e = T({
+					e = E({
 						rel: "stylesheet",
 						href: e,
 						"data-precedence": t
@@ -8277,7 +8277,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		var n = wm;
 		if (n && e) {
 			var r = Pt(n).hoistableScripts, i = Rm(e), a = r.get(i);
-			a || (a = n.querySelector(zm(i)), a || (e = T({
+			a || (a = n.querySelector(zm(i)), a || (e = E({
 				src: e,
 				async: !0
 			}, t), (t = vm.get(i)) && Um(e, t), a = n.createElement("script"), Ft(a), np(a, "link", e), n.head.appendChild(a)), a = {
@@ -8293,7 +8293,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		var n = wm;
 		if (n && e) {
 			var r = Pt(n).hoistableScripts, i = Rm(e), a = r.get(i);
-			a || (a = n.querySelector(zm(i)), a || (e = T({
+			a || (a = n.querySelector(zm(i)), a || (e = E({
 				src: e,
 				async: !0,
 				type: "module"
@@ -8369,7 +8369,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		return "link[rel=\"stylesheet\"][" + e + "]";
 	}
 	function Im(e) {
-		return T({}, e, {
+		return E({}, e, {
 			"data-precedence": e.precedence,
 			precedence: null
 		});
@@ -8398,7 +8398,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			case "style":
 				var r = e.querySelector("style[data-href~=\"" + tn(n.href) + "\"]");
 				if (r) return t.instance = r, Ft(r), r;
-				var a = T({}, n, {
+				var a = E({}, n, {
 					"data-href": n.href,
 					"data-precedence": n.precedence,
 					href: null,
@@ -8414,7 +8414,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				return s._p = new Promise(function(e, t) {
 					s.onload = e, s.onerror = t;
 				}), np(o, "link", r), t.state.loading |= 4, Vm(o, n.precedence, e), t.instance = o;
-			case "script": return o = Rm(n.src), (a = e.querySelector(zm(o))) ? (t.instance = a, Ft(a), a) : (r = n, (a = vm.get(o)) && (r = T({}, n), Um(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), Ft(a), np(a, "link", r), e.head.appendChild(a), t.instance = a);
+			case "script": return o = Rm(n.src), (a = e.querySelector(zm(o))) ? (t.instance = a, Ft(a), a) : (r = n, (a = vm.get(o)) && (r = E({}, n), Um(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), Ft(a), np(a, "link", r), e.head.appendChild(a), t.instance = a);
 			case "void": return null;
 			default: throw Error(i(443, t.type));
 		}
@@ -8556,7 +8556,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 	}
 	var sh = {
-		$$typeof: O,
+		$$typeof: k,
 		Provider: null,
 		Consumer: null,
 		_currentValue: ve,
@@ -8638,7 +8638,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 								if (o !== 0) {
 									var s = a;
 									for (s.pendingLanes |= 2, s.entangledLanes |= 2; o;) {
-										var c = 1 << 31 - z(o);
+										var c = 1 << 31 - $e(o);
 										s.entanglements[1] |= c, o &= ~c;
 									}
 									Ef(a), !(K & 6) && (gd = Ve() + 500, Df(0, !1));
@@ -9147,88 +9147,98 @@ function b(e) {
 		domains: Object.freeze([...new Set(e.domains)])
 	});
 }
+// src/components/app-frame.css?inline
+var x, S = t((() => {
+	x = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.core-app-actions button{padding-inline:10px}}";
+}));
 // src/components/AppFrame.tsx
-function x({ title: e, subtitle: t, onBack: n, actions: r, children: i }) {
-	return /* @__PURE__ */ (0, C.jsxs)("main", {
+function ee({ title: e, subtitle: t, onBack: n, actions: r, children: i }) {
+	return /* @__PURE__ */ (0, T.jsxs)("main", {
 		className: "core-app",
-		children: [/* @__PURE__ */ (0, C.jsxs)("header", {
-			className: "core-app-header",
-			children: [
-				/* @__PURE__ */ (0, C.jsx)("button", {
-					type: "button",
-					className: "back-button",
-					onClick: n,
-					children: "← Home"
-				}),
-				/* @__PURE__ */ (0, C.jsxs)("div", { children: [
-					/* @__PURE__ */ (0, C.jsx)("p", {
-						className: "eyebrow",
-						children: "HomeOS app"
+		children: [
+			/* @__PURE__ */ (0, T.jsx)("style", { children: x }),
+			/* @__PURE__ */ (0, T.jsxs)("header", {
+				className: "core-app-header",
+				children: [
+					/* @__PURE__ */ (0, T.jsx)("button", {
+						type: "button",
+						className: "back-button",
+						onClick: n,
+						children: "← Home"
 					}),
-					/* @__PURE__ */ (0, C.jsx)("h1", { children: e }),
-					/* @__PURE__ */ (0, C.jsx)("p", { children: t })
-				] }),
-				r && /* @__PURE__ */ (0, C.jsx)("div", {
-					className: "core-app-actions",
-					children: r
-				})
-			]
-		}), i]
+					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, T.jsx)("p", {
+							className: "eyebrow",
+							children: "HomeOS app"
+						}),
+						/* @__PURE__ */ (0, T.jsx)("h1", { children: e }),
+						/* @__PURE__ */ (0, T.jsx)("p", { children: t })
+					] }),
+					r && /* @__PURE__ */ (0, T.jsx)("div", {
+						className: "core-app-actions",
+						children: r
+					})
+				]
+			}),
+			i
+		]
 	});
 }
-function S({ title: e, children: t }) {
-	return /* @__PURE__ */ (0, C.jsxs)("section", {
+function C({ title: e, children: t }) {
+	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "app-state",
 		role: "status",
-		children: [/* @__PURE__ */ (0, C.jsx)("h2", { children: e }), /* @__PURE__ */ (0, C.jsx)("p", { children: t })]
+		children: [/* @__PURE__ */ (0, T.jsx)("h2", { children: e }), /* @__PURE__ */ (0, T.jsx)("p", { children: t })]
 	});
 }
-function ee({ children: e }) {
-	return /* @__PURE__ */ (0, C.jsxs)("section", {
+function w({ children: e }) {
+	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		className: "app-state error-state",
 		role: "alert",
-		children: [/* @__PURE__ */ (0, C.jsx)("h2", { children: "Could not load this app" }), /* @__PURE__ */ (0, C.jsx)("p", { children: e })]
+		children: [/* @__PURE__ */ (0, T.jsx)("h2", { children: "Could not load this app" }), /* @__PURE__ */ (0, T.jsx)("p", { children: e })]
 	});
 }
-var C, w = t((() => {
-	C = _();
+var T, E = t((() => {
+	S(), T = _();
+})), D, te = t((() => {
+	D = ".bottom-sheet-backdrop{z-index:30;-webkit-backdrop-filter:blur(13px)saturate(125%);backdrop-filter:blur(13px)saturate(125%);background:#020a1657;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{background:linear-gradient(145deg,color-mix(in srgb,var(--surface-strong) 76%,white 8%),color-mix(in srgb,var(--surface-strong) 88%,transparent));width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(32px)saturate(155%);backdrop-filter:blur(32px)saturate(155%);border:1px solid #ffffff24;border-radius:28px;padding:20px;overflow:auto;box-shadow:inset 0 1px #ffffff3d,inset 1px 0 #ffffff12,0 34px 100px #00071494}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffff21;border-radius:50%;font-size:1.5rem;box-shadow:inset 0 1px #ffffff2e,0 8px 20px #00000024}[data-homeos-glass=opaque] .bottom-sheet-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}[data-homeos-glass=opaque] .bottom-sheet{background:var(--surface-strong);-webkit-backdrop-filter:none;backdrop-filter:none}@media (width<=599px){.bottom-sheet-backdrop{padding:8px}.bottom-sheet{max-height:calc(100vh - 16px)}}";
 }));
 // src/components/BottomSheet.tsx
-function te({ title: e, onClose: t, children: n }) {
-	let r = (0, T.useId)();
-	return (0, T.useEffect)(() => {
+function ne({ title: e, onClose: t, children: n }) {
+	let r = (0, re.useId)();
+	return (0, re.useEffect)(() => {
 		let e = (e) => {
 			e.key === "Escape" && t();
 		};
 		return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
-	}, [t]), /* @__PURE__ */ (0, E.jsx)("div", {
+	}, [t]), /* @__PURE__ */ (0, O.jsxs)("div", {
 		className: "bottom-sheet-backdrop",
 		role: "presentation",
 		onMouseDown: (e) => {
 			e.target === e.currentTarget && t();
 		},
-		children: /* @__PURE__ */ (0, E.jsxs)("section", {
+		children: [/* @__PURE__ */ (0, O.jsx)("style", { children: D }), /* @__PURE__ */ (0, O.jsxs)("section", {
 			className: "bottom-sheet",
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": r,
-			children: [/* @__PURE__ */ (0, E.jsxs)("header", { children: [/* @__PURE__ */ (0, E.jsx)("h2", {
+			children: [/* @__PURE__ */ (0, O.jsxs)("header", { children: [/* @__PURE__ */ (0, O.jsx)("h2", {
 				id: r,
 				children: e
-			}), /* @__PURE__ */ (0, E.jsx)("button", {
+			}), /* @__PURE__ */ (0, O.jsx)("button", {
 				type: "button",
 				onClick: t,
 				"aria-label": `Close ${e} details`,
 				children: "×"
 			})] }), n]
-		})
+		})]
 	});
 }
-var T, E, ne = t((() => {
-	T = a(), E = _();
+var re, O, ie = t((() => {
+	re = a(), te(), O = _();
 }));
 // src/core/capabilities/resolver.ts
-function re(e) {
+function ae(e) {
 	if (!e) return [];
 	let [t] = e.entity_id.split("."), n = e.attributes, r = /* @__PURE__ */ new Set();
 	if ([
@@ -9239,21 +9249,21 @@ function re(e) {
 		"climate",
 		"media_player"
 	].includes(t ?? "") && r.add("on_off"), t === "light") {
-		let e = ie(n.supported_color_modes);
-		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => oe.has(e)) && r.add("colour"), ie(n.effect_list).length > 0 && r.add("effects");
+		let e = k(n.supported_color_modes);
+		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => se.has(e)) && r.add("colour"), k(n.effect_list).length > 0 && r.add("effects");
 	}
-	t === "climate" && ((D(n, "temperature") || D(n, "min_temp")) && r.add("target_temperature"), (D(n, "target_temp_low") || D(n, "target_temp_high")) && r.add("temperature_range"), ie(n.fan_modes).length > 0 && r.add("fan_speed"), ie(n.preset_modes).length > 0 && r.add("presets")), t === "fan" && ((D(n, "percentage") || D(n, "percentage_step")) && r.add("fan_speed"), ie(n.preset_modes).length > 0 && r.add("presets")), t === "cover" && (r.add("open_close"), D(n, "current_position") && r.add("position"), D(n, "current_tilt_position") && r.add("tilt")), t === "lock" && r.add("secure"), t === "alarm_control_panel" && r.add("alarm_modes"), t === "media_player" && (r.add("playback"), D(n, "volume_level") && r.add("volume"), ie(n.source_list).length > 0 && r.add("source"));
+	t === "climate" && ((A(n, "temperature") || A(n, "min_temp")) && r.add("target_temperature"), (A(n, "target_temp_low") || A(n, "target_temp_high")) && r.add("temperature_range"), k(n.fan_modes).length > 0 && r.add("fan_speed"), k(n.preset_modes).length > 0 && r.add("presets")), t === "fan" && ((A(n, "percentage") || A(n, "percentage_step")) && r.add("fan_speed"), k(n.preset_modes).length > 0 && r.add("presets")), t === "cover" && (r.add("open_close"), A(n, "current_position") && r.add("position"), A(n, "current_tilt_position") && r.add("tilt")), t === "lock" && r.add("secure"), t === "alarm_control_panel" && r.add("alarm_modes"), t === "media_player" && (r.add("playback"), A(n, "volume_level") && r.add("volume"), k(n.source_list).length > 0 && r.add("source"));
 	let i = typeof n.device_class == "string" ? n.device_class : "";
 	return i === "battery" && r.add("battery"), i === "power" && r.add("power"), i === "energy" && r.add("energy"), [...r].sort();
 }
-function ie(e) {
+function k(e) {
 	return typeof e == "string" ? [e] : Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 }
-function D(e, t) {
+function A(e, t) {
 	return typeof e[t] == "number";
 }
-var ae, oe, O = t((() => {
-	ae = {
+var oe, se, j = t((() => {
+	oe = {
 		on_off: "On/off",
 		brightness: "Brightness",
 		colour_temperature: "Colour temperature",
@@ -9274,7 +9284,7 @@ var ae, oe, O = t((() => {
 		battery: "Battery reading",
 		power: "Power reading",
 		energy: "Energy reading"
-	}, oe = /* @__PURE__ */ new Set([
+	}, se = /* @__PURE__ */ new Set([
 		"hs",
 		"rgb",
 		"rgbw",
@@ -9283,44 +9293,44 @@ var ae, oe, O = t((() => {
 	]);
 }));
 // src/core/discovery/policy.ts
-function se(e, t) {
-	return t.excludedEntities.includes(e.entityId) ? !1 : t.explicitEntities.includes(e.entityId) ? !0 : e.compatible ? t.inclusionMode === "automatic" || t.inclusionMode !== "manual" && t.rules.some((t) => le(t.areaIds, e.areaId) && le(t.floorIds, e.floorId) && ue(t.labelIds, e.labelIds) && le(t.domains, e.domain) && le(t.deviceClasses, e.deviceClass) && ce(t.capabilities, e.capabilities)) : !1;
-}
 function ce(e, t) {
-	return e.every((e) => t.includes(e));
+	return t.excludedEntities.includes(e.entityId) ? !1 : t.explicitEntities.includes(e.entityId) ? !0 : e.compatible ? t.inclusionMode === "automatic" || t.inclusionMode !== "manual" && t.rules.some((t) => ue(t.areaIds, e.areaId) && ue(t.floorIds, e.floorId) && de(t.labelIds, e.labelIds) && ue(t.domains, e.domain) && ue(t.deviceClasses, e.deviceClass) && le(t.capabilities, e.capabilities)) : !1;
 }
 function le(e, t) {
-	return e.length === 0 || t !== void 0 && e.includes(t);
+	return e.every((e) => t.includes(e));
 }
 function ue(e, t) {
+	return e.length === 0 || t !== void 0 && e.includes(t);
+}
+function de(e, t) {
 	return e.length === 0 || t.some((t) => e.includes(t));
 }
 // src/core/discovery/references.ts
-function k(e) {
+function fe(e) {
 	return {
 		entityId: e.entity_id,
 		...e.platform ? { platform: e.platform } : {},
 		...e.unique_id ? { uniqueId: e.unique_id } : {}
 	};
 }
-function A(e, t, n) {
+function pe(e, t, n) {
 	if (n.some((t) => t.entity_id === e)) return e;
 	let r = t[e];
 	if (r?.platform && r.uniqueId) return n.find((e) => e.platform === r.platform && e.unique_id === r.uniqueId)?.entity_id;
 }
-function de(e, t) {
+function me(e, t) {
 	return t[e.entity_id] || !e.platform || !e.unique_id ? e.entity_id : Object.entries(t).find(([, t]) => t.platform === e.platform && t.uniqueId === e.unique_id)?.[0] ?? e.entity_id;
 }
-function fe(e, t, n) {
+function he(e, t, n) {
 	return [...new Set(e.flatMap((e) => {
-		let r = A(e, t, n);
+		let r = pe(e, t, n);
 		return r ? [r] : [];
 	}))];
 }
-function pe(e, t) {
-	return Object.keys(e).filter((n) => !A(n, e, t));
+function M(e, t) {
+	return Object.keys(e).filter((n) => !pe(n, e, t));
 }
-function me(e, t) {
+function ge(e, t) {
 	let n = /* @__PURE__ */ new Set([
 		...Object.keys(e.entityOverrides),
 		...e.groups.flatMap((e) => e.entityIds),
@@ -9328,11 +9338,11 @@ function me(e, t) {
 	]), r = { ...e.entityReferences };
 	return n.forEach((e) => {
 		let n = t.find((t) => t.entity_id === e);
-		n && (r[e] = k(n));
+		n && (r[e] = fe(n));
 	}), r;
 }
 // src/apps/shared/resolve-app-entities.ts
-function he(e, t, n, r, i) {
+function _e(e, t, n, r, i) {
 	let a = r.apps[e] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
@@ -9341,17 +9351,17 @@ function he(e, t, n, r, i) {
 	};
 	return n.entities.flatMap((e) => {
 		let o = e.entity_id.split(".")[0] ?? "", s = n.devices.find((t) => t.id === e.device_id), c = e.area_id ?? s?.area_id ?? void 0, l = n.areas.find((e) => e.area_id === c), u = i.getEntity(e.entity_id);
-		if (!se({
+		if (!ce({
 			entityId: e.entity_id,
 			domain: o,
 			labelIds: [.../* @__PURE__ */ new Set([...e.labels ?? [], ...s?.labels ?? []])],
-			capabilities: re(u),
+			capabilities: ae(u),
 			compatible: t.includes(o),
 			...c ? { areaId: c } : {},
 			...l?.floor_id ? { floorId: l.floor_id } : {},
 			...typeof u?.attributes.device_class == "string" ? { deviceClass: u.attributes.device_class } : {}
 		}, a)) return [];
-		let d = r.entityOverrides[de(e, r.entityReferences)];
+		let d = r.entityOverrides[me(e, r.entityReferences)];
 		return d?.included === !1 ? [] : [{
 			registry: e,
 			...c ? { areaId: c } : {},
@@ -9360,24 +9370,24 @@ function he(e, t, n, r, i) {
 		}];
 	}).sort((e, t) => e.areaName.localeCompare(t.areaName) || e.displayName.localeCompare(t.displayName));
 }
-var ge = t((() => {
-	O();
+var N = t((() => {
+	j();
 }));
 // src/apps/framework/useAppEntities.ts
-function j(e, t, n) {
-	let [, r] = (0, M.useState)(0), [i, a] = (0, M.useState)(), [o, s] = (0, M.useState)(), [c, l] = (0, M.useState)(""), u = n.join("|");
-	(0, M.useEffect)(() => e.subscribe(() => r((e) => e + 1)), [e]), (0, M.useEffect)(() => {
+function P(e, t, n) {
+	let [, r] = (0, ve.useState)(0), [i, a] = (0, ve.useState)(), [o, s] = (0, ve.useState)(), [c, l] = (0, ve.useState)(""), u = n.join("|");
+	(0, ve.useEffect)(() => e.subscribe(() => r((e) => e + 1)), [e]), (0, ve.useEffect)(() => {
 		Promise.all([e.getRegistries(), e.getConfiguration()]).then(([e, t]) => {
 			a(e), s(t);
 		}).catch((e) => l(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let d = o?.configuration.profiles[o.configuration.activeProfileId], f = (0, M.useMemo)(() => i && d ? he(t, u.split("|").filter(Boolean), i, d, e) : [], [
+	let d = o?.configuration.profiles[o.configuration.activeProfileId], f = (0, ve.useMemo)(() => i && d ? _e(t, u.split("|").filter(Boolean), i, d, e) : [], [
 		e,
 		t,
 		u,
 		d,
 		i
-	]), p = (0, M.useMemo)(() => {
+	]), p = (0, ve.useMemo)(() => {
 		let e = /* @__PURE__ */ new Map();
 		for (let t of f) e.set(t.areaName, [...e.get(t.areaName) ?? [], t]);
 		return e;
@@ -9393,19 +9403,19 @@ function j(e, t, n) {
 		recovering: f.length > 0 && m / f.length >= .6
 	};
 }
-var M, _e = t((() => {
-	M = a(), ge();
+var ve, F = t((() => {
+	ve = a(), N();
 }));
 // src/apps/framework/useConfirmedAction.ts
-function N(e, t) {
-	let [n, r] = (0, P.useState)("idle"), [i, a] = (0, P.useState)(""), o = (0, P.useRef)(void 0), s = (0, P.useRef)(void 0), c = () => {
+function ye(e, t) {
+	let [n, r] = (0, be.useState)("idle"), [i, a] = (0, be.useState)(""), o = (0, be.useRef)(void 0), s = (0, be.useRef)(void 0), c = () => {
 		s.current && window.clearTimeout(s.current), s.current = void 0, o.current = void 0, r("idle"), a("");
 	}, l = (e) => {
 		s.current && window.clearTimeout(s.current), o.current = void 0, r("error"), a(e), s.current = window.setTimeout(c, 950);
 	};
-	return (0, P.useEffect)(() => e.subscribe(() => {
+	return (0, be.useEffect)(() => e.subscribe(() => {
 		o.current?.(e.getEntity(t)) && c();
-	}), [e, t]), (0, P.useEffect)(() => () => {
+	}), [e, t]), (0, be.useEffect)(() => () => {
 		s.current && window.clearTimeout(s.current);
 	}, []), {
 		phase: n,
@@ -9422,14 +9432,14 @@ function N(e, t) {
 		}
 	};
 }
-var P, ve = t((() => {
-	P = a();
-})), F, ye = t((() => {
-	F = ".climate-rooms{gap:28px;display:grid}.climate-room{gap:12px;display:grid}.climate-room>header{justify-content:space-between;align-items:end;gap:16px;display:flex}.climate-room h2{margin:0;font-size:1.2rem}.climate-room>header span{color:var(--text-muted)}.climate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;display:grid}.climate-card{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);background:linear-gradient(145deg,#ffffff1f,#07112057);border:1px solid #ffffff17;border-radius:24px;overflow:hidden;box-shadow:inset 0 1px #ffffff21}.climate-card button{width:100%;min-height:118px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;display:grid}.climate-icon{--feedback-pending:#76a9d7;isolation:isolate;color:#ff9d66;background:#0000002e;border:1px solid #ffffff17;border-radius:50%;place-items:center;width:58px;height:58px;font-size:1.7rem;display:grid;position:relative}.climate-icon:before,.climate-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.climate-icon.feedback-connecting:before{animation:2.8s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.climate-icon.feedback-connecting:after{animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite climate-echo}.climate-name{gap:4px;min-width:0;display:grid}.climate-name strong,.climate-name small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.climate-name small,.climate-readings small{color:var(--text-muted)}.climate-readings{gap:18px;display:flex}.climate-readings>span{gap:3px;display:grid}.climate-readings b{font-variant-numeric:tabular-nums;font-size:1.35rem}.climate-card.starting,.climate-card.unavailable{color:#dce6f2c7}.climate-details{justify-items:center;gap:24px;padding:18px 0 6px;display:grid}.temperature-dial{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;aspect-ratio:1;background:radial-gradient(circle at 40% 30%,#ffffff29,#07122252);border:1px solid #ffffff21;border-radius:50%;place-content:center;justify-items:center;gap:7px;width:min(250px,68vw);display:grid;position:relative;box-shadow:inset 0 1px #ffffff2e,0 20px 50px #0003}.temperature-dial:before,.temperature-dial:after{content:\"\";z-index:-1;border:2px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.temperature-dial.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.temperature-dial.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite climate-echo}.temperature-dial.feedback-error:before{border-color:var(--feedback-error);animation:.9s ease-out climate-error-pulse}.temperature-dial>span,.temperature-dial>small{color:var(--text-muted)}.temperature-dial strong{font-variant-numeric:tabular-nums;font-size:3.25rem}.temperature-stepper{grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:12px;width:min(390px,100%);display:grid}.temperature-stepper button{min-height:58px;color:var(--text-primary);background:#0000002e;border:1px solid #ffffff21;border-radius:50%;font-size:2rem}.temperature-stepper output{color:var(--text-muted);text-align:center;font-size:.82rem}.climate-mode{color:var(--text-muted);margin:0}.climate-mode strong{color:var(--text-primary)}.climate-error{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}@keyframes climate-echo{0%{opacity:0;transform:scale(1)}18%{opacity:.42}76%{opacity:.1}to{opacity:0;transform:scale(1.3)}}@keyframes climate-error-pulse{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.25)}}@media (width<=599px){.climate-card button{grid-template-columns:50px minmax(0,1fr);min-height:104px}.climate-icon{width:50px;height:50px}.climate-readings{grid-column:2;gap:14px}.climate-readings b{font-size:1.1rem}.temperature-dial strong{font-size:2.7rem}}@media (prefers-reduced-motion:reduce){.climate-icon.feedback-connecting:before,.temperature-dial.feedback-pending:before{opacity:.55;animation:none;transform:scale(1.16)}.climate-icon.feedback-connecting:after,.temperature-dial.feedback-pending:after{display:none}}";
-})), be = /* @__PURE__ */ r({ ClimateApp: () => xe });
-function xe({ adapter: e, onBack: t, onManage: n }) {
-	let { entities: r, groups: i, loading: a, error: o, recovering: s } = j(e, "climate", ["climate"]), [c, l] = (0, Ae.useState)(), u = r.filter(({ registry: t }) => Ce(e.getEntity(t.entity_id))).length, d = r.find(({ registry: e }) => e.entity_id === c);
-	return /* @__PURE__ */ (0, L.jsxs)(x, {
+var be, xe = t((() => {
+	be = a();
+})), I, Se = t((() => {
+	I = ".climate-rooms{gap:28px;display:grid}.climate-room{gap:12px;display:grid}.climate-room>header{justify-content:space-between;align-items:end;gap:16px;display:flex}.climate-room h2{margin:0;font-size:1.2rem}.climate-room>header span{color:var(--text-muted)}.climate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;display:grid}.climate-card{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);transition:background var(--transition),color var(--transition);background:linear-gradient(145deg,#ffffff1f,#07112057);border:1px solid #ffffff17;border-radius:24px;overflow:hidden;box-shadow:inset 0 1px #ffffff21}.climate-card.active{color:#111820;background:#ffffffed;border-color:#ffffff94;box-shadow:inset 0 1px #fff,0 16px 34px #00081821}.climate-card button{width:100%;min-height:118px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;display:grid}.climate-icon{--feedback-pending:#76a9d7;isolation:isolate;color:#ff9d66;background:#0000002e;border:1px solid #ffffff17;border-radius:50%;place-items:center;width:58px;height:58px;font-size:1.7rem;display:grid;position:relative}.climate-card.active .climate-icon{color:#fff;background:#ff9d66;border-color:#ffffff6b}.climate-icon:before,.climate-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.climate-icon.feedback-connecting:before{animation:2.8s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.climate-icon.feedback-connecting:after{animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite climate-echo}.climate-name{gap:4px;min-width:0;display:grid}.climate-name strong,.climate-name small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.climate-name small,.climate-readings small{color:color-mix(in srgb,currentColor 60%,transparent)}.climate-readings{gap:18px;display:flex}.climate-readings>span{gap:3px;display:grid}.climate-readings b{font-variant-numeric:tabular-nums;font-size:1.35rem}.climate-card.starting,.climate-card.unavailable{color:#dce6f2c7}.climate-card.starting .climate-icon,.climate-card.unavailable .climate-icon{color:#9aa8b8;background:#0812203d;border-color:#ffffff12}.climate-details{justify-items:center;gap:24px;padding:18px 0 6px;display:grid}.temperature-dial{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;aspect-ratio:1;background:radial-gradient(circle at 40% 30%,#ffffff29,#07122252);border:1px solid #ffffff21;border-radius:50%;place-content:center;justify-items:center;gap:7px;width:min(250px,68vw);display:grid;position:relative;box-shadow:inset 0 1px #ffffff2e,0 20px 50px #0003}.temperature-dial:before,.temperature-dial:after{content:\"\";z-index:-1;border:2px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.temperature-dial.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.temperature-dial.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite climate-echo}.temperature-dial.feedback-error:before{border-color:var(--feedback-error);animation:.9s ease-out climate-error-pulse}.temperature-dial>span,.temperature-dial>small{color:var(--text-muted)}.temperature-dial strong{font-variant-numeric:tabular-nums;font-size:3.25rem}.temperature-stepper{grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:12px;width:min(390px,100%);display:grid}.temperature-stepper button{min-height:58px;color:var(--text-primary);background:#0000002e;border:1px solid #ffffff21;border-radius:50%;font-size:2rem}.temperature-stepper output{color:var(--text-muted);text-align:center;font-size:.82rem}.climate-mode{color:var(--text-muted);margin:0}.climate-mode strong{color:var(--text-primary)}.climate-error{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}@keyframes climate-echo{0%{opacity:0;transform:scale(1)}18%{opacity:.42}76%{opacity:.1}to{opacity:0;transform:scale(1.3)}}@keyframes climate-error-pulse{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.25)}}@media (width<=599px){.climate-card button{grid-template-columns:50px minmax(0,1fr);min-height:104px}.climate-icon{width:50px;height:50px}.climate-readings{grid-column:2;gap:14px}.climate-readings b{font-size:1.1rem}.temperature-dial strong{font-size:2.7rem}}@media (prefers-reduced-motion:reduce){.climate-icon.feedback-connecting:before,.temperature-dial.feedback-pending:before{opacity:.55;animation:none;transform:scale(1.16)}.climate-icon.feedback-connecting:after,.temperature-dial.feedback-pending:after{display:none}}";
+})), Ce = /* @__PURE__ */ r({ ClimateApp: () => we });
+function we({ adapter: e, onBack: t, onManage: n }) {
+	let { entities: r, groups: i, loading: a, error: o, recovering: s } = P(e, "climate", ["climate"]), [c, l] = (0, Pe.useState)(), u = r.filter(({ registry: t }) => De(e.getEntity(t.entity_id))).length, d = r.find(({ registry: e }) => e.entity_id === c);
+	return /* @__PURE__ */ (0, L.jsxs)(ee, {
 		title: "Climate",
 		subtitle: `${u} of ${r.length} active`,
 		onBack: t,
@@ -9439,25 +9449,25 @@ function xe({ adapter: e, onBack: t, onManage: n }) {
 			children: "Manage devices"
 		}),
 		children: [
-			/* @__PURE__ */ (0, L.jsx)("style", { children: F }),
-			o ? /* @__PURE__ */ (0, L.jsx)(ee, { children: o }) : a ? /* @__PURE__ */ (0, L.jsx)("p", {
+			/* @__PURE__ */ (0, L.jsx)("style", { children: I }),
+			o ? /* @__PURE__ */ (0, L.jsx)(w, { children: o }) : a ? /* @__PURE__ */ (0, L.jsx)("p", {
 				className: "app-loading",
 				role: "status",
 				children: "Loading climate…"
-			}) : r.length === 0 ? /* @__PURE__ */ (0, L.jsx)(S, {
+			}) : r.length === 0 ? /* @__PURE__ */ (0, L.jsx)(C, {
 				title: "No climate devices included",
 				children: "Add climate entities from Devices or change the Climate inclusion policy."
 			}) : /* @__PURE__ */ (0, L.jsx)("div", {
 				className: "climate-rooms",
 				children: [...i.entries()].map(([t, n]) => /* @__PURE__ */ (0, L.jsxs)("section", {
 					className: "climate-room",
-					"aria-labelledby": `climate-${ke(t)}`,
+					"aria-labelledby": `climate-${Ne(t)}`,
 					children: [/* @__PURE__ */ (0, L.jsxs)("header", { children: [/* @__PURE__ */ (0, L.jsx)("h2", {
-						id: `climate-${ke(t)}`,
+						id: `climate-${Ne(t)}`,
 						children: t
-					}), /* @__PURE__ */ (0, L.jsxs)("span", { children: [n.filter(({ registry: t }) => Ce(e.getEntity(t.entity_id))).length, " active"] })] }), /* @__PURE__ */ (0, L.jsx)("div", {
+					}), /* @__PURE__ */ (0, L.jsxs)("span", { children: [n.filter(({ registry: t }) => De(e.getEntity(t.entity_id))).length, " active"] })] }), /* @__PURE__ */ (0, L.jsx)("div", {
 						className: "climate-grid",
-						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, L.jsx)(I, {
+						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, L.jsx)(Te, {
 							entity: e.getEntity(t.entity_id),
 							name: n,
 							recovering: s,
@@ -9466,7 +9476,7 @@ function xe({ adapter: e, onBack: t, onManage: n }) {
 					})]
 				}, t))
 			}),
-			d && /* @__PURE__ */ (0, L.jsx)(Se, {
+			d && /* @__PURE__ */ (0, L.jsx)(Ee, {
 				adapter: e,
 				entityId: d.registry.entity_id,
 				name: d.displayName,
@@ -9475,38 +9485,39 @@ function xe({ adapter: e, onBack: t, onManage: n }) {
 		]
 	});
 }
-function I({ entity: e, name: t, recovering: n, onOpen: r }) {
-	let i = !e || ["unavailable", "unknown"].includes(e.state), a = n && i, o = i && !a, s = we(e), c = Te(e?.attributes.current_temperature), l = Te(e?.attributes.temperature), u = a ? "Starting up…" : o ? "No response" : Oe(e?.state ?? "off");
+function Te({ entity: e, name: t, recovering: n, onOpen: r }) {
+	let i = !e || ["unavailable", "unknown"].includes(e.state), a = n && i, o = i && !a, s = Oe(e), c = ke(e?.attributes.current_temperature), l = ke(e?.attributes.temperature), u = De(e), d = a ? "Starting up…" : o ? "No response" : Me(e?.state ?? "off");
 	return /* @__PURE__ */ (0, L.jsx)("article", {
-		className: `climate-card ${a ? "starting" : o ? "unavailable" : ""}`,
+		className: `climate-card ${u ? "active" : "off"} ${a ? "starting" : o ? "unavailable" : ""}`,
 		children: /* @__PURE__ */ (0, L.jsxs)("button", {
 			type: "button",
 			disabled: a || o,
 			"aria-busy": a,
 			"aria-disabled": a || o,
+			"aria-pressed": u,
 			onClick: r,
-			"aria-label": `${t}. ${u}. Current ${Ee(c, s)}. Target ${Ee(l, s)}.`,
+			"aria-label": `${t}. ${d}. Current ${Ae(c, s)}. Target ${Ae(l, s)}.`,
 			children: [
 				/* @__PURE__ */ (0, L.jsx)("span", {
 					className: `climate-icon ${a ? "feedback-connecting" : ""}`,
 					"aria-hidden": "true",
-					children: (0, Ae.createElement)("ha-icon", { icon: "mdi:thermostat" })
+					children: (0, Pe.createElement)("ha-icon", { icon: o || a ? "mdi:thermostat-off" : "mdi:thermostat" })
 				}),
 				/* @__PURE__ */ (0, L.jsxs)("span", {
 					className: "climate-name",
-					children: [/* @__PURE__ */ (0, L.jsx)("strong", { children: t }), /* @__PURE__ */ (0, L.jsx)("small", { children: u })]
+					children: [/* @__PURE__ */ (0, L.jsx)("strong", { children: t }), /* @__PURE__ */ (0, L.jsx)("small", { children: d })]
 				}),
 				/* @__PURE__ */ (0, L.jsxs)("span", {
 					className: "climate-readings",
-					children: [/* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("small", { children: "Current" }), /* @__PURE__ */ (0, L.jsx)("b", { children: Ee(c, s) })] }), /* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("small", { children: "Target" }), /* @__PURE__ */ (0, L.jsx)("b", { children: Ee(l, s) })] })]
+					children: [/* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("small", { children: "Current" }), /* @__PURE__ */ (0, L.jsx)("b", { children: Ae(c, s) })] }), /* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("small", { children: "Target" }), /* @__PURE__ */ (0, L.jsx)("b", { children: Ae(l, s) })] })]
 				})
 			]
 		})
 	});
 }
-function Se({ adapter: e, entityId: t, name: n, onClose: r }) {
-	let i = e.getEntity(t), a = we(i), o = Te(i?.attributes.min_temp) ?? 7, s = Te(i?.attributes.max_temp) ?? 35, c = Te(i?.attributes.target_temp_step) ?? (a === "°F" ? 1 : .5), l = Te(i?.attributes.temperature), [u, d] = (0, Ae.useState)(() => De(l ?? o, o, s, c)), { phase: f, error: p, run: m } = N(e, t), h = (e) => {
-		let n = De(e, o, s, c);
+function Ee({ adapter: e, entityId: t, name: n, onClose: r }) {
+	let i = e.getEntity(t), a = Oe(i), o = ke(i?.attributes.min_temp) ?? 7, s = ke(i?.attributes.max_temp) ?? 35, c = ke(i?.attributes.target_temp_step) ?? (a === "°F" ? 1 : .5), l = ke(i?.attributes.temperature), [u, d] = (0, Pe.useState)(() => je(l ?? o, o, s, c)), { phase: f, error: p, run: m } = ye(e, t), h = (e) => {
+		let n = je(e, o, s, c);
 		d(n), m({
 			request: {
 				domain: "climate",
@@ -9515,24 +9526,24 @@ function Se({ adapter: e, entityId: t, name: n, onClose: r }) {
 				data: { temperature: n }
 			},
 			confirmed: (e) => {
-				let t = Te(e?.attributes.temperature);
+				let t = ke(e?.attributes.temperature);
 				return t !== void 0 && Math.abs(t - n) <= c / 2;
 			},
 			timeoutMessage: "Home Assistant did not confirm the target temperature"
 		});
-	}, g = re(i).includes("target_temperature");
-	return /* @__PURE__ */ (0, L.jsxs)(te, {
+	}, g = ae(i).includes("target_temperature");
+	return /* @__PURE__ */ (0, L.jsxs)(ne, {
 		title: n,
 		onClose: r,
-		children: [/* @__PURE__ */ (0, L.jsx)("style", { children: F }), /* @__PURE__ */ (0, L.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, L.jsx)("style", { children: I }), /* @__PURE__ */ (0, L.jsxs)("div", {
 			className: "climate-details",
 			children: [
 				/* @__PURE__ */ (0, L.jsxs)("div", {
 					className: `temperature-dial feedback-${f}`,
 					children: [
 						/* @__PURE__ */ (0, L.jsx)("span", { children: "Target" }),
-						/* @__PURE__ */ (0, L.jsx)("strong", { children: Ee(u, a) }),
-						/* @__PURE__ */ (0, L.jsxs)("small", { children: ["Current ", Ee(Te(i?.attributes.current_temperature), a)] })
+						/* @__PURE__ */ (0, L.jsx)("strong", { children: Ae(u, a) }),
+						/* @__PURE__ */ (0, L.jsxs)("small", { children: ["Current ", Ae(ke(i?.attributes.current_temperature), a)] })
 					]
 				}),
 				g ? /* @__PURE__ */ (0, L.jsxs)("div", {
@@ -9571,7 +9582,7 @@ function Se({ adapter: e, entityId: t, name: n, onClose: r }) {
 				}) : /* @__PURE__ */ (0, L.jsx)("p", { children: "This device does not expose a target temperature." }),
 				/* @__PURE__ */ (0, L.jsxs)("p", {
 					className: "climate-mode",
-					children: ["Mode ", /* @__PURE__ */ (0, L.jsx)("strong", { children: Oe(i?.state ?? "off") })]
+					children: ["Mode ", /* @__PURE__ */ (0, L.jsx)("strong", { children: Me(i?.state ?? "off") })]
 				}),
 				p && /* @__PURE__ */ (0, L.jsx)("span", {
 					className: "climate-error",
@@ -9582,34 +9593,34 @@ function Se({ adapter: e, entityId: t, name: n, onClose: r }) {
 		})]
 	});
 }
-function Ce(e) {
+function De(e) {
 	return !(!e || [
 		"off",
 		"unavailable",
 		"unknown"
 	].includes(e.state));
 }
-function we(e) {
+function Oe(e) {
 	return typeof e?.attributes.temperature_unit == "string" ? e.attributes.temperature_unit : typeof e?.attributes.unit_of_measurement == "string" ? e.attributes.unit_of_measurement : "";
 }
-function Te(e) {
+function ke(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : void 0;
 }
-function Ee(e, t) {
+function Ae(e, t) {
 	return e === void 0 ? "—" : `${e}${t}`;
 }
-function De(e, t, n, r) {
+function je(e, t, n, r) {
 	return Math.min(n, Math.max(t, Number((t + Math.round((e - t) / r) * r).toFixed(2))));
 }
-function Oe(e) {
+function Me(e) {
 	return e.replaceAll("_", " ").replace(/^./, (e) => e.toUpperCase());
 }
-function ke(e) {
+function Ne(e) {
 	return e.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
-var Ae, L, je = t((() => {
-	Ae = a(), w(), ne(), O(), _e(), ve(), ye(), L = _();
-})), Me = /* @__PURE__ */ r({ default: () => Ne }), Ne = b({
+var Pe, L, Fe = t((() => {
+	Pe = a(), E(), ie(), j(), F(), xe(), Se(), L = _();
+})), Ie = /* @__PURE__ */ r({ default: () => Le }), Le = b({
 	id: "climate",
 	name: "Climate",
 	description: "Temperature and comfort",
@@ -9624,15 +9635,15 @@ var Ae, L, je = t((() => {
 	domains: ["climate", "fan"],
 	phase: 4,
 	kind: "app",
-	load: () => Promise.resolve().then(() => (je(), be)).then((e) => ({ default: e.ClimateApp }))
-}), Pe, Fe = t((() => {
-	Pe = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.details-button{background:var(--surface-strong);width:100%;min-height:34px;color:var(--text-primary);border:0;border-radius:10px;margin-top:7px}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}.bottom-sheet-backdrop{z-index:30;background:#03101e88;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{border:1px solid var(--edge);background:var(--surface-strong);width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:28px;padding:20px;overflow:auto;box-shadow:0 28px 90px #0009}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);border:0;border-radius:50%;font-size:1.5rem}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-detail-controls label{background:var(--surface);border-radius:17px;grid-template-columns:minmax(130px,auto) minmax(100px,1fr) auto;align-items:center;gap:10px;padding:14px;font-weight:750;display:grid}.light-detail-controls input[type=range]{min-width:0;accent-color:var(--accent)}.light-detail-controls input[type=color]{background:0 0;border:0;width:100%;min-height:44px}.light-detail-controls select,.light-detail-controls button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:12px;padding:7px 10px}.light-detail-controls label>button{grid-column:2/4}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}.bottom-sheet-backdrop{padding:8px}.light-detail-controls label{grid-template-columns:1fr auto}.light-detail-controls input[type=range],.light-detail-controls select,.light-detail-controls label>button{grid-column:1/3}}.light-pill{color:#fff;min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:background var(--transition),color var(--transition),transform var(--transition);background:#141a2294;border:0;border-radius:22px;overflow:hidden;box-shadow:inset 0 1px #ffffff1f}.light-pill.on{color:#111820;background:#ffffffed}.light-pill-button{border-radius:inherit;width:100%;min-height:92px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px;display:grid}.light-state-icon{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;z-index:1;color:#ffd000;background:#0000002e;border-radius:50%;place-items:center;width:56px;height:56px;font-size:1.75rem;transition:color .16s;display:grid;position:relative;overflow:visible}.light-state-icon:before,.light-state-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.light-state-icon.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite light-echo-out}.light-state-icon.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite light-echo-out}.light-state-icon.feedback-error:before{border-color:var(--feedback-error);animation:.9s cubic-bezier(.18,.7,.3,1) light-error-out}.light-pill .light-state-icon.feedback-error{color:var(--feedback-error)}.light-state-icon ha-icon{--mdc-icon-size:30px}.light-pill.on .light-state-icon{color:#fff;background:#ffc400}.light-copy{gap:3px;min-width:0;display:grid}.light-copy strong,.light-copy small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.light-copy strong{font-size:1rem}.light-copy small{color:color-mix(in srgb,currentColor 60%,transparent);font-size:.9rem}.unavailable-mark{color:#333;background:#fff;border-radius:50%;place-items:center;width:22px;height:22px;font-weight:900;display:grid}.light-feedback-a11y{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.light-pill-button:active{transform:scale(.985)}@keyframes light-echo-out{0%{opacity:0;transform:scale(1)}18%{opacity:.46}76%{opacity:.1}to{opacity:0;transform:scale(1.4)}}@keyframes light-error-out{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.4)}}@media (prefers-reduced-motion:reduce){.light-state-icon.feedback-pending:before{opacity:.7;animation:none;transform:scale(1.22)}.light-state-icon.feedback-pending:after{display:none}.light-state-icon.feedback-error:before{opacity:.9;animation:none;transform:scale(1.22)}}@media (width<=599px){.light-pill-button{grid-template-columns:46px minmax(0,1fr);min-height:78px;padding:10px}.light-state-icon{width:46px;height:46px}.unavailable-mark{margin-top:32px;position:absolute;left:45px}.light-copy strong{font-size:.86rem}.light-copy small{font-size:.78rem}}";
-})), Ie, Le = t((() => {
-	Ie = ".bottom-sheet-backdrop{-webkit-backdrop-filter:blur(13px)saturate(125%);backdrop-filter:blur(13px)saturate(125%);background:#020a1657}.bottom-sheet{background:linear-gradient(145deg,color-mix(in srgb,var(--surface-strong) 76%,white 8%),color-mix(in srgb,var(--surface-strong) 88%,transparent));-webkit-backdrop-filter:blur(32px)saturate(155%);backdrop-filter:blur(32px)saturate(155%);border-color:#ffffff24;box-shadow:inset 0 1px #ffffff3d,inset 1px 0 #ffffff12,0 34px 100px #00071494}.bottom-sheet>header button{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffff21;box-shadow:inset 0 1px #ffffff2e,0 8px 20px #00000024}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-control-row{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:14px 6px;display:grid;position:relative;overflow:visible}.light-detail-controls .light-control-row label,.control-label{background:0 0;border-radius:0;grid-template-columns:none;padding:0;font-weight:800;display:block}.light-control-row output{color:var(--text-secondary);font-variant-numeric:tabular-nums}.light-control-row input[type=range]{width:100%;min-width:0;accent-color:var(--accent);grid-column:2/4}.select-wrap{grid-column:2/4;display:block;position:relative}.select-wrap:after{content:\"\";pointer-events:none;border-bottom:2px solid;border-right:2px solid;width:8px;height:8px;position:absolute;top:50%;right:24px;transform:translateY(-70%)rotate(45deg)}.light-control-row select{appearance:none;border:1px solid var(--edge);background:var(--surface-strong);width:100%;min-height:44px;color:var(--text-primary);border-radius:14px;padding:8px 52px 8px 12px}.detail-glyph{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;z-index:1;width:46px;height:46px;color:var(--accent);background:#0000002e;border-radius:50%;grid-row:1/3;place-items:center;transition:color .16s;display:grid;position:relative;overflow:visible}.detail-glyph:before,.detail-glyph:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.detail-glyph.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite detail-echo-out}.detail-glyph.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite detail-echo-out}.detail-glyph.feedback-error:before{border-color:var(--feedback-error);animation:.9s cubic-bezier(.18,.7,.3,1) detail-error-out}.detail-glyph.feedback-error{color:var(--feedback-error)}.detail-glyph ha-icon{--mdc-icon-size:25px}.power-control .detail-glyph{grid-row:1}.power-toggle{width:52px;height:30px;min-height:30px;transition:background var(--transition);background:#0000003d;border:1px solid #ffffff21;border-radius:999px;padding:3px;position:relative}.power-toggle span{width:22px;height:22px;transition:transform var(--transition),background var(--transition);background:#d9e1ea;border-radius:50%;display:block;box-shadow:0 2px 7px #00000047}.power-toggle[aria-checked=true]{background:var(--accent)}.power-toggle[aria-checked=true] span{background:#fff;transform:translate(20px)}.colour-control .detail-glyph{grid-row:1/2}.colour-choices{flex-wrap:wrap;grid-column:1/4;justify-content:center;align-items:center;gap:14px;padding-top:8px;display:flex}.colour-swatch,.custom-colour{border-radius:50%;width:48px;height:48px;box-shadow:inset 0 0 0 2px #ffffff38,0 4px 14px #0003}.light-detail-controls .colour-swatch{background-color:var(--swatch);cursor:pointer;border:2px solid #0000;min-height:0;padding:0}.colour-swatch[aria-pressed=true]{outline:3px solid var(--focus);outline-offset:3px}.custom-colour{cursor:pointer;background:conic-gradient(#ff3b30,#fc0,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30);place-items:center;padding:4px;display:grid;position:relative}.light-detail-controls .light-control-row .custom-colour{background:conic-gradient(#ff3b30,#fc0,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30);border-radius:50%;grid-template-columns:1fr;place-items:center;padding:4px;display:grid}.light-detail-controls .custom-colour input[type=color]{opacity:0;width:1px;height:1px;min-height:0;padding:0;position:absolute}.custom-colour span{border:3px solid var(--surface-strong);border-radius:50%;width:38px;height:38px;display:block}@keyframes detail-echo-out{0%{opacity:0;transform:scale(1)}18%{opacity:.46}76%{opacity:.1}to{opacity:0;transform:scale(1.4)}}@keyframes detail-error-out{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.4)}}@media (prefers-reduced-motion:reduce){.detail-glyph.feedback-pending:before{opacity:.7;animation:none;transform:scale(1.22)}.detail-glyph.feedback-pending:after{display:none}.detail-glyph.feedback-error:before{opacity:.9;animation:none;transform:scale(1.22)}}@media (width<=599px){.light-control-row{grid-template-columns:46px minmax(0,1fr) auto;padding:12px 2px}.detail-glyph{width:42px;height:42px}.colour-choices{gap:10px}.colour-swatch,.custom-colour{width:44px;height:44px}.custom-colour span{width:34px;height:34px}}";
-})), Re, ze = t((() => {
-	Re = ".light-pill.off{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);background:linear-gradient(145deg,#ffffff1a,#07112052);border:1px solid #ffffff17;box-shadow:inset 0 1px #ffffff21,0 10px 28px #0008181a}.light-pill .light-state-icon{border:1px solid #ffffff17;box-shadow:inset 0 1px #ffffff12}.light-pill.on .light-state-icon{border-color:#ffffff47}.light-pill.unavailable{color:#d6dee8c2}.light-pill.initialising{color:#dce6f2d1}.light-pill.initialising .light-state-icon{color:#a9bdd2;background:#0812203d;border-color:#ffffff12}.light-state-icon.feedback-connecting:before{border-color:#76a9d7;animation:2.8s cubic-bezier(.2,.64,.35,1) infinite light-echo-out}.light-state-icon.feedback-connecting:after{border-color:#76a9d7;animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite light-echo-out}.light-pill.unavailable .light-state-icon{color:#9aa8b8;background:#0812203d;border-color:#ffffff12}[data-homeos-theme=light] .light-pill .light-state-icon{border-color:#0a182b14;box-shadow:inset 0 1px #fff3}[data-homeos-glass=opaque] .light-pill.off{-webkit-backdrop-filter:none;backdrop-filter:none;background:#172438}@media (prefers-color-scheme:light){[data-homeos-theme=system] .light-pill .light-state-icon{border-color:#0a182b14}}@media (prefers-reduced-motion:reduce){.light-state-icon.feedback-connecting:before{opacity:.55;animation:none;transform:scale(1.16)}.light-state-icon.feedback-connecting:after{display:none}}";
-})), Be = /* @__PURE__ */ r({ LightsApp: () => Ve });
-function Ve({ adapter: e, onBack: t, onManage: n }) {
+	load: () => Promise.resolve().then(() => (Fe(), Ce)).then((e) => ({ default: e.ClimateApp }))
+}), Re, ze = t((() => {
+	Re = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.details-button{background:var(--surface-strong);width:100%;min-height:34px;color:var(--text-primary);border:0;border-radius:10px;margin-top:7px}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}.bottom-sheet-backdrop{z-index:30;background:#03101e88;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{border:1px solid var(--edge);background:var(--surface-strong);width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:28px;padding:20px;overflow:auto;box-shadow:0 28px 90px #0009}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);border:0;border-radius:50%;font-size:1.5rem}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-detail-controls label{background:var(--surface);border-radius:17px;grid-template-columns:minmax(130px,auto) minmax(100px,1fr) auto;align-items:center;gap:10px;padding:14px;font-weight:750;display:grid}.light-detail-controls input[type=range]{min-width:0;accent-color:var(--accent)}.light-detail-controls input[type=color]{background:0 0;border:0;width:100%;min-height:44px}.light-detail-controls select,.light-detail-controls button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:12px;padding:7px 10px}.light-detail-controls label>button{grid-column:2/4}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}.bottom-sheet-backdrop{padding:8px}.light-detail-controls label{grid-template-columns:1fr auto}.light-detail-controls input[type=range],.light-detail-controls select,.light-detail-controls label>button{grid-column:1/3}}.light-pill{color:#fff;min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:background var(--transition),color var(--transition),transform var(--transition);background:#141a2294;border:0;border-radius:22px;overflow:hidden;box-shadow:inset 0 1px #ffffff1f}.light-pill.on{color:#111820;background:#ffffffed}.light-pill-button{border-radius:inherit;width:100%;min-height:92px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px;display:grid}.light-state-icon{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;z-index:1;color:#ffd000;background:#0000002e;border-radius:50%;place-items:center;width:56px;height:56px;font-size:1.75rem;transition:color .16s;display:grid;position:relative;overflow:visible}.light-state-icon:before,.light-state-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.light-state-icon.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite light-echo-out}.light-state-icon.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite light-echo-out}.light-state-icon.feedback-error:before{border-color:var(--feedback-error);animation:.9s cubic-bezier(.18,.7,.3,1) light-error-out}.light-pill .light-state-icon.feedback-error{color:var(--feedback-error)}.light-state-icon ha-icon{--mdc-icon-size:30px}.light-pill.on .light-state-icon{color:#fff;background:#ffc400}.light-copy{gap:3px;min-width:0;display:grid}.light-copy strong,.light-copy small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.light-copy strong{font-size:1rem}.light-copy small{color:color-mix(in srgb,currentColor 60%,transparent);font-size:.9rem}.unavailable-mark{color:#333;background:#fff;border-radius:50%;place-items:center;width:22px;height:22px;font-weight:900;display:grid}.light-feedback-a11y{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.light-pill-button:active{transform:scale(.985)}@keyframes light-echo-out{0%{opacity:0;transform:scale(1)}18%{opacity:.46}76%{opacity:.1}to{opacity:0;transform:scale(1.4)}}@keyframes light-error-out{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.4)}}@media (prefers-reduced-motion:reduce){.light-state-icon.feedback-pending:before{opacity:.7;animation:none;transform:scale(1.22)}.light-state-icon.feedback-pending:after{display:none}.light-state-icon.feedback-error:before{opacity:.9;animation:none;transform:scale(1.22)}}@media (width<=599px){.light-pill-button{grid-template-columns:46px minmax(0,1fr);min-height:78px;padding:10px}.light-state-icon{width:46px;height:46px}.unavailable-mark{margin-top:32px;position:absolute;left:45px}.light-copy strong{font-size:.86rem}.light-copy small{font-size:.78rem}}";
+})), Be, Ve = t((() => {
+	Be = ".bottom-sheet-backdrop{-webkit-backdrop-filter:blur(13px)saturate(125%);backdrop-filter:blur(13px)saturate(125%);background:#020a1657}.bottom-sheet{background:linear-gradient(145deg,color-mix(in srgb,var(--surface-strong) 76%,white 8%),color-mix(in srgb,var(--surface-strong) 88%,transparent));-webkit-backdrop-filter:blur(32px)saturate(155%);backdrop-filter:blur(32px)saturate(155%);border-color:#ffffff24;box-shadow:inset 0 1px #ffffff3d,inset 1px 0 #ffffff12,0 34px 100px #00071494}.bottom-sheet>header button{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffff21;box-shadow:inset 0 1px #ffffff2e,0 8px 20px #00000024}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-control-row{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:14px 6px;display:grid;position:relative;overflow:visible}.light-detail-controls .light-control-row label,.control-label{background:0 0;border-radius:0;grid-template-columns:none;padding:0;font-weight:800;display:block}.light-control-row output{color:var(--text-secondary);font-variant-numeric:tabular-nums}.light-control-row input[type=range]{width:100%;min-width:0;accent-color:var(--accent);grid-column:2/4}.select-wrap{grid-column:2/4;display:block;position:relative}.select-wrap:after{content:\"\";pointer-events:none;border-bottom:2px solid;border-right:2px solid;width:8px;height:8px;position:absolute;top:50%;right:24px;transform:translateY(-70%)rotate(45deg)}.light-control-row select{appearance:none;border:1px solid var(--edge);background:var(--surface-strong);width:100%;min-height:44px;color:var(--text-primary);border-radius:14px;padding:8px 52px 8px 12px}.detail-glyph{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;z-index:1;width:46px;height:46px;color:var(--accent);background:#0000002e;border-radius:50%;grid-row:1/3;place-items:center;transition:color .16s;display:grid;position:relative;overflow:visible}.detail-glyph:before,.detail-glyph:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.detail-glyph.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite detail-echo-out}.detail-glyph.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite detail-echo-out}.detail-glyph.feedback-error:before{border-color:var(--feedback-error);animation:.9s cubic-bezier(.18,.7,.3,1) detail-error-out}.detail-glyph.feedback-error{color:var(--feedback-error)}.detail-glyph ha-icon{--mdc-icon-size:25px}.power-control .detail-glyph{grid-row:1}.power-toggle{width:52px;height:30px;min-height:30px;transition:background var(--transition);background:#0000003d;border:1px solid #ffffff21;border-radius:999px;padding:3px;position:relative}.power-toggle span{width:22px;height:22px;transition:transform var(--transition),background var(--transition);background:#d9e1ea;border-radius:50%;display:block;box-shadow:0 2px 7px #00000047}.power-toggle[aria-checked=true]{background:var(--accent)}.power-toggle[aria-checked=true] span{background:#fff;transform:translate(20px)}.colour-control .detail-glyph{grid-row:1/2}.colour-choices{flex-wrap:wrap;grid-column:1/4;justify-content:center;align-items:center;gap:14px;padding-top:8px;display:flex}.colour-swatch,.custom-colour{border-radius:50%;width:48px;height:48px;box-shadow:inset 0 0 0 2px #ffffff38,0 4px 14px #0003}.light-detail-controls .colour-swatch{background-color:var(--swatch);cursor:pointer;border:2px solid #0000;min-height:0;padding:0}.colour-swatch[aria-pressed=true]{outline:3px solid var(--focus);outline-offset:3px}.custom-colour{cursor:pointer;background:conic-gradient(#ff3b30,#fc0,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30);place-items:center;padding:4px;display:grid;position:relative}.light-detail-controls .light-control-row .custom-colour{background:conic-gradient(#ff3b30,#fc0,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30);border-radius:50%;grid-template-columns:1fr;place-items:center;padding:4px;display:grid}.light-detail-controls .custom-colour input[type=color]{opacity:0;width:1px;height:1px;min-height:0;padding:0;position:absolute}.custom-colour span{border:3px solid var(--surface-strong);border-radius:50%;width:38px;height:38px;display:block}@keyframes detail-echo-out{0%{opacity:0;transform:scale(1)}18%{opacity:.46}76%{opacity:.1}to{opacity:0;transform:scale(1.4)}}@keyframes detail-error-out{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.4)}}@media (prefers-reduced-motion:reduce){.detail-glyph.feedback-pending:before{opacity:.7;animation:none;transform:scale(1.22)}.detail-glyph.feedback-pending:after{display:none}.detail-glyph.feedback-error:before{opacity:.9;animation:none;transform:scale(1.22)}}@media (width<=599px){.light-control-row{grid-template-columns:46px minmax(0,1fr) auto;padding:12px 2px}.detail-glyph{width:42px;height:42px}.colour-choices{gap:10px}.colour-swatch,.custom-colour{width:44px;height:44px}.custom-colour span{width:34px;height:34px}}";
+})), He, Ue = t((() => {
+	He = ".light-pill.off{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);background:linear-gradient(145deg,#ffffff1a,#07112052);border:1px solid #ffffff17;box-shadow:inset 0 1px #ffffff21,0 10px 28px #0008181a}.light-pill .light-state-icon{border:1px solid #ffffff17;box-shadow:inset 0 1px #ffffff12}.light-pill.on .light-state-icon{border-color:#ffffff47}.light-pill.unavailable{color:#d6dee8c2}.light-pill.initialising{color:#dce6f2d1}.light-pill.initialising .light-state-icon{color:#a9bdd2;background:#0812203d;border-color:#ffffff12}.light-state-icon.feedback-connecting:before{border-color:#76a9d7;animation:2.8s cubic-bezier(.2,.64,.35,1) infinite light-echo-out}.light-state-icon.feedback-connecting:after{border-color:#76a9d7;animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite light-echo-out}.light-pill.unavailable .light-state-icon{color:#9aa8b8;background:#0812203d;border-color:#ffffff12}[data-homeos-theme=light] .light-pill .light-state-icon{border-color:#0a182b14;box-shadow:inset 0 1px #fff3}[data-homeos-glass=opaque] .light-pill.off{-webkit-backdrop-filter:none;backdrop-filter:none;background:#172438}@media (prefers-color-scheme:light){[data-homeos-theme=system] .light-pill .light-state-icon{border-color:#0a182b14}}@media (prefers-reduced-motion:reduce){.light-state-icon.feedback-connecting:before{opacity:.55;animation:none;transform:scale(1.16)}.light-state-icon.feedback-connecting:after{display:none}}";
+})), We = /* @__PURE__ */ r({ LightsApp: () => Ge });
+function Ge({ adapter: e, onBack: t, onManage: n }) {
 	let [, r] = (0, R.useState)(0), [i, a] = (0, R.useState)(), [o, s] = (0, R.useState)(), [c, l] = (0, R.useState)(""), [u, d] = (0, R.useState)({}), f = (0, R.useRef)(/* @__PURE__ */ new Map()), [p, m] = (0, R.useState)();
 	(0, R.useEffect)(() => e.subscribe(() => {
 		r((e) => e + 1), d((t) => {
@@ -9650,20 +9661,20 @@ function Ve({ adapter: e, onBack: t, onManage: n }) {
 			a(e), s(t);
 		}).catch((e) => l(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let h = o?.configuration.profiles[o.configuration.activeProfileId], g = (0, R.useMemo)(() => i && h ? he("lights", ["light"], i, h, e) : [], [
+	let h = o?.configuration.profiles[o.configuration.activeProfileId], g = (0, R.useMemo)(() => i && h ? _e("lights", ["light"], i, h, e) : [], [
 		e,
 		h,
 		i
-	]), _ = (0, R.useMemo)(() => Ge(g), [g]), v = g.filter(({ registry: t }) => {
+	]), _ = (0, R.useMemo)(() => Ye(g), [g]), v = g.filter(({ registry: t }) => {
 		let n = e.getEntity(t.entity_id)?.state;
 		return !n || n === "unavailable" || n === "unknown";
-	}).length, y = g.length > 0 && v / g.length >= .6, b = g.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, C = (e) => {
+	}).length, y = g.length > 0 && v / g.length >= .6, b = g.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, x = (e) => {
 		let t = f.current.get(e);
 		t && window.clearTimeout(t), f.current.delete(e), d((t) => {
 			let n = { ...t };
 			return delete n[e], n;
 		});
-	}, w = (e, t, n) => {
+	}, S = (e, t, n) => {
 		let r = f.current.get(e);
 		r && window.clearTimeout(r), d((r) => ({
 			...r,
@@ -9678,17 +9689,17 @@ function Ve({ adapter: e, onBack: t, onManage: n }) {
 				return delete n[e], n;
 			});
 		}, 950));
-	}, te = async (t, n) => {
+	}, T = async (t, n) => {
 		try {
 			if ((await e.refreshEntity(t))?.state === n) {
-				C(t);
+				x(t);
 				return;
 			}
-			w(t, n, "Home Assistant did not confirm the new state");
+			S(t, n, "Home Assistant did not confirm the new state");
 		} catch {
-			w(t, n, "Could not verify the new state with Home Assistant");
+			S(t, n, "Could not verify the new state with Home Assistant");
 		}
-	}, T = async (t, n) => {
+	}, E = async (t, n) => {
 		let r = n ? "on" : "off", i = f.current.get(t);
 		i && window.clearTimeout(i), d((e) => ({
 			...e,
@@ -9696,15 +9707,15 @@ function Ve({ adapter: e, onBack: t, onManage: n }) {
 				phase: "pending",
 				targetState: r
 			}
-		})), f.current.set(t, window.setTimeout(() => void te(t, r), 1e4));
+		})), f.current.set(t, window.setTimeout(() => void T(t, r), 1e4));
 		let a = await e.callService({
 			domain: "light",
 			service: n ? "turn_on" : "turn_off",
 			target: { entity_id: t }
 		});
-		a.success || w(t, r, a.error ?? "Action failed");
-	}, E = g.find(({ registry: e }) => e.entity_id === p);
-	return /* @__PURE__ */ (0, z.jsxs)(x, {
+		a.success || S(t, r, a.error ?? "Action failed");
+	}, D = g.find(({ registry: e }) => e.entity_id === p);
+	return /* @__PURE__ */ (0, z.jsxs)(ee, {
 		title: "Lights",
 		subtitle: `${b} of ${g.length} on`,
 		onBack: t,
@@ -9714,47 +9725,47 @@ function Ve({ adapter: e, onBack: t, onManage: n }) {
 			children: "Manage devices"
 		}),
 		children: [
-			/* @__PURE__ */ (0, z.jsx)("style", { children: Qe }),
-			c ? /* @__PURE__ */ (0, z.jsx)(ee, { children: c }) : !i || !o ? /* @__PURE__ */ (0, z.jsx)("p", {
+			/* @__PURE__ */ (0, z.jsx)("style", { children: nt }),
+			c ? /* @__PURE__ */ (0, z.jsx)(w, { children: c }) : !i || !o ? /* @__PURE__ */ (0, z.jsx)("p", {
 				className: "app-loading",
 				role: "status",
 				children: "Loading lights…"
-			}) : g.length === 0 ? /* @__PURE__ */ (0, z.jsx)(S, {
+			}) : g.length === 0 ? /* @__PURE__ */ (0, z.jsx)(C, {
 				title: "No lights included",
 				children: "Add compatible lights from Devices or change the Lights inclusion policy."
 			}) : /* @__PURE__ */ (0, z.jsx)("div", {
 				className: "room-sections",
 				children: [..._.entries()].map(([t, n]) => /* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "room-section",
-					"aria-labelledby": `room-${We(t)}`,
+					"aria-labelledby": `room-${Je(t)}`,
 					children: [/* @__PURE__ */ (0, z.jsxs)("header", { children: [/* @__PURE__ */ (0, z.jsx)("h2", {
-						id: `room-${We(t)}`,
+						id: `room-${Je(t)}`,
 						children: t
 					}), /* @__PURE__ */ (0, z.jsxs)("span", { children: [n.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, " on"] })] }), /* @__PURE__ */ (0, z.jsx)("div", {
 						className: "device-grid",
-						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, z.jsx)(He, {
+						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, z.jsx)(Ke, {
 							adapter: e,
 							entityId: t.entity_id,
 							registryIcon: t.icon ?? void 0,
 							name: n,
 							recovering: y,
 							feedback: u[t.entity_id],
-							onToggle: (e) => void T(t.entity_id, e),
+							onToggle: (e) => void E(t.entity_id, e),
 							onDetails: () => m(t.entity_id)
 						}, t.entity_id))
 					})]
 				}, t))
 			}),
-			E && /* @__PURE__ */ (0, z.jsx)(Ue, {
+			D && /* @__PURE__ */ (0, z.jsx)(qe, {
 				adapter: e,
-				entityId: E.registry.entity_id,
-				name: E.displayName,
+				entityId: D.registry.entity_id,
+				name: D.displayName,
 				onClose: () => m(void 0)
 			})
 		]
 	});
 }
-function He({ adapter: e, entityId: t, registryIcon: n, name: r, recovering: i, feedback: a, onToggle: o, onDetails: s }) {
+function Ke({ adapter: e, entityId: t, registryIcon: n, name: r, recovering: i, feedback: a, onToggle: o, onDetails: s }) {
 	let c = e.getEntity(t), l = !c || ["unavailable", "unknown"].includes(c.state), u = i && l, d = l && !u, f = c?.state === "on", p = typeof c?.attributes.brightness == "number" ? Math.round(c.attributes.brightness / 2.55) : void 0, m = typeof c?.attributes.icon == "string" ? c.attributes.icon : n ?? "mdi:lightbulb", h = u || d ? "mdi:lightbulb-outline" : m, g = (0, R.useRef)(void 0), _ = (0, R.useRef)(!1), v = () => {
 		_.current = !1, g.current = window.setTimeout(() => {
 			_.current = !0, s();
@@ -9798,8 +9809,8 @@ function He({ adapter: e, entityId: t, registryIcon: n, name: r, recovering: i, 
 		})]
 	});
 }
-function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
-	let i = e.getEntity(t), a = re(i), [o, s] = (0, R.useState)(() => typeof i?.attributes.brightness == "number" ? Math.max(1, Math.round(i.attributes.brightness / 2.55)) : 100), c = Ke(i?.attributes.min_color_temp_kelvin, 2e3), l = Ke(i?.attributes.max_color_temp_kelvin, 6500), [u, d] = (0, R.useState)(() => qe(Ke(i?.attributes.color_temp_kelvin, Math.round((c + l) / 2)), c, l, 50)), [f, p] = (0, R.useState)(() => Je(i?.attributes.rgb_color)), [m, h] = (0, R.useState)(() => typeof i?.attributes.effect == "string" ? i.attributes.effect : ""), [g, _] = (0, R.useState)({}), v = (0, R.useRef)(/* @__PURE__ */ new Map()), y = (0, R.useRef)(/* @__PURE__ */ new Map()), b = (e) => {
+function qe({ adapter: e, entityId: t, name: n, onClose: r }) {
+	let i = e.getEntity(t), a = ae(i), [o, s] = (0, R.useState)(() => typeof i?.attributes.brightness == "number" ? Math.max(1, Math.round(i.attributes.brightness / 2.55)) : 100), c = Xe(i?.attributes.min_color_temp_kelvin, 2e3), l = Xe(i?.attributes.max_color_temp_kelvin, 6500), [u, d] = (0, R.useState)(() => Ze(Xe(i?.attributes.color_temp_kelvin, Math.round((c + l) / 2)), c, l, 50)), [f, p] = (0, R.useState)(() => Qe(i?.attributes.rgb_color)), [m, h] = (0, R.useState)(() => typeof i?.attributes.effect == "string" ? i.attributes.effect : ""), [g, _] = (0, R.useState)({}), v = (0, R.useRef)(/* @__PURE__ */ new Map()), y = (0, R.useRef)(/* @__PURE__ */ new Map()), b = (e) => {
 		let t = y.current.get(e);
 		t && window.clearTimeout(t), y.current.delete(e), v.current.delete(e), _((t) => {
 			let n = { ...t };
@@ -9816,7 +9827,7 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 		})), y.current.set(e, window.setTimeout(() => b(e), 950));
 	}, S = async (n, r) => {
 		try {
-			if (Ze(await e.refreshEntity(t), r)) {
+			if (tt(await e.refreshEntity(t), r)) {
 				b(n);
 				return;
 			}
@@ -9827,7 +9838,7 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 	};
 	(0, R.useEffect)(() => e.subscribe(() => {
 		for (let [n, r] of v.current) {
-			if (!Ze(e.getEntity(t), r)) continue;
+			if (!tt(e.getEntity(t), r)) continue;
 			let i = y.current.get(n);
 			i && window.clearTimeout(i), y.current.delete(n), v.current.delete(n), _((e) => {
 				let t = { ...e };
@@ -9858,7 +9869,7 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 		kind: "temperature",
 		value: u
 	}), T = (e) => {
-		p(e), ee("colour", { rgb_color: Ye(e) }, {
+		p(e), ee("colour", { rgb_color: $e(e) }, {
 			kind: "colour",
 			value: e
 		});
@@ -9867,30 +9878,30 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 			kind: "effect",
 			value: e
 		});
-	}, ne = i?.state === "on", ie = () => {
-		let e = ne ? "off" : "on";
+	}, D = i?.state === "on", te = () => {
+		let e = D ? "off" : "on";
 		ee("power", {}, {
 			kind: "power",
 			value: e
 		}, `turn_${e}`);
-	}, D = Array.isArray(i?.attributes.effect_list) ? i.attributes.effect_list.filter((e) => typeof e == "string") : [], ae = (e) => `detail-glyph ${g[e] ? `feedback-${g[e].phase}` : ""}`, oe = (e) => g[e]?.phase === "pending", O = Object.values(g).find((e) => e?.phase === "error")?.error, se = We(t);
-	return /* @__PURE__ */ (0, z.jsxs)(te, {
+	}, re = Array.isArray(i?.attributes.effect_list) ? i.attributes.effect_list.filter((e) => typeof e == "string") : [], O = (e) => `detail-glyph ${g[e] ? `feedback-${g[e].phase}` : ""}`, ie = (e) => g[e]?.phase === "pending", k = Object.values(g).find((e) => e?.phase === "error")?.error, A = Je(t);
+	return /* @__PURE__ */ (0, z.jsxs)(ne, {
 		title: n,
 		onClose: r,
-		children: [/* @__PURE__ */ (0, z.jsx)("style", { children: Ie }), /* @__PURE__ */ (0, z.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, z.jsx)("style", { children: Be }), /* @__PURE__ */ (0, z.jsxs)("div", {
 			className: "light-detail-controls",
 			children: [
 				/* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "light-control-row power-control",
-					"aria-labelledby": `${se}-power-label`,
+					"aria-labelledby": `${A}-power-label`,
 					children: [
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							className: ae("power"),
+							className: O("power"),
 							"aria-hidden": "true",
 							children: (0, R.createElement)("ha-icon", { icon: "mdi:power" })
 						}),
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							id: `${se}-power-label`,
+							id: `${A}-power-label`,
 							className: "control-label",
 							children: "Power"
 						}),
@@ -9898,100 +9909,100 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 							type: "button",
 							className: "power-toggle",
 							role: "switch",
-							"aria-checked": ne,
-							"aria-label": `Turn ${ne ? "off" : "on"} ${n}`,
-							disabled: oe("power"),
-							onClick: ie,
+							"aria-checked": D,
+							"aria-label": `Turn ${D ? "off" : "on"} ${n}`,
+							disabled: ie("power"),
+							onClick: te,
 							children: /* @__PURE__ */ (0, z.jsx)("span", {})
 						})
 					]
 				}),
 				a.includes("brightness") && /* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${se}-brightness-label`,
+					"aria-labelledby": `${A}-brightness-label`,
 					children: [
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							className: ae("brightness"),
+							className: O("brightness"),
 							"aria-hidden": "true",
 							children: (0, R.createElement)("ha-icon", { icon: "mdi:brightness-6" })
 						}),
 						/* @__PURE__ */ (0, z.jsx)("label", {
-							id: `${se}-brightness-label`,
-							htmlFor: `${se}-brightness`,
+							id: `${A}-brightness-label`,
+							htmlFor: `${A}-brightness`,
 							children: "Brightness"
 						}),
 						/* @__PURE__ */ (0, z.jsxs)("output", { children: [o, "%"] }),
 						/* @__PURE__ */ (0, z.jsx)("input", {
-							id: `${se}-brightness`,
+							id: `${A}-brightness`,
 							"aria-label": `${n} brightness`,
 							type: "range",
 							min: "1",
 							max: "100",
 							value: o,
-							disabled: oe("brightness"),
+							disabled: ie("brightness"),
 							onChange: (e) => s(Number(e.target.value)),
 							onPointerUp: C,
 							onKeyUp: (e) => {
-								Xe(e.key) && C();
+								et(e.key) && C();
 							}
 						})
 					]
 				}),
 				a.includes("colour_temperature") && /* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${se}-temperature-label`,
+					"aria-labelledby": `${A}-temperature-label`,
 					children: [
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							className: ae("temperature"),
+							className: O("temperature"),
 							"aria-hidden": "true",
 							children: (0, R.createElement)("ha-icon", { icon: "mdi:thermometer" })
 						}),
 						/* @__PURE__ */ (0, z.jsx)("label", {
-							id: `${se}-temperature-label`,
-							htmlFor: `${se}-temperature`,
+							id: `${A}-temperature-label`,
+							htmlFor: `${A}-temperature`,
 							children: "Colour temperature"
 						}),
 						/* @__PURE__ */ (0, z.jsxs)("output", { children: [u, " K"] }),
 						/* @__PURE__ */ (0, z.jsx)("input", {
-							id: `${se}-temperature`,
+							id: `${A}-temperature`,
 							"aria-label": `${n} colour temperature`,
 							type: "range",
 							min: c,
 							max: l,
 							step: "50",
 							value: u,
-							disabled: oe("temperature"),
+							disabled: ie("temperature"),
 							onChange: (e) => d(Number(e.target.value)),
 							onPointerUp: w,
 							onKeyUp: (e) => {
-								Xe(e.key) && w();
+								et(e.key) && w();
 							}
 						})
 					]
 				}),
 				a.includes("colour") && /* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "light-control-row colour-control",
-					"aria-labelledby": `${se}-colour-label`,
+					"aria-labelledby": `${A}-colour-label`,
 					children: [
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							className: ae("colour"),
+							className: O("colour"),
 							"aria-hidden": "true",
 							children: (0, R.createElement)("ha-icon", { icon: "mdi:palette" })
 						}),
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							id: `${se}-colour-label`,
+							id: `${A}-colour-label`,
 							className: "control-label",
 							children: "Colour"
 						}),
 						/* @__PURE__ */ (0, z.jsxs)("div", {
 							className: "colour-choices",
-							children: [$e.map((e) => /* @__PURE__ */ (0, z.jsx)("button", {
+							children: [rt.map((e) => /* @__PURE__ */ (0, z.jsx)("button", {
 								type: "button",
 								className: "colour-swatch",
 								style: { background: e },
 								"aria-label": `Set ${n} colour to ${e}`,
 								"aria-pressed": f.toLowerCase() === e,
-								disabled: oe("colour"),
+								disabled: ie("colour"),
 								onClick: () => T(e)
 							}, e)), /* @__PURE__ */ (0, z.jsxs)("label", {
 								className: "custom-colour",
@@ -10000,7 +10011,7 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 									"aria-label": `${n} colour`,
 									type: "color",
 									value: f,
-									disabled: oe("colour"),
+									disabled: ie("colour"),
 									onChange: (e) => T(e.target.value)
 								}), /* @__PURE__ */ (0, z.jsx)("span", { style: { background: f } })]
 							})]
@@ -10009,69 +10020,69 @@ function Ue({ adapter: e, entityId: t, name: n, onClose: r }) {
 				}),
 				a.includes("effects") && /* @__PURE__ */ (0, z.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${se}-effect-label`,
+					"aria-labelledby": `${A}-effect-label`,
 					children: [
 						/* @__PURE__ */ (0, z.jsx)("span", {
-							className: ae("effect"),
+							className: O("effect"),
 							"aria-hidden": "true",
 							children: (0, R.createElement)("ha-icon", { icon: "mdi:creation" })
 						}),
 						/* @__PURE__ */ (0, z.jsx)("label", {
-							id: `${se}-effect-label`,
-							htmlFor: `${se}-effect`,
+							id: `${A}-effect-label`,
+							htmlFor: `${A}-effect`,
 							children: "Effect"
 						}),
 						/* @__PURE__ */ (0, z.jsx)("span", {
 							className: "select-wrap",
 							children: /* @__PURE__ */ (0, z.jsxs)("select", {
-								id: `${se}-effect`,
+								id: `${A}-effect`,
 								"aria-label": `${n} effect`,
 								value: m,
-								disabled: oe("effect"),
+								disabled: ie("effect"),
 								onChange: (e) => E(e.target.value),
 								children: [/* @__PURE__ */ (0, z.jsx)("option", {
 									value: "",
 									children: "Choose effect…"
-								}), D.map((e) => /* @__PURE__ */ (0, z.jsx)("option", { children: e }, e))]
+								}), re.map((e) => /* @__PURE__ */ (0, z.jsx)("option", { children: e }, e))]
 							})
 						})
 					]
 				}),
 				a.length === 1 && /* @__PURE__ */ (0, z.jsx)("p", { children: "This light supports on/off only." }),
-				O && /* @__PURE__ */ (0, z.jsx)("span", {
+				k && /* @__PURE__ */ (0, z.jsx)("span", {
 					className: "light-feedback-a11y",
 					role: "alert",
-					children: O
+					children: k
 				})
 			]
 		})]
 	});
 }
-function We(e) {
+function Je(e) {
 	return e.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
-function Ge(e) {
+function Ye(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.areaName, [...t.get(n.areaName) ?? [], n]);
 	return t;
 }
-function Ke(e, t) {
+function Xe(e, t) {
 	return typeof e == "number" ? e : t;
 }
-function qe(e, t, n, r) {
+function Ze(e, t, n, r) {
 	return Math.min(n, Math.max(t, t + Math.round((e - t) / r) * r));
 }
-function Je(e) {
+function Qe(e) {
 	return !Array.isArray(e) || e.length < 3 || !e.slice(0, 3).every((e) => typeof e == "number") ? "#ffffff" : `#${e.slice(0, 3).map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`;
 }
-function Ye(e) {
+function $e(e) {
 	return [
 		1,
 		3,
 		5
 	].map((t) => Number.parseInt(e.slice(t, t + 2), 16));
 }
-function Xe(e) {
+function et(e) {
 	return [
 		"ArrowLeft",
 		"ArrowRight",
@@ -10083,17 +10094,17 @@ function Xe(e) {
 		"PageDown"
 	].includes(e);
 }
-function Ze(e, t) {
-	return e ? t.kind === "power" ? e.state === t.value : t.kind === "brightness" ? typeof e.attributes.brightness == "number" && Math.abs(e.attributes.brightness / 2.55 - Number(t.value)) <= 1 : t.kind === "temperature" ? typeof e.attributes.color_temp_kelvin == "number" && Math.abs(e.attributes.color_temp_kelvin - Number(t.value)) <= 50 : t.kind === "colour" ? Je(e.attributes.rgb_color).toLowerCase() === String(t.value).toLowerCase() : e.attributes.effect === t.value : !1;
+function tt(e, t) {
+	return e ? t.kind === "power" ? e.state === t.value : t.kind === "brightness" ? typeof e.attributes.brightness == "number" && Math.abs(e.attributes.brightness / 2.55 - Number(t.value)) <= 1 : t.kind === "temperature" ? typeof e.attributes.color_temp_kelvin == "number" && Math.abs(e.attributes.color_temp_kelvin - Number(t.value)) <= 50 : t.kind === "colour" ? Qe(e.attributes.rgb_color).toLowerCase() === String(t.value).toLowerCase() : e.attributes.effect === t.value : !1;
 }
-var R, z, Qe, $e, et = t((() => {
-	R = a(), w(), ne(), O(), ge(), Fe(), Le(), ze(), z = _(), Qe = `${Pe}\n${Re}`, $e = [
+var R, z, nt, rt, it = t((() => {
+	R = a(), E(), ie(), j(), N(), ze(), Ve(), Ue(), z = _(), nt = `${Re}\n${He}`, rt = [
 		"#ffe0c2",
 		"#ffbf78",
 		"#ff9f43",
 		"#7547f5"
 	];
-})), tt = /* @__PURE__ */ r({ default: () => nt }), nt = b({
+})), at = /* @__PURE__ */ r({ default: () => ot }), ot = b({
 	id: "lights",
 	name: "Lights",
 	description: "Lighting and ambience",
@@ -10108,11 +10119,11 @@ var R, z, Qe, $e, et = t((() => {
 	domains: ["light"],
 	phase: 4,
 	kind: "app",
-	load: () => Promise.resolve().then(() => (et(), Be)).then((e) => ({ default: e.LightsApp }))
-}), rt = Object.values(/* @__PURE__ */ Object.assign({
-	"./climate/app.ts": Me,
-	"./lights/app.ts": tt
-})).map((e) => e.default), it = {
+	load: () => Promise.resolve().then(() => (it(), We)).then((e) => ({ default: e.LightsApp }))
+}), st = Object.values(/* @__PURE__ */ Object.assign({
+	"./climate/app.ts": Ie,
+	"./lights/app.ts": at
+})).map((e) => e.default), ct = {
 	warm: {
 		foreground: "#ffffff",
 		gradientStart: "#ffbc76",
@@ -10143,14 +10154,14 @@ var R, z, Qe, $e, et = t((() => {
 		gradientStart: "#86d5ff",
 		gradientEnd: "#267fc4"
 	}
-}, at = [
-	...rt,
+}, lt = [
+	...st,
 	b({
 		id: "climate",
 		name: "Climate",
 		description: "Temperature and comfort",
 		icon: "∿",
-		iconTheme: it.warm,
+		iconTheme: ct.warm,
 		domains: ["climate", "fan"],
 		phase: 4,
 		kind: "placeholder"
@@ -10160,7 +10171,7 @@ var R, z, Qe, $e, et = t((() => {
 		name: "Switches",
 		description: "Switches and helpers",
 		icon: "⏻",
-		iconTheme: it.neutral,
+		iconTheme: ct.neutral,
 		domains: ["switch", "input_boolean"],
 		phase: 4,
 		kind: "placeholder"
@@ -10170,7 +10181,7 @@ var R, z, Qe, $e, et = t((() => {
 		name: "Sensors",
 		description: "Live household readings",
 		icon: "◌",
-		iconTheme: it.purple,
+		iconTheme: ct.purple,
 		domains: ["sensor", "binary_sensor"],
 		phase: 4,
 		kind: "placeholder"
@@ -10180,7 +10191,7 @@ var R, z, Qe, $e, et = t((() => {
 		name: "Scenes",
 		description: "Set the mood",
 		icon: "✦",
-		iconTheme: it.purple,
+		iconTheme: ct.purple,
 		domains: ["scene"],
 		phase: 4,
 		kind: "placeholder"
@@ -10191,7 +10202,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Security",
 			description: "Alarms and openings",
 			icon: "◈",
-			iconTheme: it.green,
+			iconTheme: ct.green,
 			domains: ["alarm_control_panel"],
 			phase: 6
 		},
@@ -10200,7 +10211,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Cameras",
 			description: "Live views and events",
 			icon: "▣",
-			iconTheme: it.pink,
+			iconTheme: ct.pink,
 			domains: ["camera"],
 			phase: 6
 		},
@@ -10209,7 +10220,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Access",
 			description: "Locks, gates and garages",
 			icon: "◇",
-			iconTheme: it.green,
+			iconTheme: ct.green,
 			domains: ["lock"],
 			phase: 6
 		},
@@ -10218,7 +10229,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Blinds",
 			description: "Covers and shades",
 			icon: "☰",
-			iconTheme: it.blue,
+			iconTheme: ct.blue,
 			domains: ["cover"],
 			phase: 6
 		},
@@ -10227,7 +10238,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Energy",
 			description: "Power and energy flows",
 			icon: "≋",
-			iconTheme: it.warm,
+			iconTheme: ct.warm,
 			domains: [],
 			phase: 6
 		},
@@ -10236,7 +10247,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Media",
 			description: "Players and speakers",
 			icon: "▶",
-			iconTheme: it.pink,
+			iconTheme: ct.pink,
 			domains: ["media_player"],
 			phase: 6
 		},
@@ -10245,7 +10256,7 @@ var R, z, Qe, $e, et = t((() => {
 			name: "Automations",
 			description: "Routines and scripts",
 			icon: "⌘",
-			iconTheme: it.blue,
+			iconTheme: ct.blue,
 			domains: ["automation", "script"],
 			phase: 6
 		}
@@ -10258,7 +10269,7 @@ var R, z, Qe, $e, et = t((() => {
 		name: "Devices",
 		description: "Show, hide and organise devices",
 		icon: "▦",
-		iconTheme: it.neutral,
+		iconTheme: ct.neutral,
 		domains: [],
 		phase: 2,
 		kind: "system"
@@ -10268,25 +10279,25 @@ var R, z, Qe, $e, et = t((() => {
 		name: "Settings",
 		description: "Appearance and HomeOS",
 		icon: "⚙",
-		iconTheme: it.neutral,
+		iconTheme: ct.neutral,
 		domains: [],
 		phase: 1,
 		kind: "system"
 	})
 ].filter((e, t, n) => n.findIndex((t) => t.id === e.id) === t);
-function ot(e) {
-	return at.find((t) => t.id === e);
+function ut(e) {
+	return lt.find((t) => t.id === e);
 }
 // src/apps/framework/AppHost.tsx
-var st = new Map(at.filter((e) => e.load).map((e) => [e.id, (0, f.lazy)(e.load)]));
-function ct({ appId: e, adapter: t, onBack: n, onManage: r }) {
-	let i = ot(e);
-	if (!i?.load) return /* @__PURE__ */ (0, v.jsx)(ut, {
+var dt = new Map(lt.filter((e) => e.load).map((e) => [e.id, (0, f.lazy)(e.load)]));
+function ft({ appId: e, adapter: t, onBack: n, onManage: r }) {
+	let i = ut(e);
+	if (!i?.load) return /* @__PURE__ */ (0, v.jsx)(mt, {
 		onBack: n,
 		children: "This app is not installed or cannot be opened."
 	});
-	let a = st.get(e);
-	return /* @__PURE__ */ (0, v.jsx)(lt, {
+	let a = dt.get(e);
+	return /* @__PURE__ */ (0, v.jsx)(pt, {
 		onBack: n,
 		children: /* @__PURE__ */ (0, v.jsx)(f.Suspense, {
 			fallback: /* @__PURE__ */ (0, v.jsx)("main", {
@@ -10309,7 +10320,7 @@ function ct({ appId: e, adapter: t, onBack: n, onManage: r }) {
 		})
 	}, e);
 }
-var lt = class extends f.Component {
+var pt = class extends f.Component {
 	state = {};
 	static getDerivedStateFromError(e) {
 		return { error: e instanceof Error ? e.message : String(e) };
@@ -10318,13 +10329,13 @@ var lt = class extends f.Component {
 		console.error("HomeOS app failed", e, t.componentStack);
 	}
 	render() {
-		return this.state.error ? /* @__PURE__ */ (0, v.jsx)(ut, {
+		return this.state.error ? /* @__PURE__ */ (0, v.jsx)(mt, {
 			onBack: this.props.onBack,
 			children: this.state.error
 		}) : this.props.children;
 	}
 };
-function ut({ onBack: e, children: t }) {
+function mt({ onBack: e, children: t }) {
 	return /* @__PURE__ */ (0, v.jsx)("main", {
 		className: "core-app",
 		children: /* @__PURE__ */ (0, v.jsxs)("section", {
@@ -10343,28 +10354,28 @@ function ut({ onBack: e, children: t }) {
 	});
 }
 // src/components/GlassSurface.tsx
-function dt({ children: e, className: t = "", ...n }) {
+function ht({ children: e, className: t = "", ...n }) {
 	return /* @__PURE__ */ (0, v.jsx)("section", {
 		className: `glass-surface ${t}`.trim(),
 		...n,
 		children: e
 	});
 }
-function ft(e, t) {
+function gt(e, t) {
 	if (!e.discoveryInitialized) return {
 		profile: {
 			...e,
 			discoveryInitialized: !0,
-			knownEntities: t.map(k)
+			knownEntities: t.map(fe)
 		},
 		newEntityIds: []
 	};
-	let n = t.filter((t) => !e.knownEntities.some((e) => ht(e, t)));
+	let n = t.filter((t) => !e.knownEntities.some((e) => yt(e, t)));
 	if (e.newDevicePolicy === "ask") return {
 		profile: e,
 		newEntityIds: n.map((e) => e.entity_id)
 	};
-	let r = mt(e.knownEntities, n);
+	let r = vt(e.knownEntities, n);
 	if (e.newDevicePolicy === "auto_include") return {
 		profile: {
 			...e,
@@ -10374,11 +10385,11 @@ function ft(e, t) {
 	};
 	let i = { ...e.entityOverrides }, a = { ...e.entityReferences };
 	return n.forEach((e) => {
-		let t = de(e, a);
+		let t = me(e, a);
 		i[t] || (i[t] = {
 			included: !1,
 			order: Object.keys(i).length
-		}), a[t] = k(e);
+		}), a[t] = fe(e);
 	}), {
 		profile: {
 			...e,
@@ -10389,14 +10400,14 @@ function ft(e, t) {
 		newEntityIds: []
 	};
 }
-function pt(e, t, n) {
-	let r = de(t, e.entityReferences), i = e.entityOverrides[r] ?? {
+function _t(e, t, n) {
+	let r = me(t, e.entityReferences), i = e.entityOverrides[r] ?? {
 		order: Object.keys(e.entityOverrides).length,
 		included: n
 	};
 	return {
 		...e,
-		knownEntities: mt(e.knownEntities, [t]),
+		knownEntities: vt(e.knownEntities, [t]),
 		entityOverrides: {
 			...e.entityOverrides,
 			[r]: {
@@ -10406,21 +10417,21 @@ function pt(e, t, n) {
 		},
 		entityReferences: {
 			...e.entityReferences,
-			[r]: k(t)
+			[r]: fe(t)
 		}
 	};
 }
-function mt(e, t) {
+function vt(e, t) {
 	let n = [...e];
 	return t.forEach((e) => {
-		n.some((t) => ht(t, e)) || n.push(k(e));
+		n.some((t) => yt(t, e)) || n.push(fe(e));
 	}), n;
 }
-function ht(e, t) {
+function yt(e, t) {
 	return e.platform && e.uniqueId && t.platform && t.unique_id ? e.platform === t.platform && e.uniqueId === t.unique_id : e.entityId === t.entity_id;
 }
 // src/components/virtual-range.ts
-function gt(e, t, n, r, i = 4) {
+function bt(e, t, n, r, i = 4) {
 	if (e === 0) return {
 		start: 0,
 		end: 0
@@ -10432,14 +10443,14 @@ function gt(e, t, n, r, i = 4) {
 	};
 }
 // src/components/VirtualList.tsx
-function _t({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel: i, getKey: a, renderItem: o, className: s = "" }) {
+function xt({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel: i, getKey: a, renderItem: o, className: s = "" }) {
 	let c = (0, f.useRef)(null), [l, u] = (0, f.useState)(0), [d, p] = (0, f.useState)(() => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 599px)").matches);
 	(0, f.useEffect)(() => {
 		if (typeof window.matchMedia != "function") return;
 		let e = window.matchMedia("(max-width: 599px)"), t = () => p(e.matches);
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
-	let m = d && n ? n : t, h = (0, f.useMemo)(() => gt(e.length, l, r, m), [
+	let m = d && n ? n : t, h = (0, f.useMemo)(() => bt(e.length, l, r, m), [
 		r,
 		e.length,
 		m,
@@ -10474,14 +10485,14 @@ function _t({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel
 	});
 }
 // src/core/ids/local-id.ts
-function vt(e, t = globalThis.crypto, n = Date.now, r = Math.random) {
+function St(e, t = globalThis.crypto, n = Date.now, r = Math.random) {
 	return typeof t?.randomUUID == "function" ? `${e}-${t.randomUUID()}` : `${e}-${n().toString(36)}-${Math.floor(r() * (2 ** 53 - 1)).toString(36).padStart(11, "0")}`;
 }
 // src/core/discovery/entity-manager.css?inline
-var yt = ".group-actions{align-items:end;gap:10px;padding-top:12px;display:flex}.group-actions label{flex:1;gap:6px;font-size:.78rem;font-weight:700;display:grid}.group-actions input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-actions button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#9d2d3d33;border-radius:12px;padding:8px 14px;font-weight:800}@media (width<=599px){.group-actions{flex-direction:column;align-items:stretch}}";
-O();
-function bt({ adapter: e, onBack: t }) {
-	let [n, r] = (0, f.useState)(), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(!1), [c, l] = (0, f.useState)(""), [u, d] = (0, f.useState)("all"), [p, m] = (0, f.useState)("all"), [h, g] = (0, f.useState)("Loading entities…"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), [S, ee] = (0, f.useState)(""), [C, w] = (0, f.useState)(""), [te, T] = (0, f.useState)(""), [E, ne] = (0, f.useState)(""), [re, ie] = (0, f.useState)(""), [D, oe] = (0, f.useState)("lights"), [O, ce] = (0, f.useState)({}), [le, ue] = (0, f.useState)([]);
+var Ct = ".group-actions{align-items:end;gap:10px;padding-top:12px;display:flex}.group-actions label{flex:1;gap:6px;font-size:.78rem;font-weight:700;display:grid}.group-actions input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-actions button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#9d2d3d33;border-radius:12px;padding:8px 14px;font-weight:800}@media (width<=599px){.group-actions{flex-direction:column;align-items:stretch}}";
+j();
+function wt({ adapter: e, onBack: t }) {
+	let [n, r] = (0, f.useState)(), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(!1), [c, l] = (0, f.useState)(""), [u, d] = (0, f.useState)("all"), [p, m] = (0, f.useState)("all"), [h, g] = (0, f.useState)("Loading entities…"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), [S, ee] = (0, f.useState)(""), [C, w] = (0, f.useState)(""), [T, E] = (0, f.useState)(""), [D, te] = (0, f.useState)(""), [ne, re] = (0, f.useState)(""), [O, ie] = (0, f.useState)("lights"), [ae, k] = (0, f.useState)({}), [A, se] = (0, f.useState)([]);
 	(0, f.useEffect)(() => {
 		Promise.all([
 			e.getConfiguration(),
@@ -10490,8 +10501,8 @@ function bt({ adapter: e, onBack: t }) {
 		]).then(([e, t, n]) => {
 			let i = e.configuration.profiles[e.configuration.activeProfileId], o = i ? {
 				...i,
-				entityReferences: me(i, t.entities)
-			} : void 0, c = o ? ft(o, t.entities) : void 0, l = c ? {
+				entityReferences: ge(i, t.entities)
+			} : void 0, c = o ? gt(o, t.entities) : void 0, l = c ? {
 				...e,
 				configuration: {
 					...e.configuration,
@@ -10501,49 +10512,49 @@ function bt({ adapter: e, onBack: t }) {
 					}
 				}
 			} : e;
-			ue(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
+			se(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
 		}).catch((e) => g(`Could not load entity management: ${String(e)}`));
 	}, [e]);
-	let A = n?.configuration.profiles[n.configuration.activeProfileId], he = (0, f.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), ge = (0, f.useMemo)(() => !i || !A ? [] : [...i.entities].sort((e, t) => (St(e, A)?.order ?? he.get(e.entity_id) ?? 0) - (St(t, A)?.order ?? he.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
-		let n = Ct(t, A, le), r = xt(t, A).toLowerCase(), a = Tt(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
-		return (u === "all" || (u === "included" ? n : !n)) && (p === "all" || (p === "unavailable" ? o : !o)) && (!c || r.includes(c.toLowerCase()) || t.entity_id.includes(c.toLowerCase())) && (!b || a.domain === b) && (!S || a.areaId === S) && (!C || a.floorId === C) && (!te || a.labelIds.includes(te)) && (!E || a.deviceClass === E) && (!re || a.capabilities.includes(re));
+	let j = n?.configuration.profiles[n.configuration.activeProfileId], le = (0, f.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), ue = (0, f.useMemo)(() => !i || !j ? [] : [...i.entities].sort((e, t) => (Et(e, j)?.order ?? le.get(e.entity_id) ?? 0) - (Et(t, j)?.order ?? le.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
+		let n = Dt(t, j, A), r = Tt(t, j).toLowerCase(), a = kt(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
+		return (u === "all" || (u === "included" ? n : !n)) && (p === "all" || (p === "unavailable" ? o : !o)) && (!c || r.includes(c.toLowerCase()) || t.entity_id.includes(c.toLowerCase())) && (!b || a.domain === b) && (!S || a.areaId === S) && (!C || a.floorId === C) && (!T || a.labelIds.includes(T)) && (!D || a.deviceClass === D) && (!ne || a.capabilities.includes(ne));
 	}), [
 		e,
 		S,
 		p,
-		re,
-		he,
-		E,
+		ne,
+		le,
+		D,
 		b,
 		u,
 		C,
-		te,
-		le,
+		T,
 		A,
+		j,
 		c,
 		i
-	]), j = at.find((e) => e.id === D), M = A?.apps[D] ?? {
+	]), de = lt.find((e) => e.id === O), pe = j?.apps[O] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
 		excludedEntities: [],
 		rules: []
-	}, _e = i && A ? {
-		...M,
-		explicitEntities: fe(M.explicitEntities, A.entityReferences, i.entities),
-		excludedEntities: fe(M.excludedEntities, A.entityReferences, i.entities)
-	} : M, N = i && A ? i.entities.filter((t) => se({
-		...Tt(t, i, e),
-		compatible: j.domains.length === 0 || j.domains.includes(t.entity_id.split(".")[0] ?? "")
-	}, _e)).length : 0, P = i && A ? pe(A.entityReferences, i.entities) : [], ve = [
+	}, _e = i && j ? {
+		...pe,
+		explicitEntities: he(pe.explicitEntities, j.entityReferences, i.entities),
+		excludedEntities: he(pe.excludedEntities, j.entityReferences, i.entities)
+	} : pe, N = i && j ? i.entities.filter((t) => ce({
+		...kt(t, i, e),
+		compatible: de.domains.length === 0 || de.domains.includes(t.entity_id.split(".")[0] ?? "")
+	}, _e)).length : 0, P = i && j ? M(j.entityReferences, i.entities) : [], ve = [
 		c,
 		u,
 		p,
 		b,
 		S,
 		C,
-		te,
-		E,
-		re
+		T,
+		D,
+		ne
 	].join("|"), F = (e) => {
 		n && r({
 			...n,
@@ -10556,34 +10567,34 @@ function bt({ adapter: e, onBack: t }) {
 			}
 		});
 	}, ye = (e, t) => {
-		if (!A || !i) return;
+		if (!j || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
 		if (!n) return;
-		let r = de(n, A.entityReferences), a = A.entityOverrides[r] ?? {
+		let r = me(n, j.entityReferences), a = j.entityOverrides[r] ?? {
 			included: !0,
-			order: Object.keys(A.entityOverrides).length
+			order: Object.keys(j.entityOverrides).length
 		};
 		F({
-			...A,
+			...j,
 			entityOverrides: {
-				...A.entityOverrides,
+				...j.entityOverrides,
 				[r]: {
 					...a,
 					...t
 				}
 			},
 			entityReferences: {
-				...A.entityReferences,
-				[r]: k(n)
+				...j.entityReferences,
+				[r]: fe(n)
 			}
 		});
 	}, be = (e, t) => {
-		let n = ge.findIndex((t) => t.entity_id === e), r = ge[n], i = ge[n + t];
-		if (!A || !r || n < 0 || !i) return;
+		let n = ue.findIndex((t) => t.entity_id === e), r = ue[n], i = ue[n + t];
+		if (!j || !r || n < 0 || !i) return;
 		let a = {
-			...A,
-			entityOverrides: { ...A.entityOverrides }
-		}, o = de(r, A.entityReferences), s = de(i, A.entityReferences), c = a.entityOverrides[o]?.order ?? he.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? he.get(i.entity_id) ?? n + t;
+			...j,
+			entityOverrides: { ...j.entityOverrides }
+		}, o = me(r, j.entityReferences), s = me(i, j.entityReferences), c = a.entityOverrides[o]?.order ?? le.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? le.get(i.entity_id) ?? n + t;
 		a.entityOverrides[o] = {
 			...a.entityOverrides[o] ?? {
 				included: !0,
@@ -10598,149 +10609,149 @@ function bt({ adapter: e, onBack: t }) {
 			order: c
 		}, a.entityReferences = {
 			...a.entityReferences,
-			[o]: k(r),
-			[s]: k(i)
+			[o]: fe(r),
+			[s]: fe(i)
 		}, F(a);
 	}, xe = () => {
-		if (!A || !_.trim()) return;
-		let e = vt("group");
+		if (!j || !_.trim()) return;
+		let e = St("group");
 		F({
-			...A,
-			groups: [...A.groups, {
+			...j,
+			groups: [...j.groups, {
 				id: e,
 				name: _.trim(),
 				entityIds: []
 			}]
 		}), y("");
 	}, I = (e, t) => {
-		A && F({
-			...A,
-			groups: A.groups.map((n) => n.id === e ? {
+		j && F({
+			...j,
+			groups: j.groups.map((n) => n.id === e ? {
 				...n,
 				name: t
 			} : n)
 		});
 	}, Se = (e) => {
-		if (!A) return;
-		let t = A.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
+		if (!j) return;
+		let t = j.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
 			...t.flatMap((e) => e.entityIds),
-			...Object.keys(A.entityOverrides),
-			...Object.values(A.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
-		]), r = Object.fromEntries(Object.entries(A.entityReferences).filter(([e]) => n.has(e)));
+			...Object.keys(j.entityOverrides),
+			...Object.values(j.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
+		]), r = Object.fromEntries(Object.entries(j.entityReferences).filter(([e]) => n.has(e)));
 		F({
-			...A,
+			...j,
 			groups: t,
 			entityReferences: r
 		});
 	}, Ce = (e) => {
-		if (!A) return;
-		let t = { ...A.entityOverrides }, n = { ...A.entityReferences };
-		ge.forEach((r, i) => {
-			let a = de(r, n);
+		if (!j) return;
+		let t = { ...j.entityOverrides }, n = { ...j.entityReferences };
+		ue.forEach((r, i) => {
+			let a = me(r, n);
 			t[a] = {
 				...t[a] ?? { order: i },
 				included: e
-			}, n[a] = k(r);
+			}, n[a] = fe(r);
 		}), F({
-			...A,
+			...j,
 			entityOverrides: t,
 			entityReferences: n
 		});
 	}, we = (e) => {
-		A && F({
-			...A,
+		j && F({
+			...j,
 			apps: {
-				...A.apps,
-				[D]: {
-					...M,
+				...j.apps,
+				[O]: {
+					...pe,
 					...e
 				}
 			}
 		});
 	}, Te = (e) => {
-		if (!A) return;
-		let t = de(e, A.entityReferences), n = { ...A.entityOverrides };
+		if (!j) return;
+		let t = me(e, j.entityReferences), n = { ...j.entityOverrides };
 		delete n[t];
-		let r = A.groups.some((e) => e.entityIds.includes(t)) || Object.values(A.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...A.entityReferences };
+		let r = j.groups.some((e) => e.entityIds.includes(t)) || Object.values(j.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...j.entityReferences };
 		r || delete i[t], F({
-			...A,
+			...j,
 			entityOverrides: n,
 			entityReferences: i
 		});
 	}, Ee = (e) => {
-		if (!A || !i) return;
-		let t = O[e], n = i.entities.find((e) => e.entity_id === t);
+		if (!j || !i) return;
+		let t = ae[e], n = i.entities.find((e) => e.entity_id === t);
 		n && (F({
-			...A,
+			...j,
 			entityReferences: {
-				...A.entityReferences,
-				[e]: k(n)
+				...j.entityReferences,
+				[e]: fe(n)
 			}
-		}), ce((t) => {
+		}), k((t) => {
 			let n = { ...t };
 			return delete n[e], n;
 		}));
 	}, De = (e) => {
-		if (!A || !i) return;
-		let t = ft({
-			...A,
+		if (!j || !i) return;
+		let t = gt({
+			...j,
 			newDevicePolicy: e
 		}, i.entities);
-		F(t.profile), ue(t.newEntityIds);
+		F(t.profile), se(t.newEntityIds);
 	}, Oe = (e, t) => {
-		if (!A || !i) return;
+		if (!j || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
-		n && (F(pt(A, n, t)), ue((t) => t.filter((t) => t !== e)));
+		n && (F(_t(j, n, t)), se((t) => t.filter((t) => t !== e)));
 	}, ke = () => {
-		if (!A) return;
+		if (!j) return;
 		let e = {
-			id: vt("rule"),
+			id: St("rule"),
 			areaIds: S ? [S] : [],
 			floorIds: C ? [C] : [],
-			labelIds: te ? [te] : [],
-			domains: b ? [b] : [...j.domains],
-			deviceClasses: E ? [E] : [],
-			capabilities: re ? [re] : []
+			labelIds: T ? [T] : [],
+			domains: b ? [b] : [...de.domains],
+			deviceClasses: D ? [D] : [],
+			capabilities: ne ? [ne] : []
 		};
 		we({
 			inclusionMode: "rules",
-			rules: [...M.rules, e]
+			rules: [...pe.rules, e]
 		});
 	}, Ae = (e) => {
-		if (!A) return;
-		let t = ge.map((e) => de(e, A.entityReferences)), n = { ...A.entityReferences };
-		ge.forEach((e) => {
-			n[de(e, n)] = k(e);
+		if (!j) return;
+		let t = ue.map((e) => me(e, j.entityReferences)), n = { ...j.entityReferences };
+		ue.forEach((e) => {
+			n[me(e, n)] = fe(e);
 		});
 		let r = e === "select" ? {
-			...M,
-			explicitEntities: wt([...M.explicitEntities, ...t]),
-			excludedEntities: M.excludedEntities.filter((e) => !t.includes(e))
+			...pe,
+			explicitEntities: Ot([...pe.explicitEntities, ...t]),
+			excludedEntities: pe.excludedEntities.filter((e) => !t.includes(e))
 		} : {
-			...M,
-			excludedEntities: wt([...M.excludedEntities, ...t]),
-			explicitEntities: M.explicitEntities.filter((e) => !t.includes(e))
+			...pe,
+			excludedEntities: Ot([...pe.excludedEntities, ...t]),
+			explicitEntities: pe.explicitEntities.filter((e) => !t.includes(e))
 		};
 		F({
-			...A,
+			...j,
 			entityReferences: n,
 			apps: {
-				...A.apps,
-				[D]: r
+				...j.apps,
+				[O]: r
 			}
 		});
-	}, L = (e, t) => {
-		if (!A || !i) return;
+	}, je = (e, t) => {
+		if (!j || !i) return;
 		let n = i.entities.find((e) => e.entity_id === t);
 		if (!n) return;
-		let r = de(n, A.entityReferences), a = fe(e.entityIds, A.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
+		let r = me(n, j.entityReferences), a = he(e.entityIds, j.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
 		F({
-			...A,
+			...j,
 			entityReferences: {
-				...A.entityReferences,
-				[r]: k(n)
+				...j.entityReferences,
+				[r]: fe(n)
 			},
-			groups: A.groups.map((t) => t.id === e.id ? {
+			groups: j.groups.map((t) => t.id === e.id ? {
 				...t,
 				entityIds: a
 			} : t)
@@ -10752,7 +10763,7 @@ function bt({ adapter: e, onBack: t }) {
 		children: [
 			/* @__PURE__ */ (0, v.jsx)("style", {
 				"data-homeos-styles": "entity-manager",
-				children: yt
+				children: Ct
 			}),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
@@ -10822,7 +10833,7 @@ function bt({ adapter: e, onBack: t }) {
 						children: [/* @__PURE__ */ (0, v.jsx)("option", {
 							value: "",
 							children: "All domains"
-						}), wt(i?.entities.map((e) => e.entity_id.split(".")[0] ?? "") ?? []).map((e) => /* @__PURE__ */ (0, v.jsx)("option", { children: e }, e))]
+						}), Ot(i?.entities.map((e) => e.entity_id.split(".")[0] ?? "") ?? []).map((e) => /* @__PURE__ */ (0, v.jsx)("option", { children: e }, e))]
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Area", /* @__PURE__ */ (0, v.jsxs)("select", {
 						value: S,
@@ -10847,8 +10858,8 @@ function bt({ adapter: e, onBack: t }) {
 						}, e.floor_id))]
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Label", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: te,
-						onChange: (e) => T(e.target.value),
+						value: T,
+						onChange: (e) => E(e.target.value),
 						children: [/* @__PURE__ */ (0, v.jsx)("option", {
 							value: "",
 							children: "All labels"
@@ -10858,20 +10869,20 @@ function bt({ adapter: e, onBack: t }) {
 						}, e.label_id))]
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Device class", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: E,
-						onChange: (e) => ne(e.target.value),
+						value: D,
+						onChange: (e) => te(e.target.value),
 						children: [/* @__PURE__ */ (0, v.jsx)("option", {
 							value: "",
 							children: "All device classes"
-						}), wt(e.getStates().map((e) => typeof e.attributes.device_class == "string" ? e.attributes.device_class : "")).map((e) => /* @__PURE__ */ (0, v.jsx)("option", { children: e }, e))]
+						}), Ot(e.getStates().map((e) => typeof e.attributes.device_class == "string" ? e.attributes.device_class : "")).map((e) => /* @__PURE__ */ (0, v.jsx)("option", { children: e }, e))]
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Capability", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: re,
-						onChange: (e) => ie(e.target.value),
+						value: ne,
+						onChange: (e) => re(e.target.value),
 						children: [/* @__PURE__ */ (0, v.jsx)("option", {
 							value: "",
 							children: "All capabilities"
-						}), Object.entries(ae).map(([e, t]) => /* @__PURE__ */ (0, v.jsx)("option", {
+						}), Object.entries(oe).map(([e, t]) => /* @__PURE__ */ (0, v.jsx)("option", {
 							value: e,
 							children: t
 						}, e))]
@@ -10881,18 +10892,18 @@ function bt({ adapter: e, onBack: t }) {
 						children: [/* @__PURE__ */ (0, v.jsx)("button", {
 							type: "button",
 							onClick: () => Ce(!0),
-							disabled: !o || ge.length === 0,
+							disabled: !o || ue.length === 0,
 							children: "Include filtered"
 						}), /* @__PURE__ */ (0, v.jsx)("button", {
 							type: "button",
 							onClick: () => Ce(!1),
-							disabled: !o || ge.length === 0,
+							disabled: !o || ue.length === 0,
 							children: "Exclude filtered"
 						})]
 					})
 				]
 			}),
-			A && /* @__PURE__ */ (0, v.jsxs)("section", {
+			j && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "new-device-policy",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -10900,7 +10911,7 @@ function bt({ adapter: e, onBack: t }) {
 						children: "Discovery"
 					}), /* @__PURE__ */ (0, v.jsx)("h2", { children: "New-device policy" })] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["After initial discovery", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: A.newDevicePolicy,
+						value: j.newDevicePolicy,
 						onChange: (e) => De(e.target.value),
 						disabled: !o,
 						children: [
@@ -10919,17 +10930,17 @@ function bt({ adapter: e, onBack: t }) {
 						]
 					})] }),
 					/* @__PURE__ */ (0, v.jsx)("p", { children: "The first registry snapshot is included automatically. This policy applies only to entities discovered later and never resets existing overrides." }),
-					le.length > 0 && i && /* @__PURE__ */ (0, v.jsxs)("div", {
+					A.length > 0 && i && /* @__PURE__ */ (0, v.jsxs)("div", {
 						className: "new-entity-list",
 						children: [/* @__PURE__ */ (0, v.jsxs)("strong", { children: [
-							le.length,
+							A.length,
 							" new ",
-							le.length === 1 ? "entity" : "entities",
+							A.length === 1 ? "entity" : "entities",
 							" need a decision"
-						] }), le.map((e) => {
+						] }), A.map((e) => {
 							let t = i.entities.find((t) => t.entity_id === e);
 							return t ? /* @__PURE__ */ (0, v.jsxs)("article", { children: [
-								/* @__PURE__ */ (0, v.jsxs)("span", { children: [xt(t, A), /* @__PURE__ */ (0, v.jsx)("code", { children: e })] }),
+								/* @__PURE__ */ (0, v.jsxs)("span", { children: [Tt(t, j), /* @__PURE__ */ (0, v.jsx)("code", { children: e })] }),
 								/* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
 									onClick: () => Oe(e, !0),
@@ -10947,7 +10958,7 @@ function bt({ adapter: e, onBack: t }) {
 					})
 				]
 			}),
-			A && /* @__PURE__ */ (0, v.jsxs)("section", {
+			j && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "policy-editor",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -10955,15 +10966,15 @@ function bt({ adapter: e, onBack: t }) {
 						children: "App discovery"
 					}), /* @__PURE__ */ (0, v.jsx)("h2", { children: "Inclusion policy" })] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["App", /* @__PURE__ */ (0, v.jsx)("select", {
-						value: D,
-						onChange: (e) => oe(e.target.value),
-						children: at.filter((e) => e.id !== "settings").map((e) => /* @__PURE__ */ (0, v.jsx)("option", {
+						value: O,
+						onChange: (e) => ie(e.target.value),
+						children: lt.filter((e) => e.id !== "settings").map((e) => /* @__PURE__ */ (0, v.jsx)("option", {
 							value: e.id,
 							children: e.name
 						}, e.id))
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Mode", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: M.inclusionMode,
+						value: pe.inclusionMode,
 						onChange: (e) => we({ inclusionMode: e.target.value }),
 						disabled: !o,
 						children: [
@@ -10983,7 +10994,7 @@ function bt({ adapter: e, onBack: t }) {
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("div", {
 						className: "rule-preview",
-						children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: N }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["entities currently resolve into ", j.name] })]
+						children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: N }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["entities currently resolve into ", de.name] })]
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
@@ -11005,7 +11016,7 @@ function bt({ adapter: e, onBack: t }) {
 							children: "Exclude filtered from app"
 						})]
 					}),
-					M.rules.length > 0 && /* @__PURE__ */ (0, v.jsx)("ul", { children: M.rules.map((e) => /* @__PURE__ */ (0, v.jsx)("li", { children: [
+					pe.rules.length > 0 && /* @__PURE__ */ (0, v.jsx)("ul", { children: pe.rules.map((e) => /* @__PURE__ */ (0, v.jsx)("li", { children: [
 						...e.domains,
 						...e.areaIds,
 						...e.floorIds,
@@ -11016,7 +11027,7 @@ function bt({ adapter: e, onBack: t }) {
 					/* @__PURE__ */ (0, v.jsx)("p", { children: "Explicit exclusions always override rules and manual selections." })
 				]
 			}),
-			A && /* @__PURE__ */ (0, v.jsxs)("section", {
+			j && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "group-editor",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -11038,7 +11049,7 @@ function bt({ adapter: e, onBack: t }) {
 							children: "Add group"
 						})]
 					}),
-					A.groups.map((e) => /* @__PURE__ */ (0, v.jsxs)("details", { children: [
+					j.groups.map((e) => /* @__PURE__ */ (0, v.jsxs)("details", { children: [
 						/* @__PURE__ */ (0, v.jsxs)("summary", { children: [
 							e.name,
 							" ",
@@ -11058,19 +11069,19 @@ function bt({ adapter: e, onBack: t }) {
 								children: "Delete group"
 							})]
 						}),
-						/* @__PURE__ */ (0, v.jsx)(_t, {
+						/* @__PURE__ */ (0, v.jsx)(xt, {
 							className: "membership-grid",
-							items: ge,
+							items: ue,
 							itemHeight: 48,
 							height: 280,
 							ariaLabel: `${e.name} entity membership`,
 							getKey: (e) => e.entity_id,
 							renderItem: (t) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 								type: "checkbox",
-								checked: !!(i && fe(e.entityIds, A.entityReferences, i.entities).includes(t.entity_id)),
-								onChange: () => L(e, t.entity_id),
+								checked: !!(i && he(e.entityIds, j.entityReferences, i.entities).includes(t.entity_id)),
+								onChange: () => je(e, t.entity_id),
 								disabled: !o
-							}), xt(t, A)] })
+							}), Tt(t, j)] })
 						}, `${e.id}-${ve}`)
 					] }, e.id))
 				]
@@ -11090,8 +11101,8 @@ function bt({ adapter: e, onBack: t }) {
 							/* @__PURE__ */ (0, v.jsx)("code", { children: e }),
 							/* @__PURE__ */ (0, v.jsxs)("select", {
 								"aria-label": `Replacement for ${e}`,
-								value: O[e] ?? "",
-								onChange: (t) => ce((n) => ({
+								value: ae[e] ?? "",
+								onChange: (t) => k((n) => ({
 									...n,
 									[e]: t.target.value
 								})),
@@ -11102,7 +11113,7 @@ function bt({ adapter: e, onBack: t }) {
 								}), n.map((e) => /* @__PURE__ */ (0, v.jsxs)("option", {
 									value: e.entity_id,
 									children: [
-										xt(e, A),
+										Tt(e, j),
 										" · ",
 										e.entity_id
 									]
@@ -11111,37 +11122,37 @@ function bt({ adapter: e, onBack: t }) {
 							/* @__PURE__ */ (0, v.jsx)("button", {
 								type: "button",
 								onClick: () => Ee(e),
-								disabled: !o || !O[e],
+								disabled: !o || !ae[e],
 								children: "Replace"
 							})
 						] }, e);
 					}) })
 				]
 			}),
-			ge.length === 0 ? /* @__PURE__ */ (0, v.jsx)("section", {
+			ue.length === 0 ? /* @__PURE__ */ (0, v.jsx)("section", {
 				className: "entity-list",
 				"aria-label": "Entities",
 				children: /* @__PURE__ */ (0, v.jsx)("p", {
 					className: "empty-state",
 					children: "No entities match these filters."
 				})
-			}) : /* @__PURE__ */ (0, v.jsx)(_t, {
+			}) : /* @__PURE__ */ (0, v.jsx)(xt, {
 				className: "entity-list",
-				items: ge,
+				items: ue,
 				itemHeight: 112,
 				mobileItemHeight: 208,
 				height: 720,
 				ariaLabel: "Entities",
 				getKey: (e) => e.entity_id,
 				renderItem: (t, n) => {
-					let r = A ? St(t, A) : void 0, i = !A || Ct(t, A, le);
+					let r = j ? Et(t, j) : void 0, i = !j || Dt(t, j, A);
 					return /* @__PURE__ */ (0, v.jsxs)("article", {
 						className: `entity-row ${i ? "" : "excluded"}`,
 						children: [
 							/* @__PURE__ */ (0, v.jsxs)("div", {
 								className: "entity-identity",
 								children: [
-									/* @__PURE__ */ (0, v.jsx)("strong", { children: xt(t, A) }),
+									/* @__PURE__ */ (0, v.jsx)("strong", { children: Tt(t, j) }),
 									/* @__PURE__ */ (0, v.jsx)("code", { children: t.entity_id }),
 									e.getEntity(t.entity_id)?.state === "unavailable" && /* @__PURE__ */ (0, v.jsx)("span", {
 										className: "unavailable-state",
@@ -11177,15 +11188,15 @@ function bt({ adapter: e, onBack: t }) {
 								className: "reorder",
 								children: [/* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${xt(t, A)} up`,
+									"aria-label": `Move ${Tt(t, j)} up`,
 									onClick: () => be(t.entity_id, -1),
 									disabled: !o || n === 0,
 									children: "↑"
 								}), /* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${xt(t, A)} down`,
+									"aria-label": `Move ${Tt(t, j)} down`,
 									onClick: () => be(t.entity_id, 1),
-									disabled: !o || n === ge.length - 1,
+									disabled: !o || n === ue.length - 1,
 									children: "↓"
 								})]
 							})
@@ -11195,7 +11206,7 @@ function bt({ adapter: e, onBack: t }) {
 			}, ve),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "save-bar",
-				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: [ge.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, v.jsx)("button", {
+				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: [ue.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					onClick: async () => {
 						if (n && o) {
@@ -11215,35 +11226,35 @@ function bt({ adapter: e, onBack: t }) {
 		]
 	});
 }
-function xt(e, t) {
-	return (t ? St(e, t)?.displayName : void 0) || e.name || e.original_name || e.entity_id;
+function Tt(e, t) {
+	return (t ? Et(e, t)?.displayName : void 0) || e.name || e.original_name || e.entity_id;
 }
-function St(e, t) {
-	return t.entityOverrides[de(e, t.entityReferences)];
+function Et(e, t) {
+	return t.entityOverrides[me(e, t.entityReferences)];
 }
-function Ct(e, t, n) {
-	let r = St(e, t);
+function Dt(e, t, n) {
+	let r = Et(e, t);
 	return r ? r.included : !(t.newDevicePolicy === "ask" && n.includes(e.entity_id));
 }
-function wt(e) {
+function Ot(e) {
 	return [...new Set(e.filter(Boolean))].sort();
 }
-function Tt(e, t, n) {
+function kt(e, t, n) {
 	let r = t.devices.find((t) => t.id === e.device_id), i = e.area_id ?? r?.area_id ?? void 0, a = t.areas.find((e) => e.area_id === i), o = n.getEntity(e.entity_id), s = typeof o?.attributes.device_class == "string" ? o.attributes.device_class : void 0;
 	return {
 		entityId: e.entity_id,
 		domain: e.entity_id.split(".")[0] ?? "",
-		labelIds: wt([...e.labels ?? [], ...r?.labels ?? []]),
+		labelIds: Ot([...e.labels ?? [], ...r?.labels ?? []]),
 		...i ? { areaId: i } : {},
 		...a?.floor_id ? { floorId: a.floor_id } : {},
 		...s ? { deviceClass: s } : {},
-		capabilities: re(o)
+		capabilities: ae(o)
 	};
 }
 // src/shell/phase-zero.css?inline
-var Et = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+var At = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
 // src/shell/PhaseZeroPanel.tsx
-function Dt({ adapter: e, onBack: t }) {
+function jt({ adapter: e, onBack: t }) {
 	let [, n] = (0, f.useState)(0), [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(""), [d, p] = (0, f.useState)(""), [m, h] = (0, f.useState)("Loading Phase 0 diagnostics…");
 	(0, f.useEffect)(() => e.subscribe(() => n((e) => e + 1)), [e]), (0, f.useEffect)(() => {
 		let t = !0;
@@ -11279,7 +11290,7 @@ function Dt({ adapter: e, onBack: t }) {
 		h(r.success ? `${t} accepted; verify confirmed state for ${d}.` : `${t} failed: ${r.error}`);
 	}, y = e.getStates(), b = e.getEntity(d);
 	return /* @__PURE__ */ (0, v.jsxs)("main", { children: [
-		/* @__PURE__ */ (0, v.jsx)("style", { children: Et }),
+		/* @__PURE__ */ (0, v.jsx)("style", { children: At }),
 		/* @__PURE__ */ (0, v.jsxs)("header", { children: [
 			t && /* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
@@ -11395,26 +11406,26 @@ function Dt({ adapter: e, onBack: t }) {
 	] });
 }
 // src/themes/theme.ts
-var Ot = {
+var Mt = {
 	theme: "system",
 	glass: "full"
 };
-function kt(e) {
+function Nt(e) {
 	let t = document.documentElement;
 	t.dataset.homeosTheme = e.theme, t.dataset.homeosGlass = e.glass;
 }
 // src/shell/shell.css?inline
-var At = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:linear-gradient(#04111e2e,#04111e24),url(/homeos_static/wallpapers/homeos-alpine-dusk-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}@media (width<=599px){:root,.homeos-shell,.homeos-route-root{--wallpaper:linear-gradient(#04111e29,#04111e1f),url(/homeos_static/wallpapers/homeos-alpine-dusk-portrait.jpg) center/cover no-repeat fixed}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}@media (width<=599px) and (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}.app-route{isolation:isolate;background:var(--surface-strong);position:relative}.app-route:before{content:\"\";z-index:-2;background:var(--wallpaper);filter:blur(9px)saturate(92%);position:fixed;inset:-24px;transform:scale(1.018)}.app-route:after{content:\"\";z-index:-1;pointer-events:none;background:#040d1b1a;position:fixed;inset:0}.app-route[data-homeos-glass=reduced]:before{filter:blur(4px)saturate(96%)}.app-route[data-homeos-glass=opaque]:before{background:var(--surface-strong);filter:none;transform:none}.app-route[data-homeos-glass=opaque]:after{background:0 0}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);background:linear-gradient(145deg,var(--app-icon-start,#86d5ff),var(--app-icon-end,#267fc4));width:58px;height:58px;color:var(--app-icon-foreground,white);box-shadow:inset 0 1px #fff9,0 12px 25px var(--app-icon-shadow,#00142a55);place-items:center;margin-bottom:8px;font-size:1.8rem;display:grid}.app-icon ha-icon{--mdc-icon-size:35px;filter:drop-shadow(0 2px 2px var(--app-glyph-shadow,transparent))}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
+var Pt = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:linear-gradient(#04111e2e,#04111e24),url(/homeos_static/wallpapers/homeos-alpine-dusk-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}@media (width<=599px){:root,.homeos-shell,.homeos-route-root{--wallpaper:linear-gradient(#04111e29,#04111e1f),url(/homeos_static/wallpapers/homeos-alpine-dusk-portrait.jpg) center/cover no-repeat fixed}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}@media (width<=599px) and (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}.app-route{isolation:isolate;background:var(--surface-strong);position:relative}.app-route:before{content:\"\";z-index:-2;background:var(--wallpaper);filter:blur(9px)saturate(92%);position:fixed;inset:-24px;transform:scale(1.018)}.app-route:after{content:\"\";z-index:-1;pointer-events:none;background:#040d1b1a;position:fixed;inset:0}.app-route[data-homeos-glass=reduced]:before{filter:blur(4px)saturate(96%)}.app-route[data-homeos-glass=opaque]:before{background:var(--surface-strong);filter:none;transform:none}.app-route[data-homeos-glass=opaque]:after{background:0 0}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);background:linear-gradient(145deg,var(--app-icon-start,#86d5ff),var(--app-icon-end,#267fc4));width:58px;height:58px;color:var(--app-icon-foreground,white);box-shadow:inset 0 1px #fff9,0 12px 25px var(--app-icon-shadow,#00142a55);place-items:center;margin-bottom:8px;font-size:1.8rem;display:grid}.app-icon ha-icon{--mdc-icon-size:35px;filter:drop-shadow(0 2px 2px var(--app-glyph-shadow,transparent))}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
 // src/home-screen/folder-management.ts
-function jt(e) {
+function Ft(e) {
 	return new Set(e.items.flatMap((e) => e.type === "folder" ? e.appIds : []));
 }
-function Mt(e) {
-	let t = jt(e);
+function It(e) {
+	let t = Ft(e);
 	return e.items.filter((e) => e.type !== "app" || !t.has(e.appId));
 }
-function Nt(e, t, n, r, i) {
-	let a = e.pages.find((e) => e.id === t), o = r.trim(), s = a ? jt(a) : /* @__PURE__ */ new Set(), c = a?.items.filter((t) => t.type === "app" && !e.dock.includes(t.id) && !s.has(t.appId)) ?? [], l = [...new Set(i)].filter((e) => c.some((t) => t.appId === e)), u = c.find((e) => e.appId === l[0]);
+function Lt(e, t, n, r, i) {
+	let a = e.pages.find((e) => e.id === t), o = r.trim(), s = a ? Ft(a) : /* @__PURE__ */ new Set(), c = a?.items.filter((t) => t.type === "app" && !e.dock.includes(t.id) && !s.has(t.appId)) ?? [], l = [...new Set(i)].filter((e) => c.some((t) => t.appId === e)), u = c.find((e) => e.appId === l[0]);
 	if (!a || !o || !u || l.length === 0 || a.items.some((e) => e.id === n)) return e;
 	let d = {
 		id: n,
@@ -11423,28 +11434,28 @@ function Nt(e, t, n, r, i) {
 		appIds: l,
 		position: { ...u.position }
 	};
-	return Bt(e, {
+	return Wt(e, {
 		...a,
 		items: [...a.items, d]
 	});
 }
-function Pt(e, t, n, r) {
+function Rt(e, t, n, r) {
 	let i = r.trim();
-	return i ? zt(e, t, n, (e) => ({
+	return i ? Ut(e, t, n, (e) => ({
 		...e,
 		name: i
 	})) : e;
 }
-function Ft(e, t, n) {
+function zt(e, t, n) {
 	let r = e.pages.find((e) => e.id === t);
-	return !r || !r.items.some((e) => e.id === n && e.type === "folder") ? e : Bt(e, {
+	return !r || !r.items.some((e) => e.id === n && e.type === "folder") ? e : Wt(e, {
 		...r,
 		items: r.items.filter((e) => e.id !== n)
 	});
 }
-function It(e, t, n, r) {
+function Bt(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t), a = i?.items.some((t) => t.type === "app" && t.appId === r && !e.dock.includes(t.id));
-	return !i || !a ? e : Bt(e, {
+	return !i || !a ? e : Wt(e, {
 		...i,
 		items: i.items.map((e) => e.type === "folder" && e.id !== n ? {
 			...e,
@@ -11455,14 +11466,14 @@ function It(e, t, n, r) {
 		appIds: [...e.appIds, r]
 	});
 }
-function Lt(e, t, n, r) {
-	return zt(e, t, n, (e) => ({
+function Vt(e, t, n, r) {
+	return Ut(e, t, n, (e) => ({
 		...e,
 		appIds: e.appIds.filter((e) => e !== r)
 	}));
 }
-function Rt(e, t, n, r, i) {
-	return zt(e, t, n, (e) => {
+function Ht(e, t, n, r, i) {
+	return Ut(e, t, n, (e) => {
 		let t = e.appIds.indexOf(r), n = i === "up" ? t - 1 : t + 1;
 		if (t < 0 || n < 0 || n >= e.appIds.length) return e;
 		let a = [...e.appIds];
@@ -11472,11 +11483,11 @@ function Rt(e, t, n, r, i) {
 		};
 	});
 }
-function zt(e, t, n, r) {
+function Ut(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t);
-	return !i || !i.items.some((e) => e.id === n && e.type === "folder") ? e : Bt(e, i, n, r);
+	return !i || !i.items.some((e) => e.id === n && e.type === "folder") ? e : Wt(e, i, n, r);
 }
-function Bt(e, t, n, r) {
+function Wt(e, t, n, r) {
 	let i = n && r ? {
 		...t,
 		items: t.items.map((e) => e.id === n && e.type === "folder" ? r(e) : e)
@@ -11487,18 +11498,18 @@ function Bt(e, t, n, r) {
 	};
 }
 // src/home-screen/layout-engine.ts
-function Vt(e) {
+function B(e) {
 	return e < 600 ? 4 : e < 1024 ? 6 : e < 1440 ? 8 : 12;
 }
-function Ht(e, t) {
+function Gt(e, t) {
 	return e.x < t.x + t.width && e.x + e.width > t.x && e.y < t.y + t.height && e.y + e.height > t.y;
 }
-function Ut(e, t, n, r) {
-	return Zt(t, n) && !e.some((e) => e.id !== r && Ht(e.position, t));
+function Kt(e, t, n, r) {
+	return tn(t, n) && !e.some((e) => e.id !== r && Gt(e.position, t));
 }
-function Wt(e, t, n, r, i) {
-	let a = Xt(n, r);
-	if (!$t(a, i) && Ut(e, a, r, t.id)) return Qt(t, a);
+function qt(e, t, n, r, i) {
+	let a = en(n, r);
+	if (!rn(a, i) && Kt(e, a, r, t.id)) return nn(t, a);
 	let o = Math.max(a.y + e.length * 4 + 8, 16);
 	for (let n = 1; n <= o + r; n += 1) {
 		let s = [];
@@ -11508,67 +11519,67 @@ function Wt(e, t, n, r, i) {
 			y: e
 		});
 		s.sort((e, t) => e.y - t.y || e.x - t.x);
-		let c = s.find((n) => !$t(n, i) && Ut(e, n, r, t.id));
-		if (c) return Qt(t, c);
+		let c = s.find((n) => !rn(n, i) && Kt(e, n, r, t.id));
+		if (c) return nn(t, c);
 	}
-	return Qt(t, {
+	return nn(t, {
 		...a,
 		x: 0,
 		y: o + 1
 	});
 }
-function B(e, t, n) {
+function Jt(e, t, n) {
 	return [...e].sort((e, t) => e.position.y - t.position.y || e.position.x - t.position.x || e.id.localeCompare(t.id)).reduce((e, r) => {
 		let i = Math.min(r.position.width, n), a = Math.max(1, t - r.position.width), o = Math.max(0, n - i), s = Math.round(r.position.x / a * o);
-		return [...e, Wt(e, r, {
+		return [...e, qt(e, r, {
 			...r.position,
 			x: s,
 			width: i
 		}, n)];
 	}, []);
 }
-function Gt(e, t, n, r) {
+function Yt(e, t, n, r) {
 	let i = e.find((e) => e.id === t);
 	if (!i) return [...e];
-	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = Wt(e, i, {
+	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = qt(e, i, {
 		...i.position,
 		x: i.position.x + a[0],
 		y: i.position.y + a[1]
 	}, r, i.position);
 	return e.map((e) => e.id === t ? o : e);
 }
-function Kt(e, t, n, r, i) {
+function Xt(e, t, n, r, i) {
 	let a = e.find((e) => e.id === t);
 	if (!a) return [...e];
-	let o = Wt(e, a, {
+	let o = qt(e, a, {
 		...a.position,
 		x: n,
 		y: r
 	}, i, a.position);
 	return e.map((e) => e.id === t ? o : e);
 }
-function qt(e, t, n, r, i, a) {
+function Zt(e, t, n, r, i, a) {
 	let o = Math.max(0, Math.min(r - 1, Math.floor((e - n.left) / Math.max(n.width, 1) * r))), s = r === 1 ? 0 : Math.round(o / (r - 1) * (i - 1)), c = Number.isFinite(a) && a > 0 ? a : 1;
 	return {
 		x: s,
 		y: Math.max(0, Math.floor((t - n.top) / c))
 	};
 }
-function Jt(e, t, n) {
+function Qt(e, t, n) {
 	let r = Number.isFinite(e) && e > 0 ? e : t;
 	return (Number.isFinite(r) && r > 0 ? r : 1) + (Number.isFinite(n) && n > 0 ? n : 0);
 }
-function Yt(e, t, n, r, i) {
+function $t(e, t, n, r, i) {
 	let a = e.find((e) => e.id === t);
 	if (!a) return [...e];
-	let o = Xt({
+	let o = en({
 		...a.position,
 		width: n,
 		height: r
 	}, i);
-	return Ut(e, o, i, t) ? e.map((e) => e.id === t ? Qt(a, o) : e) : [...e];
+	return Kt(e, o, i, t) ? e.map((e) => e.id === t ? nn(a, o) : e) : [...e];
 }
-function Xt(e, t) {
+function en(e, t) {
 	let n = Math.max(1, Math.min(Math.trunc(e.width), t)), r = Math.max(1, Math.min(Math.trunc(e.height), 12));
 	return {
 		x: Math.max(0, Math.min(Math.trunc(e.x), t - n)),
@@ -11577,19 +11588,19 @@ function Xt(e, t) {
 		height: r
 	};
 }
-function Zt(e, t) {
+function tn(e, t) {
 	return Number.isInteger(e.x) && Number.isInteger(e.y) && Number.isInteger(e.width) && Number.isInteger(e.height) && e.x >= 0 && e.y >= 0 && e.width >= 1 && e.height >= 1 && e.x + e.width <= t;
 }
-function Qt(e, t) {
+function nn(e, t) {
 	return {
 		...e,
 		position: t
 	};
 }
-function $t(e, t) {
+function rn(e, t) {
 	return !!(t && e.x === t.x && e.y === t.y && e.width === t.width && e.height === t.height);
 }
-function en(e) {
+function an(e) {
 	let t = /* @__PURE__ */ new Set(["climate", "switches"]), n = [...e.filter((e) => !t.has(e.id)), ...e.filter((e) => t.has(e.id))].map((e, t) => ({
 		id: `app-${e.id}`,
 		type: "app",
@@ -11611,7 +11622,7 @@ function en(e) {
 	};
 }
 // src/home-screen/page-management.ts
-function tn(e, t, n) {
+function on(e, t, n) {
 	let r = n.trim();
 	return !r || e.pages.some((e) => e.id === t) ? e : {
 		...e,
@@ -11622,7 +11633,7 @@ function tn(e, t, n) {
 		}]
 	};
 }
-function nn(e, t, n) {
+function sn(e, t, n) {
 	let r = n.trim();
 	return r ? {
 		...e,
@@ -11632,7 +11643,7 @@ function nn(e, t, n) {
 		} : e)
 	} : e;
 }
-function rn(e, t, n) {
+function cn(e, t, n) {
 	let r = e.pages.findIndex((e) => e.id === t), i = n === "left" ? r - 1 : r + 1;
 	if (r < 0 || i < 0 || i >= e.pages.length) return e;
 	let a = [...e.pages];
@@ -11641,11 +11652,11 @@ function rn(e, t, n) {
 		pages: a
 	};
 }
-function an(e, t, n, r, i) {
+function ln(e, t, n, r, i) {
 	if (n === r) return e;
 	let a = e.pages.find((e) => e.id === n), o = e.pages.find((e) => e.id === r), s = a?.items.find((e) => e.id === t);
 	if (!a || !o || !s || e.dock.includes(t)) return e;
-	let c = Wt(o.items, s, s.position, i);
+	let c = qt(o.items, s, s.position, i);
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === n ? {
@@ -11657,13 +11668,13 @@ function an(e, t, n, r, i) {
 		} : e)
 	};
 }
-function on(e, t, n) {
+function un(e, t, n) {
 	if (e.pages.length <= 1) return e;
 	let r = e.pages.find((e) => e.id === t), i = e.pages.filter((e) => e.id !== t);
 	if (!r || i.length === e.pages.length) return e;
 	let a = i[0], o = r.items.reduce((e, t) => ({
 		...e,
-		items: [...e.items, Wt(e.items, t, t.position, n)]
+		items: [...e.items, qt(e.items, t, t.position, n)]
 	}), a);
 	return {
 		...e,
@@ -11671,7 +11682,7 @@ function on(e, t, n) {
 	};
 }
 // src/home-screen/launcher-management.ts
-function sn(e, t, n, r, i) {
+function dn(e, t, n, r, i) {
 	if (e.pages.some((e) => e.items.some((e) => e.type === "app" && e.appId === r))) return e;
 	let a = e.pages.find((e) => e.id === t);
 	if (!a) return e;
@@ -11686,9 +11697,9 @@ function sn(e, t, n, r, i) {
 		appId: r,
 		position: o
 	};
-	return un(e, t, [...a.items, Wt(a.items, s, o, i)]);
+	return mn(e, t, [...a.items, qt(a.items, s, o, i)]);
 }
-function cn(e, t) {
+function fn(e, t) {
 	let n = e.pages.flatMap((e) => e.items).find((e) => e.id === t);
 	return !n || n.type !== "app" ? e : {
 		...e,
@@ -11702,14 +11713,14 @@ function cn(e, t) {
 		}))
 	};
 }
-function ln(e, t, n, r = 6) {
+function pn(e, t, n, r = 6) {
 	let i = e.pages.flatMap((e) => e.items).find((e) => e.id === t);
 	return !i || i.type !== "app" || n === e.dock.includes(t) || n && e.dock.length >= r ? e : {
 		...e,
 		dock: n ? [...e.dock, t] : e.dock.filter((e) => e !== t)
 	};
 }
-function un(e, t, n) {
+function mn(e, t, n) {
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === t ? {
@@ -11719,8 +11730,8 @@ function un(e, t, n) {
 	};
 }
 // src/widgets/registry.tsx
-O();
-function dn({ configuration: e }) {
+j();
+function hn({ configuration: e }) {
 	let t = e.showSeconds === !0, n = e.hour12 !== !1, [r, i] = (0, f.useState)(() => /* @__PURE__ */ new Date());
 	return (0, f.useEffect)(() => {
 		let e = window.setInterval(() => i(/* @__PURE__ */ new Date()), t ? 1e3 : 3e4);
@@ -11742,7 +11753,7 @@ function dn({ configuration: e }) {
 		}).format(r) })]
 	});
 }
-function fn(e) {
+function gn(e) {
 	let [t, n] = (0, f.useState)(!1), [r, i] = (0, f.useState)("");
 	return {
 		pending: t,
@@ -11755,7 +11766,7 @@ function fn(e) {
 		}
 	};
 }
-function pn(e, t) {
+function _n(e, t) {
 	let n = typeof e.entityId == "string" ? e.entityId : "";
 	return {
 		entityId: n,
@@ -11763,14 +11774,14 @@ function pn(e, t) {
 		name: typeof e.name == "string" && e.name.trim() ? e.name.trim() : void 0
 	};
 }
-function mn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = pn(e, t), { pending: o, message: s, run: c } = fn(t), l = typeof i?.attributes.brightness == "number" ? Math.round(i.attributes.brightness / 2.55) : 0, [u, d] = (0, f.useState)(), p = u ?? l;
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(_n, {
+function vn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = _n(e, t), { pending: o, message: s, run: c } = gn(t), l = typeof i?.attributes.brightness == "number" ? Math.round(i.attributes.brightness / 2.55) : 0, [u, d] = (0, f.useState)(), p = u ?? l;
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(xn, {
 		name: a || r || "Light",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
 	});
-	let m = i.state === "unavailable" || i.state === "unknown", h = re(i).includes("brightness"), g = !n || m || o, _ = () => void c({
+	let m = i.state === "unavailable" || i.state === "unknown", h = ae(i).includes("brightness"), g = !n || m || o, _ = () => void c({
 		domain: "light",
 		service: i.state === "on" ? "turn_off" : "turn_on",
 		target: { entity_id: r }
@@ -11783,10 +11794,10 @@ function mn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget light-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || bn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: m ? "Unavailable" : i.state === "on" ? "On" : "Off" })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || wn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: m ? "Unavailable" : i.state === "on" ? "On" : "Off" })] }),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
-				"aria-label": `${i.state === "on" ? "Turn off" : "Turn on"} ${a || bn(i)}`,
+				"aria-label": `${i.state === "on" ? "Turn off" : "Turn on"} ${a || wn(i)}`,
 				"aria-pressed": i.state === "on",
 				disabled: g,
 				onClick: _,
@@ -11800,7 +11811,7 @@ function mn({ configuration: e, adapter: t, interactive: n }) {
 					max: "100",
 					value: p || 1,
 					disabled: g,
-					"aria-label": `${a || bn(i)} brightness`,
+					"aria-label": `${a || wn(i)} brightness`,
 					onChange: (e) => d(Number(e.target.value)),
 					onPointerUp: y,
 					onKeyUp: y
@@ -11814,14 +11825,14 @@ function mn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function hn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = pn(e, t), { pending: o, message: s, run: c } = fn(t);
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(_n, {
+function yn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = _n(e, t), { pending: o, message: s, run: c } = gn(t);
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(xn, {
 		name: a || r || "Climate",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
 	});
-	let l = i.state === "unavailable" || i.state === "unknown", u = vn(i.attributes.current_temperature), d = vn(i.attributes.temperature), f = vn(i.attributes.min_temp) ?? 7, p = vn(i.attributes.max_temp) ?? 35, m = vn(i.attributes.target_temp_step) ?? .5, h = typeof i.attributes.temperature_unit == "string" ? i.attributes.temperature_unit : "°", g = (e) => {
+	let l = i.state === "unavailable" || i.state === "unknown", u = Sn(i.attributes.current_temperature), d = Sn(i.attributes.temperature), f = Sn(i.attributes.min_temp) ?? 7, p = Sn(i.attributes.max_temp) ?? 35, m = Sn(i.attributes.target_temp_step) ?? .5, h = typeof i.attributes.temperature_unit == "string" ? i.attributes.temperature_unit : "°", g = (e) => {
 		if (d === void 0) return;
 		let t = Math.min(p, Math.max(f, Math.round((d + e * m) / m) * m));
 		c({
@@ -11834,14 +11845,14 @@ function hn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget climate-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || bn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : i.state })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || wn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : i.state })] }),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "climate-readings",
 				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: ["Current ", /* @__PURE__ */ (0, v.jsxs)("b", { children: [u ?? "—", u !== void 0 && h] })] }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["Target ", /* @__PURE__ */ (0, v.jsxs)("b", { children: [d ?? "—", d !== void 0 && h] })] })]
 			}),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "stepper",
-				"aria-label": `${a || bn(i)} target temperature`,
+				"aria-label": `${a || wn(i)} target temperature`,
 				children: [/* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					"aria-label": "Decrease target temperature",
@@ -11863,9 +11874,9 @@ function hn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function gn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = pn(e, t), { pending: o, message: s, run: c } = fn(t);
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(_n, {
+function bn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = _n(e, t), { pending: o, message: s, run: c } = gn(t);
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(xn, {
 		name: a || r || "Scene",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
@@ -11874,7 +11885,7 @@ function gn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget scene-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || bn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : "Ready" })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || wn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : "Ready" })] }),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
 				disabled: !n || l || o,
@@ -11892,24 +11903,24 @@ function gn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function _n({ name: e, state: t, error: n = !1 }) {
+function xn({ name: e, state: t, error: n = !1 }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `entity-widget-state ${n ? "widget-error" : "unavailable"}`,
 		role: "status",
 		children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: e }), /* @__PURE__ */ (0, v.jsx)("span", { children: t })]
 	});
 }
-function vn(e) {
+function Sn(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : void 0;
 }
-function yn({ configuration: e, adapter: t }) {
+function Cn({ configuration: e, adapter: t }) {
 	let n = typeof e.entityId == "string" ? e.entityId : "", r = t.getEntity(n), i = typeof e.name == "string" ? e.name.trim() : "";
 	if (!r) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "entity-widget-state widget-error",
 		role: "status",
 		children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: i || n || "Entity" }), /* @__PURE__ */ (0, v.jsx)("span", { children: n ? "Entity not found" : "Choose an entity" })]
 	});
-	let a = i || bn(r);
+	let a = i || wn(r);
 	if (r.state === "unavailable" || r.state === "unknown") return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "entity-widget-state unavailable",
 		role: "status",
@@ -11924,19 +11935,19 @@ function yn({ configuration: e, adapter: t }) {
 		})]
 	});
 }
-function bn(e) {
+function wn(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
-function xn(e) {
+function Tn(e) {
 	return typeof e.entityId == "string" && (!e.entityId || e.entityId.includes(".")) && typeof e.name == "string" && e.name.length <= 80;
 }
-var Sn = [{
+var En = [{
 	width: 2,
 	height: 1
 }, {
 	width: 2,
 	height: 2
-}], Cn = [
+}], Dn = [
 	{
 		id: "clock",
 		name: "Clock",
@@ -11965,7 +11976,7 @@ var Sn = [{
 			hour12: !0
 		},
 		validateConfiguration: (e) => typeof e.showSeconds == "boolean" && typeof e.hour12 == "boolean",
-		component: dn
+		component: hn
 	},
 	{
 		id: "light",
@@ -11994,9 +12005,9 @@ var Sn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: (e) => e.entity_id.startsWith("light."),
-		component: mn
+		component: vn
 	},
 	{
 		id: "climate",
@@ -12018,9 +12029,9 @@ var Sn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: (e) => e.entity_id.startsWith("climate."),
-		component: hn
+		component: yn
 	},
 	{
 		id: "scene",
@@ -12042,9 +12053,9 @@ var Sn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: (e) => e.entity_id.startsWith("scene."),
-		component: gn
+		component: bn
 	},
 	{
 		id: "sensor",
@@ -12055,14 +12066,14 @@ var Sn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...Sn],
+		supportedSizes: [...En],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: (e) => e.entity_id.startsWith("sensor.") || e.entity_id.startsWith("binary_sensor."),
-		component: yn
+		component: Cn
 	},
 	{
 		id: "battery",
@@ -12073,14 +12084,14 @@ var Sn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...Sn],
+		supportedSizes: [...En],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: (e) => e.attributes.device_class === "battery",
-		component: yn
+		component: Cn
 	},
 	{
 		id: "generic",
@@ -12091,20 +12102,20 @@ var Sn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...Sn],
+		supportedSizes: [...En],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: xn,
+		validateConfiguration: Tn,
 		supportsEntity: () => !0,
-		component: yn
+		component: Cn
 	}
 ];
-function wn(e) {
-	return Cn.find((t) => t.id === e);
+function On(e) {
+	return Dn.find((t) => t.id === e);
 }
-var Tn = class extends f.Component {
+var kn = class extends f.Component {
 	state = { failed: !1 };
 	static getDerivedStateFromError() {
 		return { failed: !0 };
@@ -12119,7 +12130,7 @@ var Tn = class extends f.Component {
 	}
 };
 // src/widgets/widget-management.ts
-function En(e, t, n, r, i) {
+function An(e, t, n, r, i) {
 	let a = e.pages.find((e) => e.id === t);
 	if (!a || a.items.some((e) => e.id === n)) return e;
 	let o = {
@@ -12132,31 +12143,31 @@ function En(e, t, n, r, i) {
 		widgetType: r.id,
 		configuration: structuredClone(r.defaultConfiguration),
 		position: o
-	}, c = Wt(a.items, s, o, i);
-	return jn(e, t, [...a.items, c]);
+	}, c = qt(a.items, s, o, i);
+	return Fn(e, t, [...a.items, c]);
 }
-function Dn(e, t, n, r, i) {
-	return i.validateConfiguration(r) ? An(e, t, n, (e) => ({
+function jn(e, t, n, r, i) {
+	return i.validateConfiguration(r) ? Pn(e, t, n, (e) => ({
 		...e,
 		configuration: structuredClone(r)
 	})) : e;
 }
-function On(e, t, n, r, i, a, o) {
+function Mn(e, t, n, r, i, a, o) {
 	if (!a.supportedSizes.some((e) => e.width === r && e.height === i)) return e;
 	let s = e.pages.find((e) => e.id === t);
 	if (!s) return e;
-	let c = Yt(s.items, n, r, i, o);
-	return c.every((e, t) => e === s.items[t]) ? e : jn(e, t, c);
+	let c = $t(s.items, n, r, i, o);
+	return c.every((e, t) => e === s.items[t]) ? e : Fn(e, t, c);
 }
-function kn(e, t, n) {
+function Nn(e, t, n) {
 	let r = e.pages.find((e) => e.id === t);
-	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : jn(e, t, r.items.filter((e) => e.id !== n));
+	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : Fn(e, t, r.items.filter((e) => e.id !== n));
 }
-function An(e, t, n, r) {
+function Pn(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t);
-	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : jn(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
+	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : Fn(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
 }
-function jn(e, t, n) {
+function Fn(e, t, n) {
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === t ? {
@@ -12166,13 +12177,13 @@ function jn(e, t, n) {
 	};
 }
 // src/home-screen/home-screen.css?inline
-var Mn = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .launcher-button .app-icon,.home-layout.editing .folder-icon{outline:1px dashed var(--focus);outline-offset:4px}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging{z-index:4;cursor:grabbing;opacity:.62;transform:scale(.96)}.home-grid.is-dragging{outline:2px solid var(--focus);outline-offset:6px;border-radius:18px}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.edit-toolbar{z-index:8;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex;position:sticky;top:12px}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.home-widget.dragging{z-index:4;opacity:.62;transform:scale(.98)}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:96px;gap:10px}.launcher-button .app-icon{width:50px;height:50px}.home-dock{margin-bottom:14px;position:relative}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}}";
+var In = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .launcher-button .app-icon,.home-layout.editing .folder-icon{outline:1px dashed var(--focus);outline-offset:4px}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging{z-index:4;cursor:grabbing;opacity:.62;transform:scale(.96)}.home-grid.is-dragging{outline:2px solid var(--focus);outline-offset:6px;border-radius:18px}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.edit-toolbar{z-index:8;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex;position:sticky;top:12px}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.home-widget.dragging{z-index:4;opacity:.62;transform:scale(.98)}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:96px;gap:10px}.launcher-button .app-icon{width:50px;height:50px}.home-dock{margin-bottom:14px;position:relative}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}}";
 // src/home-screen/HomeScreen.tsx
-function Nn({ adapter: e, apps: t, onOpenApp: n }) {
-	let [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(!1), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(), [d, p] = (0, f.useState)(), [m, h] = (0, f.useState)(), [g, _] = (0, f.useState)([]), [y, b] = (0, f.useState)("main"), [x, S] = (0, f.useState)(!1), [ee, C] = (0, f.useState)("Loading layout…"), [w, te] = (0, f.useState)(() => window.innerWidth), [T, E] = (0, f.useState)(), [ne, re] = (0, f.useState)(""), [ie, D] = (0, f.useState)(""), [ae, oe] = (0, f.useState)(""), [O, se] = (0, f.useState)([]), [ce, le] = (0, f.useState)(), [ue, k] = (0, f.useState)(""), [A, de] = (0, f.useState)(), fe = (0, f.useRef)(null), pe = (0, f.useRef)(void 0), me = (0, f.useRef)(void 0), he = (0, f.useRef)(!1), ge = (0, f.useMemo)(() => en(t), [t]);
+function Ln({ adapter: e, apps: t, onOpenApp: n }) {
+	let [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(!1), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(), [d, p] = (0, f.useState)(), [m, h] = (0, f.useState)(), [g, _] = (0, f.useState)([]), [y, b] = (0, f.useState)("main"), [x, S] = (0, f.useState)(!1), [ee, C] = (0, f.useState)("Loading layout…"), [w, T] = (0, f.useState)(() => window.innerWidth), [E, D] = (0, f.useState)(), [te, ne] = (0, f.useState)(""), [re, O] = (0, f.useState)(""), [ie, ae] = (0, f.useState)(""), [k, A] = (0, f.useState)([]), [oe, se] = (0, f.useState)(), [j, ce] = (0, f.useState)(""), [le, ue] = (0, f.useState)(), de = (0, f.useRef)(null), fe = (0, f.useRef)(void 0), pe = (0, f.useRef)(void 0), me = (0, f.useRef)(!1), he = (0, f.useMemo)(() => an(t), [t]);
 	if ((0, f.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
-			let n = e.configuration.profiles[e.configuration.activeProfileId], r = Hn(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : ge);
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = Kn(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : he);
 			if (i(e), o(t.isAdmin), c(structuredClone(r)), u(structuredClone(r)), n) {
 				let e = {
 					...n.appearance,
@@ -12180,10 +12191,10 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 				};
 				p(structuredClone(e)), h(structuredClone(e));
 			}
-			b(r.pages[0]?.id ?? "main"), D(r.pages[0]?.name ?? "Home"), C(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
-		}).catch((e) => C(`Could not load layout: ${Wn(e)}`));
-	}, [e, ge]), (0, f.useEffect)(() => {
-		let e = () => te(window.innerWidth);
+			b(r.pages[0]?.id ?? "main"), O(r.pages[0]?.name ?? "Home"), C(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
+		}).catch((e) => C(`Could not load layout: ${Jn(e)}`));
+	}, [e, he]), (0, f.useEffect)(() => {
+		let e = () => T(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
 	}, []), (0, f.useEffect)(() => {
 		d && (document.documentElement.dataset.homeosWallpaper = d.wallpaper);
@@ -12192,7 +12203,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 		role: "status",
 		children: ee
 	});
-	let j = s.pages.find((e) => e.id === y) ?? s.pages[0], M = Vt(w), _e = new Set(s.dock), N = B(Mt(j).filter((e) => !_e.has(e.id)), 4, M), P = s.pages.flatMap((e) => e.items), ve = s.dock.map((e) => P.find((t) => t.id === e)).filter((e) => !!e), F = (e) => {
+	let M = s.pages.find((e) => e.id === y) ?? s.pages[0], ge = B(w), _e = new Set(s.dock), N = Jt(It(M).filter((e) => !_e.has(e.id)), 4, ge), P = s.pages.flatMap((e) => e.items), ve = s.dock.map((e) => P.find((t) => t.id === e)).filter((e) => !!e), F = (e) => {
 		_((e) => [...e.slice(-19), {
 			homeScreen: structuredClone(s),
 			appearance: structuredClone(d)
@@ -12203,16 +12214,16 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 			appearance: structuredClone(d)
 		}]), p(e);
 	}, be = (e, t) => {
-		let n = s.pages.map((n) => n.id === j.id ? {
+		let n = s.pages.map((n) => n.id === M.id ? {
 			...n,
-			items: Gt(n.items, e, t, 4)
+			items: Yt(n.items, e, t, 4)
 		} : n);
 		F({
 			...s,
 			pages: n
 		});
 	}, xe = (e, t) => {
-		x && !t.target.closest(".launcher-moves") && (pe.current = {
+		x && !t.target.closest(".launcher-moves") && (fe.current = {
 			itemId: e,
 			pointerId: t.pointerId,
 			startX: t.clientX,
@@ -12220,14 +12231,14 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 			active: !1
 		});
 	}, I = (e) => {
-		let t = pe.current;
-		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), E(t.itemId), e.preventDefault()));
+		let t = fe.current;
+		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), D(t.itemId), e.preventDefault()));
 	}, Se = (e) => {
-		let t = pe.current;
-		if (pe.current = void 0, E(void 0), !t?.active || t.pointerId !== e.pointerId || !fe.current) return;
-		let n = fe.current.getBoundingClientRect(), r = window.getComputedStyle(fe.current), i = Jt(Number.parseFloat(r.getPropertyValue("--home-row-height")), fe.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = qt(e.clientX, e.clientY, n, M, 4, i), o = s.pages.map((e) => e.id === j.id ? {
+		let t = fe.current;
+		if (fe.current = void 0, D(void 0), !t?.active || t.pointerId !== e.pointerId || !de.current) return;
+		let n = de.current.getBoundingClientRect(), r = window.getComputedStyle(de.current), i = Qt(Number.parseFloat(r.getPropertyValue("--home-row-height")), de.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = Zt(e.clientX, e.clientY, n, ge, 4, i), o = s.pages.map((e) => e.id === M.id ? {
 			...e,
-			items: Kt(e.items, t.itemId, a.x, a.y, 4)
+			items: Xt(e.items, t.itemId, a.x, a.y, 4)
 		} : e);
 		F({
 			...s,
@@ -12253,7 +12264,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 			}, o = await e.saveConfiguration(n.revision, a);
 			i(o), u(structuredClone(s)), h(structuredClone(d)), _([]), S(!1), C(`Layout saved at revision ${o.revision}.`);
 		} catch (e) {
-			C(`Layout save failed: ${Wn(e)}`);
+			C(`Layout save failed: ${Jn(e)}`);
 		}
 	}, we = () => {
 		l && c(structuredClone(l)), m && p(structuredClone(m)), _([]), S(!1), C("Layout changes cancelled.");
@@ -12262,51 +12273,51 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 		e && (c(e.homeScreen), p(e.appearance), _((e) => e.slice(0, -1)));
 	}, Ee = (e) => {
 		let t = s.pages.find((t) => t.id === e);
-		b(e), D(t?.name ?? "");
+		b(e), O(t?.name ?? "");
 	}, De = (e) => {
 		if (x || !a) return;
 		let t = window.setTimeout(() => {
-			he.current = !0, window.setTimeout(() => {
-				he.current = !1;
-			}, 750), S(!0), C("Editing home screen. Drag icons or use the accessible move controls."), me.current = void 0;
+			me.current = !0, window.setTimeout(() => {
+				me.current = !1;
+			}, 750), S(!0), C("Editing home screen. Drag icons or use the accessible move controls."), pe.current = void 0;
 		}, 550);
-		me.current = {
+		pe.current = {
 			pointerId: e.pointerId,
 			startX: e.clientX,
 			startY: e.clientY,
 			timer: t
 		};
 	}, Oe = (e) => {
-		let t = me.current;
+		let t = pe.current;
 		if (!t || t.pointerId !== e.pointerId) return;
-		window.clearTimeout(t.timer), me.current = void 0;
+		window.clearTimeout(t.timer), pe.current = void 0;
 		let n = e.clientX - t.startX, r = e.clientY - t.startY;
 		if (Math.abs(n) < 50 || Math.abs(n) <= Math.abs(r)) return;
-		he.current = !0, window.setTimeout(() => {
-			he.current = !1;
+		me.current = !0, window.setTimeout(() => {
+			me.current = !1;
 		}, 0);
-		let i = s.pages.findIndex((e) => e.id === j.id), a = s.pages[i + (n < 0 ? 1 : -1)];
+		let i = s.pages.findIndex((e) => e.id === M.id), a = s.pages[i + (n < 0 ? 1 : -1)];
 		a && Ee(a.id);
 	}, ke = () => {
-		let e = ne.trim();
+		let e = te.trim();
 		if (!e) return;
-		let t = vt("page");
-		F(tn(s, t, e)), b(t), D(e), re("");
+		let t = St("page");
+		F(on(s, t, e)), b(t), O(e), ne("");
 	}, Ae = () => {
-		let e = on(s, j.id, 4);
-		e !== s && (F(e), b(e.pages[0].id), D(e.pages[0].name));
-	}, L = (e, t) => {
-		F(an(s, e, j.id, t, 4)), C("Launcher moved. Save to keep it.");
-	}, je = j.items.find((e) => e.id === ce && e.type === "folder"), Me = jt(j), Ne = j.items.filter((e) => e.type === "app" && !_e.has(e.id) && !Me.has(e.appId)), Pe = () => {
-		let e = vt("folder"), t = Nt(s, j.id, e, ae, O);
-		t !== s && (F(t), le(e), k(ae.trim()), oe(""), se([]));
-	}, Fe = j.items.find((e) => e.id === A && e.type === "widget"), Ie = (e) => {
-		let t = wn(e);
+		let e = un(s, M.id, 4);
+		e !== s && (F(e), b(e.pages[0].id), O(e.pages[0].name));
+	}, je = (e, t) => {
+		F(ln(s, e, M.id, t, 4)), C("Launcher moved. Save to keep it.");
+	}, Me = M.items.find((e) => e.id === oe && e.type === "folder"), Ne = Ft(M), Pe = M.items.filter((e) => e.type === "app" && !_e.has(e.id) && !Ne.has(e.appId)), L = () => {
+		let e = St("folder"), t = Lt(s, M.id, e, ie, k);
+		t !== s && (F(t), se(e), ce(ie.trim()), ae(""), A([]));
+	}, Fe = M.items.find((e) => e.id === le && e.type === "widget"), Ie = (e) => {
+		let t = On(e);
 		if (!t) return;
-		let n = vt("widget");
-		F(En(s, j.id, n, t, 4)), de(n);
-	}, Le = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), Re = (e) => F(sn(s, j.id, vt("app"), e, 4)), ze = (e) => F(cn(s, e)), Be = (e) => F(ln(s, e, !s.dock.includes(e))), Ve = (e) => {
-		he.current ? he.current = !1 : n(e);
+		let n = St("widget");
+		F(An(s, M.id, n, t, 4)), ue(n);
+	}, Le = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), Re = (e) => F(dn(s, M.id, St("app"), e, 4)), ze = (e) => F(fn(s, e)), Be = (e) => F(pn(s, e, !s.dock.includes(e))), Ve = (e) => {
+		me.current ? me.current = !1 : n(e);
 	};
 	return /* @__PURE__ */ (0, v.jsxs)("section", {
 		className: `home-layout ${x ? "editing" : ""}`,
@@ -12316,7 +12327,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 		children: [
 			/* @__PURE__ */ (0, v.jsx)("style", {
 				"data-homeos-styles": "home-screen",
-				children: Mn
+				children: In
 			}),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "section-heading",
@@ -12325,7 +12336,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					children: "Home screen"
 				}), /* @__PURE__ */ (0, v.jsx)("h2", {
 					id: "home-layout-title",
-					children: j.name
+					children: M.name
 				})] }), /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					className: "edit-layout",
@@ -12346,7 +12357,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 				children: s.pages.map((e) => /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					role: "tab",
-					"aria-selected": e.id === j.id,
+					"aria-selected": e.id === M.id,
 					onClick: () => Ee(e.id),
 					children: e.name
 				}, e.id))
@@ -12363,7 +12374,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => F(ge),
+						onClick: () => F(he),
 						children: "Restore defaults"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
@@ -12451,7 +12462,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					}), "Show badges"] }),
 					/* @__PURE__ */ (0, v.jsx)("div", {
 						className: "badge-apps",
-						children: at.map((e) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [
+						children: lt.map((e) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [
 							/* @__PURE__ */ (0, v.jsx)("input", {
 								type: "checkbox",
 								checked: d.badgeApps[e.id] !== !1,
@@ -12476,26 +12487,26 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Page name", /* @__PURE__ */ (0, v.jsx)("input", {
 						"aria-label": "Current page name",
-						value: ie,
+						value: re,
 						maxLength: 80,
-						onChange: (e) => D(e.target.value)
+						onChange: (e) => O(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => F(nn(s, j.id, ie)),
-						disabled: !ie.trim() || ie.trim() === j.name,
+						onClick: () => F(sn(s, M.id, re)),
+						disabled: !re.trim() || re.trim() === M.name,
 						children: "Rename"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => F(rn(s, j.id, "left")),
-						disabled: s.pages[0]?.id === j.id,
+						onClick: () => F(cn(s, M.id, "left")),
+						disabled: s.pages[0]?.id === M.id,
 						children: "Move page left"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => F(rn(s, j.id, "right")),
-						disabled: s.pages.at(-1)?.id === j.id,
+						onClick: () => F(cn(s, M.id, "right")),
+						disabled: s.pages.at(-1)?.id === M.id,
 						children: "Move page right"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
@@ -12506,14 +12517,14 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					}),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New page", /* @__PURE__ */ (0, v.jsx)("input", {
 						"aria-label": "New page name",
-						value: ne,
+						value: te,
 						maxLength: 80,
-						onChange: (e) => re(e.target.value)
+						onChange: (e) => ne(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
 						onClick: ke,
-						disabled: !ne.trim() || s.pages.length >= 20,
+						disabled: !te.trim() || s.pages.length >= 20,
 						children: "Add page"
 					})
 				]
@@ -12524,12 +12535,12 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 				children: [/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
 					className: "eyebrow",
 					children: "Apps"
-				}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add launchers" })] }), /* @__PURE__ */ (0, v.jsx)("div", { children: at.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+				}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add launchers" })] }), /* @__PURE__ */ (0, v.jsx)("div", { children: lt.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
 					type: "button",
 					disabled: Le.has(e.id),
 					onClick: () => Re(e.id),
 					children: [
-						/* @__PURE__ */ (0, v.jsx)(Bn, { app: e }),
+						/* @__PURE__ */ (0, v.jsx)(Wn, { app: e }),
 						/* @__PURE__ */ (0, v.jsx)("span", { children: e.name }),
 						/* @__PURE__ */ (0, v.jsx)("small", { children: Le.has(e.id) ? "Already added" : e.description })
 					]
@@ -12545,38 +12556,38 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Group app launchers" })] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New folder name", /* @__PURE__ */ (0, v.jsx)("input", {
 						"aria-label": "New folder name",
-						value: ae,
+						value: ie,
 						maxLength: 80,
-						onChange: (e) => oe(e.target.value)
+						onChange: (e) => ae(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, v.jsx)("div", {
 						className: "folder-candidates",
-						children: Ne.map((e) => {
-							let t = at.find((t) => t.id === e.appId);
+						children: Pe.map((e) => {
+							let t = lt.find((t) => t.id === e.appId);
 							return t && /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 								type: "checkbox",
-								checked: O.includes(e.appId),
-								onChange: () => se((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
+								checked: k.includes(e.appId),
+								onChange: () => A((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
 							}), t.name] }, e.id);
 						})
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: Pe,
-						disabled: !ae.trim() || O.length === 0,
+						onClick: L,
+						disabled: !ie.trim() || k.length === 0,
 						children: "Add folder"
 					}),
-					je && /* @__PURE__ */ (0, v.jsx)(Rn, {
-						folder: je,
-						apps: at,
-						pageItems: j.items,
-						name: ue || je.name,
-						onNameChange: k,
+					Me && /* @__PURE__ */ (0, v.jsx)(Hn, {
+						folder: Me,
+						apps: lt,
+						pageItems: M.items,
+						name: j || Me.name,
+						onNameChange: ce,
 						onUpdate: (e) => F(e),
 						configuration: s,
-						pageId: j.id,
+						pageId: M.id,
 						onDelete: () => {
-							F(Ft(s, j.id, je.id)), le(void 0), k("");
+							F(zt(s, M.id, Me.id)), se(void 0), ce("");
 						}
 					})
 				]
@@ -12591,7 +12602,7 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add a widget" })] }),
 					/* @__PURE__ */ (0, v.jsx)("div", {
 						className: "widget-gallery-grid",
-						children: Cn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+						children: Dn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
 							type: "button",
 							onClick: () => Ie(e.id),
 							children: [
@@ -12604,56 +12615,56 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 							]
 						}, e.id))
 					}),
-					Fe && /* @__PURE__ */ (0, v.jsx)(Fn, {
+					Fe && /* @__PURE__ */ (0, v.jsx)(zn, {
 						item: Fe,
 						adapter: e,
 						configuration: s,
-						pageId: j.id,
+						pageId: M.id,
 						onUpdate: F,
 						onDelete: () => {
-							F(kn(s, j.id, Fe.id)), de(void 0);
+							F(Nn(s, M.id, Fe.id)), ue(void 0);
 						}
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, v.jsx)("div", {
-				ref: fe,
-				className: `home-grid ${T ? "is-dragging" : ""}`,
-				style: { "--home-columns": M },
+				ref: de,
+				className: `home-grid ${E ? "is-dragging" : ""}`,
+				style: { "--home-columns": ge },
 				onPointerDown: De,
 				onPointerUp: Oe,
 				onPointerCancel: Oe,
-				children: N.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(Ln, {
+				children: N.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(Vn, {
 					item: t,
-					apps: at,
+					apps: lt,
 					editing: x,
 					onOpenApp: Ve,
 					onSelect: () => {
-						le(t.id), k(t.name);
+						se(t.id), ce(t.name);
 					},
 					onMove: be
-				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, v.jsx)(Pn, {
+				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, v.jsx)(Rn, {
 					item: t,
 					adapter: e,
 					editing: x,
-					dragging: T === t.id,
-					onSelect: () => de(t.id),
+					dragging: E === t.id,
+					onSelect: () => ue(t.id),
 					onMove: be,
 					onPointerDown: xe,
 					onPointerMove: I,
 					onPointerUp: Se,
 					onPointerCancel: Se
-				}, t.id) : /* @__PURE__ */ (0, v.jsx)(zn, {
+				}, t.id) : /* @__PURE__ */ (0, v.jsx)(Un, {
 					item: t,
-					apps: at,
+					apps: lt,
 					editing: x,
-					dragging: T === t.id,
-					pages: s.pages.filter((e) => e.id !== j.id),
+					dragging: E === t.id,
+					pages: s.pages.filter((e) => e.id !== M.id),
 					docked: s.dock.includes(t.id),
-					badge: d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? Vn(t.appId, e) : void 0,
+					badge: d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? Gn(t.appId, e) : void 0,
 					onOpenApp: Ve,
 					onMove: be,
-					onMoveToPage: L,
+					onMoveToPage: je,
 					onRemove: ze,
 					onToggleDock: Be,
 					onPointerDown: xe,
@@ -12670,29 +12681,29 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 					type: "button",
 					role: "tab",
 					"aria-label": `Open ${e.name} page`,
-					"aria-selected": e.id === j.id,
+					"aria-selected": e.id === M.id,
 					onClick: () => Ee(e.id)
 				}, e.id))
 			}),
-			!x && je && /* @__PURE__ */ (0, v.jsxs)("div", {
+			!x && Me && /* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "folder-contents",
-				"aria-label": `${je.name} folder`,
+				"aria-label": `${Me.name} folder`,
 				children: [/* @__PURE__ */ (0, v.jsxs)("div", {
 					className: "section-heading",
-					children: [/* @__PURE__ */ (0, v.jsx)("h3", { children: je.name }), /* @__PURE__ */ (0, v.jsx)("button", {
+					children: [/* @__PURE__ */ (0, v.jsx)("h3", { children: Me.name }), /* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => le(void 0),
+						onClick: () => se(void 0),
 						children: "Close folder"
 					})]
 				}), /* @__PURE__ */ (0, v.jsx)("div", {
 					className: "folder-apps",
-					children: je.appIds.map((e) => {
+					children: Me.appIds.map((e) => {
 						let r = t.find((t) => t.id === e);
 						return r && /* @__PURE__ */ (0, v.jsxs)("button", {
 							type: "button",
 							onClick: () => n(r.id),
 							"aria-label": `${r.name}: ${r.description}`,
-							children: [/* @__PURE__ */ (0, v.jsx)(Bn, { app: r }), /* @__PURE__ */ (0, v.jsx)("span", { children: r.name })]
+							children: [/* @__PURE__ */ (0, v.jsx)(Wn, { app: r }), /* @__PURE__ */ (0, v.jsx)("span", { children: r.name })]
 						}, e);
 					})
 				})]
@@ -12700,12 +12711,12 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 			ve.length > 0 && /* @__PURE__ */ (0, v.jsx)("div", {
 				className: "home-dock",
 				"aria-label": "Dock",
-				children: ve.map((t) => /* @__PURE__ */ (0, v.jsx)(zn, {
+				children: ve.map((t) => /* @__PURE__ */ (0, v.jsx)(Un, {
 					item: t,
-					apps: at,
+					apps: lt,
 					editing: x,
 					docked: !0,
-					badge: t.type === "app" && d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? Vn(t.appId, e) : void 0,
+					badge: t.type === "app" && d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? Gn(t.appId, e) : void 0,
 					onOpenApp: Ve,
 					onMove: be,
 					onRemove: ze,
@@ -12716,11 +12727,11 @@ function Nn({ adapter: e, apps: t, onOpenApp: n }) {
 		]
 	});
 }
-function Pn({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove: a, onPointerDown: o, onPointerMove: s, onPointerUp: c, onPointerCancel: l }) {
-	let u = wn(e.widgetType);
+function Rn({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove: a, onPointerDown: o, onPointerMove: s, onPointerUp: c, onPointerCancel: l }) {
+	let u = On(e.widgetType);
 	if (!u) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "home-widget widget-error",
-		style: Un(e),
+		style: qn(e),
 		role: "alert",
 		children: [
 			"Unknown widget: ",
@@ -12736,12 +12747,12 @@ function Pn({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 	let d = u.component;
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `home-widget ${r ? "dragging" : ""}`,
-		style: Un(e),
+		style: qn(e),
 		onPointerDown: (t) => o(e.id, t),
 		onPointerMove: s,
 		onPointerUp: c,
 		onPointerCancel: l,
-		children: [/* @__PURE__ */ (0, v.jsx)(Tn, {
+		children: [/* @__PURE__ */ (0, v.jsx)(kn, {
 			name: u.name,
 			children: /* @__PURE__ */ (0, v.jsx)(d, {
 				configuration: e.configuration,
@@ -12785,8 +12796,8 @@ function Pn({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 		})] })]
 	});
 }
-function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onDelete: a }) {
-	let o = wn(e.widgetType);
+function zn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onDelete: a }) {
+	let o = On(e.widgetType);
 	if (!o) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-widget-editor",
 		role: "alert",
@@ -12796,7 +12807,7 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 			children: "Remove widget"
 		})]
 	});
-	let s = o.supportsEntity ? t.getStates().filter(o.supportsEntity).sort((e, t) => In(e).localeCompare(In(t))) : [];
+	let s = o.supportsEntity ? t.getStates().filter(o.supportsEntity).sort((e, t) => Bn(e).localeCompare(Bn(t))) : [];
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-widget-editor",
 		children: [
@@ -12804,14 +12815,14 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 			o.id === "clock" && /* @__PURE__ */ (0, v.jsxs)(v.Fragment, { children: [/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 				type: "checkbox",
 				checked: e.configuration.showSeconds === !0,
-				onChange: (t) => i(Dn(n, r, e.id, {
+				onChange: (t) => i(jn(n, r, e.id, {
 					...e.configuration,
 					showSeconds: t.target.checked
 				}, o))
 			}), "Show seconds"] }), /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 				type: "checkbox",
 				checked: e.configuration.hour12 !== !1,
-				onChange: (t) => i(Dn(n, r, e.id, {
+				onChange: (t) => i(jn(n, r, e.id, {
 					...e.configuration,
 					hour12: t.target.checked
 				}, o))
@@ -12820,7 +12831,7 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 				/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Entity", /* @__PURE__ */ (0, v.jsxs)("select", {
 					"aria-label": `${o.name} entity`,
 					value: typeof e.configuration.entityId == "string" ? e.configuration.entityId : "",
-					onChange: (t) => i(Dn(n, r, e.id, {
+					onChange: (t) => i(jn(n, r, e.id, {
 						...e.configuration,
 						entityId: t.target.value
 					}, o)),
@@ -12830,14 +12841,14 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 						children: "Choose an entity…"
 					}), s.map((e) => /* @__PURE__ */ (0, v.jsx)("option", {
 						value: e.entity_id,
-						children: In(e)
+						children: Bn(e)
 					}, e.entity_id))]
 				})] }),
 				/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Custom name", /* @__PURE__ */ (0, v.jsx)("input", {
 					"aria-label": `${o.name} custom name`,
 					maxLength: 80,
 					value: typeof e.configuration.name == "string" ? e.configuration.name : "",
-					onChange: (t) => i(Dn(n, r, e.id, {
+					onChange: (t) => i(jn(n, r, e.id, {
 						...e.configuration,
 						name: t.target.value
 					}, o))
@@ -12853,7 +12864,7 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 				children: o.supportedSizes.map((t) => /* @__PURE__ */ (0, v.jsxs)("button", {
 					type: "button",
 					"aria-pressed": e.position.width === t.width && e.position.height === t.height,
-					onClick: () => i(On(n, r, e.id, t.width, t.height, o, 4)),
+					onClick: () => i(Mn(n, r, e.id, t.width, t.height, o, 4)),
 					children: [
 						t.width,
 						" × ",
@@ -12869,14 +12880,14 @@ function Fn({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 		]
 	});
 }
-function In(e) {
+function Bn(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
-function Ln({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
+function Vn({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
 	let o = e.appIds.map((e) => t.find((t) => t.id === e)).filter((e) => !!e);
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "home-launcher folder-launcher",
-		style: Un(e),
+		style: qn(e),
 		children: [/* @__PURE__ */ (0, v.jsxs)("button", {
 			type: "button",
 			className: "launcher-button",
@@ -12922,7 +12933,7 @@ function Ln({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a
 		})]
 	});
 }
-function Rn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
+function Hn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
 	let l = n.filter((t) => t.type === "app" && !e.appIds.includes(t.appId) && !i.dock.includes(t.id));
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-folder-editor",
@@ -12936,7 +12947,7 @@ function Rn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 			})] }),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
-				onClick: () => s(Pt(i, a, e.id, r)),
+				onClick: () => s(Rt(i, a, e.id, r)),
 				disabled: !r.trim() || r.trim() === e.name,
 				children: "Rename folder"
 			}),
@@ -12953,20 +12964,20 @@ function Rn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 						type: "button",
 						"aria-label": `Move ${o?.name ?? n} up in ${e.name}`,
 						disabled: r === 0,
-						onClick: () => s(Rt(i, a, e.id, n, "up")),
+						onClick: () => s(Ht(i, a, e.id, n, "up")),
 						children: "↑"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
 						"aria-label": `Move ${o?.name ?? n} down in ${e.name}`,
 						disabled: r === e.appIds.length - 1,
-						onClick: () => s(Rt(i, a, e.id, n, "down")),
+						onClick: () => s(Ht(i, a, e.id, n, "down")),
 						children: "↓"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
 						"aria-label": `Remove ${o?.name ?? n} from ${e.name}`,
-						onClick: () => s(Lt(i, a, e.id, n)),
+						onClick: () => s(Vt(i, a, e.id, n)),
 						children: "Remove"
 					})
 				] }, n);
@@ -12975,7 +12986,7 @@ function Rn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 				"aria-label": `Add app to ${e.name}`,
 				defaultValue: "",
 				onChange: (t) => {
-					t.target.value && s(It(i, a, e.id, t.target.value)), t.target.value = "";
+					t.target.value && s(Bt(i, a, e.id, t.target.value)), t.target.value = "";
 				},
 				children: [/* @__PURE__ */ (0, v.jsx)("option", {
 					value: "",
@@ -12992,16 +13003,16 @@ function Rn({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 		]
 	});
 }
-function zn({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], docked: a = !1, badge: o, onOpenApp: s, onMove: c, onMoveToPage: l, onRemove: u, onToggleDock: d, onPointerDown: f, onPointerMove: p, onPointerUp: m, onPointerCancel: h, dock: g = !1 }) {
+function Un({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], docked: a = !1, badge: o, onOpenApp: s, onMove: c, onMoveToPage: l, onRemove: u, onToggleDock: d, onPointerDown: f, onPointerMove: p, onPointerUp: m, onPointerCancel: h, dock: g = !1 }) {
 	if (e.type !== "app") return /* @__PURE__ */ (0, v.jsx)("div", {
 		className: "home-placeholder",
-		style: g ? void 0 : Un(e),
+		style: g ? void 0 : qn(e),
 		children: e.type === "folder" ? e.name : e.widgetType
 	});
 	let _ = t.find((t) => t.id === e.appId);
 	return _ ? /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `home-launcher ${g ? "dock-launcher" : ""} ${r ? "dragging" : ""}`,
-		style: g ? void 0 : Un(e),
+		style: g ? void 0 : qn(e),
 		onPointerDown: (t) => f?.(e.id, t),
 		onPointerMove: p,
 		onPointerUp: m,
@@ -13014,7 +13025,7 @@ function zn({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 			"aria-describedby": n && !g ? `${e.id}-drag-help` : void 0,
 			children: [/* @__PURE__ */ (0, v.jsxs)("span", {
 				className: "app-icon-wrap",
-				children: [/* @__PURE__ */ (0, v.jsx)(Bn, { app: _ }), !!o && /* @__PURE__ */ (0, v.jsx)("span", {
+				children: [/* @__PURE__ */ (0, v.jsx)(Wn, { app: _ }), !!o && /* @__PURE__ */ (0, v.jsx)("span", {
 					className: "app-badge",
 					"aria-hidden": "true",
 					children: o
@@ -13090,7 +13101,7 @@ function zn({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 		] })]
 	}) : null;
 }
-function Bn({ app: e }) {
+function Wn({ app: e }) {
 	let t = e.iconTheme, n = t ? {
 		"--app-icon-start": t.gradientStart,
 		"--app-icon-end": t.gradientEnd,
@@ -13105,7 +13116,7 @@ function Bn({ app: e }) {
 		children: e.icon.startsWith("mdi:") ? (0, f.createElement)("ha-icon", { icon: e.icon }) : e.icon
 	});
 }
-function Vn(e, t) {
+function Gn(e, t) {
 	return t.getStates().filter((t) => {
 		let n = t.entity_id.split(".")[0];
 		return e === "lights" ? n === "light" && t.state === "on" : e === "access" ? n === "lock" && t.state === "unlocked" : e === "climate" ? n === "climate" && ![
@@ -13119,9 +13130,9 @@ function Vn(e, t) {
 		].includes(t.state) : e === "automations" && n === "automation" && t.state === "on";
 	}).length || void 0;
 }
-function Hn(e) {
+function Kn(e) {
 	let t = structuredClone(e);
-	for (let e of ["devices", "settings"]) t.pages.some((t) => t.items.some((t) => t.type === "app" && t.appId === e)) || (t = sn(t, t.pages[0].id, `app-${e}`, e, 4));
+	for (let e of ["devices", "settings"]) t.pages.some((t) => t.items.some((t) => t.type === "app" && t.appId === e)) || (t = dn(t, t.pages[0].id, `app-${e}`, e, 4));
 	let n = new Set(t.pages.flatMap((e) => e.items.filter((e) => e.type === "app" && ["devices", "settings"].includes(e.appId)).map((e) => e.id))), r = [
 		"app-lights",
 		"app-climate",
@@ -13132,13 +13143,13 @@ function Hn(e) {
 		dock: t.dock.filter((e) => !n.has(e) && !(i && e === "app-lights"))
 	};
 }
-function Un(e) {
+function qn(e) {
 	return {
 		gridColumn: `${e.position.x + 1} / span ${e.position.width}`,
 		gridRow: `${e.position.y + 1} / span ${e.position.height}`
 	};
 }
-function Wn(e) {
+function Jn(e) {
 	if (e instanceof Error) return e.message;
 	if (typeof e == "object" && e) {
 		let t = e, n = typeof t.message == "string" ? t.message : void 0, r = typeof t.code == "string" ? t.code : void 0;
@@ -13148,9 +13159,9 @@ function Wn(e) {
 	return String(e);
 }
 // src/control-centre/control-centre.css?inline
-var Gn = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
+var Yn = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
 // src/control-centre/ControlCentre.tsx
-function Kn({ adapter: e, onOpenApp: t }) {
+function Xn({ adapter: e, onOpenApp: t }) {
 	let [n, r] = (0, f.useState)(!1), [i, a] = (0, f.useState)(!1), [o, s] = (0, f.useState)(), [c, l] = (0, f.useState)([]), [u, d] = (0, f.useState)([]), [p, m] = (0, f.useState)(!1), [h, g] = (0, f.useState)("entity"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), S = async () => {
 		let [t, n] = await Promise.all([e.getConfiguration(), e.getInfo()]), r = t.configuration.profiles[t.configuration.activeProfileId]?.controlCentre.items ?? [];
 		s(t), l(structuredClone(r)), d(structuredClone(r)), m(n.isAdmin);
@@ -13158,7 +13169,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 	(0, f.useEffect)(() => {
 		n && S().catch((e) => x(String(e)));
 	}, [n]);
-	let ee = o?.configuration.profiles[o.configuration.activeProfileId], C = (0, f.useMemo)(() => h === "app" ? at.map((e) => ({
+	let ee = o?.configuration.profiles[o.configuration.activeProfileId], C = (0, f.useMemo)(() => h === "app" ? lt.map((e) => ({
 		id: e.id,
 		name: e.name
 	})) : h === "group" ? (ee?.groups ?? []).map((e) => ({
@@ -13166,7 +13177,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 		name: e.name
 	})) : e.getStates().filter((e) => h === "scene" ? e.entity_id.startsWith("scene.") : h === "script" ? e.entity_id.startsWith("script.") : !e.entity_id.startsWith("scene.") && !e.entity_id.startsWith("script.")).map((e) => ({
 		id: e.entity_id,
-		name: Jn(e)
+		name: Qn(e)
 	})).sort((e, t) => e.name.localeCompare(t.name)), [
 		e,
 		h,
@@ -13174,18 +13185,18 @@ function Kn({ adapter: e, onOpenApp: t }) {
 	]), w = () => {
 		let e = C.find((e) => e.id === _);
 		!e || c.length >= 24 || (l((t) => [...t, {
-			id: vt("control"),
+			id: St("control"),
 			type: h,
 			targetId: _,
 			name: e.name,
 			size: "small"
 		}]), y(""));
-	}, te = (e, t) => l((n) => {
+	}, T = (e, t) => l((n) => {
 		let r = e + t;
 		if (r < 0 || r >= n.length) return n;
 		let i = [...n];
 		return [i[e], i[r]] = [i[r], i[e]], i;
-	}), T = async () => {
+	}), E = async () => {
 		if (o && ee && p) {
 			x("Saving…");
 			try {
@@ -13210,7 +13221,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 	return /* @__PURE__ */ (0, v.jsxs)(v.Fragment, { children: [
 		/* @__PURE__ */ (0, v.jsx)("style", {
 			"data-homeos-styles": "control-centre",
-			children: Gn
+			children: Yn
 		}),
 		/* @__PURE__ */ (0, v.jsx)("button", {
 			type: "button",
@@ -13292,7 +13303,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 				}),
 				/* @__PURE__ */ (0, v.jsxs)("div", {
 					className: "control-grid",
-					children: [c.length === 0 && /* @__PURE__ */ (0, v.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, v.jsx)(qn, {
+					children: [c.length === 0 && /* @__PURE__ */ (0, v.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, v.jsx)(Zn, {
 						item: n,
 						adapter: e,
 						profile: ee,
@@ -13305,8 +13316,8 @@ function Kn({ adapter: e, onOpenApp: t }) {
 							...e,
 							size: e.size === "small" ? "wide" : "small"
 						} : e)),
-						onMoveUp: () => te(a, -1),
-						onMoveDown: () => te(a, 1),
+						onMoveUp: () => T(a, -1),
+						onMoveDown: () => T(a, 1),
 						first: a === 0,
 						last: a === c.length - 1
 					}, n.id))]
@@ -13319,7 +13330,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 					children: "Cancel"
 				}), /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
-					onClick: () => void T(),
+					onClick: () => void E(),
 					children: "Save"
 				})] }) : /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
@@ -13331,7 +13342,7 @@ function Kn({ adapter: e, onOpenApp: t }) {
 		})
 	] });
 }
-function qn({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: l, last: u }) {
+function Zn({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: l, last: u }) {
 	let [d, p] = (0, f.useState)(""), m = t.getEntity(e.targetId), h = async () => {
 		if (e.type === "app") return r(e.targetId);
 		if (e.type === "group") {
@@ -13408,32 +13419,32 @@ function qn({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemov
 		]
 	});
 }
-function Jn(e) {
+function Qn(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
 // src/shell/HomeOSShell.tsx
-function Yn({ adapter: e }) {
-	let [, t] = (0, f.useState)(0), [n, r] = (0, f.useState)("home"), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(), [c, l] = (0, f.useState)(Ot);
+function $n({ adapter: e }) {
+	let [, t] = (0, f.useState)(0), [n, r] = (0, f.useState)("home"), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(), [c, l] = (0, f.useState)(Mt);
 	(0, f.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, f.useEffect)(() => {
 		e.getInfo().then(s);
-	}, [e]), (0, f.useEffect)(() => kt(c), [c]);
+	}, [e]), (0, f.useEffect)(() => Nt(c), [c]);
 	let u = e.getStates(), d = [...new Set(u.map((e) => e.entity_id.split(".")[0]))].sort().join("|"), p = (0, f.useMemo)(() => {
 		let e = new Set(d.split("|").filter(Boolean));
-		return at.filter((t) => ["settings", "devices"].includes(t.id) || t.domains.some((t) => e.has(t)));
+		return lt.filter((t) => ["settings", "devices"].includes(t.id) || t.domains.some((t) => e.has(t)));
 	}, [d]), m = (e) => {
-		e === "settings" && r("settings"), e === "devices" && r("manage"), ot(e)?.load && (a(e), r("app"));
+		e === "settings" && r("settings"), e === "devices" && r("manage"), ut(e)?.load && (a(e), r("app"));
 	};
 	return n === "diagnostics" ? /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "homeos-route-root app-route",
 		"data-homeos-theme": c.theme,
 		"data-homeos-glass": c.glass,
 		children: [
-			/* @__PURE__ */ (0, v.jsx)("style", { children: At }),
-			/* @__PURE__ */ (0, v.jsx)(Dt, {
+			/* @__PURE__ */ (0, v.jsx)("style", { children: Pt }),
+			/* @__PURE__ */ (0, v.jsx)(jt, {
 				adapter: e,
 				onBack: () => r("settings")
 			}),
-			/* @__PURE__ */ (0, v.jsx)(Kn, {
+			/* @__PURE__ */ (0, v.jsx)(Xn, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -13443,12 +13454,12 @@ function Yn({ adapter: e }) {
 		"data-homeos-theme": c.theme,
 		"data-homeos-glass": c.glass,
 		children: [
-			/* @__PURE__ */ (0, v.jsx)("style", { children: At }),
-			/* @__PURE__ */ (0, v.jsx)(bt, {
+			/* @__PURE__ */ (0, v.jsx)("style", { children: Pt }),
+			/* @__PURE__ */ (0, v.jsx)(wt, {
 				adapter: e,
 				onBack: () => r("home")
 			}),
-			/* @__PURE__ */ (0, v.jsx)(Kn, {
+			/* @__PURE__ */ (0, v.jsx)(Xn, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -13458,17 +13469,17 @@ function Yn({ adapter: e }) {
 		"data-homeos-theme": c.theme,
 		"data-homeos-glass": c.glass,
 		children: [
-			/* @__PURE__ */ (0, v.jsx)("style", { children: At }),
+			/* @__PURE__ */ (0, v.jsx)("style", { children: Pt }),
 			/* @__PURE__ */ (0, v.jsx)("div", {
 				className: "shell-content",
-				children: /* @__PURE__ */ (0, v.jsx)(ct, {
+				children: /* @__PURE__ */ (0, v.jsx)(ft, {
 					appId: i,
 					adapter: e,
 					onBack: () => r("home"),
 					onManage: () => r("manage")
 				})
 			}),
-			/* @__PURE__ */ (0, v.jsx)(Kn, {
+			/* @__PURE__ */ (0, v.jsx)(Xn, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -13478,7 +13489,7 @@ function Yn({ adapter: e }) {
 		"data-homeos-theme": c.theme,
 		"data-homeos-glass": c.glass,
 		children: [
-			/* @__PURE__ */ (0, v.jsx)("style", { children: At }),
+			/* @__PURE__ */ (0, v.jsx)("style", { children: Pt }),
 			/* @__PURE__ */ (0, v.jsx)("a", {
 				className: "skip-link",
 				href: "#homeos-content",
@@ -13487,11 +13498,11 @@ function Yn({ adapter: e }) {
 			/* @__PURE__ */ (0, v.jsx)("main", {
 				id: "homeos-content",
 				className: "shell-content",
-				children: n === "home" ? /* @__PURE__ */ (0, v.jsx)(Nn, {
+				children: n === "home" ? /* @__PURE__ */ (0, v.jsx)(Ln, {
 					adapter: e,
 					apps: p,
 					onOpenApp: m
-				}) : /* @__PURE__ */ (0, v.jsx)(Xn, {
+				}) : /* @__PURE__ */ (0, v.jsx)(er, {
 					appearance: c,
 					onChange: l,
 					onBack: () => r("home"),
@@ -13499,14 +13510,14 @@ function Yn({ adapter: e }) {
 					version: o?.version
 				})
 			}),
-			/* @__PURE__ */ (0, v.jsx)(Kn, {
+			/* @__PURE__ */ (0, v.jsx)(Xn, {
 				adapter: e,
 				onOpenApp: m
 			})
 		]
 	});
 }
-function Xn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
+function er({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -13527,7 +13538,7 @@ function Xn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 					/* @__PURE__ */ (0, v.jsx)("p", { children: "Shape the interface without changing Home Assistant." })
 				]
 			}),
-			/* @__PURE__ */ (0, v.jsxs)(dt, {
+			/* @__PURE__ */ (0, v.jsxs)(ht, {
 				"aria-labelledby": "appearance-title",
 				children: [
 					/* @__PURE__ */ (0, v.jsx)("p", {
@@ -13572,7 +13583,7 @@ function Xn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 					})] })
 				]
 			}),
-			/* @__PURE__ */ (0, v.jsxs)(dt, {
+			/* @__PURE__ */ (0, v.jsxs)(ht, {
 				"aria-labelledby": "system-title",
 				children: [
 					/* @__PURE__ */ (0, v.jsx)("p", {
@@ -13603,7 +13614,7 @@ function Xn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 	});
 }
 // src/main.tsx
-var Zn = class extends HTMLElement {
+var tr = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -13614,7 +13625,7 @@ var Zn = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, p.createRoot)(this), this.root.render(/* @__PURE__ */ (0, v.jsx)(f.StrictMode, { children: /* @__PURE__ */ (0, v.jsx)(y, { children: /* @__PURE__ */ (0, v.jsx)(Yn, { adapter: e }) }) }));
+		this.root = (0, p.createRoot)(this), this.root.render(/* @__PURE__ */ (0, v.jsx)(f.StrictMode, { children: /* @__PURE__ */ (0, v.jsx)(y, { children: /* @__PURE__ */ (0, v.jsx)($n, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", Zn);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", tr);

@@ -39,6 +39,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Shared app frames and liquid-glass detail sheets now own their SDK styling, so Climate and future apps render controls as fixed overlays; active Climate cards now use the same high-contrast on-state language as Lights.
 - Reconcile a fresh Home Assistant state snapshot before treating a successful light service call as an unconfirmed failure.
 - Inset the custom effect-select chevron and reduce app-route wallpaper blur so app depth retains more wallpaper detail.
 - Keep house-wide startup recovery in Connecting until the live snapshot actually settles, avoiding a transient all-device No response state.
