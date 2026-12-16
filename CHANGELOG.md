@@ -42,6 +42,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Phone launcher gutters are now fixed at 16px; the responsive engine adds or removes columns based on available width and the selected icon size instead of stretching spacing.
 - Phone launcher artwork now compensates for the HA host's measured 6px inner offset, completing exact widget-to-icon edge alignment.
 - Phone launcher artwork and folders now anchor to their grid-track edges, removing the final inner centring offset from otherwise aligned widgets.
 - Phone widgets and launchers now share the same icon-width grid tracks, so widget edges align with launcher edges and declared widget spans retain their aspect ratios.

@@ -6,6 +6,10 @@ const item = (id: string, x: number, y: number, width = 1, height = 1): Position
 describe("home-screen layout engine", () => {
   it("uses the specified responsive column policies", () => {
     expect(columnsForWidth(390)).toBe(4);
+    expect(columnsForWidth(430, "large")).toBe(3);
+    expect(columnsForWidth(430, "medium")).toBe(4);
+    expect(columnsForWidth(500, "medium")).toBe(5);
+    expect(columnsForWidth(599, "medium")).toBe(6);
     expect(columnsForWidth(600)).toBe(6);
     expect(columnsForWidth(1024)).toBe(8);
     expect(columnsForWidth(1440)).toBe(12);

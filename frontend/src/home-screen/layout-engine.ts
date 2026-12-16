@@ -7,8 +7,12 @@ export interface PositionedItem {
 
 export type MoveDirection = "up" | "down" | "left" | "right";
 
-export function columnsForWidth(width: number): number {
-  if (width < 600) return 4;
+export function columnsForWidth(width: number, iconSize: "small" | "medium" | "large" = "medium"): number {
+  if (width < 600) {
+    const sizes = width < 360 ? { small: 54, medium: 64, large: 70 } : width < 400 ? { small: 58, medium: 70, large: 78 } : { small: 64, medium: 78, large: 90 };
+    const available = Math.max(0, width - 40);
+    return Math.max(2, Math.min(6, Math.floor((available + 16) / (sizes[iconSize] + 16))));
+  }
   if (width < 1024) return 6;
   if (width < 1440) return 8;
   return 12;

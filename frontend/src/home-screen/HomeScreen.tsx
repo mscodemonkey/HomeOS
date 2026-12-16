@@ -70,7 +70,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
 
   if (!draft || !appearance) return <p className="home-layout-status" role="status">{status}</p>;
   const activePage = draft.pages.find((page) => page.id === activePageId) ?? draft.pages[0]!;
-  const columns = columnsForWidth(viewportWidth);
+  const columns = columnsForWidth(viewportWidth, appearance.iconSize);
   const dockIds = new Set(draft.dock);
   const pageItems = projectLayout(visiblePageItems(activePage).filter((item) => !dockIds.has(item.id)), CANONICAL_COLUMNS, columns);
   const allItems = draft.pages.flatMap((page) => page.items);
