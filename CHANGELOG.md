@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Spatial launcher dragging now uses measured grid tracks, a lifted pointer-following preview, a visible snap outline, live same-size collision displacement, and first-class Dock insertion/removal instead of guessing a destination after release.
 - Home-screen editing now opens as a focused launcher rearrangement mode: icons jiggle, drag-and-drop snaps to the grid, and a top checkmark saves and exits. Structural, widget and appearance tools remain available behind a separate `＋` control instead of expanding across the home screen.
 - Climate detail controls now expose capability-driven fan speed: Auto is a separate switch and HA-advertised manual speeds form a discrete, endpoint-aligned slider with confirmation feedback.
 - Climate now follows the Lights interaction model: tap toggles power with confirmed-state feedback, while long press or Shift+Enter opens an HA-capability-aware temperature arc and immediate mode selector.

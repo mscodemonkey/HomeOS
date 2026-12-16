@@ -74,6 +74,22 @@ export function moveItemToPosition<T extends PositionedItem>(items: readonly T[]
   return items.map((candidate) => candidate.id === itemId ? moved : candidate);
 }
 
+export function moveItemWithDisplacement<T extends PositionedItem>(items: readonly T[], itemId: string, x: number, y: number, columns: number): T[] {
+  const item = items.find((candidate) => candidate.id === itemId);
+  if (!item) return [...items];
+  const target = normalizePosition({ ...item.position, x, y }, columns);
+  const collided = items.filter((candidate) => candidate.id !== itemId && positionsOverlap(candidate.position, target));
+  if (collided.some((candidate) => candidate.position.width !== item.position.width || candidate.position.height !== item.position.height)) return [...items];
+
+  const stationary = items.filter((candidate) => candidate.id !== itemId && !collided.some((moving) => moving.id === candidate.id));
+  const placed: T[] = [...stationary, withPosition(item, target)];
+  for (const displaced of collided) {
+    placed.push(placeAtNearestSlot(placed, displaced, item.position, columns));
+  }
+  const byId = new Map(placed.map((candidate) => [candidate.id, candidate]));
+  return items.map((candidate) => byId.get(candidate.id) ?? candidate);
+}
+
 export function canonicalDropPosition(clientX: number, clientY: number, bounds: { left: number; top: number; width: number }, targetColumns: number, canonicalColumns: number, rowStep: number): { x: number; y: number } {
   const projectedX = Math.max(0, Math.min(targetColumns - 1, Math.floor(((clientX - bounds.left) / Math.max(bounds.width, 1)) * targetColumns)));
   const x = targetColumns === 1 ? 0 : Math.round((projectedX / (targetColumns - 1)) * (canonicalColumns - 1));

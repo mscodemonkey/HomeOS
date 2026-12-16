@@ -3,7 +3,7 @@ import { appRegistry, type AppDefinition } from "../apps/registry";
 import type { AppearanceConfiguration, ConfigurationEnvelope, HomeAssistantAdapter, HomeScreenConfiguration, HomeScreenItem } from "../core/services/adapter";
 import { createLocalId } from "../core/ids/local-id";
 import { addFolderMember, createFolder, deleteFolder, folderMemberAppIds, removeFolderMember, renameFolder, reorderFolderMember, visiblePageItems } from "./folder-management";
-import { canonicalDropPosition, columnsForWidth, moveItem, moveItemToPosition, projectLayout, resolveRowStep, type MoveDirection } from "./layout-engine";
+import { columnsForWidth, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, type MoveDirection } from "./layout-engine";
 import { CANONICAL_COLUMNS, createDefaultHomeScreen } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
 import { addAppLauncher, removeAppLauncher, setDockMembership } from "./launcher-management";
@@ -25,6 +25,9 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   const [status, setStatus] = useState("Loading layout…");
   const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth);
   const [draggingId, setDraggingId] = useState<string>();
+  const [dragDelta, setDragDelta] = useState({ x: 0, y: 0 });
+  const [dragPreview, setDragPreview] = useState<DragPreview>();
+  const [dragPreviewItems, setDragPreviewItems] = useState<HomeScreenItem[]>();
   const [newPageName, setNewPageName] = useState("");
   const [pageName, setPageName] = useState("");
   const [newFolderName, setNewFolderName] = useState("");
@@ -33,7 +36,9 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   const [folderName, setFolderName] = useState("");
   const [selectedWidgetId, setSelectedWidgetId] = useState<string>();
   const gridRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ itemId: string; pointerId: number; startX: number; startY: number; active: boolean } | undefined>(undefined);
+  const dropRef = useRef<{ preview?: DragPreview; items?: HomeScreenItem[] }>({});
   const gestureRef = useRef<{ pointerId: number; startX: number; startY: number; timer: number } | undefined>(undefined);
   const suppressOpenRef = useRef(false);
 
@@ -73,7 +78,10 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   const activePage = draft.pages.find((page) => page.id === activePageId) ?? draft.pages[0]!;
   const columns = columnsForWidth(viewportWidth, appearance.iconSize);
   const dockIds = new Set(draft.dock);
-  const pageItems = projectLayout(visiblePageItems(activePage).filter((item) => !dockIds.has(item.id)), CANONICAL_COLUMNS, columns);
+  const previewSource = dragPreviewItems ?? activePage.items;
+  const projectedPreviewItems = projectLayout(visiblePageItems({ ...activePage, items: previewSource }).filter((item) => !dockIds.has(item.id)), CANONICAL_COLUMNS, columns);
+  const originalDraggedPosition = draggingId ? projectLayout(visiblePageItems(activePage).filter((item) => !dockIds.has(item.id)), CANONICAL_COLUMNS, columns).find((item) => item.id === draggingId)?.position : undefined;
+  const pageItems = projectedPreviewItems.map((item) => item.id === draggingId && originalDraggedPosition ? { ...item, position: originalDraggedPosition } : item);
   const allItems = draft.pages.flatMap((page) => page.items);
   const dockItems = draft.dock.map((id) => allItems.find((item) => item.id === id)).filter((item): item is HomeScreenItem => Boolean(item));
 
@@ -103,6 +111,46 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
     drag.active = true;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     setDraggingId(drag.itemId);
+    setDragDelta({ x: event.clientX - drag.startX, y: event.clientY - drag.startY });
+    const dockBounds = dockRef.current?.getBoundingClientRect();
+    if (dockBounds && pointInside(event.clientX, event.clientY, dockBounds)) {
+      const withoutDragged = draft.dock.filter((id) => id !== drag.itemId);
+      if (!draft.dock.includes(drag.itemId) && withoutDragged.length >= 6) {
+        setDragPreview(undefined);
+        setDragPreviewItems(undefined);
+        dropRef.current = {};
+        event.preventDefault();
+        return;
+      }
+      const itemWidth = dockBounds.width / Math.max(1, withoutDragged.length + 1);
+      const index = Math.max(0, Math.min(withoutDragged.length, Math.floor((event.clientX - dockBounds.left) / itemWidth)));
+      const preview: DragPreview = { destination: "dock", index };
+      setDragPreview(preview);
+      setDragPreviewItems(undefined);
+      dropRef.current = { preview };
+      event.preventDefault();
+      return;
+    }
+    if (gridRef.current) {
+      const draggedItem = activePage.items.find((item) => item.id === drag.itemId);
+      const target = draggedItem ? measuredGridDrop(event.clientX, event.clientY, gridRef.current, columns, draggedItem.position.width, draggedItem.position.height) : undefined;
+      if (target) {
+        const desired = { ...draggedItem!.position, x: target.canonicalX, y: target.y };
+        const invalidCollision = activePage.items.some((item) => item.id !== drag.itemId && positionsOverlap(item.position, desired) && (item.position.width !== desired.width || item.position.height !== desired.height));
+        if (invalidCollision) {
+          setDragPreview(undefined);
+          setDragPreviewItems(undefined);
+          dropRef.current = {};
+          event.preventDefault();
+          return;
+        }
+        const items = moveItemWithDisplacement(activePage.items, drag.itemId, target.canonicalX, target.y, CANONICAL_COLUMNS);
+        const preview: DragPreview = target;
+        setDragPreview(preview);
+        setDragPreviewItems(items);
+        dropRef.current = { preview, items };
+      }
+    }
     event.preventDefault();
   };
 
@@ -110,17 +158,22 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
     const drag = dragRef.current;
     dragRef.current = undefined;
     setDraggingId(undefined);
-    if (!drag?.active || drag.pointerId !== event.pointerId || !gridRef.current) return;
-    const bounds = gridRef.current.getBoundingClientRect();
-    const styles = window.getComputedStyle(gridRef.current);
-    const rowHeight = Number.parseFloat(styles.getPropertyValue("--home-row-height"));
-    const measuredRowHeight = gridRef.current.querySelector<HTMLElement>(".home-launcher")?.getBoundingClientRect().height ?? 0;
-    const rowGap = Number.parseFloat(styles.rowGap || styles.gap || "0");
-    const rowStep = resolveRowStep(rowHeight, measuredRowHeight, rowGap);
-    const target = canonicalDropPosition(event.clientX, event.clientY, bounds, columns, CANONICAL_COLUMNS, rowStep);
-    const pages = draft.pages.map((page) => page.id === activePage.id ? { ...page, items: moveItemToPosition(page.items, drag.itemId, target.x, target.y, CANONICAL_COLUMNS) } : page);
-    updateLayout({ ...draft, pages });
-    setStatus("Layout changed. Save to keep it.");
+    setDragDelta({ x: 0, y: 0 });
+    const drop = dropRef.current;
+    dropRef.current = {};
+    setDragPreview(undefined);
+    setDragPreviewItems(undefined);
+    if (!drag?.active || drag.pointerId !== event.pointerId || !drop.preview) return;
+    if (drop.preview.destination === "dock") {
+      const withoutDragged = draft.dock.filter((id) => id !== drag.itemId);
+      if (!draft.dock.includes(drag.itemId) && withoutDragged.length >= 6) return;
+      withoutDragged.splice(drop.preview.index, 0, drag.itemId);
+      updateLayout({ ...draft, dock: withoutDragged });
+    } else if (drop.items) {
+      const pages = draft.pages.map((page) => page.id === activePage.id ? { ...page, items: drop.items! } : page);
+      updateLayout({ ...draft, dock: draft.dock.filter((id) => id !== drag.itemId), pages });
+    }
+    setStatus("Layout changed. Choose Done to keep it.");
   };
 
   const save = async () => {
@@ -256,7 +309,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   };
 
   return (
-    <section className={`home-layout ${editing ? "editing" : ""} ${customizing ? "customizing" : ""}`} data-icon-size={appearance.iconSize} data-show-labels={appearance.showLabels} aria-labelledby="home-layout-title">
+    <section className={`home-layout ${editing ? "editing" : ""} ${customizing ? "customizing" : ""}`} style={{ "--drag-x": `${dragDelta.x}px`, "--drag-y": `${dragDelta.y}px` } as CSSProperties} data-icon-size={appearance.iconSize} data-show-labels={appearance.showLabels} aria-labelledby="home-layout-title">
       <style data-homeos-styles="home-screen">{homeScreenStyles}</style>
       <div className="section-heading"><div><p className="eyebrow">Home screen</p><h2 id="home-layout-title">{activePage.name}</h2></div>{!editing && <button type="button" className="edit-layout" onClick={() => { setEditing(true); setCustomizing(false); setStatus("Editing home screen. Drag items to rearrange, then choose Done."); }} disabled={!isAdmin}>Edit</button>}</div>
       <p className="home-layout-status" role="status">{status}{!isAdmin ? " Read-only for non-admin users." : ""}</p>
@@ -271,11 +324,12 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
       <section className="widget-gallery" aria-label="Widget gallery"><div><p className="eyebrow">Widgets</p><h3>Add a widget</h3></div><div className="widget-gallery-grid">{widgetRegistry.map((definition) => <button type="button" key={definition.id} onClick={() => addWidgetInstance(definition.id)}><span aria-hidden="true">{definition.icon}</span><strong>{definition.name}</strong><small>{definition.description}</small></button>)}</div>{selectedWidget && <WidgetEditor item={selectedWidget} adapter={adapter} configuration={draft} pageId={activePage.id} onUpdate={updateLayout} onDelete={() => { updateLayout(removeWidget(draft, activePage.id, selectedWidget.id)); setSelectedWidgetId(undefined); }} />}</section>
       </div>}
       <div ref={gridRef} className={`home-grid ${draggingId ? "is-dragging" : ""}`} style={{ "--home-columns": columns } as CSSProperties} onPointerDown={startHomeGesture} onPointerUp={finishHomeGesture} onPointerCancel={finishHomeGesture}>
+        {dragPreview?.destination === "grid" && <div className="grid-drop-preview" aria-hidden="true" style={{ gridColumn: `${dragPreview.displayX + 1} / span ${dragPreview.width}`, gridRow: `${dragPreview.y + 1} / span ${dragPreview.height}` }} />}
         {pageItems.map((item) => item.type === "folder" ? <FolderLauncher key={item.id} item={item} apps={appRegistry} editing={editing} onOpenApp={openLauncher} onSelect={() => { setSelectedFolderId(item.id); setFolderName(item.name); }} onMove={move} /> : item.type === "widget" ? <WidgetLauncher key={item.id} item={item} adapter={adapter} editing={editing} dragging={draggingId === item.id} onSelect={() => setSelectedWidgetId(item.id)} onMove={move} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} /> : <Launcher key={item.id} item={item} apps={appRegistry} editing={editing} dragging={draggingId === item.id} pages={draft.pages.filter((page) => page.id !== activePage.id)} docked={draft.dock.includes(item.id)} badge={appearance.badgesEnabled && appearance.badgeApps[item.appId] !== false ? badgeForApp(item.appId, adapter) : undefined} onOpenApp={openLauncher} onMove={move} onMoveToPage={moveToPage} onRemove={removeLauncher} onToggleDock={toggleDock} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} />)}
       </div>
       {draft.pages.length > 1 && !editing && <div className="page-dots" role="tablist" aria-label="Home screen pages">{draft.pages.map((page) => <button type="button" role="tab" aria-label={`Open ${page.name} page`} aria-selected={page.id === activePage.id} key={page.id} onClick={() => selectPage(page.id)} />)}</div>}
       {!editing && selectedFolder && <div className="folder-contents" aria-label={`${selectedFolder.name} folder`}><div className="section-heading"><h3>{selectedFolder.name}</h3><button type="button" onClick={() => setSelectedFolderId(undefined)}>Close folder</button></div><div className="folder-apps">{selectedFolder.appIds.map((appId) => { const app = apps.find((candidate) => candidate.id === appId); return app && <button type="button" key={appId} onClick={() => onOpenApp(app.id)} aria-label={`${app.name}: ${app.description}`}><AppIcon app={app} /><span>{app.name}</span></button>; })}</div></div>}
-      {dockItems.length > 0 && <div className="home-dock" aria-label="Dock">{dockItems.map((item) => <Launcher key={item.id} item={item} apps={appRegistry} editing={editing} docked badge={item.type === "app" && appearance.badgesEnabled && appearance.badgeApps[item.appId] !== false ? badgeForApp(item.appId, adapter) : undefined} onOpenApp={openLauncher} onMove={move} onRemove={removeLauncher} onToggleDock={toggleDock} dock />)}</div>}
+      {(dockItems.length > 0 || editing) && <div ref={dockRef} className={`home-dock ${dragPreview?.destination === "dock" ? "accepting-drop" : ""}`} aria-label="Dock">{dockPresentation(dockItems, dragPreview).map((entry, index) => entry === null ? <div className="dock-drop-preview" aria-hidden="true" key={`dock-preview-${index}`} /> : <Launcher key={entry.id} item={entry} apps={appRegistry} editing={editing} dragging={draggingId === entry.id} docked badge={entry.type === "app" && appearance.badgesEnabled && appearance.badgeApps[entry.appId] !== false ? badgeForApp(entry.appId, adapter) : undefined} onOpenApp={openLauncher} onMove={move} onRemove={removeLauncher} onToggleDock={toggleDock} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} dock />)}</div>}
     </section>
   );
 }
@@ -306,6 +360,48 @@ function FolderLauncher({ item, apps, editing, onOpenApp, onSelect, onMove }: { 
 function FolderEditor({ folder, apps, pageItems, name, configuration, pageId, onNameChange, onUpdate, onDelete }: { folder: Extract<HomeScreenItem, { type: "folder" }>; apps: AppDefinition[]; pageItems: HomeScreenItem[]; name: string; configuration: HomeScreenConfiguration; pageId: string; onNameChange: (name: string) => void; onUpdate: (configuration: HomeScreenConfiguration) => void; onDelete: () => void }) {
   const available = pageItems.filter((item): item is Extract<HomeScreenItem, { type: "app" }> => item.type === "app" && !folder.appIds.includes(item.appId) && !configuration.dock.includes(item.id));
   return <div className="selected-folder-editor"><h4>Edit {folder.name}</h4><label>Folder name<input aria-label={`Name for ${folder.name} folder`} value={name} maxLength={80} onChange={(event) => onNameChange(event.target.value)} /></label><button type="button" onClick={() => onUpdate(renameFolder(configuration, pageId, folder.id, name))} disabled={!name.trim() || name.trim() === folder.name}>Rename folder</button><button type="button" onClick={onDelete}>Delete folder</button><ol>{folder.appIds.map((appId, index) => { const app = apps.find((candidate) => candidate.id === appId); return <li key={appId}><span>{app?.name ?? appId}</span><button type="button" aria-label={`Move ${app?.name ?? appId} up in ${folder.name}`} disabled={index === 0} onClick={() => onUpdate(reorderFolderMember(configuration, pageId, folder.id, appId, "up"))}>↑</button><button type="button" aria-label={`Move ${app?.name ?? appId} down in ${folder.name}`} disabled={index === folder.appIds.length - 1} onClick={() => onUpdate(reorderFolderMember(configuration, pageId, folder.id, appId, "down"))}>↓</button><button type="button" aria-label={`Remove ${app?.name ?? appId} from ${folder.name}`} onClick={() => onUpdate(removeFolderMember(configuration, pageId, folder.id, appId))}>Remove</button></li>; })}</ol>{available.length > 0 && <label>Add app<select aria-label={`Add app to ${folder.name}`} defaultValue="" onChange={(event) => { if (event.target.value) onUpdate(addFolderMember(configuration, pageId, folder.id, event.target.value)); event.target.value = ""; }}><option value="" disabled>Choose app…</option>{available.map((item) => { const app = apps.find((candidate) => candidate.id === item.appId); return app && <option key={item.id} value={item.appId}>{app.name}</option>; })}</select></label>}</div>;
+}
+
+type DragPreview =
+  | { destination: "grid"; displayX: number; canonicalX: number; y: number; width: number; height: number }
+  | { destination: "dock"; index: number };
+
+function measuredGridDrop(clientX: number, clientY: number, grid: HTMLElement, columns: number, requestedWidth: number, height: number): Extract<DragPreview, { destination: "grid" }> | undefined {
+  const bounds = grid.getBoundingClientRect();
+  const styles = window.getComputedStyle(grid);
+  let tracks = styles.gridTemplateColumns.split(/\s+/).map(Number.parseFloat).filter(Number.isFinite);
+  const columnGap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
+  const rowGap = Number.parseFloat(styles.rowGap || styles.gap || "0") || 0;
+  const paddingLeft = Number.parseFloat(styles.paddingLeft) || 0;
+  const paddingRight = Number.parseFloat(styles.paddingRight) || 0;
+  if (tracks.length !== columns) tracks = Array.from({ length: columns }, () => Math.max(1, (bounds.width - paddingLeft - paddingRight - columnGap * Math.max(0, columns - 1)) / columns));
+  const trackWidth = tracks[0] ?? 1;
+  const trackTotal = tracks.reduce((sum, value) => sum + value, 0) + columnGap * Math.max(0, columns - 1);
+  const contentWidth = Math.max(0, bounds.width - paddingLeft - paddingRight);
+  const startX = bounds.left + paddingLeft + Math.max(0, (contentWidth - trackTotal) / 2);
+  const width = Math.min(requestedWidth, columns);
+  const maxDisplayX = Math.max(0, columns - width);
+  const rawColumn = Math.round((clientX - startX - trackWidth / 2) / Math.max(1, trackWidth + columnGap));
+  const displayX = Math.max(0, Math.min(maxDisplayX, rawColumn));
+  const measuredRowHeight = grid.querySelector<HTMLElement>(".home-launcher,.home-widget")?.getBoundingClientRect().height ?? 0;
+  const configuredRowHeight = Number.parseFloat(styles.getPropertyValue("--home-row-height"));
+  const rowStep = resolveRowStep(configuredRowHeight, measuredRowHeight, rowGap);
+  if (clientX < bounds.left || clientX > bounds.right || clientY < bounds.top - rowStep / 2 || clientY > bounds.bottom + rowStep * 3) return undefined;
+  const y = Math.max(0, Math.round((clientY - bounds.top - Math.max(configuredRowHeight, measuredRowHeight) / 2) / rowStep));
+  const maxCanonicalX = Math.max(0, CANONICAL_COLUMNS - requestedWidth);
+  const canonicalX = maxDisplayX === 0 ? 0 : Math.round((displayX / maxDisplayX) * maxCanonicalX);
+  return { destination: "grid", displayX, canonicalX, y, width, height };
+}
+
+function pointInside(x: number, y: number, bounds: DOMRect): boolean {
+  return x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+}
+
+function dockPresentation(items: HomeScreenItem[], preview: DragPreview | undefined): Array<HomeScreenItem | null> {
+  if (preview?.destination !== "dock") return items;
+  const result: Array<HomeScreenItem | null> = [...items];
+  result.splice(Math.min(preview.index, result.length), 0, null);
+  return result;
 }
 
 function Launcher({ item, apps, editing, dragging = false, pages = [], docked = false, badge, onOpenApp, onMove, onMoveToPage, onRemove, onToggleDock, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, dock = false }: { item: HomeScreenItem; apps: AppDefinition[]; editing: boolean; dragging?: boolean; pages?: { id: string; name: string }[]; docked?: boolean; badge?: number | undefined; onOpenApp: (appId: string) => void; onMove: (itemId: string, direction: MoveDirection) => void; onMoveToPage?: (itemId: string, pageId: string) => void; onRemove?: (itemId: string) => void; onToggleDock?: (itemId: string) => void; onPointerDown?: (itemId: string, event: ReactPointerEvent<HTMLDivElement>) => void; onPointerMove?: (event: ReactPointerEvent<HTMLDivElement>) => void; onPointerUp?: (event: ReactPointerEvent<HTMLDivElement>) => void; onPointerCancel?: (event: ReactPointerEvent<HTMLDivElement>) => void; dock?: boolean }) {

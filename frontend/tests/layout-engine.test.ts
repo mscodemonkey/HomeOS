@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalDropPosition, columnsForWidth, hasLayoutCollisions, moveItem, moveItemToPosition, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, type PositionedItem } from "../src/home-screen/layout-engine";
+import { canonicalDropPosition, columnsForWidth, hasLayoutCollisions, moveItem, moveItemToPosition, moveItemWithDisplacement, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, type PositionedItem } from "../src/home-screen/layout-engine";
 
 const item = (id: string, x: number, y: number, width = 1, height = 1): PositionedItem => ({ id, position: { x, y, width, height } });
 
@@ -13,6 +13,14 @@ describe("home-screen layout engine", () => {
     expect(columnsForWidth(600)).toBe(6);
     expect(columnsForWidth(1024)).toBe(8);
     expect(columnsForWidth(1440)).toBe(12);
+  });
+
+  it("moves an occupied one-cell destination into the dragged item's vacated slot", () => {
+    const layout = [item("a", 0, 0), item("b", 1, 0), item("c", 2, 0)];
+    const moved = moveItemWithDisplacement(layout, "a", 1, 0, 4);
+    expect(moved.find((candidate) => candidate.id === "a")?.position).toMatchObject({ x: 1, y: 0 });
+    expect(moved.find((candidate) => candidate.id === "b")?.position).toMatchObject({ x: 0, y: 0 });
+    expect(hasLayoutCollisions(moved, 4)).toBe(false);
   });
 
   it("uses edge-touching rectangles without reporting a collision", () => {

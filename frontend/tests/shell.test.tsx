@@ -250,8 +250,33 @@ describe("HomeOSShell", () => {
     fireEvent.pointerDown(sensors, { pointerId: 1, clientX: 10, clientY: 10 });
     fireEvent.pointerMove(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
-    expect(screen.getByText("Layout changed. Save to keep it.")).toBeVisible();
+    expect(screen.getByText("Layout changed. Choose Done to keep it.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Undo last home screen change" })).toBeEnabled();
+  });
+
+  it("moves launchers into and back out of the Dock with the same drag gesture", async () => {
+    const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    const grid = container.querySelector(".home-grid")!;
+    const dock = screen.getByLabelText("Dock") as HTMLElement;
+    Object.defineProperty(grid, "getBoundingClientRect", { value: () => ({ left: 0, top: 0, width: 800, height: 360, right: 800, bottom: 360, x: 0, y: 0, toJSON: () => ({}) }) });
+    Object.defineProperty(dock, "getBoundingClientRect", { value: () => ({ left: 100, top: 400, width: 400, height: 110, right: 500, bottom: 510, x: 100, y: 400, toJSON: () => ({}) }) });
+
+    const gridLights = screen.getByRole("button", { name: /Lights:/ }).closest(".home-launcher")!;
+    fireEvent.pointerDown(gridLights, { pointerId: 7, clientX: 40, clientY: 40 });
+    fireEvent.pointerMove(gridLights, { pointerId: 7, clientX: 300, clientY: 450 });
+    expect(container.querySelector(".dock-drop-preview")).toBeInTheDocument();
+    fireEvent.pointerUp(gridLights, { pointerId: 7, clientX: 300, clientY: 450 });
+    expect(within(dock).getByRole("button", { name: /Lights:/ })).toBeVisible();
+
+    const dockLights = within(dock).getByRole("button", { name: /Lights:/ }).closest(".home-launcher")!;
+    fireEvent.pointerDown(dockLights, { pointerId: 8, clientX: 300, clientY: 450 });
+    fireEvent.pointerMove(dockLights, { pointerId: 8, clientX: 650, clientY: 150 });
+    expect(container.querySelector(".grid-drop-preview")).toBeInTheDocument();
+    fireEvent.pointerUp(dockLights, { pointerId: 8, clientX: 650, clientY: 150 });
+    expect(within(dock).queryByRole("button", { name: /Lights:/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Lights:/ }).closest(".home-grid")).not.toBeNull();
   });
 
   it("creates, renames and moves a launcher between home-screen pages", async () => {
