@@ -17,7 +17,6 @@ export function LightsApp({ adapter, onBack, onManage }: { adapter: HomeAssistan
   const [configuration, setConfiguration] = useState<ConfigurationEnvelope>();
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState<Record<string, LightFeedback>>({});
-  const [startupGrace, setStartupGrace] = useState(true);
   const feedbackTimers = useRef(new Map<string, number>());
   const [selectedId, setSelectedId] = useState<string>();
   useEffect(() => adapter.subscribe(() => { refresh((value) => value + 1); setFeedback((current) => { let changed = false; const next = { ...current }; for (const [entityId, value] of Object.entries(current)) { if (value.phase === "pending" && adapter.getEntity(entityId)?.state === value.targetState) { const timer = feedbackTimers.current.get(entityId); if (timer) window.clearTimeout(timer); feedbackTimers.current.delete(entityId); delete next[entityId]; changed = true; } } return changed ? next : current; }); }), [adapter]);
@@ -27,8 +26,7 @@ export function LightsApp({ adapter, onBack, onManage }: { adapter: HomeAssistan
   const entities = useMemo(() => registries && profile ? resolveAppEntities("lights", ["light"], registries, profile, adapter) : [], [adapter, profile, registries]);
   const rooms = useMemo(() => groupByRoom(entities), [entities]);
   const unresolvedCount = entities.filter(({ registry }) => { const state = adapter.getEntity(registry.entity_id)?.state; return !state || state === "unavailable" || state === "unknown"; }).length;
-  const recovering = startupGrace && entities.length > 0 && unresolvedCount / entities.length >= 0.6;
-  useEffect(() => { const timer = window.setTimeout(() => setStartupGrace(false), 30_000); return () => window.clearTimeout(timer); }, []);
+  const recovering = entities.length > 0 && unresolvedCount / entities.length >= 0.6;
   const onCount = entities.filter(({ registry }) => adapter.getEntity(registry.entity_id)?.state === "on").length;
   const clearFeedback = (entityId: string) => { const timer = feedbackTimers.current.get(entityId); if (timer) window.clearTimeout(timer); feedbackTimers.current.delete(entityId); setFeedback((current) => { const next = { ...current }; delete next[entityId]; return next; }); };
   const showError = (entityId: string, targetState: "on" | "off", error: string) => { const existing = feedbackTimers.current.get(entityId); if (existing) window.clearTimeout(existing); setFeedback((current) => ({ ...current, [entityId]: { phase: "error", targetState, error } })); feedbackTimers.current.set(entityId, window.setTimeout(() => { feedbackTimers.current.delete(entityId); setFeedback((current) => { const next = { ...current }; delete next[entityId]; return next; }); }, 950)); };
@@ -62,7 +60,7 @@ function LightPill({ adapter, entityId, registryIcon, name, recovering, feedback
   const endPress = () => { if (timer.current) window.clearTimeout(timer.current); };
   const pending = feedback?.phase === "pending";
   const activate = () => { if (longPressed.current) { longPressed.current = false; return; } if (!initialising && !unavailable && !pending) onToggle(!isOn); };
-  const stateText = initialising ? "Connecting…" : unavailable ? "No response" : isOn && brightness !== undefined ? `${brightness}%` : isOn ? "On" : "Off";
+  const stateText = initialising ? "Starting up…" : unavailable ? "No response" : isOn && brightness !== undefined ? `${brightness}%` : isOn ? "On" : "Off";
   return <article className={`light-pill ${isOn ? "on" : "off"} ${initialising ? "initialising" : unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}.${pending ? " Waiting for confirmation." : feedback?.phase === "error" ? ` ${feedback.error}.` : ""} Long press for controls.`} aria-busy={initialising || pending} aria-disabled={initialising || unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className={`light-state-icon ${initialising ? "feedback-connecting" : feedback ? `feedback-${feedback.phase}` : ""}`} aria-hidden="true">{createElement("ha-icon", { icon: presentationIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span></button>{feedback?.phase === "error" && <span className="light-feedback-a11y" role="alert">{feedback.error}</span>}</article>;
 }
 

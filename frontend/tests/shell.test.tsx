@@ -79,17 +79,26 @@ describe("HomeOSShell", () => {
   it("shows a connecting pulse before an entity's first live state arrives", async () => {
     const adapter = new MockHomeAssistantAdapter();
     const getRegistries = adapter.getRegistries.bind(adapter);
+    const getEntity = adapter.getEntity.bind(adapter);
+    const recovered = new Set<string>();
+    vi.spyOn(adapter, "getEntity").mockImplementation((entityId) => recovered.has(entityId) ? { entity_id: entityId, state: "off", attributes: { friendly_name: entityId }, last_changed: "2026-12-16T00:00:00Z", last_updated: "2026-12-16T00:00:00Z" } : getEntity(entityId));
     vi.spyOn(adapter, "getRegistries").mockImplementation(async () => {
       const registries = await getRegistries();
       return { ...registries, entities: [...registries.entities, { entity_id: "light.connecting_fixture", name: "Connecting fixture" }, { entity_id: "light.connecting_fixture_two", name: "Connecting fixture two" }, { entity_id: "light.connecting_fixture_three", name: "Connecting fixture three" }] };
     });
     render(<HomeOSShell adapter={adapter} />);
     fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
-    const connecting = await screen.findByRole("button", { name: /Connecting fixture\. Connecting…/ });
+    const connecting = await screen.findByRole("button", { name: /Connecting fixture\. Starting up…/ });
     expect(connecting).toHaveAttribute("aria-busy", "true");
     expect(connecting).toHaveAttribute("aria-disabled", "true");
     expect(connecting.querySelector(".light-state-icon")).toHaveClass("feedback-connecting");
     expect(connecting.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:lightbulb-outline");
+    recovered.add("light.connecting_fixture");
+    recovered.add("light.connecting_fixture_two");
+    recovered.add("light.connecting_fixture_three");
+    await adapter.callService({ domain: "light", service: "turn_on", target: { entity_id: "light.phase_zero_test" } });
+    await waitFor(() => expect(screen.queryByText("Starting up…")).not.toBeInTheDocument());
+    expect(screen.getByRole("button", { name: /Unavailable fixture\. No response/ })).toHaveAttribute("aria-busy", "false");
   });
 
   it("uses one accessible error pulse when a light command fails", async () => {
