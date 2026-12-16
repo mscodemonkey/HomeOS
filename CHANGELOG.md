@@ -42,6 +42,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- The Climate fan control now uses a compact two-row hierarchy and reports `Automatic` instead of a contradictory manual speed while Auto is enabled.
 - Device identity eyebrows now have slightly more separation from their friendly-name headings.
 - Climate and Lights detail sheets now show a shared eyebrow identity above the friendly name, preferring Home Assistant manufacturer/model metadata and falling back to the entity integration name; their power switches now share the same compact geometry.
 - Shared app entity collections now re-resolve presentation metadata when live HA state arrives after startup, preventing entity IDs from remaining in place of late friendly names.

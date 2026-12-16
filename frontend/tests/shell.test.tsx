@@ -94,6 +94,7 @@ describe("HomeOSShell", () => {
     expect(automaticFan).toHaveAttribute("aria-checked", "false");
     fireEvent.click(automaticFan);
     await waitFor(() => expect(adapter.getEntity("climate.living_room")?.attributes.fan_mode).toBe("auto"));
+    expect(screen.getByText("Automatic")).toBeVisible();
     expect(screen.getByRole("slider", { name: "Living room fan speed" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Set Living room mode to Off" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "Turn on Living room" }));
