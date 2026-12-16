@@ -336,7 +336,7 @@ function ensureSystemLaunchers(configuration: HomeScreenConfiguration): HomeScre
 }
 
 function gridStyle(item: HomeScreenItem): CSSProperties {
-  return { gridColumn: `${item.position.x + 1} / span ${item.position.width}`, gridRow: `${item.position.y + 1} / span ${item.position.height}` };
+  return { gridColumn: `${item.position.x + 1} / span ${item.position.width}`, gridRow: `${item.position.y + 1} / span ${item.position.height}`, "--item-width": item.position.width, "--item-height": item.position.height } as CSSProperties;
 }
 
 function describeError(error: unknown): string {

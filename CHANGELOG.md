@@ -42,6 +42,9 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Phone launcher artwork now compensates for the HA host's measured 6px inner offset, completing exact widget-to-icon edge alignment.
+- Phone launcher artwork and folders now anchor to their grid-track edges, removing the final inner centring offset from otherwise aligned widgets.
+- Phone widgets and launchers now share the same icon-width grid tracks, so widget edges align with launcher edges and declared widget spans retain their aspect ratios.
 - Mobile HomeOS launchers now use iOS-like visual proportions: larger 64/78/90px icon choices, proportionally scaled glyphs and badges, and a tighter four-column rhythm without shrinking widgets.
 - The Climate launcher now uses the same air-conditioner glyph as HVAC device cards.
 - Climate cards now prefer HA-assigned icons, use an air-conditioner fallback for HVAC entities, and explicitly centre their glyph box instead of relying on the optically bottom-heavy thermostat path.
