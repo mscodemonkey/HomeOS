@@ -1,25 +1,26 @@
-export interface AppDefinition {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  domains: string[];
-  phase: number;
-}
+import { defineHomeOSApp, type AppDefinition } from "./framework/types";
+export type { AppDefinition, HomeOSAppProps } from "./framework/types";
+
+const discoveredModules = import.meta.glob<{ default: AppDefinition }>("./*/app.ts", { eager: true });
+const discoveredApps = Object.values(discoveredModules).map((module) => module.default);
+const themes = {
+  warm: { foreground: "#ffffff", gradientStart: "#ffbc76", gradientEnd: "#e45f56" },
+  purple: { foreground: "#ffffff", gradientStart: "#bf9cff", gradientEnd: "#7655cc" },
+  neutral: { foreground: "#ffffff", gradientStart: "#d5dce5", gradientEnd: "#768599" },
+  green: { foreground: "#ffffff", gradientStart: "#8fe0bd", gradientEnd: "#238a75" },
+  pink: { foreground: "#ffffff", gradientStart: "#ff9bc1", gradientEnd: "#b83f77" },
+  blue: { foreground: "#ffffff", gradientStart: "#86d5ff", gradientEnd: "#267fc4" },
+} as const;
 
 export const appRegistry: AppDefinition[] = [
-  { id: "lights", name: "Lights", description: "Lighting and ambience", icon: "mdi:lightbulb", domains: ["light"], phase: 4 },
-  { id: "climate", name: "Climate", description: "Temperature and comfort", icon: "∿", domains: ["climate", "fan"], phase: 4 },
-  { id: "switches", name: "Switches", description: "Switches and helpers", icon: "⏻", domains: ["switch", "input_boolean"], phase: 4 },
-  { id: "sensors", name: "Sensors", description: "Live household readings", icon: "◌", domains: ["sensor", "binary_sensor"], phase: 4 },
-  { id: "scenes", name: "Scenes", description: "Set the mood", icon: "✦", domains: ["scene"], phase: 4 },
-  { id: "security", name: "Security", description: "Alarms and openings", icon: "◈", domains: ["alarm_control_panel"], phase: 6 },
-  { id: "cameras", name: "Cameras", description: "Live views and events", icon: "▣", domains: ["camera"], phase: 6 },
-  { id: "access", name: "Access", description: "Locks, gates and garages", icon: "◇", domains: ["lock"], phase: 6 },
-  { id: "blinds", name: "Blinds", description: "Covers and shades", icon: "☰", domains: ["cover"], phase: 6 },
-  { id: "energy", name: "Energy", description: "Power and energy flows", icon: "≋", domains: [], phase: 6 },
-  { id: "media", name: "Media", description: "Players and speakers", icon: "▶", domains: ["media_player"], phase: 6 },
-  { id: "automations", name: "Automations", description: "Routines and scripts", icon: "⌘", domains: ["automation", "script"], phase: 6 },
-  { id: "devices", name: "Devices", description: "Show, hide and organise devices", icon: "▦", domains: [], phase: 2 },
-  { id: "settings", name: "Settings", description: "Appearance and HomeOS", icon: "⚙", domains: [], phase: 1 },
+  ...discoveredApps,
+  defineHomeOSApp({ id: "climate", name: "Climate", description: "Temperature and comfort", icon: "∿", iconTheme: themes.warm, domains: ["climate", "fan"], phase: 4, kind: "placeholder" }),
+  defineHomeOSApp({ id: "switches", name: "Switches", description: "Switches and helpers", icon: "⏻", iconTheme: themes.neutral, domains: ["switch", "input_boolean"], phase: 4, kind: "placeholder" }),
+  defineHomeOSApp({ id: "sensors", name: "Sensors", description: "Live household readings", icon: "◌", iconTheme: themes.purple, domains: ["sensor", "binary_sensor"], phase: 4, kind: "placeholder" }),
+  defineHomeOSApp({ id: "scenes", name: "Scenes", description: "Set the mood", icon: "✦", iconTheme: themes.purple, domains: ["scene"], phase: 4, kind: "placeholder" }),
+  ...[{ id: "security", name: "Security", description: "Alarms and openings", icon: "◈", iconTheme: themes.green, domains: ["alarm_control_panel"], phase: 6 }, { id: "cameras", name: "Cameras", description: "Live views and events", icon: "▣", iconTheme: themes.pink, domains: ["camera"], phase: 6 }, { id: "access", name: "Access", description: "Locks, gates and garages", icon: "◇", iconTheme: themes.green, domains: ["lock"], phase: 6 }, { id: "blinds", name: "Blinds", description: "Covers and shades", icon: "☰", iconTheme: themes.blue, domains: ["cover"], phase: 6 }, { id: "energy", name: "Energy", description: "Power and energy flows", icon: "≋", iconTheme: themes.warm, domains: [], phase: 6 }, { id: "media", name: "Media", description: "Players and speakers", icon: "▶", iconTheme: themes.pink, domains: ["media_player"], phase: 6 }, { id: "automations", name: "Automations", description: "Routines and scripts", icon: "⌘", iconTheme: themes.blue, domains: ["automation", "script"], phase: 6 }].map((app) => defineHomeOSApp({ ...app, kind: "placeholder" })),
+  defineHomeOSApp({ id: "devices", name: "Devices", description: "Show, hide and organise devices", icon: "▦", iconTheme: themes.neutral, domains: [], phase: 2, kind: "system" }),
+  defineHomeOSApp({ id: "settings", name: "Settings", description: "Appearance and HomeOS", icon: "⚙", iconTheme: themes.neutral, domains: [], phase: 1, kind: "system" }),
 ];
+
+export function getAppDefinition(appId: string): AppDefinition | undefined { return appRegistry.find((app) => app.id === appId); }

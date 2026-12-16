@@ -16,6 +16,7 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 
 ## Task list
 
+- [x] Add a typed, build-time-discovered app framework and migrate Lights away from shell-specific routing.
 - [x] Build shared app navigation, grouped entity collection and device-card primitives.
 - [ ] Add global search respecting profile inclusion and a separate management path for excluded entities.
 - [ ] Implement Lights with room/custom groups, counts, individual/group controls, brightness, colour temperature, RGB, effects, scenes, favourites and detail navigation.
@@ -86,3 +87,12 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - HomeOS 0.4.17 distinguishes startup restoration from settled device availability. A snapshot with at least 60% missing, `unavailable` or `unknown` lights is treated as house-wide recovery and all unresolved entities render as `Starting up…`, which describes the Home Assistant-wide condition rather than implying each light is independently connecting. There is deliberately no time cutoff: the neutral-blue pulse and busy state end only when the live snapshot genuinely settles below that threshold. Remaining unresolved entities then render as `No response`, preventing both an indefinite startup state and a transient house-wide failure flash. Fresh version keys superseded the intermediate 0.4.14–0.4.16 startup-state bundles during live refinement.
 - Validation passes with 83 frontend and 22 backend tests plus all static and package gates. Live samples stayed at 29 Connecting/0 No response through 24 seconds of Home Assistant restoration, then transitioned directly at 36 seconds to 0 Connecting/10 No response/21 live without an intermediate failure frame.
 - The 0.4.17 live wording check rendered 29 `Starting up…` and zero No response states during recovery, with `aria-busy`, disabled interaction and the neutral pulse intact.
+
+## Increment 9 — trusted bundled app framework
+
+- Before beginning Climate, HomeOS adds a typed app manifest, automatic build-time discovery and a shared lazy `AppHost`. Lights is the first migrated app: the shell no longer imports it or contains a Lights route, and future bundled apps require no shell edit.
+- The host owns loading, failure isolation and safe navigation. Metadata continues to feed launchers, folders, badge preferences, Control Centre and Devices policies. Settings and Devices remain privileged system apps.
+- ADR 0022 and `docs/APP_SDK.md` define the authoring contract and a minimal package template. In accordance with the source-of-truth security requirement, this framework loads only reviewed code bundled into HomeOS; it is not a runtime third-party script loader.
+- App manifests also own their launcher glyph, foreground, gradient and optional shadow colours. Every launcher surface consumes those tokens, so a plugin's visual identity requires no shell CSS.
+- Validation passes with 85 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build. Live Home Assistant validation confirmed the discovered Lights module opens through the generic host with Home and Manage navigation intact; no device command was sent.
+- HomeOS 0.4.19 live validation additionally confirmed the Lights manifest—not shell CSS—produces its yellow gradient, cream foreground and shadow consistently before the hosted app opens.

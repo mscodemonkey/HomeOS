@@ -20,7 +20,7 @@ describe("HomeOSShell", () => {
     fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
     expect(await screen.findByRole("heading", { name: "Lights" })).toBeVisible();
     expect(document.querySelector(".homeos-route-root")).toHaveClass("app-route");
-    expect(screen.getByText("1 of 3 on")).toBeVisible();
+    expect(await screen.findByText("1 of 3 on")).toBeVisible();
     const toggle = screen.getByRole("button", { name: /Turn on Mock Phase Zero Light/ });
     fireEvent.click(toggle);
     await waitFor(() => expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on"));
