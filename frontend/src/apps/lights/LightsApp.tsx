@@ -6,6 +6,7 @@ import type { ConfigurationEnvelope, HomeAssistantAdapter } from "../../core/ser
 import type { RegistrySnapshot } from "../../types/home-assistant";
 import { resolveAppEntities } from "../shared/resolve-app-entities";
 import styles from "./lights-app.css?inline";
+import detailStyles from "./light-details.css?inline";
 
 export function LightsApp({ adapter, onBack, onManage }: { adapter: HomeAssistantAdapter; onBack: () => void; onManage: () => void }) {
   const [, refresh] = useState(0);
@@ -53,6 +54,12 @@ function LightPill({ adapter, entityId, registryIcon, name, feedback, onToggle, 
   return <article className={`light-pill ${isOn ? "on" : "off"} ${unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}.${pending ? " Waiting for confirmation." : feedback?.phase === "error" ? ` ${feedback.error}.` : ""} Long press for controls.`} aria-busy={pending} aria-disabled={unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className={`light-state-icon ${feedback ? `feedback-${feedback.phase}` : ""}`} aria-hidden="true">{createElement("ha-icon", { icon: assignedIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span>{unavailable && <span className="unavailable-mark" aria-hidden="true">!</span>}</button>{feedback?.phase === "error" && <span className="light-feedback-a11y" role="alert">{feedback.error}</span>}</article>;
 }
 
+type DetailControl = "brightness" | "temperature" | "colour" | "effect";
+type DetailTarget = { kind: DetailControl; value: number | string };
+type DetailFeedback = { phase: "pending" | "error"; error?: string };
+
+const colourPresets = ["#ffe0c2", "#ffbf78", "#ff9f43", "#7547f5"];
+
 function LightDetails({ adapter, entityId, name, onClose }: { adapter: HomeAssistantAdapter; entityId: string; name: string; onClose: () => void }) {
   const entity = adapter.getEntity(entityId);
   const capabilities = resolveCapabilities(entity);
@@ -62,11 +69,43 @@ function LightDetails({ adapter, entityId, name, onClose }: { adapter: HomeAssis
   const [kelvin, setKelvin] = useState(() => normaliseStep(numberAttribute(entity?.attributes.color_temp_kelvin, Math.round((minimumKelvin + maximumKelvin) / 2)), minimumKelvin, maximumKelvin, 50));
   const [colour, setColour] = useState(() => rgbToHex(entity?.attributes.rgb_color));
   const [effect, setEffect] = useState(() => typeof entity?.attributes.effect === "string" ? entity.attributes.effect : "");
-  const [status, setStatus] = useState("");
-  const [pending, setPending] = useState(false);
-  const run = async (data: Record<string, unknown>) => { setPending(true); setStatus(""); const result = await adapter.callService({ domain: "light", service: "turn_on", target: { entity_id: entityId }, data }); setPending(false); setStatus(result.success ? "Command sent" : result.error ?? "Action failed"); };
+  const [feedback, setFeedback] = useState<Partial<Record<DetailControl, DetailFeedback>>>({});
+  const targets = useRef(new Map<DetailControl, DetailTarget>());
+  const timers = useRef(new Map<DetailControl, number>());
+
+  const clearControl = (control: DetailControl) => { const timer = timers.current.get(control); if (timer) window.clearTimeout(timer); timers.current.delete(control); targets.current.delete(control); setFeedback((current) => { const next = { ...current }; delete next[control]; return next; }); };
+  const showControlError = (control: DetailControl, error: string) => { const timer = timers.current.get(control); if (timer) window.clearTimeout(timer); targets.current.delete(control); setFeedback((current) => ({ ...current, [control]: { phase: "error", error } })); timers.current.set(control, window.setTimeout(() => clearControl(control), 950)); };
+
+  useEffect(() => adapter.subscribe(() => { for (const [control, target] of targets.current) { if (!detailTargetMatches(adapter.getEntity(entityId), target)) continue; const timer = timers.current.get(control); if (timer) window.clearTimeout(timer); timers.current.delete(control); targets.current.delete(control); setFeedback((current) => { const next = { ...current }; delete next[control]; return next; }); } }), [adapter, entityId]);
+  useEffect(() => () => { for (const timer of timers.current.values()) window.clearTimeout(timer); }, []);
+
+  const run = async (control: DetailControl, data: Record<string, unknown>, target: DetailTarget) => {
+    if (feedback[control]?.phase === "pending") return;
+    const existing = timers.current.get(control); if (existing) window.clearTimeout(existing);
+    targets.current.set(control, target);
+    setFeedback((current) => ({ ...current, [control]: { phase: "pending" } }));
+    timers.current.set(control, window.setTimeout(() => showControlError(control, "Home Assistant did not confirm the change"), 10_000));
+    const result = await adapter.callService({ domain: "light", service: "turn_on", target: { entity_id: entityId }, data });
+    if (!result.success) showControlError(control, result.error ?? "Action failed");
+  };
+  const commitBrightness = () => void run("brightness", { brightness_pct: brightness }, { kind: "brightness", value: brightness });
+  const commitTemperature = () => void run("temperature", { color_temp_kelvin: kelvin }, { kind: "temperature", value: kelvin });
+  const chooseColour = (value: string) => { setColour(value); void run("colour", { rgb_color: hexToRgb(value) }, { kind: "colour", value }); };
+  const chooseEffect = (value: string) => { setEffect(value); if (value) void run("effect", { effect: value }, { kind: "effect", value }); };
   const effects = Array.isArray(entity?.attributes.effect_list) ? entity.attributes.effect_list.filter((value): value is string => typeof value === "string") : [];
-  return <BottomSheet title={name} onClose={onClose}><div className="light-detail-controls">{capabilities.includes("brightness") && <label>Brightness <input aria-label={`${name} brightness`} type="range" min="1" max="100" value={brightness} disabled={pending} onChange={(event) => setBrightness(Number(event.target.value))} /><span>{brightness}%</span><button type="button" disabled={pending} onClick={() => void run({ brightness_pct: brightness })}>Apply brightness</button></label>}{capabilities.includes("colour_temperature") && <label>Colour temperature <input aria-label={`${name} colour temperature`} type="range" min={minimumKelvin} max={maximumKelvin} step="50" value={kelvin} disabled={pending} onChange={(event) => setKelvin(Number(event.target.value))} /><span>{kelvin} K</span><button type="button" disabled={pending} onClick={() => void run({ color_temp_kelvin: kelvin })}>Apply temperature</button></label>}{capabilities.includes("colour") && <label>Colour <input aria-label={`${name} colour`} type="color" value={colour} disabled={pending} onChange={(event) => setColour(event.target.value)} /><button type="button" disabled={pending} onClick={() => void run({ rgb_color: hexToRgb(colour) })}>Apply colour</button></label>}{capabilities.includes("effects") && <label>Effect <select aria-label={`${name} effect`} value={effect} disabled={pending} onChange={(event) => setEffect(event.target.value)}><option value="">Choose effect…</option>{effects.map((value) => <option key={value}>{value}</option>)}</select><button type="button" disabled={pending || !effect} onClick={() => void run({ effect })}>Apply effect</button></label>}{capabilities.length === 1 && <p>This light supports on/off only.</p>}{status && <p role={status === "Command sent" ? "status" : "alert"}>{status}</p>}</div></BottomSheet>;
+  const controlClass = (control: DetailControl) => `detail-glyph ${feedback[control] ? `feedback-${feedback[control]!.phase}` : ""}`;
+  const pending = (control: DetailControl) => feedback[control]?.phase === "pending";
+  const error = Object.values(feedback).find((value) => value?.phase === "error")?.error;
+  const id = slug(entityId);
+
+  return <BottomSheet title={name} onClose={onClose}><style>{detailStyles}</style><div className="light-detail-controls">
+    {capabilities.includes("brightness") && <section className="light-control-row" aria-labelledby={`${id}-brightness-label`}><span className={controlClass("brightness")} aria-hidden="true">{createElement("ha-icon", { icon: "mdi:brightness-6" })}</span><label id={`${id}-brightness-label`} htmlFor={`${id}-brightness`}>Brightness</label><output>{brightness}%</output><input id={`${id}-brightness`} aria-label={`${name} brightness`} type="range" min="1" max="100" value={brightness} disabled={pending("brightness")} onChange={(event) => setBrightness(Number(event.target.value))} onPointerUp={commitBrightness} onKeyUp={(event) => { if (isRangeCommitKey(event.key)) commitBrightness(); }} /></section>}
+    {capabilities.includes("colour_temperature") && <section className="light-control-row" aria-labelledby={`${id}-temperature-label`}><span className={controlClass("temperature")} aria-hidden="true">{createElement("ha-icon", { icon: "mdi:thermometer" })}</span><label id={`${id}-temperature-label`} htmlFor={`${id}-temperature`}>Colour temperature</label><output>{kelvin} K</output><input id={`${id}-temperature`} aria-label={`${name} colour temperature`} type="range" min={minimumKelvin} max={maximumKelvin} step="50" value={kelvin} disabled={pending("temperature")} onChange={(event) => setKelvin(Number(event.target.value))} onPointerUp={commitTemperature} onKeyUp={(event) => { if (isRangeCommitKey(event.key)) commitTemperature(); }} /></section>}
+    {capabilities.includes("colour") && <section className="light-control-row colour-control" aria-labelledby={`${id}-colour-label`}><span className={controlClass("colour")} aria-hidden="true">{createElement("ha-icon", { icon: "mdi:palette" })}</span><span id={`${id}-colour-label`} className="control-label">Colour</span><div className="colour-choices">{colourPresets.map((value) => <button type="button" key={value} className="colour-swatch" style={{ background: value }} aria-label={`Set ${name} colour to ${value}`} aria-pressed={colour.toLowerCase() === value} disabled={pending("colour")} onClick={() => chooseColour(value)} />)}<label className="custom-colour" aria-label={`Choose custom colour for ${name}`}><input aria-label={`${name} colour`} type="color" value={colour} disabled={pending("colour")} onChange={(event) => chooseColour(event.target.value)} /><span style={{ background: colour }} /></label></div></section>}
+    {capabilities.includes("effects") && <section className="light-control-row" aria-labelledby={`${id}-effect-label`}><span className={controlClass("effect")} aria-hidden="true">{createElement("ha-icon", { icon: "mdi:creation" })}</span><label id={`${id}-effect-label`} htmlFor={`${id}-effect`}>Effect</label><select id={`${id}-effect`} aria-label={`${name} effect`} value={effect} disabled={pending("effect")} onChange={(event) => chooseEffect(event.target.value)}><option value="">Choose effect…</option>{effects.map((value) => <option key={value}>{value}</option>)}</select></section>}
+    {capabilities.length === 1 && <p>This light supports on/off only.</p>}
+    {error && <span className="light-feedback-a11y" role="alert">{error}</span>}
+  </div></BottomSheet>;
 }
 
 function slug(value: string): string { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
@@ -75,3 +114,11 @@ function numberAttribute(value: unknown, fallback: number): number { return type
 function normaliseStep(value: number, minimum: number, maximum: number, step: number): number { return Math.min(maximum, Math.max(minimum, minimum + Math.round((value - minimum) / step) * step)); }
 function rgbToHex(value: unknown): string { if (!Array.isArray(value) || value.length < 3 || !value.slice(0, 3).every((item) => typeof item === "number")) return "#ffffff"; return `#${value.slice(0, 3).map((item) => Math.max(0, Math.min(255, Math.round(item as number))).toString(16).padStart(2, "0")).join("")}`; }
 function hexToRgb(value: string): number[] { return [1, 3, 5].map((index) => Number.parseInt(value.slice(index, index + 2), 16)); }
+function isRangeCommitKey(key: string): boolean { return ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(key); }
+function detailTargetMatches(entity: ReturnType<HomeAssistantAdapter["getEntity"]>, target: DetailTarget): boolean {
+  if (!entity) return false;
+  if (target.kind === "brightness") return typeof entity.attributes.brightness === "number" && Math.abs(entity.attributes.brightness / 2.55 - Number(target.value)) <= 1;
+  if (target.kind === "temperature") return typeof entity.attributes.color_temp_kelvin === "number" && Math.abs(entity.attributes.color_temp_kelvin - Number(target.value)) <= 50;
+  if (target.kind === "colour") return rgbToHex(entity.attributes.rgb_color).toLowerCase() === String(target.value).toLowerCase();
+  return entity.attributes.effect === target.value;
+}

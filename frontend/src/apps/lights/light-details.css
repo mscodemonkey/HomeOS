@@ -1,0 +1,29 @@
+.bottom-sheet-backdrop { background:rgb(2 10 22 / 34%); backdrop-filter:blur(13px) saturate(125%); }
+.bottom-sheet { border-color:rgb(255 255 255 / 32%); background:linear-gradient(145deg,color-mix(in srgb,var(--surface-strong) 76%,white 8%),color-mix(in srgb,var(--surface-strong) 88%,transparent)); box-shadow:inset 0 1px rgb(255 255 255 / 52%),inset 1px 0 rgb(255 255 255 / 14%),0 34px 100px rgb(0 7 20 / 58%); backdrop-filter:blur(32px) saturate(155%); }
+.bottom-sheet>header button { border:1px solid rgb(255 255 255 / 22%); box-shadow:inset 0 1px rgb(255 255 255 / 28%),0 8px 20px rgb(0 0 0 / 14%); backdrop-filter:blur(18px); }
+.light-detail-controls { display:grid; gap:14px; margin-top:20px; }
+.light-control-row { position:relative; overflow:hidden; display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:8px 14px; align-items:center; padding:14px 6px; }
+.light-detail-controls .light-control-row label,.control-label { display:block; grid-template-columns:none; padding:0; border-radius:0; background:transparent; font-weight:800; }
+.light-control-row output { color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.light-control-row input[type="range"] { grid-column:2/4; width:100%; min-width:0; accent-color:var(--accent); }
+.light-control-row select { grid-column:2/4; min-height:44px; padding:8px 12px; border:1px solid var(--edge); border-radius:14px; background:var(--surface-strong); color:var(--text-primary); }
+.detail-glyph { --feedback-pending:#43d4e2; --feedback-error:#ff625d; position:relative; isolation:isolate; z-index:1; grid-row:1/3; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; overflow:visible; background:rgb(0 0 0 / 18%); color:var(--accent); transition:color 160ms ease; }
+.detail-glyph::before,.detail-glyph::after { content:""; position:absolute; z-index:-1; inset:0; border:1.5px solid var(--feedback-pending); border-radius:50%; opacity:0; pointer-events:none; }
+.detail-glyph.feedback-pending::before { animation:detail-echo-out 2.25s cubic-bezier(.2,.64,.35,1) infinite; }
+.detail-glyph.feedback-pending::after { animation:detail-echo-out 2.25s .88s cubic-bezier(.2,.64,.35,1) infinite; }
+.detail-glyph.feedback-error::before { border-color:var(--feedback-error); animation:detail-error-out .9s cubic-bezier(.18,.7,.3,1) 1; }
+.detail-glyph.feedback-error { color:var(--feedback-error); }
+.detail-glyph ha-icon { --mdc-icon-size:25px; }
+.colour-control .detail-glyph { grid-row:1/2; }
+.colour-choices { grid-column:1/4; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:14px; padding-top:8px; }
+.colour-swatch,.custom-colour { width:48px; height:48px; border-radius:50%; box-shadow:inset 0 0 0 2px #ffffff38,0 4px 14px #0003; }
+.light-detail-controls .colour-swatch { min-height:0; padding:0; border:2px solid transparent; background-color:var(--swatch); cursor:pointer; }
+.colour-swatch[aria-pressed="true"] { outline:3px solid var(--focus); outline-offset:3px; }
+.custom-colour { position:relative; display:grid; place-items:center; padding:4px; background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30); cursor:pointer; }
+.light-detail-controls .light-control-row .custom-colour { display:grid; grid-template-columns:1fr; place-items:center; padding:4px; border-radius:50%; background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7be,#0a84ff,#5e5ce6,#bf5af2,#ff2d55,#ff3b30); }
+.light-detail-controls .custom-colour input[type="color"] { position:absolute; width:1px; min-height:0; height:1px; padding:0; opacity:0; }
+.custom-colour span { display:block; width:38px; height:38px; border:3px solid var(--surface-strong); border-radius:50%; }
+@keyframes detail-echo-out { 0% { opacity:0; transform:scale(1); } 18% { opacity:.46; } 76% { opacity:.1; } 100% { opacity:0; transform:scale(1.4); } }
+@keyframes detail-error-out { 0% { opacity:0; transform:scale(1); } 26% { opacity:.72; } 100% { opacity:0; transform:scale(1.4); } }
+@media(prefers-reduced-motion:reduce){.detail-glyph.feedback-pending::before{animation:none;opacity:.7;transform:scale(1.22)}.detail-glyph.feedback-pending::after{display:none}.detail-glyph.feedback-error::before{animation:none;opacity:.9;transform:scale(1.22)}}
+@media(max-width:599px){.light-control-row{grid-template-columns:46px minmax(0,1fr) auto;padding:12px 2px}.detail-glyph{width:42px;height:42px}.colour-choices{gap:10px}.colour-swatch,.custom-colour{width:44px;height:44px}.custom-colour span{width:34px;height:34px}}
