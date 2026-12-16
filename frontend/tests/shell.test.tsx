@@ -80,11 +80,15 @@ describe("HomeOSShell", () => {
     expect(activeClimate).toHaveAttribute("aria-pressed", "false");
     fireEvent.keyDown(activeClimate, { key: "Enter", shiftKey: true });
     expect(screen.getByRole("dialog", { name: "Living room" })).toBeVisible();
+    expect(screen.getByRole("switch", { name: "Turn on Living room" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.queryByRole("button", { name: "Set Living room mode to Off" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: "Turn on Living room" }));
+    await waitFor(() => expect(adapter.getEntity("climate.living_room")?.state).toBe("heat"));
     const increase = screen.getByRole("button", { name: "Increase Living room target temperature" });
     fireEvent.click(increase);
     await waitFor(() => expect(adapter.getEntity("climate.living_room")?.attributes.temperature).toBe(22.5));
     expect(screen.getAllByText("22.5°C")).toHaveLength(2);
-    fireEvent.change(screen.getByRole("combobox", { name: "Living room mode" }), { target: { value: "cool" } });
+    fireEvent.click(screen.getByRole("button", { name: "Set Living room mode to Cool" }));
     await waitFor(() => expect(adapter.getEntity("climate.living_room")?.state).toBe("cool"));
     fireEvent.click(screen.getByRole("button", { name: "Close Living room details" }));
   });

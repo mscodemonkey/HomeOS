@@ -7,6 +7,7 @@ All notable changes will be documented here.
 ### Added
 
 - Climate now follows the Lights interaction model: tap toggles power with confirmed-state feedback, while long press or Shift+Enter opens an HA-capability-aware temperature arc and immediate mode selector.
+- Climate details retain a dedicated confirmed Power switch for completeness; Off is not duplicated among the conventional HVAC mode buttons.
 - Typed build-time HomeOS app discovery, manifest-owned glyph and colour schemes, lazy app hosting, render-failure isolation and a bundled-app SDK; Lights no longer requires shell-specific routing or icon CSS.
 - Phase 4 core-app foundation started with an owner-approved transition from Phase 3; outstanding combined Phase 3 live validation remains documented rather than marked complete.
 - Capability-aware Lights detail sheet with entity-bounded brightness, colour temperature, RGB and effect controls, plus an explicit on/off-only state.
@@ -40,6 +41,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- The Climate arc is now directly draggable and keyboard-operable, current temperature sits inside the dial hierarchy, and HVAC modes use conventional icon buttons while power remains the separate card toggle.
 - Shared app frames and liquid-glass detail sheets now own their SDK styling, so Climate and future apps render controls as fixed overlays; active Climate cards now use the same high-contrast on-state language as Lights.
 - Reconcile a fresh Home Assistant state snapshot before treating a successful light service call as an unconfirmed failure.
 - Inset the custom effect-select chevron and reduce app-route wallpaper blur so app depth retains more wallpaper detail.
