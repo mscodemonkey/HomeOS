@@ -50,7 +50,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     },
     "climate.living_room": {
       entity_id: "climate.living_room", state: "heat",
-      attributes: { friendly_name: "Living room", current_temperature: 21.5, temperature: 22, min_temp: 7, max_temp: 35, target_temp_step: 0.5, temperature_unit: "°C", hvac_modes: ["off", "heat", "cool", "auto"] },
+      attributes: { friendly_name: "Living room", current_temperature: 21.5, temperature: 22, min_temp: 7, max_temp: 35, target_temp_step: 0.5, temperature_unit: "°C", hvac_modes: ["off", "heat", "cool", "auto"], fan_mode: "medium", fan_modes: ["auto", "low", "medium", "high"] },
       last_changed: now, last_updated: now,
     },
     "scene.evening": {
@@ -83,7 +83,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.4.32-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
+    return { version: "0.4.33-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
@@ -123,6 +123,8 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
       entity.state = request.service === "turn_off" ? "off" : String((entity.attributes.hvac_modes as string[] | undefined)?.find((mode) => mode !== "off") ?? "heat");
     } else if (request.domain === "climate" && entityId.startsWith("climate.") && request.service === "set_hvac_mode" && typeof request.data?.hvac_mode === "string") {
       entity.state = request.data.hvac_mode;
+    } else if (request.domain === "climate" && entityId.startsWith("climate.") && request.service === "set_fan_mode" && typeof request.data?.fan_mode === "string") {
+      entity.attributes.fan_mode = request.data.fan_mode;
     } else if (request.domain === "scene" && entityId.startsWith("scene.") && request.service === "turn_on") {
       entity.state = new Date().toISOString();
     } else return { success: false, error: "Unsupported mock service" };

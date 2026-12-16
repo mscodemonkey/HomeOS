@@ -1,4 +1,4 @@
-import { createElement, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { createElement, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { AppFrame, EmptyState, ErrorState } from "../../components/AppFrame";
 import { BottomSheet } from "../../components/BottomSheet";
 import { resolveCapabilities } from "../../core/capabilities/resolver";
@@ -55,6 +55,8 @@ function ClimateDetails({ adapter, entityId, name, deviceIdentity, onClose }: { 
   const togglePower = () => { const next = powered ? "off" : "on"; void run({ request: { domain: "climate", service: `turn_${next}`, target: { entity_id: entityId } }, confirmed: (candidate) => next === "on" ? activeClimate(candidate) : candidate?.state === "off", timeoutMessage: `Home Assistant did not confirm ${next}` }); };
   const supportsTarget = resolveCapabilities(entity).includes("target_temperature");
   const modes = stringArray(entity?.attributes.hvac_modes).filter((value) => value !== "off");
+  const fanModes = stringArray(entity?.attributes.fan_modes);
+  const liveFanMode = typeof entity?.attributes.fan_mode === "string" ? entity.attributes.fan_mode : fanModes[0];
   const progress = maximum === minimum ? 0 : (target - minimum) / (maximum - minimum);
   const knob = climateArcPoint(climateArcAngle(progress));
   return <BottomSheet title={name} subtitle={deviceIdentity} onClose={onClose}><style>{styles}</style><div className="climate-details">
@@ -62,8 +64,24 @@ function ClimateDetails({ adapter, entityId, name, deviceIdentity, onClose }: { 
     {!supportsTarget && <p>This device does not expose a target temperature.</p>}
     <section className="climate-power"><span>{createElement("ha-icon", { icon: "mdi:power" })}<strong>Power</strong></span><button type="button" role="switch" aria-checked={powered} aria-label={`Turn ${powered ? "off" : "on"} ${name}`} disabled={phase === "pending"} onClick={togglePower}><span /></button></section>
     {modes.length > 0 ? <fieldset className="climate-modes"><legend>Mode</legend><div>{modes.map((value) => <button type="button" key={value} aria-label={`Set ${name} mode to ${humanise(value)}`} aria-pressed={mode === value} disabled={phase === "pending"} onClick={() => setClimateMode(value)}>{createElement("ha-icon", { icon: climateModeIcon(value) })}<span>{humanise(value)}</span></button>)}</div></fieldset> : <p className="climate-mode-readout">Mode <strong>{humanise(entity?.state ?? "off")}</strong></p>}
+    {fanModes.length > 1 && <FanSpeedControl key={liveFanMode} adapter={adapter} entityId={entityId} name={name} modes={fanModes} currentMode={liveFanMode} />}
     {error && <span className="climate-error" role="alert">{error}</span>}
   </div></BottomSheet>;
+}
+
+function FanSpeedControl({ adapter, entityId, name, modes, currentMode }: { adapter: HomeOSAppProps["adapter"]; entityId: string; name: string; modes: string[]; currentMode?: string | undefined }) {
+  const autoMode = modes.find((mode) => mode.toLocaleLowerCase() === "auto");
+  const manualModes = modes.filter((mode) => mode !== autoMode);
+  const automatic = currentMode === autoMode;
+  const currentIndex = Math.max(0, manualModes.indexOf(currentMode ?? ""));
+  const [index, setIndex] = useState(currentIndex);
+  const { phase, error, run } = useConfirmedAction(adapter, entityId);
+  const setFanMode = (next: string) => { void run({ request: { domain: "climate", service: "set_fan_mode", target: { entity_id: entityId }, data: { fan_mode: next } }, confirmed: (candidate) => candidate?.attributes.fan_mode === next, timeoutMessage: "Home Assistant did not confirm the fan speed" }); };
+  const commit = (nextIndex: number) => { const next = manualModes[nextIndex]; if (!next) return; setIndex(nextIndex); setFanMode(next); };
+  const toggleAuto = () => { const next = automatic ? manualModes[index] : autoMode; if (next) setFanMode(next); };
+  const value = manualModes[index] ?? manualModes[0]!;
+  const progress = manualModes.length > 1 ? index / (manualModes.length - 1) : 0;
+  return <section className="climate-fan"><span className={`climate-fan-glyph feedback-${phase}`} aria-hidden="true">{createElement("ha-icon", { icon: "mdi:fan" })}</span><div className="climate-fan-control">{autoMode && <div className="climate-fan-auto"><strong>Auto</strong><button type="button" role="switch" aria-checked={automatic} aria-label={`${name} automatic fan speed`} disabled={phase === "pending"} onClick={toggleAuto}><span /></button></div>}{manualModes.length > 1 && <><output htmlFor={`${slug(entityId)}-fan-speed`}>{humanise(value)}</output><div className="climate-fan-slider" style={{ "--fan-progress": progress } as CSSProperties}><span className="climate-fan-fill" /><span className="climate-fan-stops" aria-hidden="true">{manualModes.map((mode, stop) => <i key={mode} className={stop <= index ? "active" : ""} style={{ left: `${stop / (manualModes.length - 1) * 100}%` }} />)}</span><input id={`${slug(entityId)}-fan-speed`} type="range" min="0" max={manualModes.length - 1} step="1" value={index} aria-label={`${name} fan speed`} aria-valuetext={humanise(value)} disabled={automatic || phase === "pending"} onChange={(event) => setIndex(Number(event.target.value))} onPointerUp={(event) => commit(Number(event.currentTarget.value))} onKeyUp={(event) => { if (isRangeCommitKey(event.key)) commit(Number(event.currentTarget.value)); }} /></div></>}</div>{error && <span className="climate-error" role="alert">{error}</span>}</section>;
 }
 
 function activeClimate(entity: HassEntity | undefined): boolean { return Boolean(entity && !["off", "unavailable", "unknown"].includes(entity.state)); }
@@ -74,4 +92,5 @@ function alignStep(value: number, minimum: number, maximum: number, step: number
 function humanise(value: string): string { return value.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase()); }
 function slug(value: string): string { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 function stringArray(value: unknown): string[] { return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []; }
+function isRangeCommitKey(key: string): boolean { return ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Home", "End", "PageDown", "PageUp"].includes(key); }
 function climateModeIcon(mode: string): string { return ({ auto: "mdi:autorenew", cool: "mdi:snowflake", dry: "mdi:water-percent", fan_only: "mdi:fan", heat: "mdi:fire", heat_cool: "mdi:sun-snowflake-variant" } as Record<string, string>)[mode] ?? "mdi:thermostat"; }

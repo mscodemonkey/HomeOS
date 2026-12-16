@@ -83,6 +83,18 @@ describe("HomeOSShell", () => {
     expect(screen.getByRole("dialog", { name: "Living room" })).toBeVisible();
     expect(screen.getByText("Mockair · Breeze 2000")).toBeVisible();
     expect(screen.getByRole("switch", { name: "Turn on Living room" })).toHaveAttribute("aria-checked", "false");
+    const fanSpeed = screen.getByRole("slider", { name: "Living room fan speed" });
+    expect(fanSpeed).toHaveAttribute("max", "2");
+    expect(fanSpeed).toHaveAttribute("aria-valuetext", "Medium");
+    fireEvent.change(fanSpeed, { target: { value: "2" } });
+    fireEvent.pointerUp(fanSpeed);
+    await waitFor(() => expect(adapter.getEntity("climate.living_room")?.attributes.fan_mode).toBe("high"));
+    expect(fanSpeed).toHaveAttribute("aria-valuetext", "High");
+    const automaticFan = screen.getByRole("switch", { name: "Living room automatic fan speed" });
+    expect(automaticFan).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(automaticFan);
+    await waitFor(() => expect(adapter.getEntity("climate.living_room")?.attributes.fan_mode).toBe("auto"));
+    expect(screen.getByRole("slider", { name: "Living room fan speed" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Set Living room mode to Off" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "Turn on Living room" }));
     await waitFor(() => expect(adapter.getEntity("climate.living_room")?.state).toBe("heat"));

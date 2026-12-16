@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Climate detail controls now expose capability-driven fan speed: Auto is a separate switch and HA-advertised manual speeds form a discrete, endpoint-aligned slider with confirmation feedback.
 - Climate now follows the Lights interaction model: tap toggles power with confirmed-state feedback, while long press or Shift+Enter opens an HA-capability-aware temperature arc and immediate mode selector.
 - Climate details retain a dedicated confirmed Power switch for completeness; Off is not duplicated among the conventional HVAC mode buttons.
 - Typed build-time HomeOS app discovery, manifest-owned glyph and colour schemes, lazy app hosting, render-failure isolation and a bundled-app SDK; Lights no longer requires shell-specific routing or icon CSS.
