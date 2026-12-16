@@ -12,26 +12,32 @@ export function LightsApp({ adapter, onBack, onManage }: { adapter: HomeAssistan
   const [registries, setRegistries] = useState<RegistrySnapshot>();
   const [configuration, setConfiguration] = useState<ConfigurationEnvelope>();
   const [error, setError] = useState("");
-  const [pending, setPending] = useState<Set<string>>(new Set());
-  const [message, setMessage] = useState<Record<string, string>>({});
+  const [feedback, setFeedback] = useState<Record<string, LightFeedback>>({});
+  const feedbackTimers = useRef(new Map<string, number>());
   const [selectedId, setSelectedId] = useState<string>();
-  useEffect(() => adapter.subscribe(() => refresh((value) => value + 1)), [adapter]);
+  useEffect(() => adapter.subscribe(() => { refresh((value) => value + 1); setFeedback((current) => { let changed = false; const next = { ...current }; for (const [entityId, value] of Object.entries(current)) { if (value.phase === "pending" && adapter.getEntity(entityId)?.state === value.targetState) { const timer = feedbackTimers.current.get(entityId); if (timer) window.clearTimeout(timer); feedbackTimers.current.delete(entityId); delete next[entityId]; changed = true; } } return changed ? next : current; }); }), [adapter]);
+  useEffect(() => () => { for (const timer of feedbackTimers.current.values()) window.clearTimeout(timer); }, []);
   useEffect(() => { Promise.all([adapter.getRegistries(), adapter.getConfiguration()]).then(([nextRegistries, nextConfiguration]) => { setRegistries(nextRegistries); setConfiguration(nextConfiguration); }).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : String(reason))); }, [adapter]);
   const profile = configuration?.configuration.profiles[configuration.configuration.activeProfileId];
   const entities = useMemo(() => registries && profile ? resolveAppEntities("lights", ["light"], registries, profile, adapter) : [], [adapter, profile, registries]);
   const rooms = useMemo(() => groupByRoom(entities), [entities]);
   const onCount = entities.filter(({ registry }) => adapter.getEntity(registry.entity_id)?.state === "on").length;
+  const showError = (entityId: string, targetState: "on" | "off", error: string) => { const existing = feedbackTimers.current.get(entityId); if (existing) window.clearTimeout(existing); setFeedback((current) => ({ ...current, [entityId]: { phase: "error", targetState, error } })); feedbackTimers.current.set(entityId, window.setTimeout(() => { feedbackTimers.current.delete(entityId); setFeedback((current) => { const next = { ...current }; delete next[entityId]; return next; }); }, 950)); };
   const toggle = async (entityId: string, turnOn: boolean) => {
-    setPending((current) => new Set(current).add(entityId)); setMessage((current) => ({ ...current, [entityId]: "" }));
+    const targetState = turnOn ? "on" : "off";
+    const existing = feedbackTimers.current.get(entityId); if (existing) window.clearTimeout(existing);
+    setFeedback((current) => ({ ...current, [entityId]: { phase: "pending", targetState } }));
+    feedbackTimers.current.set(entityId, window.setTimeout(() => showError(entityId, targetState, "Home Assistant did not confirm the new state"), 10_000));
     const result = await adapter.callService({ domain: "light", service: turnOn ? "turn_on" : "turn_off", target: { entity_id: entityId } });
-    setPending((current) => { const next = new Set(current); next.delete(entityId); return next; });
-    setMessage((current) => ({ ...current, [entityId]: result.success ? "Command sent" : result.error ?? "Action failed" }));
+    if (!result.success) showError(entityId, targetState, result.error ?? "Action failed");
   };
   const selected = entities.find(({ registry }) => registry.entity_id === selectedId);
-  return <AppFrame title="Lights" subtitle={`${onCount} of ${entities.length} on`} onBack={onBack} actions={<button type="button" onClick={onManage}>Manage devices</button>}><style>{styles}</style>{error ? <ErrorState>{error}</ErrorState> : !registries || !configuration ? <p className="app-loading" role="status">Loading lights…</p> : entities.length === 0 ? <EmptyState title="No lights included">Add compatible lights from Devices or change the Lights inclusion policy.</EmptyState> : <div className="room-sections">{[...rooms.entries()].map(([room, items]) => <section key={room} className="room-section" aria-labelledby={`room-${slug(room)}`}><header><h2 id={`room-${slug(room)}`}>{room}</h2><span>{items.filter(({ registry }) => adapter.getEntity(registry.entity_id)?.state === "on").length} on</span></header><div className="device-grid">{items.map(({ registry, displayName }) => <LightPill key={registry.entity_id} adapter={adapter} entityId={registry.entity_id} registryIcon={registry.icon ?? undefined} name={displayName} pending={pending.has(registry.entity_id)} message={message[registry.entity_id]} onToggle={(turnOn) => void toggle(registry.entity_id, turnOn)} onDetails={() => setSelectedId(registry.entity_id)} />)}</div></section>)}</div>}{selected && <LightDetails adapter={adapter} entityId={selected.registry.entity_id} name={selected.displayName} onClose={() => setSelectedId(undefined)} />}</AppFrame>;
+  return <AppFrame title="Lights" subtitle={`${onCount} of ${entities.length} on`} onBack={onBack} actions={<button type="button" onClick={onManage}>Manage devices</button>}><style>{styles}</style>{error ? <ErrorState>{error}</ErrorState> : !registries || !configuration ? <p className="app-loading" role="status">Loading lights…</p> : entities.length === 0 ? <EmptyState title="No lights included">Add compatible lights from Devices or change the Lights inclusion policy.</EmptyState> : <div className="room-sections">{[...rooms.entries()].map(([room, items]) => <section key={room} className="room-section" aria-labelledby={`room-${slug(room)}`}><header><h2 id={`room-${slug(room)}`}>{room}</h2><span>{items.filter(({ registry }) => adapter.getEntity(registry.entity_id)?.state === "on").length} on</span></header><div className="device-grid">{items.map(({ registry, displayName }) => <LightPill key={registry.entity_id} adapter={adapter} entityId={registry.entity_id} registryIcon={registry.icon ?? undefined} name={displayName} feedback={feedback[registry.entity_id]} onToggle={(turnOn) => void toggle(registry.entity_id, turnOn)} onDetails={() => setSelectedId(registry.entity_id)} />)}</div></section>)}</div>}{selected && <LightDetails adapter={adapter} entityId={selected.registry.entity_id} name={selected.displayName} onClose={() => setSelectedId(undefined)} />}</AppFrame>;
 }
 
-function LightPill({ adapter, entityId, registryIcon, name, pending, message, onToggle, onDetails }: { adapter: HomeAssistantAdapter; entityId: string; registryIcon: string | undefined; name: string; pending: boolean; message: string | undefined; onToggle: (turnOn: boolean) => void; onDetails: () => void }) {
+type LightFeedback = { phase: "pending" | "error"; targetState: "on" | "off"; error?: string };
+
+function LightPill({ adapter, entityId, registryIcon, name, feedback, onToggle, onDetails }: { adapter: HomeAssistantAdapter; entityId: string; registryIcon: string | undefined; name: string; feedback: LightFeedback | undefined; onToggle: (turnOn: boolean) => void; onDetails: () => void }) {
   const entity = adapter.getEntity(entityId);
   const unavailable = !entity || ["unavailable", "unknown"].includes(entity.state);
   const isOn = entity?.state === "on";
@@ -41,9 +47,10 @@ function LightPill({ adapter, entityId, registryIcon, name, pending, message, on
   const longPressed = useRef(false);
   const startPress = () => { longPressed.current = false; timer.current = window.setTimeout(() => { longPressed.current = true; onDetails(); }, 550); };
   const endPress = () => { if (timer.current) window.clearTimeout(timer.current); };
+  const pending = feedback?.phase === "pending";
   const activate = () => { if (longPressed.current) { longPressed.current = false; return; } if (!unavailable && !pending) onToggle(!isOn); };
   const stateText = unavailable ? "No response" : isOn && brightness !== undefined ? `${brightness}%` : isOn ? "On" : "Off";
-  return <article className={`light-pill ${isOn ? "on" : "off"} ${unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}. Long press for controls.`} aria-disabled={unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className="light-state-icon" aria-hidden="true">{createElement("ha-icon", { icon: assignedIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span>{unavailable && <span className="unavailable-mark" aria-hidden="true">!</span>}</button>{message && <p role={message === "Command sent" ? "status" : "alert"}>{message}</p>}</article>;
+  return <article className={`light-pill ${isOn ? "on" : "off"} ${unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}.${pending ? " Waiting for confirmation." : feedback?.phase === "error" ? ` ${feedback.error}.` : ""} Long press for controls.`} aria-busy={pending} aria-disabled={unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className={`light-state-icon ${feedback ? `feedback-${feedback.phase}` : ""}`} aria-hidden="true">{createElement("ha-icon", { icon: assignedIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span>{unavailable && <span className="unavailable-mark" aria-hidden="true">!</span>}</button>{feedback?.phase === "error" && <span className="light-feedback-a11y" role="alert">{feedback.error}</span>}</article>;
 }
 
 function LightDetails({ adapter, entityId, name, onClose }: { adapter: HomeAssistantAdapter; entityId: string; name: string; onClose: () => void }) {

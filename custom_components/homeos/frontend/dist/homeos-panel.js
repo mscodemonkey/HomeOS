@@ -13512,7 +13512,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 	}
 	async getInfo() {
 		return {
-			version: "0.4.5-mock",
+			version: "0.4.6-mock",
 			authenticated: !1,
 			userId: "mock-user",
 			isAdmin: !0,
@@ -13794,7 +13794,7 @@ var g = /* @__PURE__ */ e(((e) => {
 		id: "lights",
 		name: "Lights",
 		description: "Lighting and ambience",
-		icon: "◉",
+		icon: "mdi:lightbulb",
 		domains: ["light"],
 		phase: 4
 	},
@@ -15068,7 +15068,7 @@ function we(e) {
 	t.dataset.homeosTheme = e.theme, t.dataset.homeosGlass = e.glass;
 }
 // src/shell/shell.css?inline
-var Te = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:linear-gradient(#04111e2e,#04111e24),url(/homeos_static/wallpapers/homeos-alpine-dusk-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}@media (width<=599px){:root,.homeos-shell,.homeos-route-root{--wallpaper:linear-gradient(#04111e29,#04111e1f),url(/homeos_static/wallpapers/homeos-alpine-dusk-portrait.jpg) center/cover no-repeat fixed}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}@media (width<=599px) and (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings,.app-devices{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
+var Te = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:linear-gradient(#04111e2e,#04111e24),url(/homeos_static/wallpapers/homeos-alpine-dusk-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:linear-gradient(#ffffff1f,#ffffff14),url(/homeos_static/wallpapers/homeos-alpine-dawn-landscape.jpg) center/cover no-repeat fixed;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}@media (width<=599px){:root,.homeos-shell,.homeos-route-root{--wallpaper:linear-gradient(#04111e29,#04111e1f),url(/homeos_static/wallpapers/homeos-alpine-dusk-portrait.jpg) center/cover no-repeat fixed}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}@media (width<=599px) and (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--wallpaper:linear-gradient(#ffffff17,#ffffff0d),url(/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg) center/cover no-repeat fixed}}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-lights{color:#fff6bc;background:linear-gradient(145deg,#ffd43b,#ff9f0a 72%);box-shadow:inset 0 1px #fff8cddd,inset 0 -8px 18px #d87a001f,0 12px 25px #70450055}.app-lights ha-icon{--mdc-icon-size:35px;filter:drop-shadow(0 2px 2px #8b570052)}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings,.app-devices{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
 // src/home-screen/folder-management.ts
 function Ee(e) {
 	return new Set(e.items.flatMap((e) => e.type === "folder" ? e.appIds : []));
@@ -15839,7 +15839,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 	let [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(!1), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(), [f, p] = (0, l.useState)(), [m, h] = (0, l.useState)(), [g, v] = (0, l.useState)([]), [b, ee] = (0, l.useState)("main"), [x, te] = (0, l.useState)(!1), [ne, re] = (0, l.useState)("Loading layout…"), [ie, ae] = (0, l.useState)(() => window.innerWidth), [S, C] = (0, l.useState)(), [oe, se] = (0, l.useState)(""), [ce, w] = (0, l.useState)(""), [le, ue] = (0, l.useState)(""), [de, fe] = (0, l.useState)([]), [pe, T] = (0, l.useState)(), [me, E] = (0, l.useState)(""), [ge, D] = (0, l.useState)(), _e = (0, l.useRef)(null), ve = (0, l.useRef)(void 0), ye = (0, l.useRef)(void 0), be = (0, l.useRef)(!1), xe = (0, l.useMemo)(() => Ke(t), [t]);
 	if ((0, l.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
-			let n = e.configuration.profiles[e.configuration.activeProfileId], r = Mt(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : xe);
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = Nt(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : xe);
 			if (i(e), o(t.isAdmin), c(structuredClone(r)), d(structuredClone(r)), n) {
 				let e = {
 					...n.appearance,
@@ -15848,7 +15848,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 				p(structuredClone(e)), h(structuredClone(e));
 			}
 			ee(r.pages[0]?.id ?? "main"), w(r.pages[0]?.name ?? "Home"), re(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
-		}).catch((e) => re(`Could not load layout: ${Pt(e)}`));
+		}).catch((e) => re(`Could not load layout: ${Ft(e)}`));
 	}, [e, xe]), (0, l.useEffect)(() => {
 		let e = () => ae(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
@@ -15920,7 +15920,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 			}, o = await e.saveConfiguration(n.revision, a);
 			i(o), d(structuredClone(s)), h(structuredClone(f)), v([]), te(!1), re(`Layout saved at revision ${o.revision}.`);
 		} catch (e) {
-			re(`Layout save failed: ${Pt(e)}`);
+			re(`Layout save failed: ${Ft(e)}`);
 		}
 	}, Ve = () => {
 		u && c(structuredClone(u)), m && p(structuredClone(m)), v([]), te(!1), re("Layout changes cancelled.");
@@ -16196,11 +16196,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 					disabled: ut.has(e.id),
 					onClick: () => dt(e.id),
 					children: [
-						/* @__PURE__ */ (0, _.jsx)("span", {
-							className: `app-icon app-${e.id}`,
-							"aria-hidden": "true",
-							children: e.icon
-						}),
+						/* @__PURE__ */ (0, _.jsx)(jt, { app: e }),
 						/* @__PURE__ */ (0, _.jsx)("span", { children: e.name }),
 						/* @__PURE__ */ (0, _.jsx)("small", { children: ut.has(e.id) ? "Already added" : e.description })
 					]
@@ -16321,7 +16317,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 					dragging: S === t.id,
 					pages: s.pages.filter((e) => e.id !== O.id),
 					docked: s.dock.includes(t.id),
-					badge: f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? jt(t.appId, e) : void 0,
+					badge: f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? Mt(t.appId, e) : void 0,
 					onOpenApp: gt,
 					onMove: je,
 					onMoveToPage: rt,
@@ -16363,11 +16359,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 							type: "button",
 							onClick: () => n(r.id),
 							"aria-label": `${r.name}: ${r.description}`,
-							children: [/* @__PURE__ */ (0, _.jsx)("span", {
-								className: `app-icon app-${r.id}`,
-								"aria-hidden": "true",
-								children: r.icon
-							}), /* @__PURE__ */ (0, _.jsx)("span", { children: r.name })]
+							children: [/* @__PURE__ */ (0, _.jsx)(jt, { app: r }), /* @__PURE__ */ (0, _.jsx)("span", { children: r.name })]
 						}, e);
 					})
 				})]
@@ -16380,7 +16372,7 @@ function wt({ adapter: e, apps: t, onOpenApp: n }) {
 					apps: y,
 					editing: x,
 					docked: !0,
-					badge: t.type === "app" && f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? jt(t.appId, e) : void 0,
+					badge: t.type === "app" && f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? Mt(t.appId, e) : void 0,
 					onOpenApp: gt,
 					onMove: je,
 					onRemove: ft,
@@ -16395,7 +16387,7 @@ function Tt({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 	let u = ht(e.widgetType);
 	if (!u) return /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: "home-widget widget-error",
-		style: Nt(e),
+		style: Pt(e),
 		role: "alert",
 		children: [
 			"Unknown widget: ",
@@ -16411,7 +16403,7 @@ function Tt({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 	let d = u.component;
 	return /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: `home-widget ${r ? "dragging" : ""}`,
-		style: Nt(e),
+		style: Pt(e),
 		onPointerDown: (t) => o(e.id, t),
 		onPointerMove: s,
 		onPointerUp: c,
@@ -16551,7 +16543,7 @@ function Ot({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a
 	let o = e.appIds.map((e) => t.find((t) => t.id === e)).filter((e) => !!e);
 	return /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: "home-launcher folder-launcher",
-		style: Nt(e),
+		style: Pt(e),
 		children: [/* @__PURE__ */ (0, _.jsxs)("button", {
 			type: "button",
 			className: "launcher-button",
@@ -16560,7 +16552,7 @@ function Ot({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a
 			children: [/* @__PURE__ */ (0, _.jsx)("span", {
 				className: "folder-icon",
 				"aria-hidden": "true",
-				children: o.slice(0, 4).map((e) => /* @__PURE__ */ (0, _.jsx)("span", { children: e.icon }, e.id))
+				children: o.slice(0, 4).map((e) => /* @__PURE__ */ (0, _.jsx)("span", { children: e.icon.startsWith("mdi:") ? (0, l.createElement)("ha-icon", { icon: e.icon }) : e.icon }, e.id))
 			}), /* @__PURE__ */ (0, _.jsx)("span", {
 				className: "launcher-name",
 				children: e.name
@@ -16670,13 +16662,13 @@ function kt({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 function At({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], docked: a = !1, badge: o, onOpenApp: s, onMove: c, onMoveToPage: l, onRemove: u, onToggleDock: d, onPointerDown: f, onPointerMove: p, onPointerUp: m, onPointerCancel: h, dock: g = !1 }) {
 	if (e.type !== "app") return /* @__PURE__ */ (0, _.jsx)("div", {
 		className: "home-placeholder",
-		style: g ? void 0 : Nt(e),
+		style: g ? void 0 : Pt(e),
 		children: e.type === "folder" ? e.name : e.widgetType
 	});
 	let v = t.find((t) => t.id === e.appId);
 	return v ? /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: `home-launcher ${g ? "dock-launcher" : ""} ${r ? "dragging" : ""}`,
-		style: g ? void 0 : Nt(e),
+		style: g ? void 0 : Pt(e),
 		onPointerDown: (t) => f?.(e.id, t),
 		onPointerMove: p,
 		onPointerUp: m,
@@ -16689,11 +16681,7 @@ function At({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 			"aria-describedby": n && !g ? `${e.id}-drag-help` : void 0,
 			children: [/* @__PURE__ */ (0, _.jsxs)("span", {
 				className: "app-icon-wrap",
-				children: [/* @__PURE__ */ (0, _.jsx)("span", {
-					className: `app-icon app-${v.id}`,
-					"aria-hidden": "true",
-					children: v.icon
-				}), !!o && /* @__PURE__ */ (0, _.jsx)("span", {
+				children: [/* @__PURE__ */ (0, _.jsx)(jt, { app: v }), !!o && /* @__PURE__ */ (0, _.jsx)("span", {
 					className: "app-badge",
 					"aria-hidden": "true",
 					children: o
@@ -16769,7 +16757,14 @@ function At({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 		] })]
 	}) : null;
 }
-function jt(e, t) {
+function jt({ app: e }) {
+	return /* @__PURE__ */ (0, _.jsx)("span", {
+		className: `app-icon app-${e.id}`,
+		"aria-hidden": "true",
+		children: e.icon.startsWith("mdi:") ? (0, l.createElement)("ha-icon", { icon: e.icon }) : e.icon
+	});
+}
+function Mt(e, t) {
 	return t.getStates().filter((t) => {
 		let n = t.entity_id.split(".")[0];
 		return e === "lights" ? n === "light" && t.state === "on" : e === "access" ? n === "lock" && t.state === "unlocked" : e === "climate" ? n === "climate" && ![
@@ -16783,7 +16778,7 @@ function jt(e, t) {
 		].includes(t.state) : e === "automations" && n === "automation" && t.state === "on";
 	}).length || void 0;
 }
-function Mt(e) {
+function Nt(e) {
 	let t = structuredClone(e);
 	for (let e of ["devices", "settings"]) t.pages.some((t) => t.items.some((t) => t.type === "app" && t.appId === e)) || (t = Qe(t, t.pages[0].id, `app-${e}`, e, 4));
 	let n = new Set(t.pages.flatMap((e) => e.items.filter((e) => e.type === "app" && ["devices", "settings"].includes(e.appId)).map((e) => e.id)));
@@ -16792,13 +16787,13 @@ function Mt(e) {
 		dock: t.dock.filter((e) => !n.has(e))
 	};
 }
-function Nt(e) {
+function Pt(e) {
 	return {
 		gridColumn: `${e.position.x + 1} / span ${e.position.width}`,
 		gridRow: `${e.position.y + 1} / span ${e.position.height}`
 	};
 }
-function Pt(e) {
+function Ft(e) {
 	if (e instanceof Error) return e.message;
 	if (typeof e == "object" && e) {
 		let t = e, n = typeof t.message == "string" ? t.message : void 0, r = typeof t.code == "string" ? t.code : void 0;
@@ -16808,9 +16803,9 @@ function Pt(e) {
 	return String(e);
 }
 // src/control-centre/control-centre.css?inline
-var Ft = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
+var It = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
 // src/control-centre/ControlCentre.tsx
-function It({ adapter: e, onOpenApp: t }) {
+function Lt({ adapter: e, onOpenApp: t }) {
 	let [n, r] = (0, l.useState)(!1), [i, a] = (0, l.useState)(!1), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)([]), [d, f] = (0, l.useState)([]), [p, m] = (0, l.useState)(!1), [h, g] = (0, l.useState)("entity"), [v, b] = (0, l.useState)(""), [ee, x] = (0, l.useState)(""), te = async () => {
 		let [t, n] = await Promise.all([e.getConfiguration(), e.getInfo()]), r = t.configuration.profiles[t.configuration.activeProfileId]?.controlCentre.items ?? [];
 		s(t), u(structuredClone(r)), f(structuredClone(r)), m(n.isAdmin);
@@ -16826,7 +16821,7 @@ function It({ adapter: e, onOpenApp: t }) {
 		name: e.name
 	})) : e.getStates().filter((e) => h === "scene" ? e.entity_id.startsWith("scene.") : h === "script" ? e.entity_id.startsWith("script.") : !e.entity_id.startsWith("scene.") && !e.entity_id.startsWith("script.")).map((e) => ({
 		id: e.entity_id,
-		name: Rt(e)
+		name: zt(e)
 	})).sort((e, t) => e.name.localeCompare(t.name)), [
 		e,
 		h,
@@ -16870,7 +16865,7 @@ function It({ adapter: e, onOpenApp: t }) {
 	return /* @__PURE__ */ (0, _.jsxs)(_.Fragment, { children: [
 		/* @__PURE__ */ (0, _.jsx)("style", {
 			"data-homeos-styles": "control-centre",
-			children: Ft
+			children: It
 		}),
 		/* @__PURE__ */ (0, _.jsx)("button", {
 			type: "button",
@@ -16952,7 +16947,7 @@ function It({ adapter: e, onOpenApp: t }) {
 				}),
 				/* @__PURE__ */ (0, _.jsxs)("div", {
 					className: "control-grid",
-					children: [c.length === 0 && /* @__PURE__ */ (0, _.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, _.jsx)(Lt, {
+					children: [c.length === 0 && /* @__PURE__ */ (0, _.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, _.jsx)(Rt, {
 						item: n,
 						adapter: e,
 						profile: ne,
@@ -16991,7 +16986,7 @@ function It({ adapter: e, onOpenApp: t }) {
 		})
 	] });
 }
-function Lt({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: u, last: d }) {
+function Rt({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: u, last: d }) {
 	let [f, p] = (0, l.useState)(""), m = t.getEntity(e.targetId), h = async () => {
 		if (e.type === "app") return r(e.targetId);
 		if (e.type === "group") {
@@ -17068,11 +17063,11 @@ function Lt({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemov
 		]
 	});
 }
-function Rt(e) {
+function zt(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
 // src/components/AppFrame.tsx
-function zt({ title: e, subtitle: t, onBack: n, actions: r, children: i }) {
+function Bt({ title: e, subtitle: t, onBack: n, actions: r, children: i }) {
 	return /* @__PURE__ */ (0, _.jsxs)("main", {
 		className: "core-app",
 		children: [/* @__PURE__ */ (0, _.jsxs)("header", {
@@ -17100,14 +17095,14 @@ function zt({ title: e, subtitle: t, onBack: n, actions: r, children: i }) {
 		}), i]
 	});
 }
-function Bt({ title: e, children: t }) {
+function Vt({ title: e, children: t }) {
 	return /* @__PURE__ */ (0, _.jsxs)("section", {
 		className: "app-state",
 		role: "status",
 		children: [/* @__PURE__ */ (0, _.jsx)("h2", { children: e }), /* @__PURE__ */ (0, _.jsx)("p", { children: t })]
 	});
 }
-function Vt({ children: e }) {
+function Ht({ children: e }) {
 	return /* @__PURE__ */ (0, _.jsxs)("section", {
 		className: "app-state error-state",
 		role: "alert",
@@ -17115,7 +17110,7 @@ function Vt({ children: e }) {
 	});
 }
 // src/components/BottomSheet.tsx
-function Ht({ title: e, onClose: t, children: n }) {
+function Ut({ title: e, onClose: t, children: n }) {
 	return (0, l.useEffect)(() => {
 		let e = (e) => {
 			e.key === "Escape" && t();
@@ -17145,7 +17140,7 @@ function Ht({ title: e, onClose: t, children: n }) {
 	});
 }
 // src/apps/shared/resolve-app-entities.ts
-function Ut(e, t, n, r, i) {
+function Wt(e, t, n, r, i) {
 	let a = r.apps[e] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
@@ -17174,40 +17169,64 @@ function Ut(e, t, n, r, i) {
 	}).sort((e, t) => e.areaName.localeCompare(t.areaName) || e.displayName.localeCompare(t.displayName));
 }
 // src/apps/lights/lights-app.css?inline
-var Wt = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.details-button{background:var(--surface-strong);width:100%;min-height:34px;color:var(--text-primary);border:0;border-radius:10px;margin-top:7px}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}.bottom-sheet-backdrop{z-index:30;background:#03101e88;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{border:1px solid var(--edge);background:var(--surface-strong);width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:28px;padding:20px;overflow:auto;box-shadow:0 28px 90px #0009}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);border:0;border-radius:50%;font-size:1.5rem}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-detail-controls label{background:var(--surface);border-radius:17px;grid-template-columns:minmax(130px,auto) minmax(100px,1fr) auto;align-items:center;gap:10px;padding:14px;font-weight:750;display:grid}.light-detail-controls input[type=range]{min-width:0;accent-color:var(--accent)}.light-detail-controls input[type=color]{background:0 0;border:0;width:100%;min-height:44px}.light-detail-controls select,.light-detail-controls button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:12px;padding:7px 10px}.light-detail-controls label>button{grid-column:2/4}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}.bottom-sheet-backdrop{padding:8px}.light-detail-controls label{grid-template-columns:1fr auto}.light-detail-controls input[type=range],.light-detail-controls select,.light-detail-controls label>button{grid-column:1/3}}.light-pill{color:#fff;min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:background var(--transition),color var(--transition),transform var(--transition);background:#141a2294;border:0;border-radius:22px;box-shadow:inset 0 1px #ffffff1f}.light-pill.on{color:#111820;background:#ffffffed}.light-pill-button{border-radius:inherit;width:100%;min-height:92px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px;display:grid}.light-state-icon{color:#ffd000;background:#0000002e;border-radius:50%;place-items:center;width:56px;height:56px;font-size:1.75rem;display:grid}.light-state-icon ha-icon{--mdc-icon-size:30px}.light-pill.on .light-state-icon{color:#fff;background:#ffc400}.light-copy{gap:3px;min-width:0;display:grid}.light-copy strong,.light-copy small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.light-copy strong{font-size:1rem}.light-copy small{color:color-mix(in srgb,currentColor 60%,transparent);font-size:.9rem}.unavailable-mark{color:#333;background:#fff;border-radius:50%;place-items:center;width:22px;height:22px;font-weight:900;display:grid}.light-pill>p{margin:0 14px 9px;font-size:.7rem}.light-pill-button:active{transform:scale(.985)}@media (width<=599px){.light-pill-button{grid-template-columns:46px minmax(0,1fr);min-height:78px;padding:10px}.light-state-icon{width:46px;height:46px}.unavailable-mark{margin-top:32px;position:absolute;left:45px}.light-copy strong{font-size:.86rem}.light-copy small{font-size:.78rem}}";
+var Gt = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.details-button{background:var(--surface-strong);width:100%;min-height:34px;color:var(--text-primary);border:0;border-radius:10px;margin-top:7px}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}.bottom-sheet-backdrop{z-index:30;background:#03101e88;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{border:1px solid var(--edge);background:var(--surface-strong);width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:28px;padding:20px;overflow:auto;box-shadow:0 28px 90px #0009}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);border:0;border-radius:50%;font-size:1.5rem}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-detail-controls label{background:var(--surface);border-radius:17px;grid-template-columns:minmax(130px,auto) minmax(100px,1fr) auto;align-items:center;gap:10px;padding:14px;font-weight:750;display:grid}.light-detail-controls input[type=range]{min-width:0;accent-color:var(--accent)}.light-detail-controls input[type=color]{background:0 0;border:0;width:100%;min-height:44px}.light-detail-controls select,.light-detail-controls button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:12px;padding:7px 10px}.light-detail-controls label>button{grid-column:2/4}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}.bottom-sheet-backdrop{padding:8px}.light-detail-controls label{grid-template-columns:1fr auto}.light-detail-controls input[type=range],.light-detail-controls select,.light-detail-controls label>button{grid-column:1/3}}.light-pill{color:#fff;min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:background var(--transition),color var(--transition),transform var(--transition);background:#141a2294;border:0;border-radius:22px;overflow:hidden;box-shadow:inset 0 1px #ffffff1f}.light-pill.on{color:#111820;background:#ffffffed}.light-pill-button{border-radius:inherit;width:100%;min-height:92px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px;display:grid}.light-state-icon{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;z-index:1;color:#ffd000;background:#0000002e;border-radius:50%;place-items:center;width:56px;height:56px;font-size:1.75rem;transition:color .16s;display:grid;position:relative;overflow:visible}.light-state-icon:before,.light-state-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.light-state-icon.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite light-echo-out}.light-state-icon.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite light-echo-out}.light-state-icon.feedback-error:before{border-color:var(--feedback-error);animation:.9s cubic-bezier(.18,.7,.3,1) light-error-out}.light-pill .light-state-icon.feedback-error{color:var(--feedback-error)}.light-state-icon ha-icon{--mdc-icon-size:30px}.light-pill.on .light-state-icon{color:#fff;background:#ffc400}.light-copy{gap:3px;min-width:0;display:grid}.light-copy strong,.light-copy small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.light-copy strong{font-size:1rem}.light-copy small{color:color-mix(in srgb,currentColor 60%,transparent);font-size:.9rem}.unavailable-mark{color:#333;background:#fff;border-radius:50%;place-items:center;width:22px;height:22px;font-weight:900;display:grid}.light-feedback-a11y{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.light-pill-button:active{transform:scale(.985)}@keyframes light-echo-out{0%{opacity:0;transform:scale(1)}18%{opacity:.46}76%{opacity:.1}to{opacity:0;transform:scale(1.4)}}@keyframes light-error-out{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.4)}}@media (prefers-reduced-motion:reduce){.light-state-icon.feedback-pending:before{opacity:.7;animation:none;transform:scale(1.22)}.light-state-icon.feedback-pending:after{display:none}.light-state-icon.feedback-error:before{opacity:.9;animation:none;transform:scale(1.22)}}@media (width<=599px){.light-pill-button{grid-template-columns:46px minmax(0,1fr);min-height:78px;padding:10px}.light-state-icon{width:46px;height:46px}.unavailable-mark{margin-top:32px;position:absolute;left:45px}.light-copy strong{font-size:.86rem}.light-copy small{font-size:.78rem}}";
 // src/apps/lights/LightsApp.tsx
-function Gt({ adapter: e, onBack: t, onManage: n }) {
-	let [, r] = (0, l.useState)(0), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)(/* @__PURE__ */ new Set()), [p, m] = (0, l.useState)({}), [h, g] = (0, l.useState)();
-	(0, l.useEffect)(() => e.subscribe(() => r((e) => e + 1)), [e]), (0, l.useEffect)(() => {
+function Kt({ adapter: e, onBack: t, onManage: n }) {
+	let [, r] = (0, l.useState)(0), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)({}), p = (0, l.useRef)(/* @__PURE__ */ new Map()), [m, h] = (0, l.useState)();
+	(0, l.useEffect)(() => e.subscribe(() => {
+		r((e) => e + 1), f((t) => {
+			let n = !1, r = { ...t };
+			for (let [i, a] of Object.entries(t)) if (a.phase === "pending" && e.getEntity(i)?.state === a.targetState) {
+				let e = p.current.get(i);
+				e && window.clearTimeout(e), p.current.delete(i), delete r[i], n = !0;
+			}
+			return n ? r : t;
+		});
+	}), [e]), (0, l.useEffect)(() => () => {
+		for (let e of p.current.values()) window.clearTimeout(e);
+	}, []), (0, l.useEffect)(() => {
 		Promise.all([e.getRegistries(), e.getConfiguration()]).then(([e, t]) => {
 			a(e), s(t);
 		}).catch((e) => u(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let v = o?.configuration.profiles[o.configuration.activeProfileId], y = (0, l.useMemo)(() => i && v ? Ut("lights", ["light"], i, v, e) : [], [
+	let g = o?.configuration.profiles[o.configuration.activeProfileId], v = (0, l.useMemo)(() => i && g ? Wt("lights", ["light"], i, g, e) : [], [
 		e,
-		v,
+		g,
 		i
-	]), b = (0, l.useMemo)(() => Yt(y), [y]), ee = y.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, x = async (t, n) => {
-		f((e) => new Set(e).add(t)), m((e) => ({
+	]), y = (0, l.useMemo)(() => Xt(v), [v]), b = v.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, ee = (e, t, n) => {
+		let r = p.current.get(e);
+		r && window.clearTimeout(r), f((r) => ({
+			...r,
+			[e]: {
+				phase: "error",
+				targetState: t,
+				error: n
+			}
+		})), p.current.set(e, window.setTimeout(() => {
+			p.current.delete(e), f((t) => {
+				let n = { ...t };
+				return delete n[e], n;
+			});
+		}, 950));
+	}, x = async (t, n) => {
+		let r = n ? "on" : "off", i = p.current.get(t);
+		i && window.clearTimeout(i), f((e) => ({
 			...e,
-			[t]: ""
-		}));
-		let r = await e.callService({
+			[t]: {
+				phase: "pending",
+				targetState: r
+			}
+		})), p.current.set(t, window.setTimeout(() => ee(t, r, "Home Assistant did not confirm the new state"), 1e4));
+		let a = await e.callService({
 			domain: "light",
 			service: n ? "turn_on" : "turn_off",
 			target: { entity_id: t }
 		});
-		f((e) => {
-			let n = new Set(e);
-			return n.delete(t), n;
-		}), m((e) => ({
-			...e,
-			[t]: r.success ? "Command sent" : r.error ?? "Action failed"
-		}));
-	}, te = y.find(({ registry: e }) => e.entity_id === h);
-	return /* @__PURE__ */ (0, _.jsxs)(zt, {
+		a.success || ee(t, r, a.error ?? "Action failed");
+	}, te = v.find(({ registry: e }) => e.entity_id === m);
+	return /* @__PURE__ */ (0, _.jsxs)(Bt, {
 		title: "Lights",
-		subtitle: `${ee} of ${y.length} on`,
+		subtitle: `${b} of ${v.length} on`,
 		onBack: t,
 		actions: /* @__PURE__ */ (0, _.jsx)("button", {
 			type: "button",
@@ -17215,98 +17234,99 @@ function Gt({ adapter: e, onBack: t, onManage: n }) {
 			children: "Manage devices"
 		}),
 		children: [
-			/* @__PURE__ */ (0, _.jsx)("style", { children: Wt }),
-			c ? /* @__PURE__ */ (0, _.jsx)(Vt, { children: c }) : !i || !o ? /* @__PURE__ */ (0, _.jsx)("p", {
+			/* @__PURE__ */ (0, _.jsx)("style", { children: Gt }),
+			c ? /* @__PURE__ */ (0, _.jsx)(Ht, { children: c }) : !i || !o ? /* @__PURE__ */ (0, _.jsx)("p", {
 				className: "app-loading",
 				role: "status",
 				children: "Loading lights…"
-			}) : y.length === 0 ? /* @__PURE__ */ (0, _.jsx)(Bt, {
+			}) : v.length === 0 ? /* @__PURE__ */ (0, _.jsx)(Vt, {
 				title: "No lights included",
 				children: "Add compatible lights from Devices or change the Lights inclusion policy."
 			}) : /* @__PURE__ */ (0, _.jsx)("div", {
 				className: "room-sections",
-				children: [...b.entries()].map(([t, n]) => /* @__PURE__ */ (0, _.jsxs)("section", {
+				children: [...y.entries()].map(([t, n]) => /* @__PURE__ */ (0, _.jsxs)("section", {
 					className: "room-section",
-					"aria-labelledby": `room-${Jt(t)}`,
+					"aria-labelledby": `room-${Yt(t)}`,
 					children: [/* @__PURE__ */ (0, _.jsxs)("header", { children: [/* @__PURE__ */ (0, _.jsx)("h2", {
-						id: `room-${Jt(t)}`,
+						id: `room-${Yt(t)}`,
 						children: t
 					}), /* @__PURE__ */ (0, _.jsxs)("span", { children: [n.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, " on"] })] }), /* @__PURE__ */ (0, _.jsx)("div", {
 						className: "device-grid",
-						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, _.jsx)(Kt, {
+						children: n.map(({ registry: t, displayName: n }) => /* @__PURE__ */ (0, _.jsx)(qt, {
 							adapter: e,
 							entityId: t.entity_id,
 							registryIcon: t.icon ?? void 0,
 							name: n,
-							pending: d.has(t.entity_id),
-							message: p[t.entity_id],
+							feedback: d[t.entity_id],
 							onToggle: (e) => void x(t.entity_id, e),
-							onDetails: () => g(t.entity_id)
+							onDetails: () => h(t.entity_id)
 						}, t.entity_id))
 					})]
 				}, t))
 			}),
-			te && /* @__PURE__ */ (0, _.jsx)(qt, {
+			te && /* @__PURE__ */ (0, _.jsx)(Jt, {
 				adapter: e,
 				entityId: te.registry.entity_id,
 				name: te.displayName,
-				onClose: () => g(void 0)
+				onClose: () => h(void 0)
 			})
 		]
 	});
 }
-function Kt({ adapter: e, entityId: t, registryIcon: n, name: r, pending: i, message: a, onToggle: o, onDetails: s }) {
-	let c = e.getEntity(t), u = !c || ["unavailable", "unknown"].includes(c.state), d = c?.state === "on", f = typeof c?.attributes.brightness == "number" ? Math.round(c.attributes.brightness / 2.55) : void 0, p = typeof c?.attributes.icon == "string" ? c.attributes.icon : n ?? "mdi:lightbulb", m = (0, l.useRef)(void 0), h = (0, l.useRef)(!1), g = () => {
-		h.current = !1, m.current = window.setTimeout(() => {
-			h.current = !0, s();
+function qt({ adapter: e, entityId: t, registryIcon: n, name: r, feedback: i, onToggle: a, onDetails: o }) {
+	let s = e.getEntity(t), c = !s || ["unavailable", "unknown"].includes(s.state), u = s?.state === "on", d = typeof s?.attributes.brightness == "number" ? Math.round(s.attributes.brightness / 2.55) : void 0, f = typeof s?.attributes.icon == "string" ? s.attributes.icon : n ?? "mdi:lightbulb", p = (0, l.useRef)(void 0), m = (0, l.useRef)(!1), h = () => {
+		m.current = !1, p.current = window.setTimeout(() => {
+			m.current = !0, o();
 		}, 550);
-	}, v = () => {
-		m.current && window.clearTimeout(m.current);
-	}, y = () => {
-		h.current ? h.current = !1 : !u && !i && o(!d);
-	}, b = u ? "No response" : d && f !== void 0 ? `${f}%` : d ? "On" : "Off";
+	}, g = () => {
+		p.current && window.clearTimeout(p.current);
+	}, v = i?.phase === "pending", y = () => {
+		m.current ? m.current = !1 : !c && !v && a(!u);
+	}, b = c ? "No response" : u && d !== void 0 ? `${d}%` : u ? "On" : "Off";
 	return /* @__PURE__ */ (0, _.jsxs)("article", {
-		className: `light-pill ${d ? "on" : "off"} ${u ? "unavailable" : ""}`,
+		className: `light-pill ${u ? "on" : "off"} ${c ? "unavailable" : ""}`,
 		children: [/* @__PURE__ */ (0, _.jsxs)("button", {
 			type: "button",
 			className: "light-pill-button",
-			"aria-label": `${d ? "Turn off" : "Turn on"} ${r}. ${b}. Long press for controls.`,
-			"aria-disabled": u || i,
+			"aria-label": `${u ? "Turn off" : "Turn on"} ${r}. ${b}.${v ? " Waiting for confirmation." : i?.phase === "error" ? ` ${i.error}.` : ""} Long press for controls.`,
+			"aria-busy": v,
+			"aria-disabled": c || v,
 			"aria-keyshortcuts": "Shift+Enter",
-			"aria-pressed": d,
-			disabled: i,
-			onPointerDown: g,
-			onPointerUp: v,
-			onPointerCancel: v,
-			onPointerLeave: v,
+			"aria-pressed": u,
+			disabled: v,
+			onPointerDown: h,
+			onPointerUp: g,
+			onPointerCancel: g,
+			onPointerLeave: g,
 			onKeyDown: (e) => {
-				e.key === "Enter" && e.shiftKey && (e.preventDefault(), h.current = !0, s());
+				e.key === "Enter" && e.shiftKey && (e.preventDefault(), m.current = !0, o());
 			},
 			onClick: y,
 			children: [
 				/* @__PURE__ */ (0, _.jsx)("span", {
-					className: "light-state-icon",
+					className: `light-state-icon ${i ? `feedback-${i.phase}` : ""}`,
 					"aria-hidden": "true",
-					children: (0, l.createElement)("ha-icon", { icon: p })
+					children: (0, l.createElement)("ha-icon", { icon: f })
 				}),
 				/* @__PURE__ */ (0, _.jsxs)("span", {
 					className: "light-copy",
 					children: [/* @__PURE__ */ (0, _.jsx)("strong", { children: r }), /* @__PURE__ */ (0, _.jsx)("small", { children: b })]
 				}),
-				u && /* @__PURE__ */ (0, _.jsx)("span", {
+				c && /* @__PURE__ */ (0, _.jsx)("span", {
 					className: "unavailable-mark",
 					"aria-hidden": "true",
 					children: "!"
 				})
 			]
-		}), a && /* @__PURE__ */ (0, _.jsx)("p", {
-			role: a === "Command sent" ? "status" : "alert",
-			children: a
+		}), i?.phase === "error" && /* @__PURE__ */ (0, _.jsx)("span", {
+			className: "light-feedback-a11y",
+			role: "alert",
+			children: i.error
 		})]
 	});
 }
-function qt({ adapter: e, entityId: t, name: n, onClose: r }) {
-	let i = e.getEntity(t), a = ae(i), [o, s] = (0, l.useState)(() => typeof i?.attributes.brightness == "number" ? Math.max(1, Math.round(i.attributes.brightness / 2.55)) : 100), c = Xt(i?.attributes.min_color_temp_kelvin, 2e3), u = Xt(i?.attributes.max_color_temp_kelvin, 6500), [d, f] = (0, l.useState)(() => Zt(Xt(i?.attributes.color_temp_kelvin, Math.round((c + u) / 2)), c, u, 50)), [p, m] = (0, l.useState)(() => Qt(i?.attributes.rgb_color)), [h, g] = (0, l.useState)(() => typeof i?.attributes.effect == "string" ? i.attributes.effect : ""), [v, y] = (0, l.useState)(""), [b, ee] = (0, l.useState)(!1), x = async (n) => {
+function Jt({ adapter: e, entityId: t, name: n, onClose: r }) {
+	let i = e.getEntity(t), a = ae(i), [o, s] = (0, l.useState)(() => typeof i?.attributes.brightness == "number" ? Math.max(1, Math.round(i.attributes.brightness / 2.55)) : 100), c = Zt(i?.attributes.min_color_temp_kelvin, 2e3), u = Zt(i?.attributes.max_color_temp_kelvin, 6500), [d, f] = (0, l.useState)(() => Qt(Zt(i?.attributes.color_temp_kelvin, Math.round((c + u) / 2)), c, u, 50)), [p, m] = (0, l.useState)(() => $t(i?.attributes.rgb_color)), [h, g] = (0, l.useState)(() => typeof i?.attributes.effect == "string" ? i.attributes.effect : ""), [v, y] = (0, l.useState)(""), [b, ee] = (0, l.useState)(!1), x = async (n) => {
 		ee(!0), y("");
 		let r = await e.callService({
 			domain: "light",
@@ -17316,7 +17336,7 @@ function qt({ adapter: e, entityId: t, name: n, onClose: r }) {
 		});
 		ee(!1), y(r.success ? "Command sent" : r.error ?? "Action failed");
 	}, te = Array.isArray(i?.attributes.effect_list) ? i.attributes.effect_list.filter((e) => typeof e == "string") : [];
-	return /* @__PURE__ */ (0, _.jsx)(Ht, {
+	return /* @__PURE__ */ (0, _.jsx)(Ut, {
 		title: n,
 		onClose: r,
 		children: /* @__PURE__ */ (0, _.jsxs)("div", {
@@ -17373,7 +17393,7 @@ function qt({ adapter: e, entityId: t, name: n, onClose: r }) {
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						disabled: b,
-						onClick: () => void x({ rgb_color: $t(p) }),
+						onClick: () => void x({ rgb_color: en(p) }),
 						children: "Apply colour"
 					})
 				] }),
@@ -17405,24 +17425,24 @@ function qt({ adapter: e, entityId: t, name: n, onClose: r }) {
 		})
 	});
 }
-function Jt(e) {
+function Yt(e) {
 	return e.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
-function Yt(e) {
+function Xt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.areaName, [...t.get(n.areaName) ?? [], n]);
 	return t;
 }
-function Xt(e, t) {
+function Zt(e, t) {
 	return typeof e == "number" ? e : t;
 }
-function Zt(e, t, n, r) {
+function Qt(e, t, n, r) {
 	return Math.min(n, Math.max(t, t + Math.round((e - t) / r) * r));
 }
-function Qt(e) {
+function $t(e) {
 	return !Array.isArray(e) || e.length < 3 || !e.slice(0, 3).every((e) => typeof e == "number") ? "#ffffff" : `#${e.slice(0, 3).map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`;
 }
-function $t(e) {
+function en(e) {
 	return [
 		1,
 		3,
@@ -17430,7 +17450,7 @@ function $t(e) {
 	].map((t) => Number.parseInt(e.slice(t, t + 2), 16));
 }
 // src/shell/HomeOSShell.tsx
-function en({ adapter: e }) {
+function tn({ adapter: e }) {
 	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(Ce);
 	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		e.getInfo().then(a);
@@ -17451,7 +17471,7 @@ function en({ adapter: e }) {
 				adapter: e,
 				onBack: () => r("settings")
 			}),
-			/* @__PURE__ */ (0, _.jsx)(It, {
+			/* @__PURE__ */ (0, _.jsx)(Lt, {
 				adapter: e,
 				onOpenApp: f
 			})
@@ -17466,7 +17486,7 @@ function en({ adapter: e }) {
 				adapter: e,
 				onBack: () => r("home")
 			}),
-			/* @__PURE__ */ (0, _.jsx)(It, {
+			/* @__PURE__ */ (0, _.jsx)(Lt, {
 				adapter: e,
 				onOpenApp: f
 			})
@@ -17479,13 +17499,13 @@ function en({ adapter: e }) {
 			/* @__PURE__ */ (0, _.jsx)("style", { children: Te }),
 			/* @__PURE__ */ (0, _.jsx)("div", {
 				className: "shell-content",
-				children: /* @__PURE__ */ (0, _.jsx)(Gt, {
+				children: /* @__PURE__ */ (0, _.jsx)(Kt, {
 					adapter: e,
 					onBack: () => r("home"),
 					onManage: () => r("manage")
 				})
 			}),
-			/* @__PURE__ */ (0, _.jsx)(It, {
+			/* @__PURE__ */ (0, _.jsx)(Lt, {
 				adapter: e,
 				onOpenApp: f
 			})
@@ -17508,7 +17528,7 @@ function en({ adapter: e }) {
 					adapter: e,
 					apps: d,
 					onOpenApp: f
-				}) : /* @__PURE__ */ (0, _.jsx)(tn, {
+				}) : /* @__PURE__ */ (0, _.jsx)(nn, {
 					appearance: o,
 					onChange: s,
 					onBack: () => r("home"),
@@ -17516,14 +17536,14 @@ function en({ adapter: e }) {
 					version: i?.version
 				})
 			}),
-			/* @__PURE__ */ (0, _.jsx)(It, {
+			/* @__PURE__ */ (0, _.jsx)(Lt, {
 				adapter: e,
 				onOpenApp: f
 			})
 		]
 	});
 }
-function tn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
+function nn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
 	return /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -17620,7 +17640,7 @@ function tn({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 	});
 }
 // src/main.tsx
-var nn = class extends HTMLElement {
+var rn = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -17633,11 +17653,11 @@ var nn = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(en, { adapter: e }) }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(tn, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", nn);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", rn);
 {
 	let e = document.getElementById("root");
-	e && (0, u.createRoot)(e).render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(en, { adapter: new m() }) }) }));
+	e && (0, u.createRoot)(e).render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(tn, { adapter: new m() }) }) }));
 }

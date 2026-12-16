@@ -8,7 +8,7 @@ export interface AppDefinition {
 }
 
 export const appRegistry: AppDefinition[] = [
-  { id: "lights", name: "Lights", description: "Lighting and ambience", icon: "◉", domains: ["light"], phase: 4 },
+  { id: "lights", name: "Lights", description: "Lighting and ambience", icon: "mdi:lightbulb", domains: ["light"], phase: 4 },
   { id: "climate", name: "Climate", description: "Temperature and comfort", icon: "∿", domains: ["climate", "fan"], phase: 4 },
   { id: "switches", name: "Switches", description: "Switches and helpers", icon: "⏻", domains: ["switch", "input_boolean"], phase: 4 },
   { id: "sensors", name: "Sensors", description: "Live household readings", icon: "◌", domains: ["sensor", "binary_sensor"], phase: 4 },

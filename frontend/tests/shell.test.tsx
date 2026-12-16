@@ -7,7 +7,9 @@ describe("HomeOSShell", () => {
   it("renders a navigable mock shell from the app registry", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
-    expect(await screen.findByRole("button", { name: /Lights:/ })).toBeVisible();
+    const lightsLauncher = await screen.findByRole("button", { name: /Lights:/ });
+    expect(lightsLauncher).toBeVisible();
+    expect(lightsLauncher.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:lightbulb");
     fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);
     expect(screen.getByRole("heading", { name: "Settings" })).toBeVisible();
   });
@@ -20,7 +22,8 @@ describe("HomeOSShell", () => {
     expect(screen.getByText("1 of 3 on")).toBeVisible();
     const toggle = screen.getByRole("button", { name: /Turn on Mock Phase Zero Light/ });
     fireEvent.click(toggle);
-    expect(await screen.findByText("Command sent")).toBeVisible();
+    await waitFor(() => expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on"));
+    expect(screen.queryByText("Command sent")).not.toBeInTheDocument();
     expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on");
     expect(screen.getByRole("button", { name: /Turn on Unavailable fixture/ })).toHaveAttribute("aria-disabled", "true");
     const basicToggle = screen.getByRole("button", { name: /Turn off Mock Phase Zero Light/ });
@@ -41,6 +44,31 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close Advanced colour light details" }));
     fireEvent.click(screen.getByRole("button", { name: "← Home" }));
     expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
+  });
+
+  it("animates the icon container until Home Assistant confirms a light state", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    vi.spyOn(adapter, "callService").mockImplementation(() => new Promise(() => undefined));
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
+    const toggle = await screen.findByRole("button", { name: /Turn on Mock Phase Zero Light/ });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-busy", "true");
+    expect(toggle).toBeDisabled();
+    expect(toggle.querySelector(".light-state-icon")).toHaveClass("feedback-pending");
+    expect(screen.queryByText("Command sent")).not.toBeInTheDocument();
+  });
+
+  it("uses one accessible error pulse when a light command fails", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    vi.spyOn(adapter, "callService").mockResolvedValue({ success: false, error: "Rejected by Home Assistant" });
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
+    const toggle = await screen.findByRole("button", { name: /Turn on Mock Phase Zero Light/ });
+    fireEvent.click(toggle);
+    await waitFor(() => expect(toggle.querySelector(".light-state-icon")).toHaveClass("feedback-error"));
+    expect(screen.getByRole("alert")).toHaveTextContent("Rejected by Home Assistant");
+    expect(toggle).toHaveAccessibleName(/Rejected by Home Assistant/);
   });
 
   it("supports explicit theme and glass quality controls", async () => {
