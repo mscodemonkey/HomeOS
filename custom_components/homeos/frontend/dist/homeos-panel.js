@@ -9448,9 +9448,14 @@ function Ce(e) {
 }
 function we(e, t, n, r, i) {
 	let a = Math.atan2(t - Ee, e - Ee) * 180 / Math.PI;
-	a = (a + 360) % 360, a > 40 && a < Oe && (a = a < 90 ? 40 : Oe);
-	let o = a < Oe ? a + 360 : a;
-	return Te(n + Math.min(1, Math.max(0, (o - Oe) / ke)) * (r - n), n, r, i);
+	a = (a + 360) % 360;
+	let o = a > 40 && a < Oe;
+	o && (a = a < 90 ? 40 : Oe);
+	let s = a < Oe ? a + 360 : a;
+	return {
+		value: Te(n + Math.min(1, Math.max(0, (s - Oe) / ke)) * (r - n), n, r, i),
+		inGap: o
+	};
 }
 function Te(e, t, n, r) {
 	return Math.min(n, Math.max(t, Number((t + Math.round((e - t) / r) * r).toFixed(2))));
@@ -9458,7 +9463,7 @@ function Te(e, t, n, r) {
 var Ee, De, Oe, ke, Ae, je, Me, Ne, Pe = t((() => {
 	Ee = 150, De = 116, Oe = 140, ke = 260, Ae = 400, je = F(Oe), Me = F(Ae), Ne = `M ${je.x} ${je.y} A ${De} ${De} 0 1 1 ${Me.x} ${Me.y}`;
 })), Fe, Ie = t((() => {
-	Fe = ".climate-rooms{gap:28px;display:grid}.climate-room{gap:12px;display:grid}.climate-room>header{justify-content:space-between;align-items:end;gap:16px;display:flex}.climate-room h2{margin:0;font-size:1.2rem}.climate-room>header span{color:var(--text-muted)}.climate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;display:grid}.climate-card{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);transition:background var(--transition),color var(--transition);background:linear-gradient(145deg,#ffffff1f,#07112057);border:1px solid #ffffff17;border-radius:24px;overflow:hidden;box-shadow:inset 0 1px #ffffff21}.climate-card.active{color:#111820;background:#ffffffed;border-color:#ffffff94;box-shadow:inset 0 1px #fff,0 16px 34px #00081821}.climate-card button{width:100%;min-height:118px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;display:grid}.climate-icon{--feedback-pending:#76a9d7;isolation:isolate;color:#ff9d66;background:#0000002e;border:1px solid #ffffff17;border-radius:50%;place-items:center;width:58px;height:58px;font-size:1.7rem;display:grid;position:relative}.climate-card.active .climate-icon{color:#fff;background:#ff9d66;border-color:#ffffff6b}.climate-icon:before,.climate-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.climate-icon.feedback-connecting:before{animation:2.8s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.climate-icon.feedback-connecting:after{animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite climate-echo}.climate-name{gap:4px;min-width:0;display:grid}.climate-name strong,.climate-name small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.climate-name small,.climate-readings small{color:color-mix(in srgb,currentColor 60%,transparent)}.climate-readings{gap:18px;display:flex}.climate-readings>span{gap:3px;display:grid}.climate-readings b{font-variant-numeric:tabular-nums;font-size:1.35rem}.climate-card.starting,.climate-card.unavailable{color:#dce6f2c7}.climate-card.starting .climate-icon,.climate-card.unavailable .climate-icon{color:#9aa8b8;background:#0812203d;border-color:#ffffff12}.climate-details{justify-items:center;gap:10px;padding:4px 0 2px;display:grid}.temperature-arc{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;aspect-ratio:1;width:min(430px,88vw);position:relative}.temperature-arc svg{touch-action:none;width:100%;height:100%;overflow:visible}.temperature-arc svg.interactive{cursor:grab}.temperature-arc svg.interactive:active{cursor:grabbing}.arc-track,.arc-colour{fill:none;stroke-width:28px;stroke-linecap:round;pointer-events:stroke}.arc-track{stroke:#090f1859}.arc-colour{filter:drop-shadow(0 8px 18px #0052a033)}.arc-knob-shadow{fill:#37568e9e;pointer-events:none}.arc-knob{fill:#fff;stroke:#ffffff8c;stroke-width:2px;filter:drop-shadow(0 4px 8px #00143c59);pointer-events:none}.arc-value{text-align:center;pointer-events:none;place-content:center;justify-items:center;gap:5px;display:grid;position:absolute;inset:27% 20% 24%}.arc-value span{color:var(--text-muted);letter-spacing:.04em;text-transform:uppercase;font-size:.88rem;font-weight:800}.arc-value strong{font-variant-numeric:tabular-nums;letter-spacing:-.055em;font-size:clamp(3.1rem,14vw,5.4rem);line-height:1}.arc-value .arc-current{color:var(--text-muted);align-items:center;gap:3px;font-size:.86rem;font-weight:700;display:flex}.arc-current ha-icon{--mdc-icon-size:17px}.arc-accessible-range{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.arc-step{width:54px;min-height:54px;color:var(--text-primary);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:#050d1857;border:1px solid #ffffff21;border-radius:50%;place-items:center;font-size:1.75rem;display:grid;position:absolute;bottom:10%}.arc-minus{left:19%}.arc-plus{right:19%}.temperature-arc:before,.temperature-arc:after{content:\"\";z-index:-1;border:2px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:19%}.temperature-arc.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.temperature-arc.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite climate-echo}.temperature-arc.feedback-error:before{border-color:var(--feedback-error);animation:.9s ease-out climate-error-pulse}.climate-mode{width:max-content;max-width:100%;color:var(--text-primary);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:999px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:7px 10px 7px 22px;display:grid}.climate-mode>span:first-child{font-weight:800}.climate-mode-select{display:grid;position:relative}.climate-mode select{appearance:none;background:var(--surface-strong);min-width:118px;min-height:48px;color:var(--text-primary);font:inherit;text-transform:capitalize;border:0;border-radius:999px;padding:8px 38px 8px 14px;font-weight:750}.mode-chevron{pointer-events:none;border-bottom:2px solid;border-right:2px solid;width:8px;height:8px;position:absolute;top:50%;right:16px;transform:translateY(-68%)rotate(45deg)}.climate-mode-readout{color:var(--text-muted);margin:0}.climate-mode-readout strong{color:var(--text-primary)}.climate-error{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}@keyframes climate-echo{0%{opacity:0;transform:scale(1)}18%{opacity:.42}76%{opacity:.1}to{opacity:0;transform:scale(1.3)}}@keyframes climate-error-pulse{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.25)}}@media (width<=599px){.climate-card button{grid-template-columns:50px minmax(0,1fr);min-height:104px}.climate-icon{width:50px;height:50px}.climate-readings{grid-column:2;gap:14px}.climate-readings b{font-size:1.1rem}.arc-track,.arc-colour{stroke-width:24px}.arc-step{bottom:8%}}@media (prefers-reduced-motion:reduce){.climate-icon.feedback-connecting:before,.temperature-arc.feedback-pending:before{opacity:.55;animation:none;transform:scale(1.16)}.climate-icon.feedback-connecting:after,.temperature-arc.feedback-pending:after{display:none}}.climate-modes{width:min(480px,100%);color:var(--text-primary);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:24px;margin:0;padding:8px}.climate-modes legend{color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;padding:0 8px;font-size:.78rem;font-weight:800}.climate-modes>div{justify-content:center;gap:6px;display:flex;overflow-x:auto}.climate-modes button{min-width:64px;min-height:64px;color:var(--text-muted);background:0 0;border:0;border-radius:18px;flex:1 0 64px;place-items:center;gap:3px;padding:7px 6px;display:grid}.climate-modes button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:inset 0 1px #ffffff29,0 7px 18px #0000002e}.climate-modes button ha-icon{--mdc-icon-size:24px}.climate-modes button span{white-space:nowrap;font-size:.7rem;font-weight:750}.climate-power{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:22px;justify-content:space-between;align-items:center;width:min(480px,100%);padding:10px 12px 10px 16px;display:flex}.climate-power>span{align-items:center;gap:10px;display:flex}.climate-power>span ha-icon{--mdc-icon-size:23px;color:#ff9d66}.climate-power button{width:54px;min-height:32px;transition:background var(--transition);background:#ffffff29;border:0;border-radius:999px;padding:3px;position:relative}.climate-power button>span{width:26px;height:26px;transition:transform var(--transition);background:#fff;border-radius:50%;display:block;box-shadow:0 2px 8px #00000052}.climate-power button[aria-checked=true]{background:#ff9d66}.climate-power button[aria-checked=true]>span{transform:translate(22px)}";
+	Fe = ".climate-rooms{gap:28px;display:grid}.climate-room{gap:12px;display:grid}.climate-room>header{justify-content:space-between;align-items:end;gap:16px;display:flex}.climate-room h2{margin:0;font-size:1.2rem}.climate-room>header span{color:var(--text-muted)}.climate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;display:grid}.climate-card{-webkit-backdrop-filter:blur(16px)saturate(125%);backdrop-filter:blur(16px)saturate(125%);transition:background var(--transition),color var(--transition);background:linear-gradient(145deg,#ffffff1f,#07112057);border:1px solid #ffffff17;border-radius:24px;overflow:hidden;box-shadow:inset 0 1px #ffffff21}.climate-card.active{color:#111820;background:#ffffffed;border-color:#ffffff94;box-shadow:inset 0 1px #fff,0 16px 34px #00081821}.climate-card button{width:100%;min-height:118px;color:inherit;text-align:left;background:0 0;border:0;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px;display:grid}.climate-icon{--feedback-pending:#76a9d7;isolation:isolate;color:#ff9d66;background:#0000002e;border:1px solid #ffffff17;border-radius:50%;place-items:center;width:58px;height:58px;font-size:1.7rem;display:grid;position:relative}.climate-card.active .climate-icon{color:#fff;background:#ff9d66;border-color:#ffffff6b}.climate-icon:before,.climate-icon:after{content:\"\";z-index:-1;border:1.5px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:0}.climate-icon.feedback-connecting:before{animation:2.8s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.climate-icon.feedback-connecting:after{animation:2.8s cubic-bezier(.2,.64,.35,1) 1.15s infinite climate-echo}.climate-name{gap:4px;min-width:0;display:grid}.climate-name strong,.climate-name small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.climate-name small,.climate-readings small{color:color-mix(in srgb,currentColor 60%,transparent)}.climate-readings{gap:18px;display:flex}.climate-readings>span{gap:3px;display:grid}.climate-readings b{font-variant-numeric:tabular-nums;font-size:1.35rem}.climate-card.starting,.climate-card.unavailable{color:#dce6f2c7}.climate-card.starting .climate-icon,.climate-card.unavailable .climate-icon{color:#9aa8b8;background:#0812203d;border-color:#ffffff12}.climate-details{justify-items:center;gap:10px;padding:4px 0 2px;display:grid}.temperature-arc{--feedback-pending:#43d4e2;--feedback-error:#ff625d;isolation:isolate;aspect-ratio:1;width:min(430px,88vw);position:relative}.temperature-arc svg{touch-action:none;width:100%;height:100%;overflow:visible}.temperature-arc svg.interactive{cursor:grab}.temperature-arc svg.interactive:active{cursor:grabbing}.arc-track,.arc-colour{fill:none;stroke-width:28px;stroke-linecap:round;pointer-events:stroke}.arc-track{stroke:#090f1859}.arc-colour{filter:drop-shadow(0 8px 18px #0052a033)}.arc-knob-shadow{fill:#37568e9e;pointer-events:none}.arc-knob{fill:#fff;stroke:#ffffff8c;stroke-width:2px;filter:drop-shadow(0 4px 8px #00143c59);pointer-events:none}.arc-value{text-align:center;pointer-events:none;place-content:center;justify-items:center;gap:5px;display:grid;position:absolute;inset:27% 20% 24%}.arc-value span{color:var(--text-muted);letter-spacing:.04em;text-transform:uppercase;font-size:.88rem;font-weight:800}.arc-value strong{font-variant-numeric:tabular-nums;letter-spacing:-.055em;font-size:clamp(3.1rem,14vw,5.4rem);line-height:1}.arc-value .arc-current{color:var(--text-muted);align-items:center;gap:3px;font-size:.86rem;font-weight:700;display:flex}.arc-current ha-icon{--mdc-icon-size:17px}.arc-accessible-range{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.arc-step{width:54px;min-height:54px;color:var(--text-primary);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:#050d1857;border:1px solid #ffffff21;border-radius:50%;place-items:center;font-size:1.75rem;display:grid;position:absolute;bottom:10%}.arc-minus{left:19%}.arc-plus{right:19%}.temperature-arc:before,.temperature-arc:after{content:\"\";z-index:-1;border:2px solid var(--feedback-pending);opacity:0;pointer-events:none;border-radius:50%;position:absolute;inset:19%}.temperature-arc.feedback-pending:before{animation:2.25s cubic-bezier(.2,.64,.35,1) infinite climate-echo}.temperature-arc.feedback-pending:after{animation:2.25s cubic-bezier(.2,.64,.35,1) .88s infinite climate-echo}.temperature-arc.feedback-error:before{border-color:var(--feedback-error);animation:.9s ease-out climate-error-pulse}.climate-mode{width:max-content;max-width:100%;color:var(--text-primary);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:999px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:7px 10px 7px 22px;display:grid}.climate-mode>span:first-child{font-weight:800}.climate-mode-select{display:grid;position:relative}.climate-mode select{appearance:none;background:var(--surface-strong);min-width:118px;min-height:48px;color:var(--text-primary);font:inherit;text-transform:capitalize;border:0;border-radius:999px;padding:8px 38px 8px 14px;font-weight:750}.mode-chevron{pointer-events:none;border-bottom:2px solid;border-right:2px solid;width:8px;height:8px;position:absolute;top:50%;right:16px;transform:translateY(-68%)rotate(45deg)}.climate-mode-readout{color:var(--text-muted);margin:0}.climate-mode-readout strong{color:var(--text-primary)}.climate-error{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}@keyframes climate-echo{0%{opacity:0;transform:scale(1)}18%{opacity:.42}76%{opacity:.1}to{opacity:0;transform:scale(1.3)}}@keyframes climate-error-pulse{0%{opacity:0;transform:scale(1)}26%{opacity:.72}to{opacity:0;transform:scale(1.25)}}@media (width<=599px){.climate-card button{grid-template-columns:50px minmax(0,1fr);min-height:104px}.climate-icon{width:50px;height:50px}.climate-readings{grid-column:2;gap:14px}.climate-readings b{font-size:1.1rem}.arc-track,.arc-colour{stroke-width:24px}.arc-step{bottom:8%}}@media (prefers-reduced-motion:reduce){.climate-icon.feedback-connecting:before,.temperature-arc.feedback-pending:before{opacity:.55;animation:none;transform:scale(1.16)}.climate-icon.feedback-connecting:after,.temperature-arc.feedback-pending:after{display:none}}.climate-modes{width:min(480px,100%);color:var(--text-primary);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:24px;margin:0;padding:8px}.climate-modes legend{color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;padding:0 8px;font-size:.78rem;font-weight:800}.climate-modes>div{justify-content:center;gap:6px;display:flex;overflow-x:auto}.climate-modes button{min-width:64px;min-height:64px;color:var(--text-muted);background:0 0;border:0;border-radius:18px;flex:1 0 64px;place-items:center;gap:3px;padding:7px 6px;display:grid}.climate-modes button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:inset 0 1px #ffffff29,0 7px 18px #0000002e}.climate-modes button ha-icon{--mdc-icon-size:24px}.climate-modes button span{white-space:nowrap;font-size:.7rem;font-weight:750}.climate-power{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#070e184d;border:1px solid #ffffff1a;border-radius:22px;justify-content:space-between;align-items:center;width:min(480px,100%);padding:10px 12px 10px 16px;display:flex}.climate-power>span{align-items:center;gap:10px;display:flex}.climate-power>span ha-icon{--mdc-icon-size:23px;color:#ff9d66}.climate-power button{width:54px;min-height:32px;transition:background var(--transition);background:#ffffff29;border:0;border-radius:999px;padding:3px;position:relative}.climate-power button>span{width:26px;height:26px;transition:transform var(--transition);background:#fff;border-radius:50%;display:block;box-shadow:0 2px 8px #00000052}.climate-power button[aria-checked=true]{background:#ff9d66}.climate-power button[aria-checked=true]>span{transform:translate(22px)}.temperature-arc stop:last-child{stop-color:#ff873d}.climate-modes legend{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;padding:0;position:absolute;overflow:hidden}";
 })), Le = /* @__PURE__ */ r({ ClimateApp: () => Re });
 function Re({ adapter: e, onBack: t, onManage: n }) {
 	let { entities: r, groups: i, loading: a, error: o, recovering: s } = N(e, "climate", ["climate"]), [c, l] = (0, Xe.useState)(), u = r.filter(({ registry: t }) => Ve(e.getEntity(t.entity_id))).length, d = r.find(({ registry: e }) => e.entity_id === c);
@@ -9574,9 +9579,9 @@ function ze({ adapter: e, entity: t, name: n, recovering: r, onOpen: i }) {
 	});
 }
 function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
-	let i = e.getEntity(t), a = He(i), o = Ue(i?.attributes.min_temp) ?? 7, s = Ue(i?.attributes.max_temp) ?? 35, c = Ue(i?.attributes.target_temp_step) ?? (a === "°F" ? 1 : .5), l = Ue(i?.attributes.temperature), [u, d] = (0, Xe.useState)(() => Ge(l ?? o, o, s, c)), f = i?.state ?? "off", p = (0, Xe.useRef)(!1), { phase: m, error: h, run: g } = be(e, t), _ = (e) => {
+	let i = e.getEntity(t), a = He(i), o = Ue(i?.attributes.min_temp) ?? 7, s = Ue(i?.attributes.max_temp) ?? 35, c = Ue(i?.attributes.target_temp_step) ?? (a === "°F" ? 1 : .5), l = Ue(i?.attributes.temperature), [u, d] = (0, Xe.useState)(() => Ge(l ?? o, o, s, c)), f = i?.state ?? "off", p = (0, Xe.useRef)(!1), m = (0, Xe.useRef)(!1), h = (0, Xe.useRef)(u), { phase: g, error: _, run: v } = be(e, t), y = (e) => {
 		let n = Ge(e, o, s, c);
-		d(n), g({
+		d(n), v({
 			request: {
 				domain: "climate",
 				service: "set_temperature",
@@ -9589,11 +9594,11 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 			},
 			timeoutMessage: "Home Assistant did not confirm the target temperature"
 		});
-	}, v = (e) => {
+	}, b = (e) => {
 		let t = e.currentTarget.getBoundingClientRect();
 		return we((e.clientX - t.left) / t.width * 300, (e.clientY - t.top) / t.height * 300, o, s, c);
-	}, y = (e) => {
-		g({
+	}, x = (e) => {
+		v({
 			request: {
 				domain: "climate",
 				service: "set_hvac_mode",
@@ -9603,9 +9608,9 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 			confirmed: (t) => t?.state === e,
 			timeoutMessage: "Home Assistant did not confirm the climate mode"
 		});
-	}, b = Ve(i), x = () => {
-		let e = b ? "off" : "on";
-		g({
+	}, S = Ve(i), ee = () => {
+		let e = S ? "off" : "on";
+		v({
 			request: {
 				domain: "climate",
 				service: `turn_${e}`,
@@ -9614,7 +9619,7 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 			confirmed: (t) => e === "on" ? Ve(t) : t?.state === "off",
 			timeoutMessage: `Home Assistant did not confirm ${e}`
 		});
-	}, S = oe(i).includes("target_temperature"), ee = Je(i?.attributes.hvac_modes).filter((e) => e !== "off"), C = F(Ce(s === o ? 0 : (u - o) / (s - o)));
+	}, C = oe(i).includes("target_temperature"), w = Je(i?.attributes.hvac_modes).filter((e) => e !== "off"), T = F(Ce(s === o ? 0 : (u - o) / (s - o)));
 	return /* @__PURE__ */ (0, I.jsxs)(re, {
 		title: n,
 		onClose: r,
@@ -9622,32 +9627,39 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 			className: "climate-details",
 			children: [
 				/* @__PURE__ */ (0, I.jsxs)("div", {
-					className: `temperature-arc feedback-${m}`,
+					className: `temperature-arc feedback-${g}`,
 					children: [
 						/* @__PURE__ */ (0, I.jsxs)("svg", {
 							viewBox: "0 0 300 300",
 							"aria-hidden": "true",
-							className: S ? "interactive" : "",
+							className: C ? "interactive" : "",
 							onPointerDown: (e) => {
-								S && m !== "pending" && (p.current = !0, e.currentTarget.setPointerCapture(e.pointerId), d(v(e)));
+								if (!C || g === "pending") return;
+								let t = b(e);
+								p.current = !0, m.current = t.inGap, h.current = t.value, e.currentTarget.setPointerCapture(e.pointerId), d(t.value);
 							},
 							onPointerMove: (e) => {
-								p.current && d(v(e));
+								if (!p.current || m.current) return;
+								let t = b(e);
+								t.inGap ? m.current = !0 : (h.current = t.value, d(t.value));
 							},
 							onPointerUp: (e) => {
-								if (!p.current) return;
-								p.current = !1;
-								let t = v(e);
-								d(t), _(t);
+								if (p.current) {
+									if (!m.current) {
+										let t = b(e);
+										t.inGap || (h.current = t.value);
+									}
+									p.current = !1, m.current = !1, d(h.current), y(h.current);
+								}
 							},
 							onPointerCancel: () => {
-								p.current = !1, d(Ge(l ?? o, o, s, c));
+								p.current = !1, m.current = !1, d(Ge(l ?? o, o, s, c));
 							},
 							children: [
 								/* @__PURE__ */ (0, I.jsx)("defs", { children: /* @__PURE__ */ (0, I.jsxs)("linearGradient", {
 									id: `climate-gradient-${qe(t)}`,
 									x1: "0",
-									y1: "1",
+									y1: "0",
 									x2: "1",
 									y2: "0",
 									children: [
@@ -9680,14 +9692,14 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 								}),
 								/* @__PURE__ */ (0, I.jsx)("circle", {
 									className: "arc-knob-shadow",
-									cx: C.x,
-									cy: C.y,
+									cx: T.x,
+									cy: T.y,
 									r: "19"
 								}),
 								/* @__PURE__ */ (0, I.jsx)("circle", {
 									className: "arc-knob",
-									cx: C.x,
-									cy: C.y,
+									cx: T.x,
+									cy: T.y,
 									r: "16"
 								})
 							]
@@ -9707,7 +9719,7 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 								})
 							]
 						}),
-						S && /* @__PURE__ */ (0, I.jsxs)(I.Fragment, { children: [
+						C && /* @__PURE__ */ (0, I.jsxs)(I.Fragment, { children: [
 							/* @__PURE__ */ (0, I.jsx)("input", {
 								className: "arc-accessible-range",
 								"aria-label": `${n} target temperature`,
@@ -9716,9 +9728,9 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 								max: s,
 								step: c,
 								value: u,
-								disabled: m === "pending",
+								disabled: g === "pending",
 								onChange: (e) => d(Number(e.target.value)),
-								onPointerUp: (e) => _(Number(e.currentTarget.value)),
+								onPointerUp: (e) => y(Number(e.currentTarget.value)),
 								onKeyUp: (e) => {
 									[
 										"ArrowLeft",
@@ -9729,59 +9741,59 @@ function Be({ adapter: e, entityId: t, name: n, onClose: r }) {
 										"End",
 										"PageDown",
 										"PageUp"
-									].includes(e.key) && _(Number(e.currentTarget.value));
+									].includes(e.key) && y(Number(e.currentTarget.value));
 								}
 							}),
 							/* @__PURE__ */ (0, I.jsx)("button", {
 								type: "button",
 								className: "arc-step arc-minus",
 								"aria-label": `Decrease ${n} target temperature`,
-								disabled: m === "pending" || u <= o,
-								onClick: () => _(u - c),
+								disabled: g === "pending" || u <= o,
+								onClick: () => y(u - c),
 								children: "−"
 							}),
 							/* @__PURE__ */ (0, I.jsx)("button", {
 								type: "button",
 								className: "arc-step arc-plus",
 								"aria-label": `Increase ${n} target temperature`,
-								disabled: m === "pending" || u >= s,
-								onClick: () => _(u + c),
+								disabled: g === "pending" || u >= s,
+								onClick: () => y(u + c),
 								children: "+"
 							})
 						] })
 					]
 				}),
-				!S && /* @__PURE__ */ (0, I.jsx)("p", { children: "This device does not expose a target temperature." }),
+				!C && /* @__PURE__ */ (0, I.jsx)("p", { children: "This device does not expose a target temperature." }),
 				/* @__PURE__ */ (0, I.jsxs)("section", {
 					className: "climate-power",
 					children: [/* @__PURE__ */ (0, I.jsxs)("span", { children: [(0, Xe.createElement)("ha-icon", { icon: "mdi:power" }), /* @__PURE__ */ (0, I.jsx)("strong", { children: "Power" })] }), /* @__PURE__ */ (0, I.jsx)("button", {
 						type: "button",
 						role: "switch",
-						"aria-checked": b,
-						"aria-label": `Turn ${b ? "off" : "on"} ${n}`,
-						disabled: m === "pending",
-						onClick: x,
+						"aria-checked": S,
+						"aria-label": `Turn ${S ? "off" : "on"} ${n}`,
+						disabled: g === "pending",
+						onClick: ee,
 						children: /* @__PURE__ */ (0, I.jsx)("span", {})
 					})]
 				}),
-				ee.length > 0 ? /* @__PURE__ */ (0, I.jsxs)("fieldset", {
+				w.length > 0 ? /* @__PURE__ */ (0, I.jsxs)("fieldset", {
 					className: "climate-modes",
-					children: [/* @__PURE__ */ (0, I.jsx)("legend", { children: "Mode" }), /* @__PURE__ */ (0, I.jsx)("div", { children: ee.map((e) => /* @__PURE__ */ (0, I.jsxs)("button", {
+					children: [/* @__PURE__ */ (0, I.jsx)("legend", { children: "Mode" }), /* @__PURE__ */ (0, I.jsx)("div", { children: w.map((e) => /* @__PURE__ */ (0, I.jsxs)("button", {
 						type: "button",
 						"aria-label": `Set ${n} mode to ${Ke(e)}`,
 						"aria-pressed": f === e,
-						disabled: m === "pending",
-						onClick: () => y(e),
+						disabled: g === "pending",
+						onClick: () => x(e),
 						children: [(0, Xe.createElement)("ha-icon", { icon: Ye(e) }), /* @__PURE__ */ (0, I.jsx)("span", { children: Ke(e) })]
 					}, e)) })]
 				}) : /* @__PURE__ */ (0, I.jsxs)("p", {
 					className: "climate-mode-readout",
 					children: ["Mode ", /* @__PURE__ */ (0, I.jsx)("strong", { children: Ke(i?.state ?? "off") })]
 				}),
-				h && /* @__PURE__ */ (0, I.jsx)("span", {
+				_ && /* @__PURE__ */ (0, I.jsx)("span", {
 					className: "climate-error",
 					role: "alert",
-					children: h
+					children: _
 				})
 			]
 		})]

@@ -41,6 +41,8 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Climate drag gestures now stop at the missing arc segment for the remainder of the gesture, preventing endpoint traversal, and the mode group no longer uses a visually notched form legend.
+- The Climate temperature scale now transitions from cool blue/cyan to a warm orange maximum instead of green/purple, matching the meaning of the range.
 - Climate now draws the arc and handle from one geometry source, keeping the knob on the stroke centreline, and clamps pointer movement in the lower gap to the nearest endpoint instead of wrapping minimum to maximum.
 - The Climate arc is now directly draggable and keyboard-operable, current temperature sits inside the dial hierarchy, and HVAC modes use conventional icon buttons while power remains the separate card toggle.
 - Shared app frames and liquid-glass detail sheets now own their SDK styling, so Climate and future apps render controls as fixed overlays; active Climate cards now use the same high-contrast on-state language as Lights.

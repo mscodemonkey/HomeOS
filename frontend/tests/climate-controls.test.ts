@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { temperatureFromArcPoint } from "../src/apps/climate/climate-arc";
+import { climateArcSample, temperatureFromArcPoint } from "../src/apps/climate/climate-arc";
 
 describe("Climate temperature arc", () => {
   it("clamps the lower dead zone to the minimum instead of wrapping to maximum", () => {
@@ -12,5 +12,9 @@ describe("Climate temperature arc", () => {
 
   it("maps the top of the shared arc geometry to the midpoint", () => {
     expect(temperatureFromArcPoint(150, 34, 8, 30, 1)).toBe(19);
+  });
+
+  it("marks the missing section as a drag-stopping gap", () => {
+    expect(climateArcSample(150, 266, 8, 30, 1)).toMatchObject({ inGap: true });
   });
 });

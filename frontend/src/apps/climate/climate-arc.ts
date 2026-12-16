@@ -15,13 +15,16 @@ export const climateArcPath = `M ${arcStart.x} ${arcStart.y} A ${ARC_RADIUS} ${A
 
 export function climateArcAngle(progress: number): number { return ARC_START + progress * ARC_SWEEP; }
 
-export function temperatureFromArcPoint(x: number, y: number, minimum: number, maximum: number, step: number): number {
+export function climateArcSample(x: number, y: number, minimum: number, maximum: number, step: number): { value: number; inGap: boolean } {
   let degrees = Math.atan2(y - ARC_CENTRE, x - ARC_CENTRE) * 180 / Math.PI;
   degrees = (degrees + 360) % 360;
-  if (degrees > 40 && degrees < ARC_START) degrees = degrees < 90 ? 40 : ARC_START;
+  const inGap = degrees > 40 && degrees < ARC_START;
+  if (inGap) degrees = degrees < 90 ? 40 : ARC_START;
   const unwrapped = degrees < ARC_START ? degrees + 360 : degrees;
   const progress = Math.min(1, Math.max(0, (unwrapped - ARC_START) / ARC_SWEEP));
-  return alignStep(minimum + progress * (maximum - minimum), minimum, maximum, step);
+  return { value: alignStep(minimum + progress * (maximum - minimum), minimum, maximum, step), inGap };
 }
+
+export function temperatureFromArcPoint(x: number, y: number, minimum: number, maximum: number, step: number): number { return climateArcSample(x, y, minimum, maximum, step).value; }
 
 function alignStep(value: number, minimum: number, maximum: number, step: number): number { return Math.min(maximum, Math.max(minimum, Number((minimum + Math.round((value - minimum) / step) * step).toFixed(2)))); }
