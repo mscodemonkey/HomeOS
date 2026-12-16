@@ -69,6 +69,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
 
   getStates() { return Object.values(this.states); }
   getEntity(entityId: string) { return this.states[entityId]; }
+  async refreshEntity(entityId: string) { return this.states[entityId]; }
 
   async getRegistries(): Promise<RegistrySnapshot> {
     return {
@@ -82,7 +83,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.4.12-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
+    return { version: "0.4.13-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {

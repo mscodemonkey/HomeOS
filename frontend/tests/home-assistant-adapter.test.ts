@@ -28,4 +28,16 @@ describe("InjectedHomeAssistantAdapter", () => {
       return_response: false,
     });
   });
+
+  it("reconciles an entity from a fresh Home Assistant state query", async () => {
+    const stale = { entity_id: "light.test", state: "off", attributes: {}, last_changed: "2026-12-16T00:00:00Z", last_updated: "2026-12-16T00:00:00Z" };
+    const fresh = { ...stale, state: "on", last_changed: "2026-12-16T00:00:01Z", last_updated: "2026-12-16T00:00:01Z" };
+    const sendMessagePromise = vi.fn().mockResolvedValue([fresh]);
+    const hass: HassLike = { connection: { sendMessagePromise }, states: { "light.test": stale }, callService: vi.fn() };
+    const adapter = new InjectedHomeAssistantAdapter(hass);
+
+    await expect(adapter.refreshEntity("light.test")).resolves.toEqual(fresh);
+    expect(sendMessagePromise).toHaveBeenCalledWith({ type: "get_states" });
+    expect(adapter.getEntity("light.test")?.state).toBe("on");
+  });
 });

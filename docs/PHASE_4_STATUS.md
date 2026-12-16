@@ -73,3 +73,10 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - Validation passed with 80 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build. Live Home Assistant validation confirmed the final injected bundle computes the unavailable glyph at `rgb(154, 168, 184)` with a 7% white icon-container edge, renders no warning badge and visibly softens the wallpaper behind the Lights app. No light command or configuration change was made.
 - HomeOS 0.4.12 allows the capability row's decorative pulse pseudo-elements to overflow their layout cell, preventing the outward ring from being cut off on its left edge while leaving the visible glyph and control alignment unchanged.
 - Live validation on Hue Go Martin confirmed the complete ring is visible and all four capability rows use the corrected overflow behavior; no light command was issued.
+
+## Increment 7 — reconciled confirmation and self-contained details
+
+- HomeOS 0.4.13 performs a fresh authenticated `get_states` reconciliation before a 10-second confirmation timeout becomes an error. A successful command whose pushed panel snapshot was missed or delayed now adopts the authoritative fresh entity state; actual service rejection still fails immediately and a genuinely mismatched fresh state still produces the error pulse.
+- Light details now include a capability-independent power switch with the same pending, confirmed and error feedback as other controls. The Effect selector uses a custom chevron inset 24px from its edge.
+- App-route wallpaper depth is reduced from 15px blur/82% saturation/18% veil to 9px/92%/10%; Reduced Glass uses 4px/96%, while Opaque remains solid.
+- Validation passes with 82 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build. On Home Assistant 2026.12.2, Hue Go Martin's detail switch confirmed off → on and restored on → off through live state updates; the deployed filter and chevron offsets matched the intended values.

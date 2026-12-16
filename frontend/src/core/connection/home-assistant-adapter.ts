@@ -1,4 +1,4 @@
-import type { HassLike, RegistrySnapshot } from "../../types/home-assistant";
+import type { HassEntity, HassLike, RegistrySnapshot } from "../../types/home-assistant";
 import type {
   ConfigurationEnvelope,
   HomeAssistantAdapter,
@@ -19,6 +19,7 @@ export class InjectedHomeAssistantAdapter implements HomeAssistantAdapter {
   readonly mode = "home-assistant" as const;
   private hass: HassLike;
   private readonly listeners = new Set<() => void>();
+  private readonly reconciledStates = new Map<string, HassEntity>();
 
   constructor(hass: HassLike) {
     this.hass = hass;
@@ -26,15 +27,30 @@ export class InjectedHomeAssistantAdapter implements HomeAssistantAdapter {
 
   updateHass(hass: HassLike): void {
     this.hass = hass;
+    for (const [entityId, reconciled] of this.reconciledStates) {
+      const pushed = hass.states[entityId];
+      if (pushed && pushed.last_updated >= reconciled.last_updated) this.reconciledStates.delete(entityId);
+    }
     this.listeners.forEach((listener) => listener());
   }
 
   getStates() {
-    return Object.values(this.hass.states);
+    const states = { ...this.hass.states };
+    for (const [entityId, entity] of this.reconciledStates) states[entityId] = entity;
+    return Object.values(states);
   }
 
   getEntity(entityId: string) {
-    return this.hass.states[entityId];
+    return this.reconciledStates.get(entityId) ?? this.hass.states[entityId];
+  }
+
+  async refreshEntity(entityId: string) {
+    const states = await this.hass.connection.sendMessagePromise<HassEntity[]>({ type: "get_states" });
+    const entity = states.find((candidate) => candidate.entity_id === entityId);
+    if (entity) this.reconciledStates.set(entityId, entity);
+    else this.reconciledStates.delete(entityId);
+    this.listeners.forEach((listener) => listener());
+    return entity;
   }
 
   async getRegistries(): Promise<RegistrySnapshot> {

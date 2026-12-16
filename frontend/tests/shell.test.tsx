@@ -37,6 +37,12 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close Mock Phase Zero Light details" }));
     const advancedToggle = screen.getByRole("button", { name: /Turn off Advanced colour light/ });
     fireEvent.keyDown(advancedToggle, { key: "Enter", shiftKey: true });
+    const power = screen.getByRole("switch", { name: "Turn off Advanced colour light" });
+    expect(power).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(power);
+    await waitFor(() => expect(adapter.getEntity("light.advanced_fixture")?.state).toBe("off"));
+    fireEvent.click(screen.getByRole("switch", { name: "Turn on Advanced colour light" }));
+    await waitFor(() => expect(adapter.getEntity("light.advanced_fixture")?.state).toBe("on"));
     expect(screen.getByRole("slider", { name: "Advanced colour light brightness" })).toBeVisible();
     expect(screen.getByRole("slider", { name: "Advanced colour light colour temperature" })).toBeVisible();
     expect(screen.getByLabelText("Advanced colour light colour")).toBeVisible();
@@ -80,6 +86,21 @@ describe("HomeOSShell", () => {
     await waitFor(() => expect(toggle.querySelector(".light-state-icon")).toHaveClass("feedback-error"));
     expect(screen.getByRole("alert")).toHaveTextContent("Rejected by Home Assistant");
     expect(toggle).toHaveAccessibleName(/Rejected by Home Assistant/);
+  });
+
+  it("reconciles fresh Home Assistant state before reporting a confirmation timeout", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    vi.spyOn(adapter, "subscribe").mockReturnValue(() => undefined);
+    const refreshEntity = vi.spyOn(adapter, "refreshEntity");
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
+    const toggle = await screen.findByRole("button", { name: /Turn on Mock Phase Zero Light/ });
+    vi.useFakeTimers();
+    fireEvent.click(toggle);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(refreshEntity).toHaveBeenCalledWith("light.phase_zero_test");
+    expect(screen.getByRole("button", { name: /Turn off Mock Phase Zero Light/ })).not.toHaveAccessibleName(/did not confirm|Could not verify/);
+    vi.useRealTimers();
   });
 
   it("supports explicit theme and glass quality controls", async () => {

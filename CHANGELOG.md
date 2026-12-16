@@ -17,6 +17,7 @@ All notable changes will be documented here.
 - Softer liquid-glass perimeter highlights so the control sheet reads as refractive material instead of an outlined card.
 - Glass off-state light pills, subtle icon-container hairlines, and a neutral outlined glyph for unavailable lights without a separate warning badge.
 - App-route depth treatment that softly blurs and desaturates the wallpaper behind open apps, with reduced and opaque glass fallbacks.
+- A confirmed-state power switch inside light detail controls, including lights opened while off.
 
 - Phase 3 schema 3 foundation for profile-owned appearance, pages, app/folder/widget layout items, dock references and Control Centre configuration.
 - Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.
@@ -32,6 +33,8 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Reconcile a fresh Home Assistant state snapshot before treating a successful light service call as an unconfirmed failure.
+- Inset the custom effect-select chevron and reduce app-route wallpaper blur so app depth retains more wallpaper detail.
 - Prevent capability-control feedback rings from being clipped at the left edge of the control row.
 - Inline the home-screen stylesheet in the Home Assistant custom panel so launcher grids, glass widget surfaces, spacing and edit controls render in production instead of relying on an unreferenced extracted CSS asset.
 - Phase 0 repository scaffold.

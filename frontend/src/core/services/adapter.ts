@@ -51,6 +51,7 @@ export interface HomeAssistantAdapter {
   readonly mode: "home-assistant" | "mock";
   getStates(): HassEntity[];
   getEntity(entityId: string): HassEntity | undefined;
+  refreshEntity(entityId: string): Promise<HassEntity | undefined>;
   getRegistries(): Promise<RegistrySnapshot>;
   getInfo(): Promise<InstallationInfo>;
   getConfiguration(): Promise<ConfigurationEnvelope>;
