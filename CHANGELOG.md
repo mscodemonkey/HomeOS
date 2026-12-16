@@ -32,6 +32,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Prevent capability-control feedback rings from being clipped at the left edge of the control row.
 - Inline the home-screen stylesheet in the Home Assistant custom panel so launcher grids, glass widget surfaces, spacing and edit controls render in production instead of relying on an unreferenced extracted CSS asset.
 - Phase 0 repository scaffold.
 - Minimal custom panel, authenticated connection adapter, registry diagnostics, guarded light control, versioned configuration storage, and mock mode.
