@@ -22,3 +22,8 @@
 
 - No Phase 2 exit blocker remains. HomeOS 0.2.11 passed live administrator save, reload, Core-restart, virtual-group lifecycle and adjacent-order persistence validation on 2026-12-06.
 - The Vite `inlineDynamicImports` deprecation warning is build-tool maintenance work; current mock and integration builds pass and produce a single panel module as intended.
+
+## App SDK follow-up
+
+- Climate proved build-time discovery, manifest-owned icon identity, shared entity collection and confirmed actions. Badge providers, app settings contributions, deep links, service permission declarations, shared search/favourites/history/group-action primitives, and migration of legacy Lights internals remain SDK work. See `docs/APP_SDK.md` and ADR 0022.
+- Runtime installation of arbitrary third-party apps remains intentionally unsupported until signing, compatibility, upgrade, permissions and sandbox policies are designed and approved.

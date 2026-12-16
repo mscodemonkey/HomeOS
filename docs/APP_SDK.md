@@ -68,6 +68,19 @@ The manifest owns the launcher identity. `icon` accepts an HA `mdi:` glyph or a 
 
 `AppHost` lazy-loads the app, provides a loading state, isolates render failures, and supplies a safe return-to-Home path. Metadata automatically feeds launcher discovery, folders, badge settings, Control Centre app selection and Devices inclusion policy.
 
-## Still shared manually
+## Shared app hooks
 
-Phase 4 will next extract entity collection/grouping and confirmed-action hooks from Lights while implementing Climate. Until those hooks land, use `resolveAppEntities`, `resolveCapabilities`, `AppFrame`, `BottomSheet`, `EmptyState` and `ErrorState` directly rather than copying connection logic.
+- `useAppEntities(adapter, appId, domains)` loads configuration and registries, applies the central inclusion policy, groups resolved entities by HA area, subscribes to updates, and reports loading/error/house-wide recovery.
+- `useConfirmedAction(adapter, entityId)` runs a service request, waits for a caller-supplied state predicate, performs an authoritative timeout refresh, and exposes pending/error phases.
+
+Climate is the first app authored solely against the SDK and these hooks. Lights predates them and should migrate in a focused follow-up.
+
+## Recorded SDK follow-up
+
+- Move app badge calculation out of the hard-coded `HomeScreen.badgeForApp` switch and into an optional manifest provider.
+- Add declarative service/permission metadata before separately distributed apps are considered.
+- Add shared search, favourites, history and partial-failure group-action primitives required by the Phase 4 exit criteria.
+- Add an app-owned settings contribution point instead of bespoke settings routes.
+- Add deep-link and navigation-state contracts for details/history screens.
+- Migrate Lights entity loading and confirmed actions to the SDK hooks, then remove its duplicated implementations.
+- Decide signing, compatibility, upgrade and sandbox policy before supporting packages not bundled with HomeOS.

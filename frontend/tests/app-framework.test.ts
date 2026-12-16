@@ -10,6 +10,11 @@ describe("HomeOS app framework", () => {
     expect(lights?.icon).toBe("mdi:lightbulb");
     expect(lights?.iconTheme).toMatchObject({ gradientStart: "#ffd43b", gradientEnd: "#ff9f0a" });
     expect(appRegistry.filter((app) => app.id === "lights")).toHaveLength(1);
+    const climate = getAppDefinition("climate");
+    expect(climate?.kind).toBe("app");
+    expect(climate?.load).toBeTypeOf("function");
+    expect(climate?.icon).toBe("mdi:thermostat");
+    expect(appRegistry.filter((app) => app.id === "climate")).toHaveLength(1);
   });
 
   it("validates app ids and executable module loaders", () => {

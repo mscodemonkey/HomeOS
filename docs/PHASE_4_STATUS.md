@@ -96,3 +96,14 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - App manifests also own their launcher glyph, foreground, gradient and optional shadow colours. Every launcher surface consumes those tokens, so a plugin's visual identity requires no shell CSS.
 - Validation passes with 85 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build. Live Home Assistant validation confirmed the discovered Lights module opens through the generic host with Home and Manage navigation intact; no device command was sent.
 - HomeOS 0.4.19 live validation additionally confirmed the Lights manifest—not shell CSS—produces its yellow gradient, cream foreground and shadow consistently before the hosted app opens.
+
+## Increment 10 — Climate SDK proof
+
+- Climate is added only through its auto-discovered app manifest; no shell, launcher, Control Centre or Devices route is changed. It uses the new shared entity-collection and confirmed-action hooks rather than copying Home Assistant connection logic.
+- The first functional increment groups climate entities by HA area, reports active counts and startup/unavailable states, displays HA-provided current/target temperatures and units, and opens a liquid-glass detail sheet with a large target display and accessible decrease/increase controls.
+- Target changes use the entity's actual `min_temp`, `max_temp` and `target_temp_step`, call `climate.set_temperature`, disable repeated input while pending, reconcile from subscribed state, and authoritatively refresh before timeout failure.
+- HVAC modes, fan/swing/presets, humidity, fan entities, zones, favourites, search, history and group controls remain outstanding and are not represented as complete. SDK gaps discovered by Climate are recorded in `docs/APP_SDK.md` and `docs/ISSUES.md`.
+- The recommended layout now presents Lights as a normal labelled home-screen app. New layouts omit it from the dock, and the exact legacy three-item recommended dock is non-destructively normalised to Climate and Switches while custom dock selections remain untouched.
+- Dock members are removed before responsive grid projection, so hidden dock references no longer leave the first visible launcher starting several cells into a row.
+- Local validation passes with 86 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build.
+- HomeOS 0.4.21 live validation on 2026-12-16 confirmed five real climate entities grouped by HA area, actual Celsius current/target values, active and unavailable states, and the generic app host navigation. No climate command was sent. The live launcher placed Lights at grid row 1, column 1 with its label and badge; the dock contained Climate and Switches only.

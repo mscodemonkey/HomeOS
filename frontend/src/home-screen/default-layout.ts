@@ -4,7 +4,9 @@ import type { HomeScreenConfiguration, HomeScreenItem } from "../core/services/a
 export const CANONICAL_COLUMNS = 4;
 
 export function createDefaultHomeScreen(apps: AppDefinition[]): HomeScreenConfiguration {
-  const items: HomeScreenItem[] = apps.map((app, index) => ({
+  const preferredDockAppIds = new Set(["climate", "switches"]);
+  const orderedApps = [...apps.filter((app) => !preferredDockAppIds.has(app.id)), ...apps.filter((app) => preferredDockAppIds.has(app.id))];
+  const items: HomeScreenItem[] = orderedApps.map((app, index) => ({
     id: `app-${app.id}`,
     type: "app",
     appId: app.id,
@@ -15,7 +17,7 @@ export function createDefaultHomeScreen(apps: AppDefinition[]): HomeScreenConfig
       height: 1,
     },
   }));
-  const preferredDock = ["lights", "climate", "switches"]
+  const preferredDock = [...preferredDockAppIds]
     .map((id) => `app-${id}`)
     .filter((id) => items.some((item) => item.id === id));
   return { pages: [{ id: "main", name: "Home", items }], dock: preferredDock };

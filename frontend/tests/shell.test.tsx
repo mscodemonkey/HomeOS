@@ -9,6 +9,9 @@ describe("HomeOSShell", () => {
     expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
     const lightsLauncher = await screen.findByRole("button", { name: /Lights:/ });
     expect(lightsLauncher).toBeVisible();
+    expect(within(screen.getByLabelText("Dock")).queryByRole("button", { name: /Lights:/ })).not.toBeInTheDocument();
+    expect(lightsLauncher.closest(".home-grid")).not.toBeNull();
+    expect((lightsLauncher.closest(".home-launcher") as HTMLElement).style.gridColumn).toBe("1 / span 1");
     expect(lightsLauncher.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:lightbulb");
     fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);
     expect(screen.getByRole("heading", { name: "Settings" })).toBeVisible();
@@ -61,6 +64,21 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close Advanced colour light details" }));
     fireEvent.click(screen.getByRole("button", { name: "← Home" }));
     expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
+  });
+
+  it("discovers Climate through the SDK and confirms target temperature changes", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Climate: Temperature and comfort/ }));
+    expect(await screen.findByRole("heading", { name: "Climate" })).toBeVisible();
+    expect(await screen.findByText("21.5°C")).toBeVisible();
+    expect(screen.getByText("22°C")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: /Living room\. Heat\. Current 21\.5°C\. Target 22°C/ }));
+    const increase = screen.getByRole("button", { name: "Increase Living room target temperature" });
+    fireEvent.click(increase);
+    await waitFor(() => expect(adapter.getEntity("climate.living_room")?.attributes.temperature).toBe(22.5));
+    expect(screen.getAllByText("22.5°C")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Close Living room details" }));
   });
 
   it("animates the icon container until Home Assistant confirms a light state", async () => {

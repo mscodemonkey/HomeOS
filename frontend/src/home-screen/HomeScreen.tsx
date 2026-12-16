@@ -71,9 +71,8 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
   if (!draft || !appearance) return <p className="home-layout-status" role="status">{status}</p>;
   const activePage = draft.pages.find((page) => page.id === activePageId) ?? draft.pages[0]!;
   const columns = columnsForWidth(viewportWidth);
-  const projectedItems = projectLayout(visiblePageItems(activePage), CANONICAL_COLUMNS, columns);
   const dockIds = new Set(draft.dock);
-  const pageItems = projectedItems.filter((item) => !dockIds.has(item.id));
+  const pageItems = projectLayout(visiblePageItems(activePage).filter((item) => !dockIds.has(item.id)), CANONICAL_COLUMNS, columns);
   const allItems = draft.pages.flatMap((page) => page.items);
   const dockItems = draft.dock.map((id) => allItems.find((item) => item.id === id)).filter((item): item is HomeScreenItem => Boolean(item));
 
@@ -331,7 +330,9 @@ function ensureSystemLaunchers(configuration: HomeScreenConfiguration): HomeScre
     if (!exists) next = addAppLauncher(next, next.pages[0]!.id, `app-${appId}`, appId, CANONICAL_COLUMNS);
   }
   const systemIds = new Set(next.pages.flatMap((page) => page.items.filter((item): item is Extract<HomeScreenItem, { type: "app" }> => item.type === "app" && ["devices", "settings"].includes(item.appId)).map((item) => item.id)));
-  return { ...next, dock: next.dock.filter((id) => !systemIds.has(id)) };
+  const legacyRecommendedDock = ["app-lights", "app-climate", "app-switches"];
+  const usesLegacyRecommendedDock = next.dock.length === legacyRecommendedDock.length && legacyRecommendedDock.every((id) => next.dock.includes(id));
+  return { ...next, dock: next.dock.filter((id) => !systemIds.has(id) && !(usesLegacyRecommendedDock && id === "app-lights")) };
 }
 
 function gridStyle(item: HomeScreenItem): CSSProperties {

@@ -1,6 +1,6 @@
 # Phase 0 — Technical Validation status
 
-Last updated: 2026-12-06 (Australia/Brisbane)
+Last updated: 2026-12-16 (Australia/Brisbane)
 
 **Gate: PASSED — Phase 1 authorised on 2026-12-05.** Technical foundations were validated on real and isolated Home Assistant instances; the owner selected local deployment plus hosted HACS validation until launch preparation.
 
@@ -98,6 +98,13 @@ These results validate the local implementation only. They do not satisfy the re
 - Manually opened the standalone browser build at 0.1.1 and confirmed it identifies itself as `STANDALONE MOCK`, unauthenticated, with fixture-only states and registries.
 
 ## Phase boundary
+
+## Ongoing real-instance compatibility record — 2026-12-16
+
+- HomeOS 0.4.21 loaded through the existing authenticated panel on the real Home Assistant instance after `ha core check` and Core restart.
+- The panel read five real climate entities, HA area assignments, availability, HVAC activity, Celsius units and current/target temperatures without a manual token. No climate service was called during this validation.
+- The launcher rendered Lights as a labelled home-screen app at grid row 1, column 1 and did not include it in the dock, confirming the responsive layout fix on the live panel.
+
 
 Phase 1 design-system and shell work is authorised. Discovery policy, home-screen editing, widgets, and production app functionality remain gated to their later phases.
 

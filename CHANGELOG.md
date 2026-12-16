@@ -20,6 +20,10 @@ All notable changes will be documented here.
 - App-route depth treatment that softly blurs and desaturates the wallpaper behind open apps, with reduced and opaque glass fallbacks.
 - A confirmed-state power switch inside light detail controls, including lights opened while off.
 - A distinct pulsing Starting up state while Home Assistant is restoring the household light snapshot.
+- Climate SDK proof with area grouping, live current/target temperatures, HA units, startup/availability states, and confirmed min/max/step-aware target controls.
+- Shared app entity-collection and confirmed-action hooks used by Climate.
+- Lights moved from the recommended favourites dock to a normal labelled home-screen launcher, including a narrow migration for the untouched legacy recommended dock.
+- Home-grid projection now excludes dock members before placement, eliminating invisible reserved cells at the beginning of launcher rows.
 
 - Phase 3 schema 3 foundation for profile-owned appearance, pages, app/folder/widget layout items, dock references and Control Centre configuration.
 - Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.
