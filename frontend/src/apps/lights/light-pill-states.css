@@ -16,6 +16,24 @@
 
 .light-pill.unavailable { color: rgb(214 222 232 / 76%); }
 
+.light-pill.initialising { color: rgb(220 230 242 / 82%); }
+
+.light-pill.initialising .light-state-icon {
+  background: rgb(8 18 32 / 24%);
+  border-color: rgb(255 255 255 / 7%);
+  color: #a9bdd2;
+}
+
+.light-state-icon.feedback-connecting::before {
+  border-color: #76a9d7;
+  animation: light-echo-out 2.8s cubic-bezier(.2,.64,.35,1) infinite;
+}
+
+.light-state-icon.feedback-connecting::after {
+  border-color: #76a9d7;
+  animation: light-echo-out 2.8s 1.15s cubic-bezier(.2,.64,.35,1) infinite;
+}
+
 .light-pill.unavailable .light-state-icon {
   background: rgb(8 18 32 / 24%);
   border-color: rgb(255 255 255 / 7%);
@@ -36,4 +54,9 @@
   [data-homeos-theme="system"] .light-pill .light-state-icon {
     border-color: rgb(10 24 43 / 8%);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-state-icon.feedback-connecting::before { animation:none; opacity:.55; transform:scale(1.16); }
+  .light-state-icon.feedback-connecting::after { display:none; }
 }

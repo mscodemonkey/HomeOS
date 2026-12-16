@@ -76,6 +76,22 @@ describe("HomeOSShell", () => {
     expect(screen.queryByText("Command sent")).not.toBeInTheDocument();
   });
 
+  it("shows a connecting pulse before an entity's first live state arrives", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    const getRegistries = adapter.getRegistries.bind(adapter);
+    vi.spyOn(adapter, "getRegistries").mockImplementation(async () => {
+      const registries = await getRegistries();
+      return { ...registries, entities: [...registries.entities, { entity_id: "light.connecting_fixture", name: "Connecting fixture" }, { entity_id: "light.connecting_fixture_two", name: "Connecting fixture two" }, { entity_id: "light.connecting_fixture_three", name: "Connecting fixture three" }] };
+    });
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
+    const connecting = await screen.findByRole("button", { name: /Connecting fixture\. Connecting…/ });
+    expect(connecting).toHaveAttribute("aria-busy", "true");
+    expect(connecting).toHaveAttribute("aria-disabled", "true");
+    expect(connecting.querySelector(".light-state-icon")).toHaveClass("feedback-connecting");
+    expect(connecting.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:lightbulb-outline");
+  });
+
   it("uses one accessible error pulse when a light command fails", async () => {
     const adapter = new MockHomeAssistantAdapter();
     vi.spyOn(adapter, "callService").mockResolvedValue({ success: false, error: "Rejected by Home Assistant" });
