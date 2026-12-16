@@ -23,6 +23,12 @@
 @media (max-width:599px) and (prefers-color-scheme:light) { :root[data-homeos-theme="system"],.homeos-shell[data-homeos-theme="system"],.homeos-route-root[data-homeos-theme="system"] { --wallpaper:linear-gradient(rgb(255 255 255 / 9%),rgb(255 255 255 / 5%)),url("/homeos_static/wallpapers/homeos-alpine-dawn-portrait.jpg") center/cover no-repeat fixed; } }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 .homeos-route-root { min-height:100vh; color:var(--text-primary); background:var(--wallpaper); }
+.app-route { position:relative; isolation:isolate; background:var(--surface-strong); }
+.app-route::before { content:""; position:fixed; z-index:-2; inset:-24px; background:var(--wallpaper); filter:blur(15px) saturate(82%); transform:scale(1.025); }
+.app-route::after { content:""; position:fixed; z-index:-1; inset:0; background:rgb(4 13 27 / 18%); pointer-events:none; }
+.app-route[data-homeos-glass="reduced"]::before { filter:blur(8px) saturate(88%); }
+.app-route[data-homeos-glass="opaque"]::before { background:var(--surface-strong); filter:none; transform:none; }
+.app-route[data-homeos-glass="opaque"]::after { background:transparent; }
 button, input, textarea { font: inherit; }
 button { min-height: var(--touch-target); }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

@@ -19,13 +19,17 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={adapter} />);
     fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
     expect(await screen.findByRole("heading", { name: "Lights" })).toBeVisible();
+    expect(document.querySelector(".homeos-route-root")).toHaveClass("app-route");
     expect(screen.getByText("1 of 3 on")).toBeVisible();
     const toggle = screen.getByRole("button", { name: /Turn on Mock Phase Zero Light/ });
     fireEvent.click(toggle);
     await waitFor(() => expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on"));
     expect(screen.queryByText("Command sent")).not.toBeInTheDocument();
     expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on");
-    expect(screen.getByRole("button", { name: /Turn on Unavailable fixture/ })).toHaveAttribute("aria-disabled", "true");
+    const unavailable = screen.getByRole("button", { name: /Turn on Unavailable fixture/ });
+    expect(unavailable).toHaveAttribute("aria-disabled", "true");
+    expect(unavailable.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:lightbulb-outline");
+    expect(unavailable.querySelector(".unavailable-mark")).not.toBeInTheDocument();
     const basicToggle = screen.getByRole("button", { name: /Turn off Mock Phase Zero Light/ });
     fireEvent.keyDown(basicToggle, { key: "Enter", shiftKey: true });
     expect(screen.getByText("This light supports on/off only.")).toBeVisible();

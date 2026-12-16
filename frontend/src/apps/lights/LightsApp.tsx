@@ -5,8 +5,11 @@ import { resolveCapabilities } from "../../core/capabilities/resolver";
 import type { ConfigurationEnvelope, HomeAssistantAdapter } from "../../core/services/adapter";
 import type { RegistrySnapshot } from "../../types/home-assistant";
 import { resolveAppEntities } from "../shared/resolve-app-entities";
-import styles from "./lights-app.css?inline";
+import baseStyles from "./lights-app.css?inline";
 import detailStyles from "./light-details.css?inline";
+import pillStateStyles from "./light-pill-states.css?inline";
+
+const styles = `${baseStyles}\n${pillStateStyles}`;
 
 export function LightsApp({ adapter, onBack, onManage }: { adapter: HomeAssistantAdapter; onBack: () => void; onManage: () => void }) {
   const [, refresh] = useState(0);
@@ -44,6 +47,7 @@ function LightPill({ adapter, entityId, registryIcon, name, feedback, onToggle, 
   const isOn = entity?.state === "on";
   const brightness = typeof entity?.attributes.brightness === "number" ? Math.round(entity.attributes.brightness / 2.55) : undefined;
   const assignedIcon = typeof entity?.attributes.icon === "string" ? entity.attributes.icon : registryIcon ?? "mdi:lightbulb";
+  const presentationIcon = unavailable ? "mdi:lightbulb-outline" : assignedIcon;
   const timer = useRef<number | undefined>(undefined);
   const longPressed = useRef(false);
   const startPress = () => { longPressed.current = false; timer.current = window.setTimeout(() => { longPressed.current = true; onDetails(); }, 550); };
@@ -51,7 +55,7 @@ function LightPill({ adapter, entityId, registryIcon, name, feedback, onToggle, 
   const pending = feedback?.phase === "pending";
   const activate = () => { if (longPressed.current) { longPressed.current = false; return; } if (!unavailable && !pending) onToggle(!isOn); };
   const stateText = unavailable ? "No response" : isOn && brightness !== undefined ? `${brightness}%` : isOn ? "On" : "Off";
-  return <article className={`light-pill ${isOn ? "on" : "off"} ${unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}.${pending ? " Waiting for confirmation." : feedback?.phase === "error" ? ` ${feedback.error}.` : ""} Long press for controls.`} aria-busy={pending} aria-disabled={unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className={`light-state-icon ${feedback ? `feedback-${feedback.phase}` : ""}`} aria-hidden="true">{createElement("ha-icon", { icon: assignedIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span>{unavailable && <span className="unavailable-mark" aria-hidden="true">!</span>}</button>{feedback?.phase === "error" && <span className="light-feedback-a11y" role="alert">{feedback.error}</span>}</article>;
+  return <article className={`light-pill ${isOn ? "on" : "off"} ${unavailable ? "unavailable" : ""}`}><button type="button" className="light-pill-button" aria-label={`${isOn ? "Turn off" : "Turn on"} ${name}. ${stateText}.${pending ? " Waiting for confirmation." : feedback?.phase === "error" ? ` ${feedback.error}.` : ""} Long press for controls.`} aria-busy={pending} aria-disabled={unavailable || pending} aria-keyshortcuts="Shift+Enter" aria-pressed={isOn} disabled={pending} onPointerDown={startPress} onPointerUp={endPress} onPointerCancel={endPress} onPointerLeave={endPress} onKeyDown={(event) => { if (event.key === "Enter" && event.shiftKey) { event.preventDefault(); longPressed.current = true; onDetails(); } }} onClick={activate}><span className={`light-state-icon ${feedback ? `feedback-${feedback.phase}` : ""}`} aria-hidden="true">{createElement("ha-icon", { icon: presentationIcon })}</span><span className="light-copy"><strong>{name}</strong><small>{stateText}</small></span></button>{feedback?.phase === "error" && <span className="light-feedback-a11y" role="alert">{feedback.error}</span>}</article>;
 }
 
 type DetailControl = "brightness" | "temperature" | "colour" | "effect";

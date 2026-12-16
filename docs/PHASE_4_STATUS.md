@@ -64,3 +64,10 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - The detail overlay is the single liquid-glass layer, using a softened refractive scrim, saturated blur, translucent gradients and edge highlights. Capability controls float directly on that surface without redundant nested pills.
 - HomeOS 0.4.10 reduces the sheet perimeter and inset-highlight contrast after live visual review, retaining depth through refraction and shadow rather than a pronounced white outline.
 - Tests verify that slider movement alone does not issue a command, release does, colour/effect selection applies immediately, and no Apply button or visible `Command sent` diagnostic remains.
+
+## Increment 6 — app depth and unavailable presentation
+
+- HomeOS 0.4.11 gives open apps visual depth by softly blurring and desaturating the wallpaper beneath them. Reduced-glass mode lowers the blur and opaque mode replaces it with a solid surface.
+- Off light pills now use the shared translucent glass language. A low-contrast inner hairline makes the circular icon container legible against dark wallpapers without turning it into a pronounced outline.
+- Unavailable lights no longer carry a separate exclamation badge. They use `mdi:lightbulb-outline` in a muted neutral colour, preserving the disabled semantics through the existing state text and accessible control state.
+- Validation passed with 80 frontend and 22 backend tests, ESLint, strict TypeScript, Ruff, package-structure validation and a production build. Live Home Assistant validation confirmed the final injected bundle computes the unavailable glyph at `rgb(154, 168, 184)` with a 7% white icon-container edge, renders no warning badge and visibly softens the wallpaper behind the Lights app. No light command or configuration change was made.

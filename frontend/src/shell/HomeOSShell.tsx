@@ -35,12 +35,12 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
     if (appId === "devices") setRoute("manage");
     if (appId === "lights") setRoute("lights");
   };
-  if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
-  if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
-  if (route === "lights") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><div className="shell-content"><LightsApp adapter={adapter} onBack={() => setRoute("home")} onManage={() => setRoute("manage")} /></div><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
+  if (route === "diagnostics") return <div className="homeos-route-root app-route" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
+  if (route === "manage") return <div className="homeos-route-root app-route" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
+  if (route === "lights") return <div className="homeos-route-root app-route" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><div className="shell-content"><LightsApp adapter={adapter} onBack={() => setRoute("home")} onManage={() => setRoute("manage")} /></div><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
 
   return (
-    <div className="homeos-shell" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}>
+    <div className={`homeos-shell ${route === "home" ? "" : "app-route"}`} data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}>
       <style>{shellStyles}</style>
       <a className="skip-link" href="#homeos-content">Skip to content</a>
       <main id="homeos-content" className="shell-content">
