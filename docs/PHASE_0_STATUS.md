@@ -107,6 +107,7 @@ These results validate the local implementation only. They do not satisfy the re
 - HomeOS 0.4.22 subsequently passed the same authenticated-panel path after `ha core check` and restart; a mobile-width live check confirmed the SDK-owned fixed dialog/backdrop presentation used by Climate.
 - HomeOS 0.4.23 passed `ha core check`, restart and authenticated mobile-width rendering with real Climate ranges and HVAC mode metadata. This validation was read-only.
 - HomeOS 0.4.24 passed `ha core check`, restart and read-only live validation of the draggable Climate control semantics, separate power switch and HA-provided non-Off mode buttons.
+- Live HA developer-state inspection confirmed `climate.bedroom_aircon` currently advertises `min_temp: 8`, `max_temp: 30` and a 1°C step. The owner identified this as a Gree integration metadata issue and will correct it there; HomeOS does not add an entity-specific assumption.
 
 
 Phase 1 design-system and shell work is authorised. Discovery policy, home-screen editing, widgets, and production app functionality remain gated to their later phases.
