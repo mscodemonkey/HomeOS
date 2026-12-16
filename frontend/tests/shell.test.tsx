@@ -234,9 +234,9 @@ describe("HomeOSShell", () => {
     expect(await screen.findByText("Recommended layout ready to save.")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
     fireEvent.click(screen.getByRole("button", { name: "Move Sensors down" }));
-    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    expect(screen.getByRole("button", { name: "Undo last home screen change" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Undo last home screen change" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done editing" }));
     expect(await screen.findByText("Layout saved at revision 1.")).toBeVisible();
   });
 
@@ -251,13 +251,14 @@ describe("HomeOSShell", () => {
     fireEvent.pointerMove(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     expect(screen.getByText("Layout changed. Save to keep it.")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Undo last home screen change" })).toBeEnabled();
   });
 
   it("creates, renames and moves a launcher between home-screen pages", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.change(screen.getByRole("textbox", { name: "New page name" }), { target: { value: "Upstairs" } });
     fireEvent.click(screen.getByRole("button", { name: "Add page" }));
     expect(screen.getByRole("tab", { name: "Upstairs" })).toHaveAttribute("aria-selected", "true");
@@ -276,6 +277,7 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.change(screen.getByRole("textbox", { name: "New folder name" }), { target: { value: "Monitoring" } });
     fireEvent.click(screen.getByRole("checkbox", { name: "Sensors" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Cameras" }));
@@ -293,6 +295,7 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.click(screen.getByRole("button", { name: /ClockLocal time and date/ }));
     expect(screen.getByRole("button", { name: "Configure Clock" })).toBeVisible();
     fireEvent.click(screen.getByRole("checkbox", { name: "Show seconds" }));
@@ -315,6 +318,7 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.click(screen.getByRole("button", { name: /SensorLive sensor reading/ }));
     const sensorPicker = screen.getByRole("combobox", { name: "Sensor entity" });
     expect(screen.getByRole("option", { name: "Mock Temperature" })).toBeVisible();
@@ -336,6 +340,7 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={adapter} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
 
     fireEvent.click(screen.getByRole("button", { name: /LightToggle and brightness/ }));
     fireEvent.change(screen.getByRole("combobox", { name: "Light entity" }), { target: { value: "light.phase_zero_test" } });
@@ -343,7 +348,7 @@ describe("HomeOSShell", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Climate entity" }), { target: { value: "climate.living_room" } });
     fireEvent.click(screen.getByRole("button", { name: /SceneActivate a scene/ }));
     fireEvent.change(screen.getByRole("combobox", { name: "Scene entity" }), { target: { value: "scene.evening" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done editing" }));
     await screen.findByText("Layout saved at revision 1.");
 
     fireEvent.click(screen.getByRole("button", { name: "Turn on Mock Phase Zero Light" }));
@@ -359,9 +364,10 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.click(screen.getByRole("button", { name: /LightToggle and brightness/ }));
     fireEvent.change(screen.getByRole("combobox", { name: "Light entity" }), { target: { value: "light.unavailable_fixture" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done editing" }));
     await screen.findByText("Layout saved at revision 1.");
     expect(screen.getByText("Unavailable")).toBeVisible();
     expect(screen.getByRole("button", { name: "Turn on Unavailable fixture" })).toBeDisabled();
@@ -389,6 +395,7 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.click(screen.getByRole("button", { name: /EnergyPower and energy flows/ }));
     const launcher = screen.getByRole("button", { name: /Energy: Power and energy flows/ }).closest(".home-launcher") as HTMLElement;
     fireEvent.click(within(launcher).getByRole("button", { name: "Add to dock" }));
@@ -403,11 +410,12 @@ describe("HomeOSShell", () => {
     render(<HomeOSShell adapter={adapter} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Customize Home Screen" }));
     fireEvent.change(screen.getByRole("combobox", { name: "Wallpaper" }), { target: { value: "aurora" } });
     fireEvent.change(screen.getByRole("combobox", { name: "Icon size" }), { target: { value: "large" } });
     fireEvent.click(screen.getByRole("checkbox", { name: "Show labels" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Lights badges" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done editing" }));
     await screen.findByText("Layout saved at revision 1.");
     const profile = (await adapter.getConfiguration()).configuration.profiles.default!;
     expect(profile.appearance).toMatchObject({ wallpaper: "aurora", iconSize: "large", showLabels: false, badgeApps: { lights: false } });

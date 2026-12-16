@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Home-screen editing now opens as a focused launcher rearrangement mode: icons jiggle, drag-and-drop snaps to the grid, and a top checkmark saves and exits. Structural, widget and appearance tools remain available behind a separate `＋` control instead of expanding across the home screen.
 - Climate detail controls now expose capability-driven fan speed: Auto is a separate switch and HA-advertised manual speeds form a discrete, endpoint-aligned slider with confirmation feedback.
 - Climate now follows the Lights interaction model: tap toggles power with confirmed-state feedback, while long press or Shift+Enter opens an HA-capability-aware temperature arc and immediate mode selector.
 - Climate details retain a dedicated confirmed Power switch for completeness; Off is not duplicated among the conventional HVAC mode buttons.

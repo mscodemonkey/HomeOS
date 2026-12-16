@@ -145,7 +145,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (e._status === 1) return e._result.default;
 		throw e._result;
 	}
-	var ce = typeof reportError == "function" ? reportError : function(e) {
+	var k = typeof reportError == "function" ? reportError : function(e) {
 		if (typeof window == "object" && typeof window.ErrorEvent == "function") {
 			var t = new window.ErrorEvent("error", {
 				bubbles: !0,
@@ -160,26 +160,26 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		console.error(e);
 	};
-	function le(e) {
+	function ce(e) {
 		var t = w.T, n = {};
 		n.types = t === null ? null : t.types, w.T = n;
 		try {
 			var r = e(), i = w.S;
-			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(C, ce);
+			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(C, k);
 		} catch (e) {
-			ce(e);
+			k(e);
 		} finally {
 			t !== null && n.types !== null && (t.types = n.types), w.T = t;
 		}
 	}
-	function k(e) {
+	function A(e) {
 		var t = w.T;
 		if (t !== null) {
 			var n = t.types;
 			n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e);
-		} else le(k.bind(null, e));
+		} else ce(A.bind(null, e));
 	}
-	var ue = {
+	var le = {
 		map: O,
 		forEach: function(e, t, n) {
 			O(e, function() {
@@ -202,12 +202,12 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			return e;
 		}
 	};
-	e.Activity = f, e.Children = ue, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = x, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = w, e.__COMPILER_RUNTIME = {
+	e.Activity = f, e.Children = le, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = x, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = w, e.__COMPILER_RUNTIME = {
 		__proto__: null,
 		c: function(e) {
 			return w.H.useMemoCache(e);
 		}
-	}, e.addTransitionType = k, e.cache = function(e) {
+	}, e.addTransitionType = A, e.cache = function(e) {
 		return function() {
 			return e.apply(null, arguments);
 		};
@@ -269,7 +269,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			type: e,
 			compare: t === void 0 ? null : t
 		};
-	}, e.startTransition = le, e.unstable_useCacheRefresh = function() {
+	}, e.startTransition = ce, e.unstable_useCacheRefresh = function() {
 		return w.H.useCacheRefresh();
 	}, e.use = function(e) {
 		return w.H.use(e);
@@ -818,23 +818,23 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		return null;
 	}
-	var E = Object.assign, D = Symbol.for("react.element"), te = Symbol.for("react.transitional.element"), ne = Symbol.for("react.portal"), re = Symbol.for("react.fragment"), ie = Symbol.for("react.strict_mode"), ae = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), O = Symbol.for("react.context"), se = Symbol.for("react.forward_ref"), ce = Symbol.for("react.suspense"), le = Symbol.for("react.suspense_list"), k = Symbol.for("react.memo"), ue = Symbol.for("react.lazy"), de = Symbol.for("react.activity"), fe = Symbol.for("react.legacy_hidden"), pe = Symbol.for("react.memo_cache_sentinel"), me = Symbol.for("react.view_transition"), he = Symbol.for("react.recoverable"), ge = Symbol.iterator;
-	function _e(e) {
-		return typeof e != "object" || !e ? null : (e = ge && e[ge] || e["@@iterator"], typeof e == "function" ? e : null);
+	var E = Object.assign, D = Symbol.for("react.element"), te = Symbol.for("react.transitional.element"), ne = Symbol.for("react.portal"), re = Symbol.for("react.fragment"), ie = Symbol.for("react.strict_mode"), ae = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), O = Symbol.for("react.context"), se = Symbol.for("react.forward_ref"), k = Symbol.for("react.suspense"), ce = Symbol.for("react.suspense_list"), A = Symbol.for("react.memo"), le = Symbol.for("react.lazy"), ue = Symbol.for("react.activity"), de = Symbol.for("react.legacy_hidden"), fe = Symbol.for("react.memo_cache_sentinel"), pe = Symbol.for("react.view_transition"), me = Symbol.for("react.recoverable"), he = Symbol.iterator;
+	function ge(e) {
+		return typeof e != "object" || !e ? null : (e = he && e[he] || e["@@iterator"], typeof e == "function" ? e : null);
 	}
-	var A = Symbol.for("react.client.reference");
+	var _e = Symbol.for("react.client.reference");
 	function ve(e) {
 		if (e == null) return null;
-		if (typeof e == "function") return e.$$typeof === A ? null : e.displayName || e.name || null;
+		if (typeof e == "function") return e.$$typeof === _e ? null : e.displayName || e.name || null;
 		if (typeof e == "string") return e;
 		switch (e) {
 			case re: return "Fragment";
 			case ae: return "Profiler";
 			case ie: return "StrictMode";
-			case ce: return "Suspense";
-			case le: return "SuspenseList";
-			case de: return "Activity";
-			case me: return "ViewTransition";
+			case k: return "Suspense";
+			case ce: return "SuspenseList";
+			case ue: return "Activity";
+			case pe: return "ViewTransition";
 		}
 		if (typeof e == "object") switch (e.$$typeof) {
 			case ne: return "Portal";
@@ -843,8 +843,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			case se:
 				var t = e.render;
 				return e = e.displayName, e ||= (e = t.displayName || t.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
-			case k: return t = e.displayName || null, t === null ? ve(e.type) || "Memo" : t;
-			case ue:
+			case A: return t = e.displayName || null, t === null ? ve(e.type) || "Memo" : t;
+			case le:
 				t = e._payload, e = e._init;
 				try {
 					return ve(e(t));
@@ -852,20 +852,20 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		return null;
 	}
-	var ye = Array.isArray, j = n.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, M = r.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, be = {
+	var j = Array.isArray, M = n.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, N = r.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ye = {
 		pending: !1,
 		data: null,
 		method: null,
 		action: null
-	}, N = [], xe = -1;
+	}, be = [], xe = -1;
 	function P(e) {
 		return { current: e };
 	}
 	function Se(e) {
-		0 > xe || (e.current = N[xe], N[xe] = null, xe--);
+		0 > xe || (e.current = be[xe], be[xe] = null, xe--);
 	}
 	function F(e, t) {
-		xe++, N[xe] = e.current, e.current = t;
+		xe++, be[xe] = e.current, e.current = t;
 	}
 	var Ce = P(null), we = P(null), Te = P(null), Ee = P(null);
 	function De(e, t) {
@@ -897,7 +897,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		t !== n && (F(we, e), F(Ce, n));
 	}
 	function Ae(e) {
-		we.current === e && (Se(Ce), Se(we)), Ee.current === e && (Se(Ee), sh._currentValue = be);
+		we.current === e && (Se(Ce), Se(we)), Ee.current === e && (Se(Ee), sh._currentValue = ye);
 	}
 	var je, Me;
 	function Ne(e) {
@@ -1196,15 +1196,15 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		return e &= -e, 2 < e ? 8 < e ? e & 0x7ffffff ? 32 : 268435456 : 8 : 2;
 	}
 	function xt() {
-		var e = M.p;
+		var e = N.p;
 		return e === 0 ? (e = window.event, e === void 0 ? 32 : Ch(e.type)) : e;
 	}
 	function St(e, t) {
-		var n = M.p;
+		var n = N.p;
 		try {
-			return M.p = e, t();
+			return N.p = e, t();
 		} finally {
-			M.p = n;
+			N.p = n;
 		}
 	}
 	var Ct = Math.random().toString(36).slice(2), L = "__reactFiber$" + Ct, R = "__reactProps$" + Ct, wt = "__reactContainer$" + Ct, Tt = "__reactEvents$" + Ct, Et = "__reactListeners$" + Ct, Dt = "__reactHandles$" + Ct, Ot = "__reactResources$" + Ct, kt = "__reactMarker$" + Ct, At = "__reactLoad$" + Ct;
@@ -1414,7 +1414,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (t == null) {
 			if (r != null) {
 				if (n != null) throw Error(i(92));
-				if (ye(r)) {
+				if (j(r)) {
 					if (1 < r.length) throw Error(i(93));
 					r = r[0];
 				}
@@ -2159,16 +2159,16 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (r = e, typeof r == "function") Ni(r) && (s = 1);
 		else if (typeof r == "string") s = qm(e, n, Ce.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (r) {
-			case de: return e = Mi(31, n, t, a), e.elementType = de, e.lanes = o, e;
+			case ue: return e = Mi(31, n, t, a), e.elementType = ue, e.lanes = o, e;
 			case re: return Li(n.children, a, o, t);
 			case ie:
 				s = 8, a |= 24;
 				break;
 			case ae: return e = Mi(12, n, t, a | 2), e.elementType = ae, e.lanes = o, e;
-			case ce: return e = Mi(13, n, t, a), e.elementType = ce, e.lanes = o, e;
-			case le: return e = Mi(19, n, t, a), e.elementType = le, e.lanes = o, e;
-			case fe:
-			case me: return e = a | 32, e = Mi(30, n, t, e), e.elementType = me, e.lanes = o, e.stateNode = {
+			case k: return e = Mi(13, n, t, a), e.elementType = k, e.lanes = o, e;
+			case ce: return e = Mi(19, n, t, a), e.elementType = ce, e.lanes = o, e;
+			case de:
+			case pe: return e = a | 32, e = Mi(30, n, t, e), e.elementType = pe, e.lanes = o, e.stateNode = {
 				autoName: null,
 				paired: null,
 				clones: null,
@@ -2185,10 +2185,10 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					case se:
 						s = 11;
 						break e;
-					case k:
+					case A:
 						s = 14;
 						break e;
-					case ue:
+					case le:
 						s = 16, r = null;
 						break e;
 				}
@@ -2518,8 +2518,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			for (r.status = "rejected", r.reason = e, e = 0; e < n.length; e++) (0, n[e])(void 0);
 		}), r;
 	}
-	var Ua = j.S;
-	j.S = function(e, t) {
+	var Ua = M.S;
+	M.S = function(e, t) {
 		if (hd = Ue(), typeof t == "object" && t && typeof t.then == "function" && Ba(e, t), Pa !== null) for (var n = bf; n !== null;) Na(n, Pa), n = n.next;
 		if (n = e.types, n !== null) {
 			for (var r = bf; r !== null;) Na(r, n), r = r.next;
@@ -2636,7 +2636,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		function l(e, t, n, r) {
 			var i = n.type;
-			return i === re ? (e = d(e, t, n.props.children, r, n.key), so(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === ue && eo(i) === t.type) ? (t = a(t, n.props), so(t, n), t.return = e, t) : (t = Ii(n.type, n.key, n.props, null, e.mode, r), so(t, n), t.return = e, t);
+			return i === re ? (e = d(e, t, n.props.children, r, n.key), so(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === le && eo(i) === t.type) ? (t = a(t, n.props), so(t, n), t.return = e, t) : (t = Ii(n.type, n.key, n.props, null, e.mode, r), so(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
 			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = Bi(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
@@ -2650,9 +2650,9 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				switch (t.$$typeof) {
 					case te: return n = Ii(t.type, t.key, t.props, null, e.mode, n), so(n, t), n.return = e, n;
 					case ne: return t = Bi(t, e.mode, n), t.return = e, t;
-					case ue: return t = eo(t), f(e, t, n);
+					case le: return t = eo(t), f(e, t, n);
 				}
-				if (ye(t) || _e(t)) return t = Li(t, e.mode, n, null), t.return = e, t;
+				if (j(t) || ge(t)) return t = Li(t, e.mode, n, null), t.return = e, t;
 				if (typeof t.then == "function") return f(e, oo(t), n);
 				if (t.$$typeof === O) return f(e, Ta(e, t), n);
 				co(e, t);
@@ -2666,9 +2666,9 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				switch (n.$$typeof) {
 					case te: return n.key === i ? l(e, t, n, r) : null;
 					case ne: return n.key === i ? u(e, t, n, r) : null;
-					case ue: return n = eo(n), p(e, t, n, r);
+					case le: return n = eo(n), p(e, t, n, r);
 				}
-				if (ye(n) || _e(n)) return i === null ? d(e, t, n, r, null) : null;
+				if (j(n) || ge(n)) return i === null ? d(e, t, n, r, null) : null;
 				if (typeof n.then == "function") return p(e, t, oo(n), r);
 				if (n.$$typeof === O) return p(e, t, Ta(e, n), r);
 				co(e, n);
@@ -2681,9 +2681,9 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				switch (r.$$typeof) {
 					case te: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
 					case ne: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
-					case ue: return r = eo(r), m(e, t, n, r, i);
+					case le: return r = eo(r), m(e, t, n, r, i);
 				}
-				if (ye(r) || _e(r)) return e = e.get(n) || null, d(t, e, r, i, null);
+				if (j(r) || ge(r)) return e = e.get(n) || null, d(t, e, r, i, null);
 				if (typeof r.then == "function") return m(e, t, n, oo(r), i);
 				if (r.$$typeof === O) return m(e, t, n, Ta(t, r), i);
 				co(t, r);
@@ -2743,7 +2743,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 											n(e, r.sibling), c = a(r, o.props.children), so(c, o), c.return = e, e = c;
 											break e;
 										}
-									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === ue && eo(l) === r.type) {
+									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === le && eo(l) === r.type) {
 										n(e, r.sibling), c = a(r, o.props), so(c, o), c.return = e, e = c;
 										break e;
 									}
@@ -2771,11 +2771,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 							c = Bi(o, e.mode, c), c.return = e, e = c;
 						}
 						return s(e);
-					case ue: return o = eo(o), _(e, r, o, c);
+					case le: return o = eo(o), _(e, r, o, c);
 				}
-				if (ye(o)) return h(e, r, o, c);
-				if (_e(o)) {
-					if (l = _e(o), typeof l != "function") throw Error(i(150));
+				if (j(o)) return h(e, r, o, c);
+				if (ge(o)) {
+					if (l = ge(o), typeof l != "function") throw Error(i(150));
 					return o = l.call(o), g(e, r, o, c);
 				}
 				if (typeof o.then == "function") return _(e, r, oo(o), c);
@@ -3009,10 +3009,10 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		return !0;
 	}
 	function Qo(e, t, n, r, i, a) {
-		return Vo = a, H = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, j.H = e === null || e.memoizedState === null ? hc : gc, Go = !1, a = n(r, i), Go = !1, Wo && (a = es(t, n, r, i)), $o(e), a;
+		return Vo = a, H = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, M.H = e === null || e.memoizedState === null ? hc : gc, Go = !1, a = n(r, i), Go = !1, Wo && (a = es(t, n, r, i)), $o(e), a;
 	}
 	function $o(e) {
-		j.H = mc;
+		M.H = mc;
 		var t = U !== null && U.next !== null;
 		if (Vo = 0, Ho = U = H = null, Uo = !1, qo = 0, Jo = null, t) throw Error(i(300));
 		e === null || Nc || (e = e.dependencies, e !== null && Sa(e) && (Nc = !0));
@@ -3026,12 +3026,12 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				var o = e.updateQueue;
 				o.lastEffect = null, o.events = null, o.stores = null, o.memoCache != null && (o.memoCache.index = 0);
 			}
-			j.H = _c, o = t(n, r);
+			M.H = _c, o = t(n, r);
 		} while (Wo);
 		return o;
 	}
 	function ts() {
-		var e = j.H, t = e.useState()[0];
+		var e = M.H, t = e.useState()[0];
 		return t = typeof t.then == "function" ? cs(t) : t, e = e.useState()[0], (U === null ? null : U.memoizedState) !== e && (H.flags |= 1024), t;
 	}
 	function ns() {
@@ -3090,12 +3090,12 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}
 	function cs(e) {
 		var t = qo;
-		return qo += 1, Jo === null && (Jo = []), e = $a(Jo, e, t), t = H, (Ho === null ? t.memoizedState : Ho.next) === null && (t = t.alternate, j.H = t === null || t.memoizedState === null ? hc : gc), e;
+		return qo += 1, Jo === null && (Jo = []), e = $a(Jo, e, t), t = H, (Ho === null ? t.memoizedState : Ho.next) === null && (t = t.alternate, M.H = t === null || t.memoizedState === null ? hc : gc), e;
 	}
 	function ls(e) {
 		if (typeof e == "object" && e) {
 			if (typeof e.then == "function") return cs(e);
-			if (e.$$typeof === he) return;
+			if (e.$$typeof === me) return;
 			if (e.$$typeof === O) return wa(e);
 		}
 		throw Error(i(438, String(e)));
@@ -3114,7 +3114,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (t ??= {
 			data: [],
 			index: 0
-		}, n === null && (n = ss(), H.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = pe;
+		}, n === null && (n = ss(), H.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = fe;
 		return t.index++, n;
 	}
 	function ds(e, t) {
@@ -3277,21 +3277,21 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					o.listeners.push(e);
 				}
 			};
-			j.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, ws(t, o)) : (o.next = n.next, t.pending = n.next = o);
+			M.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, ws(t, o)) : (o.next = n.next, t.pending = n.next = o);
 		}
 	}
 	function ws(e, t) {
 		var n = t.action, r = t.payload, i = e.state;
 		if (t.isTransition) {
-			var a = j.T, o = {};
-			o.types = a === null ? null : a.types, j.T = o;
+			var a = M.T, o = {};
+			o.types = a === null ? null : a.types, M.T = o;
 			try {
-				var s = n(i, r), c = j.S;
+				var s = n(i, r), c = M.S;
 				c !== null && c(o, s), Ts(e, t, s);
 			} catch (n) {
 				Ds(e, t, n);
 			} finally {
-				a !== null && o.types !== null && (a.types = o.types), j.T = a;
+				a !== null && o.types !== null && (a.types = o.types), M.T = a;
 			}
 		} else try {
 			a = n(i, r), Ts(e, t, a);
@@ -3499,12 +3499,12 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		return Vr(n, t) ? n : To.current === null ? !(Vo & 106) || Vo & 0x40000000 && !(Y & 261930) ? (Nc = !0, e.memoizedState = n) : (e = Md(), H.lanes |= e, od |= e, t) : (e = Xs(e, n, r), Vr(e, t) || (Nc = !0), e);
 	}
 	function Qs(e, t, n, r, i) {
-		var a = M.p;
-		M.p = a !== 0 && 8 > a ? a : 8;
-		var o = j.T, s = {};
-		s.types = o === null ? null : o.types, j.T = s, uc(e, !1, t, n);
+		var a = N.p;
+		N.p = a !== 0 && 8 > a ? a : 8;
+		var o = M.T, s = {};
+		s.types = o === null ? null : o.types, M.T = s, uc(e, !1, t, n);
 		try {
-			var c = i(), l = j.S;
+			var c = i(), l = M.S;
 			l !== null && l(s, c), typeof c == "object" && c && typeof c.then == "function" ? lc(e, t, Ha(c, r), jd(e)) : lc(e, t, r, jd(e));
 		} catch (n) {
 			lc(e, t, {
@@ -3513,13 +3513,13 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				reason: n
 			}, jd());
 		} finally {
-			M.p = a, o !== null && s.types !== null && (o.types = s.types), j.T = o;
+			N.p = a, o !== null && s.types !== null && (o.types = s.types), M.T = o;
 		}
 	}
 	function $s() {}
 	function ec(e, t, n, r) {
 		if (e.tag !== 5) throw Error(i(476));
-		Qs(e, tc(e).queue, t, be, n === null ? $s : function() {
+		Qs(e, tc(e).queue, t, ye, n === null ? $s : function() {
 			return nc(e), n(r);
 		});
 	}
@@ -3527,15 +3527,15 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		var t = e.memoizedState;
 		if (t !== null) return t;
 		t = {
-			memoizedState: be,
-			baseState: be,
+			memoizedState: ye,
+			baseState: ye,
 			baseQueue: null,
 			queue: {
 				pending: null,
 				lanes: 0,
 				dispatch: null,
 				lastRenderedReducer: ds,
-				lastRenderedState: be
+				lastRenderedState: ye
 			},
 			next: null
 		};
@@ -4386,7 +4386,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 								t.tag = 11, t = Fc(null, t, e, r, n);
 								break e;
 							}
-							if (a === k) {
+							if (a === A) {
 								t.tag = 14, t = Ic(null, t, e, r, n);
 								break e;
 							}
@@ -6001,7 +6001,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 	}, $u = typeof WeakMap == "function" ? WeakMap : Map, K = 0, q = null, J = null, Y = 0, X = 0, ed = null, td = !1, nd = !1, rd = !1, id = 0, ad = 0, od = 0, sd = 0, cd = 0, ld = 0, ud = 0, dd = null, fd = null, pd = !1, md = 0, hd = 0, gd = 1e400, _d = null, vd = null, yd = 0, bd = null, xd = null, Sd = 0, Cd = 0, wd = null, Td = null, Ed = null, Dd = null, Od = null, kd = 0, Ad = null;
 	function jd() {
-		return K & 2 && Y !== 0 ? Y & -Y : j.T === null ? xt() : Pf();
+		return K & 2 && Y !== 0 ? Y & -Y : M.T === null ? xt() : Pf();
 	}
 	function Md() {
 		if (ld === 0) {
@@ -6145,19 +6145,19 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		return n !== -1 && (e.timeoutHandle = -1, _p(n)), n = e.cancelPendingCommit, n !== null && (e.cancelPendingCommit = null, n()), Sd = 0, Bd(), q = e, J = n = Pi(e.current, null), Y = t, X = 0, ed = null, td = !1, nd = lt(e, t), rd = !1, ud = ld = cd = sd = od = ad = 0, fd = dd = null, pd = !1, id = ut(e, t), wi(), n;
 	}
 	function Hd(e, t) {
-		H = null, j.H = mc, t === Ja || t === Xa ? (t = no(), X = 3) : t === Ya ? (t = no(), X = 4) : X = t === Mc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, ed = t, J === null && (ad = 1, Ec(e, Hi(t, e.current)));
+		H = null, M.H = mc, t === Ja || t === Xa ? (t = no(), X = 3) : t === Ya ? (t = no(), X = 4) : X = t === Mc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, ed = t, J === null && (ad = 1, Ec(e, Hi(t, e.current)));
 	}
 	function Ud() {
 		var e = Ao.current;
 		return e === null ? !0 : (Y & 4194048) === Y ? jo === null : (Y & 62914560) === Y || Y & 536870912 ? e === jo : !1;
 	}
 	function Wd() {
-		var e = j.H;
-		return j.H = mc, e === null ? mc : e;
+		var e = M.H;
+		return M.H = mc, e === null ? mc : e;
 	}
 	function Gd() {
-		var e = j.A;
-		return j.A = Qu, e;
+		var e = M.A;
+		return M.A = Qu, e;
 	}
 	function Kd() {
 		ad = 4, td || (Y & 4194048) !== Y && Ao.current !== null || (nd = !0), !(od & 0x7ffffff) && !(sd & 0x7ffffff) || q === null || Rd(q, Y, ld, !1);
@@ -6196,7 +6196,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				Hd(e, t);
 			}
 		while (1);
-		return t && e.shellSuspendCounter++, ga = ha = null, K = r, j.H = i, j.A = a, J === null && (q = null, Y = 0, wi()), o;
+		return t && e.shellSuspendCounter++, ga = ha = null, K = r, M.H = i, M.A = a, J === null && (q = null, Y = 0, wi()), o;
 	}
 	function Jd() {
 		for (; J !== null;) Zd(J);
@@ -6269,7 +6269,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				Hd(e, t);
 			}
 		while (1);
-		return ga = ha = null, j.H = r, j.A = a, K = n, J === null ? (q = null, Y = 0, wi(), ad) : 0;
+		return ga = ha = null, M.H = r, M.A = a, K = n, J === null ? (q = null, Y = 0, wi(), ad) : 0;
 	}
 	function Xd() {
 		for (; J !== null && !Ve();) Zd(J);
@@ -6363,11 +6363,11 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (Cd = s, s |= Ci, ht(e, n, s, r, i, a), Dd = null, (n & 335544064) === n ? (Od = Fa(e), r = 10262) : (Od = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, yf(qe, function() {
 			return ff(), null;
 		})) : (e.callbackNode = null, e.callbackPriority = 0), zl = !1, r = !!(t.flags & 13878), t.subtreeFlags & 13878 || r) {
-			r = j.T, j.T = null, i = M.p, M.p = 2, a = K, K |= 4;
+			r = M.T, M.T = null, i = N.p, N.p = 2, a = K, K |= 4;
 			try {
 				pu(e, t, n);
 			} finally {
-				K = a, M.p = i, j.T = r;
+				K = a, N.p = i, M.T = r;
 			}
 		}
 		yd = 1, zl ? Ed = Mp(o, e.containerInfo, Od, sf, cf, of, lf, ff, af, null, null) : (sf(), cf(), lf());
@@ -6383,9 +6383,9 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			yd = 0;
 			var e = bd, t = xd, n = Sd, r = !!(t.flags & 13878);
 			if (t.subtreeFlags & 13878 || r) {
-				r = j.T, j.T = null;
-				var i = M.p;
-				M.p = 2;
+				r = M.T, M.T = null;
+				var i = N.p;
+				N.p = 2;
 				var a = K;
 				K |= 4;
 				try {
@@ -6420,7 +6420,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 					}
 					gh = !!sp, cp = sp = null;
 				} finally {
-					K = a, M.p = i, j.T = r;
+					K = a, N.p = i, M.T = r;
 				}
 			}
 			e.current = t, yd = 2;
@@ -6431,15 +6431,15 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			yd = 0;
 			var e = bd, t = xd, n = !!(t.flags & 8772);
 			if (t.subtreeFlags & 8772 || n) {
-				n = j.T, j.T = null;
-				var r = M.p;
-				M.p = 2;
+				n = M.T, M.T = null;
+				var r = N.p;
+				N.p = 2;
 				var i = K;
 				K |= 4;
 				try {
 					hu(e, t.alternate, t);
 				} finally {
-					K = i, M.p = r, j.T = n;
+					K = i, N.p = r, M.T = n;
 				}
 			}
 			yd = 3;
@@ -6455,14 +6455,14 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 				$e.onCommitFiberRoot(Qe, n, void 0, (n.current.flags & 128) == 128);
 			} catch {}
 			if (i !== null) {
-				n = j.T, a = M.p, M.p = 2, j.T = null;
+				n = M.T, a = N.p, N.p = 2, M.T = null;
 				try {
 					for (var o = t.onRecoverableError, s = 0; s < i.length; s++) {
 						var c = i[s];
 						o(c.value, { componentStack: c.stack });
 					}
 				} finally {
-					j.T = n, M.p = a;
+					M.T = n, N.p = a;
 				}
 			}
 			if (i = Dd, o = Od, Od = null, i !== null && (Dd = null, o === null && (o = []), e !== null)) for (c = 0; c < i.length; c++) n = (0, i[c])(o), n !== void 0 && e.finished.finally(n);
@@ -6479,9 +6479,9 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		if (yd !== 5) return !1;
 		var e = bd, t = Cd;
 		Cd = 0;
-		var n = bt(Sd), r = j.T, a = M.p;
+		var n = bt(Sd), r = M.T, a = N.p;
 		try {
-			M.p = 32 > n ? 32 : n, j.T = null, n = wd, wd = null;
+			N.p = 32 > n ? 32 : n, M.T = null, n = wd, wd = null;
 			var o = bd, s = Sd;
 			if (yd = 0, xd = bd = null, Sd = 0, K & 6) throw Error(i(331));
 			var c = K;
@@ -6490,7 +6490,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 			} catch {}
 			return !0;
 		} finally {
-			M.p = a, j.T = r, uf(e, t);
+			N.p = a, M.T = r, uf(e, t);
 		}
 	}
 	function pf(e, t, n) {
@@ -8143,8 +8143,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		}
 		return e.nodeType === 9 ? e : e.ownerDocument;
 	}
-	var xm = M.d;
-	M.d = {
+	var xm = N.d;
+	N.d = {
 		f: Sm,
 		r: Cm,
 		D: Em,
@@ -8559,8 +8559,8 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		$$typeof: O,
 		Provider: null,
 		Consumer: null,
-		_currentValue: be,
-		_currentValue2: be,
+		_currentValue: ye,
+		_currentValue2: ye,
 		_threadCount: 0
 	};
 	function ch(e, t, n, r, i, a, o, s, c) {
@@ -8604,23 +8604,23 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	}
 	var gh = !0;
 	function _h(e, t, n, r) {
-		var i = j.T;
-		j.T = null;
-		var a = M.p;
+		var i = M.T;
+		M.T = null;
+		var a = N.p;
 		try {
-			M.p = 2, yh(e, t, n, r);
+			N.p = 2, yh(e, t, n, r);
 		} finally {
-			M.p = a, j.T = i;
+			N.p = a, M.T = i;
 		}
 	}
 	function vh(e, t, n, r) {
-		var i = j.T;
-		j.T = null;
-		var a = M.p;
+		var i = M.T;
+		M.T = null;
+		var a = N.p;
 		try {
-			M.p = 8, yh(e, t, n, r);
+			N.p = 8, yh(e, t, n, r);
 		} finally {
-			M.p = a, j.T = i;
+			N.p = a, M.T = i;
 		}
 	}
 	function yh(e, t, n, r) {
@@ -8964,7 +8964,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 	};
 	var Kh = n.version;
 	if (Kh !== "19.3.1") throw Error(i(527, Kh, "19.3.1"));
-	M.findDOMNode = function(e) {
+	N.findDOMNode = function(e) {
 		var t = e._reactInternals;
 		if (t === void 0) throw typeof e.render == "function" ? Error(i(188)) : (e = Object.keys(e).join(","), Error(i(268, e)));
 		return e = p(t), e = e === null ? null : m(e), e = e === null ? null : e.stateNode, e;
@@ -8973,7 +8973,7 @@ var e = Object.defineProperty, t = (e, t, n) => () => {
 		bundleType: 0,
 		version: "19.3.1",
 		rendererPackageName: "react-dom",
-		currentDispatcherRef: j,
+		currentDispatcherRef: M,
 		reconcilerVersion: "19.3.1"
 	};
 	if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u") {
@@ -9253,7 +9253,7 @@ function oe(e) {
 		"media_player"
 	].includes(t ?? "") && r.add("on_off"), t === "light") {
 		let e = O(n.supported_color_modes);
-		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => le.has(e)) && r.add("colour"), O(n.effect_list).length > 0 && r.add("effects");
+		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => ce.has(e)) && r.add("colour"), O(n.effect_list).length > 0 && r.add("effects");
 	}
 	t === "climate" && ((se(n, "temperature") || se(n, "min_temp")) && r.add("target_temperature"), (se(n, "target_temp_low") || se(n, "target_temp_high")) && r.add("temperature_range"), O(n.fan_modes).length > 0 && r.add("fan_speed"), O(n.preset_modes).length > 0 && r.add("presets")), t === "fan" && ((se(n, "percentage") || se(n, "percentage_step")) && r.add("fan_speed"), O(n.preset_modes).length > 0 && r.add("presets")), t === "cover" && (r.add("open_close"), se(n, "current_position") && r.add("position"), se(n, "current_tilt_position") && r.add("tilt")), t === "lock" && r.add("secure"), t === "alarm_control_panel" && r.add("alarm_modes"), t === "media_player" && (r.add("playback"), se(n, "volume_level") && r.add("volume"), O(n.source_list).length > 0 && r.add("source"));
 	let i = typeof n.device_class == "string" ? n.device_class : "";
@@ -9265,8 +9265,8 @@ function O(e) {
 function se(e, t) {
 	return typeof e[t] == "number";
 }
-var ce, le, k = t((() => {
-	ce = {
+var k, ce, A = t((() => {
+	k = {
 		on_off: "On/off",
 		brightness: "Brightness",
 		colour_temperature: "Colour temperature",
@@ -9287,7 +9287,7 @@ var ce, le, k = t((() => {
 		battery: "Battery reading",
 		power: "Power reading",
 		energy: "Energy reading"
-	}, le = /* @__PURE__ */ new Set([
+	}, ce = /* @__PURE__ */ new Set([
 		"hs",
 		"rgb",
 		"rgbw",
@@ -9296,42 +9296,42 @@ var ce, le, k = t((() => {
 	]);
 }));
 // src/core/discovery/policy.ts
-function ue(e, t) {
-	return t.excludedEntities.includes(e.entityId) ? !1 : t.explicitEntities.includes(e.entityId) ? !0 : e.compatible ? t.inclusionMode === "automatic" || t.inclusionMode !== "manual" && t.rules.some((t) => fe(t.areaIds, e.areaId) && fe(t.floorIds, e.floorId) && pe(t.labelIds, e.labelIds) && fe(t.domains, e.domain) && fe(t.deviceClasses, e.deviceClass) && de(t.capabilities, e.capabilities)) : !1;
+function le(e, t) {
+	return t.excludedEntities.includes(e.entityId) ? !1 : t.explicitEntities.includes(e.entityId) ? !0 : e.compatible ? t.inclusionMode === "automatic" || t.inclusionMode !== "manual" && t.rules.some((t) => de(t.areaIds, e.areaId) && de(t.floorIds, e.floorId) && fe(t.labelIds, e.labelIds) && de(t.domains, e.domain) && de(t.deviceClasses, e.deviceClass) && ue(t.capabilities, e.capabilities)) : !1;
 }
-function de(e, t) {
+function ue(e, t) {
 	return e.every((e) => t.includes(e));
 }
-function fe(e, t) {
+function de(e, t) {
 	return e.length === 0 || t !== void 0 && e.includes(t);
 }
-function pe(e, t) {
+function fe(e, t) {
 	return e.length === 0 || t.some((t) => e.includes(t));
 }
 // src/core/discovery/references.ts
-function me(e) {
+function pe(e) {
 	return {
 		entityId: e.entity_id,
 		...e.platform ? { platform: e.platform } : {},
 		...e.unique_id ? { uniqueId: e.unique_id } : {}
 	};
 }
-function he(e, t, n) {
+function me(e, t, n) {
 	if (n.some((t) => t.entity_id === e)) return e;
 	let r = t[e];
 	if (r?.platform && r.uniqueId) return n.find((e) => e.platform === r.platform && e.unique_id === r.uniqueId)?.entity_id;
 }
-function ge(e, t) {
+function he(e, t) {
 	return t[e.entity_id] || !e.platform || !e.unique_id ? e.entity_id : Object.entries(t).find(([, t]) => t.platform === e.platform && t.uniqueId === e.unique_id)?.[0] ?? e.entity_id;
 }
-function _e(e, t, n) {
+function ge(e, t, n) {
 	return [...new Set(e.flatMap((e) => {
-		let r = he(e, t, n);
+		let r = me(e, t, n);
 		return r ? [r] : [];
 	}))];
 }
-function A(e, t) {
-	return Object.keys(e).filter((n) => !he(n, e, t));
+function _e(e, t) {
+	return Object.keys(e).filter((n) => !me(n, e, t));
 }
 function ve(e, t) {
 	let n = /* @__PURE__ */ new Set([
@@ -9341,22 +9341,22 @@ function ve(e, t) {
 	]), r = { ...e.entityReferences };
 	return n.forEach((e) => {
 		let n = t.find((t) => t.entity_id === e);
-		n && (r[e] = me(n));
+		n && (r[e] = pe(n));
 	}), r;
 }
 // src/apps/framework/deviceIdentity.ts
-function ye(e, t) {
-	let n = e.device_id ? t.find((t) => t.id === e.device_id) : void 0, r = j(n?.manufacturer), i = j(n?.model) ?? j(n?.model_id);
-	return r && i ? i.toLocaleLowerCase().includes(r.toLocaleLowerCase()) ? i : `${r} · ${i}` : r || i ? r ?? i : j(e.platform) ? M(e.platform) : void 0;
-}
-function j(e) {
-	return e?.trim() || void 0;
+function j(e, t) {
+	let n = e.device_id ? t.find((t) => t.id === e.device_id) : void 0, r = M(n?.manufacturer), i = M(n?.model) ?? M(n?.model_id);
+	return r && i ? i.toLocaleLowerCase().includes(r.toLocaleLowerCase()) ? i : `${r} · ${i}` : r || i ? r ?? i : M(e.platform) ? N(e.platform) : void 0;
 }
 function M(e) {
+	return e?.trim() || void 0;
+}
+function N(e) {
 	return e.replaceAll("_", " ").replace(/\b\w/g, (e) => e.toLocaleUpperCase());
 }
 // src/apps/shared/resolve-app-entities.ts
-function be(e, t, n, r, i) {
+function ye(e, t, n, r, i) {
 	let a = r.apps[e] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
@@ -9365,7 +9365,7 @@ function be(e, t, n, r, i) {
 	};
 	return n.entities.flatMap((e) => {
 		let o = e.entity_id.split(".")[0] ?? "", s = n.devices.find((t) => t.id === e.device_id), c = e.area_id ?? s?.area_id ?? void 0, l = n.areas.find((e) => e.area_id === c), u = i.getEntity(e.entity_id);
-		if (!ue({
+		if (!le({
 			entityId: e.entity_id,
 			domain: o,
 			labelIds: [.../* @__PURE__ */ new Set([...e.labels ?? [], ...s?.labels ?? []])],
@@ -9375,9 +9375,9 @@ function be(e, t, n, r, i) {
 			...l?.floor_id ? { floorId: l.floor_id } : {},
 			...typeof u?.attributes.device_class == "string" ? { deviceClass: u.attributes.device_class } : {}
 		}, a)) return [];
-		let d = r.entityOverrides[ge(e, r.entityReferences)];
+		let d = r.entityOverrides[he(e, r.entityReferences)];
 		if (d?.included === !1) return [];
-		let f = ye(e, n.devices);
+		let f = j(e, n.devices);
 		return [{
 			registry: e,
 			...c ? { areaId: c } : {},
@@ -9387,8 +9387,8 @@ function be(e, t, n, r, i) {
 		}];
 	}).sort((e, t) => e.areaName.localeCompare(t.areaName) || e.displayName.localeCompare(t.displayName));
 }
-var N = t((() => {
-	k();
+var be = t((() => {
+	A();
 }));
 // src/apps/framework/useAppEntities.ts
 function xe(e, t, n) {
@@ -9398,7 +9398,7 @@ function xe(e, t, n) {
 			o(e), c(t);
 		}).catch((e) => u(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let f = s?.configuration.profiles[s.configuration.activeProfileId], p = (0, P.useMemo)(() => a && f ? be(t, d.split("|").filter(Boolean), a, f, e) : [], [
+	let f = s?.configuration.profiles[s.configuration.activeProfileId], p = (0, P.useMemo)(() => a && f ? ye(t, d.split("|").filter(Boolean), a, f, e) : [], [
 		e,
 		t,
 		d,
@@ -9422,7 +9422,7 @@ function xe(e, t, n) {
 	};
 }
 var P, Se = t((() => {
-	P = a(), N();
+	P = a(), be();
 }));
 // src/apps/framework/useConfirmedAction.ts
 function F(e, t) {
@@ -9976,7 +9976,7 @@ function tt(e, t, n) {
 	].includes(e)) ? "mdi:air-conditioner" : n ? "mdi:thermostat-off" : "mdi:thermostat";
 }
 var nt, I, rt = t((() => {
-	nt = a(), E(), ae(), k(), Se(), we(), Le(), ze(), I = _();
+	nt = a(), E(), ae(), A(), Se(), we(), Le(), ze(), I = _();
 })), it = /* @__PURE__ */ r({ default: () => at }), at = b({
 	id: "climate",
 	name: "Climate",
@@ -10018,7 +10018,7 @@ function pt({ adapter: e, onBack: t, onManage: n }) {
 			a(e), s(t);
 		}).catch((e) => l(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let h = o?.configuration.profiles[o.configuration.activeProfileId], g = (0, L.useMemo)(() => i && h ? be("lights", ["light"], i, h, e) : [], [
+	let h = o?.configuration.profiles[o.configuration.activeProfileId], g = (0, L.useMemo)(() => i && h ? ye("lights", ["light"], i, h, e) : [], [
 		e,
 		h,
 		i
@@ -10242,7 +10242,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 			kind: "power",
 			value: e
 		}, `turn_${e}`);
-	}, ie = Array.isArray(a?.attributes.effect_list) ? a.attributes.effect_list.filter((e) => typeof e == "string") : [], ae = (e) => `detail-glyph ${_[e] ? `feedback-${_[e].phase}` : ""}`, O = (e) => _[e]?.phase === "pending", se = Object.values(_).find((e) => e?.phase === "error")?.error, ce = gt(t);
+	}, ie = Array.isArray(a?.attributes.effect_list) ? a.attributes.effect_list.filter((e) => typeof e == "string") : [], ae = (e) => `detail-glyph ${_[e] ? `feedback-${_[e].phase}` : ""}`, O = (e) => _[e]?.phase === "pending", se = Object.values(_).find((e) => e?.phase === "error")?.error, k = gt(t);
 	return /* @__PURE__ */ (0, R.jsxs)(ne, {
 		title: n,
 		subtitle: r,
@@ -10252,7 +10252,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 			children: [
 				/* @__PURE__ */ (0, R.jsxs)("section", {
 					className: "light-control-row power-control",
-					"aria-labelledby": `${ce}-power-label`,
+					"aria-labelledby": `${k}-power-label`,
 					children: [
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: ae("power"),
@@ -10260,7 +10260,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 							children: (0, L.createElement)("ha-icon", { icon: "mdi:power" })
 						}),
 						/* @__PURE__ */ (0, R.jsx)("span", {
-							id: `${ce}-power-label`,
+							id: `${k}-power-label`,
 							className: "control-label",
 							children: "Power"
 						}),
@@ -10278,7 +10278,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 				}),
 				o.includes("brightness") && /* @__PURE__ */ (0, R.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${ce}-brightness-label`,
+					"aria-labelledby": `${k}-brightness-label`,
 					children: [
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: ae("brightness"),
@@ -10286,13 +10286,13 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 							children: (0, L.createElement)("ha-icon", { icon: "mdi:brightness-6" })
 						}),
 						/* @__PURE__ */ (0, R.jsx)("label", {
-							id: `${ce}-brightness-label`,
-							htmlFor: `${ce}-brightness`,
+							id: `${k}-brightness-label`,
+							htmlFor: `${k}-brightness`,
 							children: "Brightness"
 						}),
 						/* @__PURE__ */ (0, R.jsxs)("output", { children: [s, "%"] }),
 						/* @__PURE__ */ (0, R.jsx)("input", {
-							id: `${ce}-brightness`,
+							id: `${k}-brightness`,
 							"aria-label": `${n} brightness`,
 							type: "range",
 							min: "1",
@@ -10309,7 +10309,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 				}),
 				o.includes("colour_temperature") && /* @__PURE__ */ (0, R.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${ce}-temperature-label`,
+					"aria-labelledby": `${k}-temperature-label`,
 					children: [
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: ae("temperature"),
@@ -10317,13 +10317,13 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 							children: (0, L.createElement)("ha-icon", { icon: "mdi:thermometer" })
 						}),
 						/* @__PURE__ */ (0, R.jsx)("label", {
-							id: `${ce}-temperature-label`,
-							htmlFor: `${ce}-temperature`,
+							id: `${k}-temperature-label`,
+							htmlFor: `${k}-temperature`,
 							children: "Colour temperature"
 						}),
 						/* @__PURE__ */ (0, R.jsxs)("output", { children: [d, " K"] }),
 						/* @__PURE__ */ (0, R.jsx)("input", {
-							id: `${ce}-temperature`,
+							id: `${k}-temperature`,
 							"aria-label": `${n} colour temperature`,
 							type: "range",
 							min: l,
@@ -10341,7 +10341,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 				}),
 				o.includes("colour") && /* @__PURE__ */ (0, R.jsxs)("section", {
 					className: "light-control-row colour-control",
-					"aria-labelledby": `${ce}-colour-label`,
+					"aria-labelledby": `${k}-colour-label`,
 					children: [
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: ae("colour"),
@@ -10349,7 +10349,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 							children: (0, L.createElement)("ha-icon", { icon: "mdi:palette" })
 						}),
 						/* @__PURE__ */ (0, R.jsx)("span", {
-							id: `${ce}-colour-label`,
+							id: `${k}-colour-label`,
 							className: "control-label",
 							children: "Colour"
 						}),
@@ -10379,7 +10379,7 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 				}),
 				o.includes("effects") && /* @__PURE__ */ (0, R.jsxs)("section", {
 					className: "light-control-row",
-					"aria-labelledby": `${ce}-effect-label`,
+					"aria-labelledby": `${k}-effect-label`,
 					children: [
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: ae("effect"),
@@ -10387,14 +10387,14 @@ function ht({ adapter: e, entityId: t, name: n, deviceIdentity: r, onClose: i })
 							children: (0, L.createElement)("ha-icon", { icon: "mdi:creation" })
 						}),
 						/* @__PURE__ */ (0, R.jsx)("label", {
-							id: `${ce}-effect-label`,
-							htmlFor: `${ce}-effect`,
+							id: `${k}-effect-label`,
+							htmlFor: `${k}-effect`,
 							children: "Effect"
 						}),
 						/* @__PURE__ */ (0, R.jsx)("span", {
 							className: "select-wrap",
 							children: /* @__PURE__ */ (0, R.jsxs)("select", {
-								id: `${ce}-effect`,
+								id: `${k}-effect`,
 								"aria-label": `${n} effect`,
 								value: h,
 								disabled: O("effect"),
@@ -10457,7 +10457,7 @@ function Ct(e, t) {
 	return e ? t.kind === "power" ? e.state === t.value : t.kind === "brightness" ? typeof e.attributes.brightness == "number" && Math.abs(e.attributes.brightness / 2.55 - Number(t.value)) <= 1 : t.kind === "temperature" ? typeof e.attributes.color_temp_kelvin == "number" && Math.abs(e.attributes.color_temp_kelvin - Number(t.value)) <= 50 : t.kind === "colour" ? bt(e.attributes.rgb_color).toLowerCase() === String(t.value).toLowerCase() : e.attributes.effect === t.value : !1;
 }
 var L, R, wt, Tt, Et = t((() => {
-	L = a(), E(), ae(), k(), N(), st(), lt(), dt(), R = _(), wt = `${ot}\n${ut}`, Tt = [
+	L = a(), E(), ae(), A(), be(), st(), lt(), dt(), R = _(), wt = `${ot}\n${ut}`, Tt = [
 		"#ffe0c2",
 		"#ffbf78",
 		"#ff9f43",
@@ -10725,7 +10725,7 @@ function Rt(e, t) {
 		profile: {
 			...e,
 			discoveryInitialized: !0,
-			knownEntities: t.map(me)
+			knownEntities: t.map(pe)
 		},
 		newEntityIds: []
 	};
@@ -10744,11 +10744,11 @@ function Rt(e, t) {
 	};
 	let i = { ...e.entityOverrides }, a = { ...e.entityReferences };
 	return n.forEach((e) => {
-		let t = ge(e, a);
+		let t = he(e, a);
 		i[t] || (i[t] = {
 			included: !1,
 			order: Object.keys(i).length
-		}), a[t] = me(e);
+		}), a[t] = pe(e);
 	}), {
 		profile: {
 			...e,
@@ -10760,7 +10760,7 @@ function Rt(e, t) {
 	};
 }
 function zt(e, t, n) {
-	let r = ge(t, e.entityReferences), i = e.entityOverrides[r] ?? {
+	let r = he(t, e.entityReferences), i = e.entityOverrides[r] ?? {
 		order: Object.keys(e.entityOverrides).length,
 		included: n
 	};
@@ -10776,14 +10776,14 @@ function zt(e, t, n) {
 		},
 		entityReferences: {
 			...e.entityReferences,
-			[r]: me(t)
+			[r]: pe(t)
 		}
 	};
 }
 function Bt(e, t) {
 	let n = [...e];
 	return t.forEach((e) => {
-		n.some((t) => Vt(t, e)) || n.push(me(e));
+		n.some((t) => Vt(t, e)) || n.push(pe(e));
 	}), n;
 }
 function Vt(e, t) {
@@ -10849,9 +10849,9 @@ function Wt(e, t = globalThis.crypto, n = Date.now, r = Math.random) {
 }
 // src/core/discovery/entity-manager.css?inline
 var Gt = ".group-actions{align-items:end;gap:10px;padding-top:12px;display:flex}.group-actions label{flex:1;gap:6px;font-size:.78rem;font-weight:700;display:grid}.group-actions input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-actions button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#9d2d3d33;border-radius:12px;padding:8px 14px;font-weight:800}@media (width<=599px){.group-actions{flex-direction:column;align-items:stretch}}";
-k();
+A();
 function z({ adapter: e, onBack: t }) {
-	let [n, r] = (0, f.useState)(), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(!1), [c, l] = (0, f.useState)(""), [u, d] = (0, f.useState)("all"), [p, m] = (0, f.useState)("all"), [h, g] = (0, f.useState)("Loading entities…"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), [S, ee] = (0, f.useState)(""), [C, w] = (0, f.useState)(""), [T, E] = (0, f.useState)(""), [D, te] = (0, f.useState)(""), [ne, re] = (0, f.useState)(""), [ie, ae] = (0, f.useState)("lights"), [oe, O] = (0, f.useState)({}), [se, le] = (0, f.useState)([]);
+	let [n, r] = (0, f.useState)(), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(!1), [c, l] = (0, f.useState)(""), [u, d] = (0, f.useState)("all"), [p, m] = (0, f.useState)("all"), [h, g] = (0, f.useState)("Loading entities…"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), [S, ee] = (0, f.useState)(""), [C, w] = (0, f.useState)(""), [T, E] = (0, f.useState)(""), [D, te] = (0, f.useState)(""), [ne, re] = (0, f.useState)(""), [ie, ae] = (0, f.useState)("lights"), [oe, O] = (0, f.useState)({}), [se, ce] = (0, f.useState)([]);
 	(0, f.useEffect)(() => {
 		Promise.all([
 			e.getConfiguration(),
@@ -10871,40 +10871,40 @@ function z({ adapter: e, onBack: t }) {
 					}
 				}
 			} : e;
-			le(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
+			ce(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
 		}).catch((e) => g(`Could not load entity management: ${String(e)}`));
 	}, [e]);
-	let k = n?.configuration.profiles[n.configuration.activeProfileId], de = (0, f.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), fe = (0, f.useMemo)(() => !i || !k ? [] : [...i.entities].sort((e, t) => (qt(e, k)?.order ?? de.get(e.entity_id) ?? 0) - (qt(t, k)?.order ?? de.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
-		let n = Jt(t, k, se), r = Kt(t, k).toLowerCase(), a = Xt(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
+	let A = n?.configuration.profiles[n.configuration.activeProfileId], ue = (0, f.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), de = (0, f.useMemo)(() => !i || !A ? [] : [...i.entities].sort((e, t) => (qt(e, A)?.order ?? ue.get(e.entity_id) ?? 0) - (qt(t, A)?.order ?? ue.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
+		let n = Jt(t, A, se), r = Kt(t, A).toLowerCase(), a = Xt(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
 		return (u === "all" || (u === "included" ? n : !n)) && (p === "all" || (p === "unavailable" ? o : !o)) && (!c || r.includes(c.toLowerCase()) || t.entity_id.includes(c.toLowerCase())) && (!b || a.domain === b) && (!S || a.areaId === S) && (!C || a.floorId === C) && (!T || a.labelIds.includes(T)) && (!D || a.deviceClass === D) && (!ne || a.capabilities.includes(ne));
 	}), [
 		e,
 		S,
 		p,
 		ne,
-		de,
+		ue,
 		D,
 		b,
 		u,
 		C,
 		T,
 		se,
-		k,
+		A,
 		c,
 		i
-	]), pe = jt.find((e) => e.id === ie), he = k?.apps[ie] ?? {
+	]), fe = jt.find((e) => e.id === ie), me = A?.apps[ie] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
 		excludedEntities: [],
 		rules: []
-	}, ye = i && k ? {
-		...he,
-		explicitEntities: _e(he.explicitEntities, k.entityReferences, i.entities),
-		excludedEntities: _e(he.excludedEntities, k.entityReferences, i.entities)
-	} : he, j = i && k ? i.entities.filter((t) => ue({
+	}, j = i && A ? {
+		...me,
+		explicitEntities: ge(me.explicitEntities, A.entityReferences, i.entities),
+		excludedEntities: ge(me.excludedEntities, A.entityReferences, i.entities)
+	} : me, M = i && A ? i.entities.filter((t) => le({
 		...Xt(t, i, e),
-		compatible: pe.domains.length === 0 || pe.domains.includes(t.entity_id.split(".")[0] ?? "")
-	}, ye)).length : 0, M = i && k ? A(k.entityReferences, i.entities) : [], be = [
+		compatible: fe.domains.length === 0 || fe.domains.includes(t.entity_id.split(".")[0] ?? "")
+	}, j)).length : 0, N = i && A ? _e(A.entityReferences, i.entities) : [], ye = [
 		c,
 		u,
 		p,
@@ -10914,7 +10914,7 @@ function z({ adapter: e, onBack: t }) {
 		T,
 		D,
 		ne
-	].join("|"), N = (e) => {
+	].join("|"), be = (e) => {
 		n && r({
 			...n,
 			configuration: {
@@ -10926,34 +10926,34 @@ function z({ adapter: e, onBack: t }) {
 			}
 		});
 	}, xe = (e, t) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
 		if (!n) return;
-		let r = ge(n, k.entityReferences), a = k.entityOverrides[r] ?? {
+		let r = he(n, A.entityReferences), a = A.entityOverrides[r] ?? {
 			included: !0,
-			order: Object.keys(k.entityOverrides).length
+			order: Object.keys(A.entityOverrides).length
 		};
-		N({
-			...k,
+		be({
+			...A,
 			entityOverrides: {
-				...k.entityOverrides,
+				...A.entityOverrides,
 				[r]: {
 					...a,
 					...t
 				}
 			},
 			entityReferences: {
-				...k.entityReferences,
-				[r]: me(n)
+				...A.entityReferences,
+				[r]: pe(n)
 			}
 		});
 	}, P = (e, t) => {
-		let n = fe.findIndex((t) => t.entity_id === e), r = fe[n], i = fe[n + t];
-		if (!k || !r || n < 0 || !i) return;
+		let n = de.findIndex((t) => t.entity_id === e), r = de[n], i = de[n + t];
+		if (!A || !r || n < 0 || !i) return;
 		let a = {
-			...k,
-			entityOverrides: { ...k.entityOverrides }
-		}, o = ge(r, k.entityReferences), s = ge(i, k.entityReferences), c = a.entityOverrides[o]?.order ?? de.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? de.get(i.entity_id) ?? n + t;
+			...A,
+			entityOverrides: { ...A.entityOverrides }
+		}, o = he(r, A.entityReferences), s = he(i, A.entityReferences), c = a.entityOverrides[o]?.order ?? ue.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? ue.get(i.entity_id) ?? n + t;
 		a.entityOverrides[o] = {
 			...a.entityOverrides[o] ?? {
 				included: !0,
@@ -10968,149 +10968,149 @@ function z({ adapter: e, onBack: t }) {
 			order: c
 		}, a.entityReferences = {
 			...a.entityReferences,
-			[o]: me(r),
-			[s]: me(i)
-		}, N(a);
+			[o]: pe(r),
+			[s]: pe(i)
+		}, be(a);
 	}, Se = () => {
-		if (!k || !_.trim()) return;
+		if (!A || !_.trim()) return;
 		let e = Wt("group");
-		N({
-			...k,
-			groups: [...k.groups, {
+		be({
+			...A,
+			groups: [...A.groups, {
 				id: e,
 				name: _.trim(),
 				entityIds: []
 			}]
 		}), y("");
 	}, F = (e, t) => {
-		k && N({
-			...k,
-			groups: k.groups.map((n) => n.id === e ? {
+		A && be({
+			...A,
+			groups: A.groups.map((n) => n.id === e ? {
 				...n,
 				name: t
 			} : n)
 		});
 	}, Ce = (e) => {
-		if (!k) return;
-		let t = k.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
+		if (!A) return;
+		let t = A.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
 			...t.flatMap((e) => e.entityIds),
-			...Object.keys(k.entityOverrides),
-			...Object.values(k.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
-		]), r = Object.fromEntries(Object.entries(k.entityReferences).filter(([e]) => n.has(e)));
-		N({
-			...k,
+			...Object.keys(A.entityOverrides),
+			...Object.values(A.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
+		]), r = Object.fromEntries(Object.entries(A.entityReferences).filter(([e]) => n.has(e)));
+		be({
+			...A,
 			groups: t,
 			entityReferences: r
 		});
 	}, we = (e) => {
-		if (!k) return;
-		let t = { ...k.entityOverrides }, n = { ...k.entityReferences };
-		fe.forEach((r, i) => {
-			let a = ge(r, n);
+		if (!A) return;
+		let t = { ...A.entityOverrides }, n = { ...A.entityReferences };
+		de.forEach((r, i) => {
+			let a = he(r, n);
 			t[a] = {
 				...t[a] ?? { order: i },
 				included: e
-			}, n[a] = me(r);
-		}), N({
-			...k,
+			}, n[a] = pe(r);
+		}), be({
+			...A,
 			entityOverrides: t,
 			entityReferences: n
 		});
 	}, Te = (e) => {
-		k && N({
-			...k,
+		A && be({
+			...A,
 			apps: {
-				...k.apps,
+				...A.apps,
 				[ie]: {
-					...he,
+					...me,
 					...e
 				}
 			}
 		});
 	}, Ee = (e) => {
-		if (!k) return;
-		let t = ge(e, k.entityReferences), n = { ...k.entityOverrides };
+		if (!A) return;
+		let t = he(e, A.entityReferences), n = { ...A.entityOverrides };
 		delete n[t];
-		let r = k.groups.some((e) => e.entityIds.includes(t)) || Object.values(k.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...k.entityReferences };
-		r || delete i[t], N({
-			...k,
+		let r = A.groups.some((e) => e.entityIds.includes(t)) || Object.values(A.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...A.entityReferences };
+		r || delete i[t], be({
+			...A,
 			entityOverrides: n,
 			entityReferences: i
 		});
 	}, De = (e) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let t = oe[e], n = i.entities.find((e) => e.entity_id === t);
-		n && (N({
-			...k,
+		n && (be({
+			...A,
 			entityReferences: {
-				...k.entityReferences,
-				[e]: me(n)
+				...A.entityReferences,
+				[e]: pe(n)
 			}
 		}), O((t) => {
 			let n = { ...t };
 			return delete n[e], n;
 		}));
 	}, Oe = (e) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let t = Rt({
-			...k,
+			...A,
 			newDevicePolicy: e
 		}, i.entities);
-		N(t.profile), le(t.newEntityIds);
+		be(t.profile), ce(t.newEntityIds);
 	}, ke = (e, t) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
-		n && (N(zt(k, n, t)), le((t) => t.filter((t) => t !== e)));
+		n && (be(zt(A, n, t)), ce((t) => t.filter((t) => t !== e)));
 	}, Ae = () => {
-		if (!k) return;
+		if (!A) return;
 		let e = {
 			id: Wt("rule"),
 			areaIds: S ? [S] : [],
 			floorIds: C ? [C] : [],
 			labelIds: T ? [T] : [],
-			domains: b ? [b] : [...pe.domains],
+			domains: b ? [b] : [...fe.domains],
 			deviceClasses: D ? [D] : [],
 			capabilities: ne ? [ne] : []
 		};
 		Te({
 			inclusionMode: "rules",
-			rules: [...he.rules, e]
+			rules: [...me.rules, e]
 		});
 	}, je = (e) => {
-		if (!k) return;
-		let t = fe.map((e) => ge(e, k.entityReferences)), n = { ...k.entityReferences };
-		fe.forEach((e) => {
-			n[ge(e, n)] = me(e);
+		if (!A) return;
+		let t = de.map((e) => he(e, A.entityReferences)), n = { ...A.entityReferences };
+		de.forEach((e) => {
+			n[he(e, n)] = pe(e);
 		});
 		let r = e === "select" ? {
-			...he,
-			explicitEntities: Yt([...he.explicitEntities, ...t]),
-			excludedEntities: he.excludedEntities.filter((e) => !t.includes(e))
+			...me,
+			explicitEntities: Yt([...me.explicitEntities, ...t]),
+			excludedEntities: me.excludedEntities.filter((e) => !t.includes(e))
 		} : {
-			...he,
-			excludedEntities: Yt([...he.excludedEntities, ...t]),
-			explicitEntities: he.explicitEntities.filter((e) => !t.includes(e))
+			...me,
+			excludedEntities: Yt([...me.excludedEntities, ...t]),
+			explicitEntities: me.explicitEntities.filter((e) => !t.includes(e))
 		};
-		N({
-			...k,
+		be({
+			...A,
 			entityReferences: n,
 			apps: {
-				...k.apps,
+				...A.apps,
 				[ie]: r
 			}
 		});
 	}, Me = (e, t) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let n = i.entities.find((e) => e.entity_id === t);
 		if (!n) return;
-		let r = ge(n, k.entityReferences), a = _e(e.entityIds, k.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
-		N({
-			...k,
+		let r = he(n, A.entityReferences), a = ge(e.entityIds, A.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
+		be({
+			...A,
 			entityReferences: {
-				...k.entityReferences,
-				[r]: me(n)
+				...A.entityReferences,
+				[r]: pe(n)
 			},
-			groups: k.groups.map((t) => t.id === e.id ? {
+			groups: A.groups.map((t) => t.id === e.id ? {
 				...t,
 				entityIds: a
 			} : t)
@@ -11241,7 +11241,7 @@ function z({ adapter: e, onBack: t }) {
 						children: [/* @__PURE__ */ (0, v.jsx)("option", {
 							value: "",
 							children: "All capabilities"
-						}), Object.entries(ce).map(([e, t]) => /* @__PURE__ */ (0, v.jsx)("option", {
+						}), Object.entries(k).map(([e, t]) => /* @__PURE__ */ (0, v.jsx)("option", {
 							value: e,
 							children: t
 						}, e))]
@@ -11251,18 +11251,18 @@ function z({ adapter: e, onBack: t }) {
 						children: [/* @__PURE__ */ (0, v.jsx)("button", {
 							type: "button",
 							onClick: () => we(!0),
-							disabled: !o || fe.length === 0,
+							disabled: !o || de.length === 0,
 							children: "Include filtered"
 						}), /* @__PURE__ */ (0, v.jsx)("button", {
 							type: "button",
 							onClick: () => we(!1),
-							disabled: !o || fe.length === 0,
+							disabled: !o || de.length === 0,
 							children: "Exclude filtered"
 						})]
 					})
 				]
 			}),
-			k && /* @__PURE__ */ (0, v.jsxs)("section", {
+			A && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "new-device-policy",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -11270,7 +11270,7 @@ function z({ adapter: e, onBack: t }) {
 						children: "Discovery"
 					}), /* @__PURE__ */ (0, v.jsx)("h2", { children: "New-device policy" })] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["After initial discovery", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: k.newDevicePolicy,
+						value: A.newDevicePolicy,
 						onChange: (e) => Oe(e.target.value),
 						disabled: !o,
 						children: [
@@ -11299,7 +11299,7 @@ function z({ adapter: e, onBack: t }) {
 						] }), se.map((e) => {
 							let t = i.entities.find((t) => t.entity_id === e);
 							return t ? /* @__PURE__ */ (0, v.jsxs)("article", { children: [
-								/* @__PURE__ */ (0, v.jsxs)("span", { children: [Kt(t, k), /* @__PURE__ */ (0, v.jsx)("code", { children: e })] }),
+								/* @__PURE__ */ (0, v.jsxs)("span", { children: [Kt(t, A), /* @__PURE__ */ (0, v.jsx)("code", { children: e })] }),
 								/* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
 									onClick: () => ke(e, !0),
@@ -11317,7 +11317,7 @@ function z({ adapter: e, onBack: t }) {
 					})
 				]
 			}),
-			k && /* @__PURE__ */ (0, v.jsxs)("section", {
+			A && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "policy-editor",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -11333,7 +11333,7 @@ function z({ adapter: e, onBack: t }) {
 						}, e.id))
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Mode", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: he.inclusionMode,
+						value: me.inclusionMode,
 						onChange: (e) => Te({ inclusionMode: e.target.value }),
 						disabled: !o,
 						children: [
@@ -11353,7 +11353,7 @@ function z({ adapter: e, onBack: t }) {
 					})] }),
 					/* @__PURE__ */ (0, v.jsxs)("div", {
 						className: "rule-preview",
-						children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: j }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["entities currently resolve into ", pe.name] })]
+						children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: M }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["entities currently resolve into ", fe.name] })]
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
@@ -11375,7 +11375,7 @@ function z({ adapter: e, onBack: t }) {
 							children: "Exclude filtered from app"
 						})]
 					}),
-					he.rules.length > 0 && /* @__PURE__ */ (0, v.jsx)("ul", { children: he.rules.map((e) => /* @__PURE__ */ (0, v.jsx)("li", { children: [
+					me.rules.length > 0 && /* @__PURE__ */ (0, v.jsx)("ul", { children: me.rules.map((e) => /* @__PURE__ */ (0, v.jsx)("li", { children: [
 						...e.domains,
 						...e.areaIds,
 						...e.floorIds,
@@ -11386,7 +11386,7 @@ function z({ adapter: e, onBack: t }) {
 					/* @__PURE__ */ (0, v.jsx)("p", { children: "Explicit exclusions always override rules and manual selections." })
 				]
 			}),
-			k && /* @__PURE__ */ (0, v.jsxs)("section", {
+			A && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "group-editor",
 				children: [
 					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
@@ -11408,7 +11408,7 @@ function z({ adapter: e, onBack: t }) {
 							children: "Add group"
 						})]
 					}),
-					k.groups.map((e) => /* @__PURE__ */ (0, v.jsxs)("details", { children: [
+					A.groups.map((e) => /* @__PURE__ */ (0, v.jsxs)("details", { children: [
 						/* @__PURE__ */ (0, v.jsxs)("summary", { children: [
 							e.name,
 							" ",
@@ -11430,22 +11430,22 @@ function z({ adapter: e, onBack: t }) {
 						}),
 						/* @__PURE__ */ (0, v.jsx)(Ut, {
 							className: "membership-grid",
-							items: fe,
+							items: de,
 							itemHeight: 48,
 							height: 280,
 							ariaLabel: `${e.name} entity membership`,
 							getKey: (e) => e.entity_id,
 							renderItem: (t) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 								type: "checkbox",
-								checked: !!(i && _e(e.entityIds, k.entityReferences, i.entities).includes(t.entity_id)),
+								checked: !!(i && ge(e.entityIds, A.entityReferences, i.entities).includes(t.entity_id)),
 								onChange: () => Me(e, t.entity_id),
 								disabled: !o
-							}), Kt(t, k)] })
-						}, `${e.id}-${be}`)
+							}), Kt(t, A)] })
+						}, `${e.id}-${ye}`)
 					] }, e.id))
 				]
 			}),
-			M.length > 0 && i && /* @__PURE__ */ (0, v.jsxs)("section", {
+			N.length > 0 && i && /* @__PURE__ */ (0, v.jsxs)("section", {
 				className: "missing-entities",
 				"aria-label": "Missing entities",
 				children: [
@@ -11454,7 +11454,7 @@ function z({ adapter: e, onBack: t }) {
 						children: "Needs attention"
 					}), /* @__PURE__ */ (0, v.jsx)("h2", { children: "Missing entities" })] }),
 					/* @__PURE__ */ (0, v.jsx)("p", { children: "These configured entities are no longer present in Home Assistant. Their HomeOS settings have been preserved. Choose a replacement only when it is the same logical device." }),
-					/* @__PURE__ */ (0, v.jsx)("ul", { children: M.map((e) => {
+					/* @__PURE__ */ (0, v.jsx)("ul", { children: N.map((e) => {
 						let t = e.split(".")[0], n = i.entities.filter((e) => e.entity_id.split(".")[0] === t);
 						return /* @__PURE__ */ (0, v.jsxs)("li", { children: [
 							/* @__PURE__ */ (0, v.jsx)("code", { children: e }),
@@ -11472,7 +11472,7 @@ function z({ adapter: e, onBack: t }) {
 								}), n.map((e) => /* @__PURE__ */ (0, v.jsxs)("option", {
 									value: e.entity_id,
 									children: [
-										Kt(e, k),
+										Kt(e, A),
 										" · ",
 										e.entity_id
 									]
@@ -11488,7 +11488,7 @@ function z({ adapter: e, onBack: t }) {
 					}) })
 				]
 			}),
-			fe.length === 0 ? /* @__PURE__ */ (0, v.jsx)("section", {
+			de.length === 0 ? /* @__PURE__ */ (0, v.jsx)("section", {
 				className: "entity-list",
 				"aria-label": "Entities",
 				children: /* @__PURE__ */ (0, v.jsx)("p", {
@@ -11497,21 +11497,21 @@ function z({ adapter: e, onBack: t }) {
 				})
 			}) : /* @__PURE__ */ (0, v.jsx)(Ut, {
 				className: "entity-list",
-				items: fe,
+				items: de,
 				itemHeight: 112,
 				mobileItemHeight: 208,
 				height: 720,
 				ariaLabel: "Entities",
 				getKey: (e) => e.entity_id,
 				renderItem: (t, n) => {
-					let r = k ? qt(t, k) : void 0, i = !k || Jt(t, k, se);
+					let r = A ? qt(t, A) : void 0, i = !A || Jt(t, A, se);
 					return /* @__PURE__ */ (0, v.jsxs)("article", {
 						className: `entity-row ${i ? "" : "excluded"}`,
 						children: [
 							/* @__PURE__ */ (0, v.jsxs)("div", {
 								className: "entity-identity",
 								children: [
-									/* @__PURE__ */ (0, v.jsx)("strong", { children: Kt(t, k) }),
+									/* @__PURE__ */ (0, v.jsx)("strong", { children: Kt(t, A) }),
 									/* @__PURE__ */ (0, v.jsx)("code", { children: t.entity_id }),
 									e.getEntity(t.entity_id)?.state === "unavailable" && /* @__PURE__ */ (0, v.jsx)("span", {
 										className: "unavailable-state",
@@ -11547,25 +11547,25 @@ function z({ adapter: e, onBack: t }) {
 								className: "reorder",
 								children: [/* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${Kt(t, k)} up`,
+									"aria-label": `Move ${Kt(t, A)} up`,
 									onClick: () => P(t.entity_id, -1),
 									disabled: !o || n === 0,
 									children: "↑"
 								}), /* @__PURE__ */ (0, v.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${Kt(t, k)} down`,
+									"aria-label": `Move ${Kt(t, A)} down`,
 									onClick: () => P(t.entity_id, 1),
-									disabled: !o || n === fe.length - 1,
+									disabled: !o || n === de.length - 1,
 									children: "↓"
 								})]
 							})
 						]
 					}, t.entity_id);
 				}
-			}, be),
+			}, ye),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "save-bar",
-				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: [fe.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, v.jsx)("button", {
+				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: [de.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					onClick: async () => {
 						if (n && o) {
@@ -11589,7 +11589,7 @@ function Kt(e, t) {
 	return (t ? qt(e, t)?.displayName : void 0) || e.name || e.original_name || e.entity_id;
 }
 function qt(e, t) {
-	return t.entityOverrides[ge(e, t.entityReferences)];
+	return t.entityOverrides[he(e, t.entityReferences)];
 }
 function Jt(e, t, n) {
 	let r = qt(e, t);
@@ -12105,7 +12105,7 @@ function In(e, t, n) {
 	};
 }
 // src/widgets/registry.tsx
-k();
+A();
 function Ln({ configuration: e }) {
 	let t = e.showSeconds === !0, n = e.hour12 !== !1, [r, i] = (0, f.useState)(() => /* @__PURE__ */ new Date());
 	return (0, f.useEffect)(() => {
@@ -12552,13 +12552,13 @@ function rr(e, t, n) {
 	};
 }
 // src/home-screen/home-screen.css?inline
-var ir = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .launcher-button .app-icon,.home-layout.editing .folder-icon{outline:1px dashed var(--focus);outline-offset:4px}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging{z-index:4;cursor:grabbing;opacity:.62;transform:scale(.96)}.home-grid.is-dragging{outline:2px solid var(--focus);outline-offset:6px;border-radius:18px}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.edit-toolbar{z-index:8;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex;position:sticky;top:12px}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.home-widget.dragging{z-index:4;opacity:.62;transform:scale(.98)}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:100px;gap:6px 10px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:78px;height:78px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:90px;height:90px}.home-layout[data-icon-size=small] .launcher-button .app-icon ha-icon{--mdc-icon-size:38px}.home-layout[data-icon-size=medium] .launcher-button .app-icon ha-icon{--mdc-icon-size:47px}.home-layout[data-icon-size=large] .launcher-button .app-icon ha-icon{--mdc-icon-size:54px}.launcher-button{gap:5px}.launcher-name{font-size:.84rem}.folder-icon{border-radius:20px;grid-template-columns:repeat(2,27px);grid-auto-rows:27px;gap:4px;padding:10px}.app-badge{min-width:24px;min-height:24px;font-size:.72rem;top:-6px;right:-7px}.home-dock{gap:8px;margin-bottom:14px;padding:10px;position:relative}.dock-launcher{flex-basis:104px;height:100px}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}.home-layout[data-icon-size=small] .home-grid{--home-row-height:88px}.home-layout[data-icon-size=large] .home-grid{--home-row-height:114px}.home-layout[data-icon-size=small] .dock-launcher{height:88px}.home-layout[data-icon-size=large] .dock-launcher{height:114px}.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:90px}.home-grid{grid-template-columns:repeat(var(--home-columns),var(--home-launcher-track));box-sizing:border-box;justify-content:center;column-gap:16px;padding-inline:8px}.home-grid .app-icon-wrap,.home-grid .folder-icon,.home-grid .launcher-name{position:relative;left:-6px}.home-grid .app-icon-wrap,.home-grid .folder-icon{justify-self:start}.home-widget{width:100%;height:auto;aspect-ratio:var(--item-width) / var(--item-height);align-self:start}}@media (width<=399px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:58px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:58px;height:58px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:70px;height:70px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:78px;height:78px}}@media (width<=359px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:54px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:54px;height:54px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}}";
+var ir = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .sr-only{clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;position:absolute!important;overflow:hidden!important}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{transform-origin:50% 70%;animation:.24s ease-in-out infinite alternate launcher-jiggle}.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .folder-icon{animation-direction:alternate-reverse;animation-delay:-.12s}@keyframes launcher-jiggle{0%{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}@media (prefers-reduced-motion:reduce){.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{outline:2px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:3px;animation:none}}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging{z-index:4;cursor:grabbing;opacity:.62;transform:scale(.96)}.home-grid.is-dragging{cursor:grabbing}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.launcher-edit-bar{z-index:10;pointer-events:none;justify-content:flex-end;gap:8px;height:44px;margin-bottom:12px;display:flex;position:sticky;top:10px;overflow:visible}.launcher-edit-bar button{pointer-events:auto;border:1px solid color-mix(in srgb,var(--edge) 75%,transparent);background:color-mix(in srgb,var(--surface-strong) 88%,transparent);width:44px;height:44px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:999px;place-items:center;padding:0;font-size:1.45rem;font-weight:800;line-height:1;display:grid;box-shadow:0 8px 24px #0000002e}.launcher-edit-bar .done-layout{background:var(--accent-strong);color:#fff}.edit-details{margin-top:12px}.edit-toolbar{border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.home-layout.editing:not(.customizing) .launcher-actions,.home-layout.editing:not(.customizing) .move-page-select,.home-layout.editing:not(.customizing) .widget-edit{display:none}.home-layout.editing:not(.customizing) .launcher-moves{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.home-widget.dragging{z-index:4;opacity:.62;transform:scale(.98)}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:100px;gap:6px 10px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:78px;height:78px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:90px;height:90px}.home-layout[data-icon-size=small] .launcher-button .app-icon ha-icon{--mdc-icon-size:38px}.home-layout[data-icon-size=medium] .launcher-button .app-icon ha-icon{--mdc-icon-size:47px}.home-layout[data-icon-size=large] .launcher-button .app-icon ha-icon{--mdc-icon-size:54px}.launcher-button{gap:5px}.launcher-name{font-size:.84rem}.folder-icon{border-radius:20px;grid-template-columns:repeat(2,27px);grid-auto-rows:27px;gap:4px;padding:10px}.app-badge{min-width:24px;min-height:24px;font-size:.72rem;top:-6px;right:-7px}.home-dock{gap:8px;margin-bottom:14px;padding:10px;position:relative}.dock-launcher{flex-basis:104px;height:100px}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}.home-layout[data-icon-size=small] .home-grid{--home-row-height:88px}.home-layout[data-icon-size=large] .home-grid{--home-row-height:114px}.home-layout[data-icon-size=small] .dock-launcher{height:88px}.home-layout[data-icon-size=large] .dock-launcher{height:114px}.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:90px}.home-grid{grid-template-columns:repeat(var(--home-columns),var(--home-launcher-track));box-sizing:border-box;justify-content:center;column-gap:16px;padding-inline:8px}.home-grid .app-icon-wrap,.home-grid .folder-icon,.home-grid .launcher-name{position:relative;left:-6px}.home-grid .app-icon-wrap,.home-grid .folder-icon{justify-self:start}.home-widget{width:100%;height:auto;aspect-ratio:var(--item-width) / var(--item-height);align-self:start}}@media (width<=399px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:58px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:58px;height:58px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:70px;height:70px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:78px;height:78px}}@media (width<=359px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:54px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:54px;height:54px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}}";
 // src/home-screen/HomeScreen.tsx
 function ar({ adapter: e, apps: t, onOpenApp: n }) {
-	let [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(!1), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(), [d, p] = (0, f.useState)(), [m, h] = (0, f.useState)(), [g, _] = (0, f.useState)([]), [y, b] = (0, f.useState)("main"), [x, S] = (0, f.useState)(!1), [ee, C] = (0, f.useState)("Loading layout…"), [w, T] = (0, f.useState)(() => window.innerWidth), [E, D] = (0, f.useState)(), [te, ne] = (0, f.useState)(""), [re, ie] = (0, f.useState)(""), [ae, oe] = (0, f.useState)(""), [O, se] = (0, f.useState)([]), [ce, le] = (0, f.useState)(), [k, ue] = (0, f.useState)(""), [de, fe] = (0, f.useState)(), pe = (0, f.useRef)(null), me = (0, f.useRef)(void 0), he = (0, f.useRef)(void 0), ge = (0, f.useRef)(!1), _e = (0, f.useMemo)(() => Dn(t), [t]);
+	let [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(!1), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(), [d, p] = (0, f.useState)(), [m, h] = (0, f.useState)(), [g, _] = (0, f.useState)([]), [y, b] = (0, f.useState)("main"), [x, S] = (0, f.useState)(!1), [ee, C] = (0, f.useState)(!1), [w, T] = (0, f.useState)("Loading layout…"), [E, D] = (0, f.useState)(() => window.innerWidth), [te, ne] = (0, f.useState)(), [re, ie] = (0, f.useState)(""), [ae, oe] = (0, f.useState)(""), [O, se] = (0, f.useState)(""), [k, ce] = (0, f.useState)([]), [A, le] = (0, f.useState)(), [ue, de] = (0, f.useState)(""), [fe, pe] = (0, f.useState)(), me = (0, f.useRef)(null), he = (0, f.useRef)(void 0), ge = (0, f.useRef)(void 0), _e = (0, f.useRef)(!1), ve = (0, f.useMemo)(() => Dn(t), [t]);
 	if ((0, f.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
-			let n = e.configuration.profiles[e.configuration.activeProfileId], r = mr(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : _e);
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = mr(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : ve);
 			if (i(e), o(t.isAdmin), c(structuredClone(r)), u(structuredClone(r)), n) {
 				let e = {
 					...n.appearance,
@@ -12566,62 +12566,62 @@ function ar({ adapter: e, apps: t, onOpenApp: n }) {
 				};
 				p(structuredClone(e)), h(structuredClone(e));
 			}
-			b(r.pages[0]?.id ?? "main"), ie(r.pages[0]?.name ?? "Home"), C(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
-		}).catch((e) => C(`Could not load layout: ${gr(e)}`));
-	}, [e, _e]), (0, f.useEffect)(() => {
-		let e = () => T(window.innerWidth);
+			b(r.pages[0]?.id ?? "main"), oe(r.pages[0]?.name ?? "Home"), T(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
+		}).catch((e) => T(`Could not load layout: ${gr(e)}`));
+	}, [e, ve]), (0, f.useEffect)(() => {
+		let e = () => D(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
 	}, []), (0, f.useEffect)(() => {
 		d && (document.documentElement.dataset.homeosWallpaper = d.wallpaper);
 	}, [d]), !s || !d) return /* @__PURE__ */ (0, v.jsx)("p", {
 		className: "home-layout-status",
 		role: "status",
-		children: ee
+		children: w
 	});
-	let A = s.pages.find((e) => e.id === y) ?? s.pages[0], ve = pn(w, d.iconSize), ye = new Set(s.dock), j = _n(rn(A).filter((e) => !ye.has(e.id)), 4, ve), M = s.pages.flatMap((e) => e.items), be = s.dock.map((e) => M.find((t) => t.id === e)).filter((e) => !!e), N = (e) => {
+	let j = s.pages.find((e) => e.id === y) ?? s.pages[0], M = pn(E, d.iconSize), N = new Set(s.dock), ye = _n(rn(j).filter((e) => !N.has(e.id)), 4, M), be = s.pages.flatMap((e) => e.items), xe = s.dock.map((e) => be.find((t) => t.id === e)).filter((e) => !!e), P = (e) => {
 		_((e) => [...e.slice(-19), {
 			homeScreen: structuredClone(s),
 			appearance: structuredClone(d)
 		}]), c(e);
-	}, xe = (e) => {
+	}, Se = (e) => {
 		_((e) => [...e.slice(-19), {
 			homeScreen: structuredClone(s),
 			appearance: structuredClone(d)
 		}]), p(e);
-	}, P = (e, t) => {
-		let n = s.pages.map((n) => n.id === A.id ? {
+	}, F = (e, t) => {
+		let n = s.pages.map((n) => n.id === j.id ? {
 			...n,
 			items: vn(n.items, e, t, 4)
 		} : n);
-		N({
+		P({
 			...s,
 			pages: n
 		});
-	}, Se = (e, t) => {
-		x && !t.target.closest(".launcher-moves") && (me.current = {
+	}, Ce = (e, t) => {
+		x && !t.target.closest(".launcher-moves") && (he.current = {
 			itemId: e,
 			pointerId: t.pointerId,
 			startX: t.clientX,
 			startY: t.clientY,
 			active: !1
 		});
-	}, F = (e) => {
-		let t = me.current;
-		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), D(t.itemId), e.preventDefault()));
-	}, Ce = (e) => {
-		let t = me.current;
-		if (me.current = void 0, D(void 0), !t?.active || t.pointerId !== e.pointerId || !pe.current) return;
-		let n = pe.current.getBoundingClientRect(), r = window.getComputedStyle(pe.current), i = xn(Number.parseFloat(r.getPropertyValue("--home-row-height")), pe.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = bn(e.clientX, e.clientY, n, ve, 4, i), o = s.pages.map((e) => e.id === A.id ? {
+	}, we = (e) => {
+		let t = he.current;
+		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), ne(t.itemId), e.preventDefault()));
+	}, Te = (e) => {
+		let t = he.current;
+		if (he.current = void 0, ne(void 0), !t?.active || t.pointerId !== e.pointerId || !me.current) return;
+		let n = me.current.getBoundingClientRect(), r = window.getComputedStyle(me.current), i = xn(Number.parseFloat(r.getPropertyValue("--home-row-height")), me.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = bn(e.clientX, e.clientY, n, M, 4, i), o = s.pages.map((e) => e.id === j.id ? {
 			...e,
 			items: yn(e.items, t.itemId, a.x, a.y, 4)
 		} : e);
-		N({
+		P({
 			...s,
 			pages: o
-		}), C("Layout changed. Save to keep it.");
-	}, we = async () => {
+		}), T("Layout changed. Save to keep it.");
+	}, Ee = async () => {
 		if (!r || !a) return;
-		C("Saving layout…");
+		T("Saving layout…");
 		let t = r.configuration.activeProfileId;
 		if (r.configuration.profiles[t]) try {
 			let n = await e.getConfiguration(), r = n.configuration.profiles[t];
@@ -12637,65 +12637,65 @@ function ar({ adapter: e, apps: t, onOpenApp: n }) {
 					}
 				}
 			}, o = await e.saveConfiguration(n.revision, a);
-			i(o), u(structuredClone(s)), h(structuredClone(d)), _([]), S(!1), C(`Layout saved at revision ${o.revision}.`);
+			i(o), u(structuredClone(s)), h(structuredClone(d)), _([]), S(!1), C(!1), T(`Layout saved at revision ${o.revision}.`);
 		} catch (e) {
-			C(`Layout save failed: ${gr(e)}`);
+			T(`Layout save failed: ${gr(e)}`);
 		}
-	}, Te = () => {
-		l && c(structuredClone(l)), m && p(structuredClone(m)), _([]), S(!1), C("Layout changes cancelled.");
-	}, Ee = () => {
+	}, De = () => {
+		l && c(structuredClone(l)), m && p(structuredClone(m)), _([]), S(!1), C(!1), T("Layout changes cancelled.");
+	}, Oe = () => {
 		let e = g.at(-1);
 		e && (c(e.homeScreen), p(e.appearance), _((e) => e.slice(0, -1)));
-	}, De = (e) => {
+	}, ke = (e) => {
 		let t = s.pages.find((t) => t.id === e);
-		b(e), ie(t?.name ?? "");
-	}, Oe = (e) => {
+		b(e), oe(t?.name ?? "");
+	}, Ae = (e) => {
 		if (x || !a) return;
 		let t = window.setTimeout(() => {
-			ge.current = !0, window.setTimeout(() => {
-				ge.current = !1;
-			}, 750), S(!0), C("Editing home screen. Drag icons or use the accessible move controls."), he.current = void 0;
+			_e.current = !0, window.setTimeout(() => {
+				_e.current = !1;
+			}, 750), S(!0), C(!1), T("Editing home screen. Drag items to rearrange, then choose Done."), ge.current = void 0;
 		}, 550);
-		he.current = {
+		ge.current = {
 			pointerId: e.pointerId,
 			startX: e.clientX,
 			startY: e.clientY,
 			timer: t
 		};
-	}, ke = (e) => {
-		let t = he.current;
+	}, je = (e) => {
+		let t = ge.current;
 		if (!t || t.pointerId !== e.pointerId) return;
-		window.clearTimeout(t.timer), he.current = void 0;
+		window.clearTimeout(t.timer), ge.current = void 0;
 		let n = e.clientX - t.startX, r = e.clientY - t.startY;
 		if (Math.abs(n) < 50 || Math.abs(n) <= Math.abs(r)) return;
-		ge.current = !0, window.setTimeout(() => {
-			ge.current = !1;
+		_e.current = !0, window.setTimeout(() => {
+			_e.current = !1;
 		}, 0);
-		let i = s.pages.findIndex((e) => e.id === A.id), a = s.pages[i + (n < 0 ? 1 : -1)];
-		a && De(a.id);
-	}, Ae = () => {
-		let e = te.trim();
+		let i = s.pages.findIndex((e) => e.id === j.id), a = s.pages[i + (n < 0 ? 1 : -1)];
+		a && ke(a.id);
+	}, Me = () => {
+		let e = re.trim();
 		if (!e) return;
 		let t = Wt("page");
-		N(On(s, t, e)), b(t), ie(e), ne("");
-	}, je = () => {
-		let e = Mn(s, A.id, 4);
-		e !== s && (N(e), b(e.pages[0].id), ie(e.pages[0].name));
-	}, Me = (e, t) => {
-		N(jn(s, e, A.id, t, 4)), C("Launcher moved. Save to keep it.");
-	}, Ne = A.items.find((e) => e.id === ce && e.type === "folder"), Pe = nn(A), Fe = A.items.filter((e) => e.type === "app" && !ye.has(e.id) && !Pe.has(e.appId)), Ie = () => {
-		let e = Wt("folder"), t = an(s, A.id, e, ae, O);
-		t !== s && (N(t), le(e), ue(ae.trim()), oe(""), se([]));
-	}, Le = A.items.find((e) => e.id === de && e.type === "widget"), Re = (e) => {
+		P(On(s, t, e)), b(t), oe(e), ie("");
+	}, Ne = () => {
+		let e = Mn(s, j.id, 4);
+		e !== s && (P(e), b(e.pages[0].id), oe(e.pages[0].name));
+	}, Pe = (e, t) => {
+		P(jn(s, e, j.id, t, 4)), T("Launcher moved. Save to keep it.");
+	}, Fe = j.items.find((e) => e.id === A && e.type === "folder"), Ie = nn(j), Le = j.items.filter((e) => e.type === "app" && !N.has(e.id) && !Ie.has(e.appId)), Re = () => {
+		let e = Wt("folder"), t = an(s, j.id, e, O, k);
+		t !== s && (P(t), le(e), de(O.trim()), se(""), ce([]));
+	}, ze = j.items.find((e) => e.id === fe && e.type === "widget"), Be = (e) => {
 		let t = Xn(e);
 		if (!t) return;
 		let n = Wt("widget");
-		N(Qn(s, A.id, n, t, 4)), fe(n);
-	}, ze = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), Be = (e) => N(Nn(s, A.id, Wt("app"), e, 4)), Ve = (e) => N(Pn(s, e)), He = (e) => N(Fn(s, e, !s.dock.includes(e))), Ue = (e) => {
-		ge.current ? ge.current = !1 : n(e);
+		P(Qn(s, j.id, n, t, 4)), pe(n);
+	}, Ve = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), He = (e) => P(Nn(s, j.id, Wt("app"), e, 4)), Ue = (e) => P(Pn(s, e)), We = (e) => P(Fn(s, e, !s.dock.includes(e))), Ge = (e) => {
+		_e.current ? _e.current = !1 : n(e);
 	};
 	return /* @__PURE__ */ (0, v.jsxs)("section", {
-		className: `home-layout ${x ? "editing" : ""}`,
+		className: `home-layout ${x ? "editing" : ""} ${ee ? "customizing" : ""}`,
 		"data-icon-size": d.iconSize,
 		"data-show-labels": d.showLabels,
 		"aria-labelledby": "home-layout-title",
@@ -12711,341 +12711,370 @@ function ar({ adapter: e, apps: t, onOpenApp: n }) {
 					children: "Home screen"
 				}), /* @__PURE__ */ (0, v.jsx)("h2", {
 					id: "home-layout-title",
-					children: A.name
-				})] }), /* @__PURE__ */ (0, v.jsx)("button", {
+					children: j.name
+				})] }), !x && /* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					className: "edit-layout",
-					onClick: () => S(!0),
-					disabled: x || !a,
+					onClick: () => {
+						S(!0), C(!1), T("Editing home screen. Drag items to rearrange, then choose Done.");
+					},
+					disabled: !a,
 					children: "Edit"
 				})]
 			}),
 			/* @__PURE__ */ (0, v.jsxs)("p", {
 				className: "home-layout-status",
 				role: "status",
-				children: [ee, a ? "" : " Read-only for non-admin users."]
-			}),
-			x && /* @__PURE__ */ (0, v.jsx)("div", {
-				className: "page-tabs",
-				role: "tablist",
-				"aria-label": "Home screen pages",
-				children: s.pages.map((e) => /* @__PURE__ */ (0, v.jsx)("button", {
-					type: "button",
-					role: "tab",
-					"aria-selected": e.id === A.id,
-					onClick: () => De(e.id),
-					children: e.name
-				}, e.id))
+				children: [w, a ? "" : " Read-only for non-admin users."]
 			}),
 			x && /* @__PURE__ */ (0, v.jsxs)("div", {
-				className: "edit-toolbar",
-				"aria-label": "Layout editing controls",
+				className: "launcher-edit-bar",
+				"aria-label": "Home screen editing controls",
 				children: [
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: Ee,
-						disabled: g.length === 0,
-						children: "Undo"
+						className: "customize-layout",
+						"aria-label": "Customize Home Screen",
+						"aria-pressed": ee,
+						onClick: () => C((e) => !e),
+						children: "＋"
+					}),
+					g.length > 0 && /* @__PURE__ */ (0, v.jsx)("button", {
+						type: "button",
+						className: "undo-layout",
+						"aria-label": "Undo last home screen change",
+						onClick: Oe,
+						children: "↶"
 					}),
 					/* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
-						onClick: () => N(_e),
-						children: "Restore defaults"
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: Te,
-						children: "Cancel"
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						className: "primary",
-						onClick: () => void we(),
-						children: "Save layout"
+						className: "done-layout",
+						"aria-label": "Done editing",
+						onClick: () => void Ee(),
+						children: "✓"
 					})
 				]
 			}),
-			x && /* @__PURE__ */ (0, v.jsxs)("section", {
-				className: "appearance-editor",
-				"aria-label": "Home screen appearance",
+			x && ee && /* @__PURE__ */ (0, v.jsxs)("div", {
+				className: "edit-details",
 				children: [
-					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
-						className: "eyebrow",
-						children: "Appearance"
-					}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Home screen style" })] }),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Wallpaper", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: d.wallpaper,
-						onChange: (e) => xe({
-							...d,
-							wallpaper: e.target.value
-						}),
-						children: [
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "default-blue",
-								children: "Blue"
-							}),
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "aurora",
-								children: "Aurora"
-							}),
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "sunset",
-								children: "Sunset"
-							}),
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "midnight",
-								children: "Midnight"
-							})
-						]
-					})] }),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Icon size", /* @__PURE__ */ (0, v.jsxs)("select", {
-						value: d.iconSize,
-						onChange: (e) => xe({
-							...d,
-							iconSize: e.target.value
-						}),
-						children: [
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "small",
-								children: "Small"
-							}),
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "medium",
-								children: "Medium"
-							}),
-							/* @__PURE__ */ (0, v.jsx)("option", {
-								value: "large",
-								children: "Large"
-							})
-						]
-					})] }),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
-						type: "checkbox",
-						checked: d.showLabels,
-						onChange: (e) => xe({
-							...d,
-							showLabels: e.target.checked
-						})
-					}), "Show labels"] }),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
-						type: "checkbox",
-						checked: d.badgesEnabled,
-						onChange: (e) => xe({
-							...d,
-							badgesEnabled: e.target.checked
-						})
-					}), "Show badges"] }),
 					/* @__PURE__ */ (0, v.jsx)("div", {
-						className: "badge-apps",
-						children: jt.map((e) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [
-							/* @__PURE__ */ (0, v.jsx)("input", {
-								type: "checkbox",
-								checked: d.badgeApps[e.id] !== !1,
-								disabled: !d.badgesEnabled,
-								onChange: (t) => xe({
-									...d,
-									badgeApps: {
-										...d.badgeApps,
-										[e.id]: t.target.checked
-									}
-								})
-							}),
-							e.name,
-							" badges"
-						] }, e.id))
-					})
-				]
-			}),
-			x && /* @__PURE__ */ (0, v.jsxs)("div", {
-				className: "page-editor",
-				"aria-label": "Page editing controls",
-				children: [
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Page name", /* @__PURE__ */ (0, v.jsx)("input", {
-						"aria-label": "Current page name",
-						value: re,
-						maxLength: 80,
-						onChange: (e) => ie(e.target.value)
-					})] }),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: () => N(kn(s, A.id, re)),
-						disabled: !re.trim() || re.trim() === A.name,
-						children: "Rename"
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: () => N(An(s, A.id, "left")),
-						disabled: s.pages[0]?.id === A.id,
-						children: "Move page left"
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: () => N(An(s, A.id, "right")),
-						disabled: s.pages.at(-1)?.id === A.id,
-						children: "Move page right"
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: je,
-						disabled: s.pages.length === 1,
-						children: "Delete page"
-					}),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New page", /* @__PURE__ */ (0, v.jsx)("input", {
-						"aria-label": "New page name",
-						value: te,
-						maxLength: 80,
-						onChange: (e) => ne(e.target.value)
-					})] }),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: Ae,
-						disabled: !te.trim() || s.pages.length >= 20,
-						children: "Add page"
-					})
-				]
-			}),
-			x && /* @__PURE__ */ (0, v.jsxs)("section", {
-				className: "launcher-gallery",
-				"aria-label": "App launcher gallery",
-				children: [/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
-					className: "eyebrow",
-					children: "Apps"
-				}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add launchers" })] }), /* @__PURE__ */ (0, v.jsx)("div", { children: jt.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
-					type: "button",
-					disabled: ze.has(e.id),
-					onClick: () => Be(e.id),
-					children: [
-						/* @__PURE__ */ (0, v.jsx)(fr, { app: e }),
-						/* @__PURE__ */ (0, v.jsx)("span", { children: e.name }),
-						/* @__PURE__ */ (0, v.jsx)("small", { children: ze.has(e.id) ? "Already added" : e.description })
-					]
-				}, e.id)) })]
-			}),
-			x && /* @__PURE__ */ (0, v.jsxs)("section", {
-				className: "folder-editor",
-				"aria-label": "Folder editing controls",
-				children: [
-					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
-						className: "eyebrow",
-						children: "Folders"
-					}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Group app launchers" })] }),
-					/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New folder name", /* @__PURE__ */ (0, v.jsx)("input", {
-						"aria-label": "New folder name",
-						value: ae,
-						maxLength: 80,
-						onChange: (e) => oe(e.target.value)
-					})] }),
-					/* @__PURE__ */ (0, v.jsx)("div", {
-						className: "folder-candidates",
-						children: Fe.map((e) => {
-							let t = jt.find((t) => t.id === e.appId);
-							return t && /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
-								type: "checkbox",
-								checked: O.includes(e.appId),
-								onChange: () => se((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
-							}), t.name] }, e.id);
-						})
-					}),
-					/* @__PURE__ */ (0, v.jsx)("button", {
-						type: "button",
-						onClick: Ie,
-						disabled: !ae.trim() || O.length === 0,
-						children: "Add folder"
-					}),
-					Ne && /* @__PURE__ */ (0, v.jsx)(ur, {
-						folder: Ne,
-						apps: jt,
-						pageItems: A.items,
-						name: k || Ne.name,
-						onNameChange: ue,
-						onUpdate: (e) => N(e),
-						configuration: s,
-						pageId: A.id,
-						onDelete: () => {
-							N(sn(s, A.id, Ne.id)), le(void 0), ue("");
-						}
-					})
-				]
-			}),
-			x && /* @__PURE__ */ (0, v.jsxs)("section", {
-				className: "widget-gallery",
-				"aria-label": "Widget gallery",
-				children: [
-					/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
-						className: "eyebrow",
-						children: "Widgets"
-					}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add a widget" })] }),
-					/* @__PURE__ */ (0, v.jsx)("div", {
-						className: "widget-gallery-grid",
-						children: Yn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+						className: "page-tabs",
+						role: "tablist",
+						"aria-label": "Home screen pages",
+						children: s.pages.map((e) => /* @__PURE__ */ (0, v.jsx)("button", {
 							type: "button",
-							onClick: () => Re(e.id),
-							children: [
-								/* @__PURE__ */ (0, v.jsx)("span", {
-									"aria-hidden": "true",
-									children: e.icon
-								}),
-								/* @__PURE__ */ (0, v.jsx)("strong", { children: e.name }),
-								/* @__PURE__ */ (0, v.jsx)("small", { children: e.description })
-							]
+							role: "tab",
+							"aria-selected": e.id === j.id,
+							onClick: () => ke(e.id),
+							children: e.name
 						}, e.id))
 					}),
-					Le && /* @__PURE__ */ (0, v.jsx)(sr, {
-						item: Le,
-						adapter: e,
-						configuration: s,
-						pageId: A.id,
-						onUpdate: N,
-						onDelete: () => {
-							N(tr(s, A.id, Le.id)), fe(void 0);
-						}
+					/* @__PURE__ */ (0, v.jsxs)("div", {
+						className: "edit-toolbar",
+						"aria-label": "Advanced layout editing controls",
+						children: [
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: Oe,
+								disabled: g.length === 0,
+								children: "Undo"
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: () => P(ve),
+								children: "Restore defaults"
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: De,
+								children: "Cancel"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, v.jsxs)("section", {
+						className: "appearance-editor",
+						"aria-label": "Home screen appearance",
+						children: [
+							/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
+								className: "eyebrow",
+								children: "Appearance"
+							}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Home screen style" })] }),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Wallpaper", /* @__PURE__ */ (0, v.jsxs)("select", {
+								value: d.wallpaper,
+								onChange: (e) => Se({
+									...d,
+									wallpaper: e.target.value
+								}),
+								children: [
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "default-blue",
+										children: "Blue"
+									}),
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "aurora",
+										children: "Aurora"
+									}),
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "sunset",
+										children: "Sunset"
+									}),
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "midnight",
+										children: "Midnight"
+									})
+								]
+							})] }),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Icon size", /* @__PURE__ */ (0, v.jsxs)("select", {
+								value: d.iconSize,
+								onChange: (e) => Se({
+									...d,
+									iconSize: e.target.value
+								}),
+								children: [
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "small",
+										children: "Small"
+									}),
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "medium",
+										children: "Medium"
+									}),
+									/* @__PURE__ */ (0, v.jsx)("option", {
+										value: "large",
+										children: "Large"
+									})
+								]
+							})] }),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
+								type: "checkbox",
+								checked: d.showLabels,
+								onChange: (e) => Se({
+									...d,
+									showLabels: e.target.checked
+								})
+							}), "Show labels"] }),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
+								type: "checkbox",
+								checked: d.badgesEnabled,
+								onChange: (e) => Se({
+									...d,
+									badgesEnabled: e.target.checked
+								})
+							}), "Show badges"] }),
+							/* @__PURE__ */ (0, v.jsx)("div", {
+								className: "badge-apps",
+								children: jt.map((e) => /* @__PURE__ */ (0, v.jsxs)("label", { children: [
+									/* @__PURE__ */ (0, v.jsx)("input", {
+										type: "checkbox",
+										checked: d.badgeApps[e.id] !== !1,
+										disabled: !d.badgesEnabled,
+										onChange: (t) => Se({
+											...d,
+											badgeApps: {
+												...d.badgeApps,
+												[e.id]: t.target.checked
+											}
+										})
+									}),
+									e.name,
+									" badges"
+								] }, e.id))
+							})
+						]
+					}),
+					x && /* @__PURE__ */ (0, v.jsxs)("div", {
+						className: "page-editor",
+						"aria-label": "Page editing controls",
+						children: [
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Page name", /* @__PURE__ */ (0, v.jsx)("input", {
+								"aria-label": "Current page name",
+								value: ae,
+								maxLength: 80,
+								onChange: (e) => oe(e.target.value)
+							})] }),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: () => P(kn(s, j.id, ae)),
+								disabled: !ae.trim() || ae.trim() === j.name,
+								children: "Rename"
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: () => P(An(s, j.id, "left")),
+								disabled: s.pages[0]?.id === j.id,
+								children: "Move page left"
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: () => P(An(s, j.id, "right")),
+								disabled: s.pages.at(-1)?.id === j.id,
+								children: "Move page right"
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: Ne,
+								disabled: s.pages.length === 1,
+								children: "Delete page"
+							}),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New page", /* @__PURE__ */ (0, v.jsx)("input", {
+								"aria-label": "New page name",
+								value: re,
+								maxLength: 80,
+								onChange: (e) => ie(e.target.value)
+							})] }),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: Me,
+								disabled: !re.trim() || s.pages.length >= 20,
+								children: "Add page"
+							})
+						]
+					}),
+					x && /* @__PURE__ */ (0, v.jsxs)("section", {
+						className: "launcher-gallery",
+						"aria-label": "App launcher gallery",
+						children: [/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
+							className: "eyebrow",
+							children: "Apps"
+						}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add launchers" })] }), /* @__PURE__ */ (0, v.jsx)("div", { children: jt.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+							type: "button",
+							disabled: Ve.has(e.id),
+							onClick: () => He(e.id),
+							children: [
+								/* @__PURE__ */ (0, v.jsx)(fr, { app: e }),
+								/* @__PURE__ */ (0, v.jsx)("span", { children: e.name }),
+								/* @__PURE__ */ (0, v.jsx)("small", { children: Ve.has(e.id) ? "Already added" : e.description })
+							]
+						}, e.id)) })]
+					}),
+					x && /* @__PURE__ */ (0, v.jsxs)("section", {
+						className: "folder-editor",
+						"aria-label": "Folder editing controls",
+						children: [
+							/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
+								className: "eyebrow",
+								children: "Folders"
+							}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Group app launchers" })] }),
+							/* @__PURE__ */ (0, v.jsxs)("label", { children: ["New folder name", /* @__PURE__ */ (0, v.jsx)("input", {
+								"aria-label": "New folder name",
+								value: O,
+								maxLength: 80,
+								onChange: (e) => se(e.target.value)
+							})] }),
+							/* @__PURE__ */ (0, v.jsx)("div", {
+								className: "folder-candidates",
+								children: Le.map((e) => {
+									let t = jt.find((t) => t.id === e.appId);
+									return t && /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
+										type: "checkbox",
+										checked: k.includes(e.appId),
+										onChange: () => ce((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
+									}), t.name] }, e.id);
+								})
+							}),
+							/* @__PURE__ */ (0, v.jsx)("button", {
+								type: "button",
+								onClick: Re,
+								disabled: !O.trim() || k.length === 0,
+								children: "Add folder"
+							}),
+							Fe && /* @__PURE__ */ (0, v.jsx)(ur, {
+								folder: Fe,
+								apps: jt,
+								pageItems: j.items,
+								name: ue || Fe.name,
+								onNameChange: de,
+								onUpdate: (e) => P(e),
+								configuration: s,
+								pageId: j.id,
+								onDelete: () => {
+									P(sn(s, j.id, Fe.id)), le(void 0), de("");
+								}
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, v.jsxs)("section", {
+						className: "widget-gallery",
+						"aria-label": "Widget gallery",
+						children: [
+							/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("p", {
+								className: "eyebrow",
+								children: "Widgets"
+							}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add a widget" })] }),
+							/* @__PURE__ */ (0, v.jsx)("div", {
+								className: "widget-gallery-grid",
+								children: Yn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+									type: "button",
+									onClick: () => Be(e.id),
+									children: [
+										/* @__PURE__ */ (0, v.jsx)("span", {
+											"aria-hidden": "true",
+											children: e.icon
+										}),
+										/* @__PURE__ */ (0, v.jsx)("strong", { children: e.name }),
+										/* @__PURE__ */ (0, v.jsx)("small", { children: e.description })
+									]
+								}, e.id))
+							}),
+							ze && /* @__PURE__ */ (0, v.jsx)(sr, {
+								item: ze,
+								adapter: e,
+								configuration: s,
+								pageId: j.id,
+								onUpdate: P,
+								onDelete: () => {
+									P(tr(s, j.id, ze.id)), pe(void 0);
+								}
+							})
+						]
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, v.jsx)("div", {
-				ref: pe,
-				className: `home-grid ${E ? "is-dragging" : ""}`,
-				style: { "--home-columns": ve },
-				onPointerDown: Oe,
-				onPointerUp: ke,
-				onPointerCancel: ke,
-				children: j.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(lr, {
+				ref: me,
+				className: `home-grid ${te ? "is-dragging" : ""}`,
+				style: { "--home-columns": M },
+				onPointerDown: Ae,
+				onPointerUp: je,
+				onPointerCancel: je,
+				children: ye.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(lr, {
 					item: t,
 					apps: jt,
 					editing: x,
-					onOpenApp: Ue,
+					onOpenApp: Ge,
 					onSelect: () => {
-						le(t.id), ue(t.name);
+						le(t.id), de(t.name);
 					},
-					onMove: P
+					onMove: F
 				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, v.jsx)(or, {
 					item: t,
 					adapter: e,
 					editing: x,
-					dragging: E === t.id,
-					onSelect: () => fe(t.id),
-					onMove: P,
-					onPointerDown: Se,
-					onPointerMove: F,
-					onPointerUp: Ce,
-					onPointerCancel: Ce
+					dragging: te === t.id,
+					onSelect: () => pe(t.id),
+					onMove: F,
+					onPointerDown: Ce,
+					onPointerMove: we,
+					onPointerUp: Te,
+					onPointerCancel: Te
 				}, t.id) : /* @__PURE__ */ (0, v.jsx)(dr, {
 					item: t,
 					apps: jt,
 					editing: x,
-					dragging: E === t.id,
-					pages: s.pages.filter((e) => e.id !== A.id),
+					dragging: te === t.id,
+					pages: s.pages.filter((e) => e.id !== j.id),
 					docked: s.dock.includes(t.id),
 					badge: d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? pr(t.appId, e) : void 0,
-					onOpenApp: Ue,
-					onMove: P,
-					onMoveToPage: Me,
-					onRemove: Ve,
-					onToggleDock: He,
-					onPointerDown: Se,
-					onPointerMove: F,
-					onPointerUp: Ce,
-					onPointerCancel: Ce
+					onOpenApp: Ge,
+					onMove: F,
+					onMoveToPage: Pe,
+					onRemove: Ue,
+					onToggleDock: We,
+					onPointerDown: Ce,
+					onPointerMove: we,
+					onPointerUp: Te,
+					onPointerCancel: Te
 				}, t.id))
 			}),
 			s.pages.length > 1 && !x && /* @__PURE__ */ (0, v.jsx)("div", {
@@ -13056,23 +13085,23 @@ function ar({ adapter: e, apps: t, onOpenApp: n }) {
 					type: "button",
 					role: "tab",
 					"aria-label": `Open ${e.name} page`,
-					"aria-selected": e.id === A.id,
-					onClick: () => De(e.id)
+					"aria-selected": e.id === j.id,
+					onClick: () => ke(e.id)
 				}, e.id))
 			}),
-			!x && Ne && /* @__PURE__ */ (0, v.jsxs)("div", {
+			!x && Fe && /* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "folder-contents",
-				"aria-label": `${Ne.name} folder`,
+				"aria-label": `${Fe.name} folder`,
 				children: [/* @__PURE__ */ (0, v.jsxs)("div", {
 					className: "section-heading",
-					children: [/* @__PURE__ */ (0, v.jsx)("h3", { children: Ne.name }), /* @__PURE__ */ (0, v.jsx)("button", {
+					children: [/* @__PURE__ */ (0, v.jsx)("h3", { children: Fe.name }), /* @__PURE__ */ (0, v.jsx)("button", {
 						type: "button",
 						onClick: () => le(void 0),
 						children: "Close folder"
 					})]
 				}), /* @__PURE__ */ (0, v.jsx)("div", {
 					className: "folder-apps",
-					children: Ne.appIds.map((e) => {
+					children: Fe.appIds.map((e) => {
 						let r = t.find((t) => t.id === e);
 						return r && /* @__PURE__ */ (0, v.jsxs)("button", {
 							type: "button",
@@ -13083,19 +13112,19 @@ function ar({ adapter: e, apps: t, onOpenApp: n }) {
 					})
 				})]
 			}),
-			be.length > 0 && /* @__PURE__ */ (0, v.jsx)("div", {
+			xe.length > 0 && /* @__PURE__ */ (0, v.jsx)("div", {
 				className: "home-dock",
 				"aria-label": "Dock",
-				children: be.map((t) => /* @__PURE__ */ (0, v.jsx)(dr, {
+				children: xe.map((t) => /* @__PURE__ */ (0, v.jsx)(dr, {
 					item: t,
 					apps: jt,
 					editing: x,
 					docked: !0,
 					badge: t.type === "app" && d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? pr(t.appId, e) : void 0,
-					onOpenApp: Ue,
-					onMove: P,
-					onRemove: Ve,
-					onToggleDock: He,
+					onOpenApp: Ge,
+					onMove: F,
+					onRemove: Ue,
+					onToggleDock: We,
 					dock: !0
 				}, t.id))
 			})
