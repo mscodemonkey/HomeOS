@@ -12,6 +12,21 @@ describe("HomeOSShell", () => {
     expect(screen.getByRole("heading", { name: "Settings" })).toBeVisible();
   });
 
+  it("opens the shared Lights app and runs capability-aware real-adapter actions", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Lights:/ }));
+    expect(await screen.findByRole("heading", { name: "Lights" })).toBeVisible();
+    expect(screen.getByText("0 of 2 on")).toBeVisible();
+    const toggle = screen.getByRole("button", { name: "Turn on Mock Phase Zero Light" });
+    fireEvent.click(toggle);
+    expect(await screen.findByText("Command sent")).toBeVisible();
+    expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on");
+    expect(screen.getByRole("button", { name: "Turn on Unavailable fixture" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "← Home" }));
+    expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
+  });
+
   it("supports explicit theme and glass quality controls", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);

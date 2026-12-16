@@ -18,6 +18,6 @@
 
 ## Current phase
 
-Phase 3 — Home Screen and Widgets. Phase 2 passed and the owner authorised Phase 3 on 2026-12-06. Implement the persisted layout model and shared layout primitives before interactive editors and widgets. Do not begin Phase 4 production app functionality until every Phase 3 exit criterion passes or the owner explicitly approves a revised approach.
+Phase 4 — Core Apps. The owner authorised moving on from Phase 3 on 2026-12-16 with the combined live multi-page, appearance and populated-Control-Centre restart exercise recorded as deferred validation rather than silently marked complete. Build shared app navigation, entity presentation, capability-aware controls, search, details/history and group-control primitives before duplicating app-specific implementations. Do not begin Phase 5 until every Phase 4 exit criterion passes or the owner explicitly approves a revised approach.
 
 Update `docs/PHASE_0_STATUS.md` after each validation session. A local build or mock-mode test does not satisfy a real-instance exit criterion.

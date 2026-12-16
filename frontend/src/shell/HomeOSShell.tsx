@@ -8,8 +8,9 @@ import { applyAppearance, defaultAppearance, type AppearancePreferences, type Gl
 import shellStyles from "./shell.css?inline";
 import { HomeScreen } from "../home-screen/HomeScreen";
 import { ControlCentre } from "../control-centre/ControlCentre";
+import { LightsApp } from "../apps/lights/LightsApp";
 
-type Route = "home" | "manage" | "settings" | "diagnostics";
+type Route = "home" | "manage" | "settings" | "diagnostics" | "lights";
 
 export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const [, refresh] = useState(0);
@@ -32,9 +33,11 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const openApp = (appId: string) => {
     if (appId === "settings") setRoute("settings");
     if (appId === "devices") setRoute("manage");
+    if (appId === "lights") setRoute("lights");
   };
   if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
   if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
+  if (route === "lights") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><div className="shell-content"><LightsApp adapter={adapter} onBack={() => setRoute("home")} onManage={() => setRoute("manage")} /></div><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
 
   return (
     <div className="homeos-shell" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}>

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16 (Australia/Brisbane)
 
-**Gate: IN PROGRESS — do not start Phase 4.**
+**Gate: OWNER-APPROVED TRANSITION — Phase 4 authorised on 2026-12-16.**
 
 ## Exit criterion
 
@@ -122,3 +122,8 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - The normalised layout saved at revision 26 and survived browser reload with Devices persisted and Settings absent from the dock. Settings and Devices launch correctly, long press enters edit mode, Control Centre opens, and the 390 × 844 launcher remains usable.
 - A temporary Light widget bound to `light.hue_go_martin` saved at revision 27. It reported the original Off state, turned the light On with live widget and badge feedback, and restored Off. The binding survived a Core restart, rendered explicit Unavailable while integrations restored, and recovered to an enabled Off control. Removing the probe restored the owner's launcher and Clock layout at revision 28.
 - Live multi-page swipe/page-dot persistence, appearance persistence and a populated Control Centre across restart remain to be exercised together before the Phase 3 exit criterion is marked passed.
+
+## Phase boundary
+
+- On 2026-12-16 the owner explicitly directed development to move to the next stage after reviewing the deployed launcher and live Light widget validation.
+- Phase 4 is therefore authorised under the product specification's owner-approved revised approach. The outstanding combined multi-page, appearance and populated-Control-Centre restart exercise remains recorded above and is not represented as completed.
