@@ -42,6 +42,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- The Climate launcher now uses the same air-conditioner glyph as HVAC device cards.
 - Climate cards now prefer HA-assigned icons, use an air-conditioner fallback for HVAC entities, and explicitly centre their glyph box instead of relying on the optically bottom-heavy thermostat path.
 - The Climate fan control now uses a compact two-row hierarchy and reports `Automatic` instead of a contradictory manual speed while Auto is enabled.
 - Device identity eyebrows now have slightly more separation from their friendly-name headings.

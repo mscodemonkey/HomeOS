@@ -13,7 +13,7 @@ describe("HomeOS app framework", () => {
     const climate = getAppDefinition("climate");
     expect(climate?.kind).toBe("app");
     expect(climate?.load).toBeTypeOf("function");
-    expect(climate?.icon).toBe("mdi:thermostat");
+    expect(climate?.icon).toBe("mdi:air-conditioner");
     expect(appRegistry.filter((app) => app.id === "climate")).toHaveLength(1);
   });
 

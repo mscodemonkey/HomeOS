@@ -9981,7 +9981,7 @@ var nt, I, rt = t((() => {
 	id: "climate",
 	name: "Climate",
 	description: "Temperature and comfort",
-	icon: "mdi:thermostat",
+	icon: "mdi:air-conditioner",
 	iconTheme: {
 		foreground: "#fff8f0",
 		gradientStart: "#ffbc76",

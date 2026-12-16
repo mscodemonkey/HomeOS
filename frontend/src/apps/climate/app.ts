@@ -4,7 +4,7 @@ export default defineHomeOSApp({
   id: "climate",
   name: "Climate",
   description: "Temperature and comfort",
-  icon: "mdi:thermostat",
+  icon: "mdi:air-conditioner",
   iconTheme: { foreground: "#fff8f0", gradientStart: "#ffbc76", gradientEnd: "#e45f56", shadow: "#6b292755", glyphShadow: "#7a261e4d" },
   domains: ["climate", "fan"],
   phase: 4,

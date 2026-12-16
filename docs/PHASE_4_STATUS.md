@@ -129,3 +129,5 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - Live 0.4.34 visual validation confirmed the compact fan header, Low status, five full-width manual stops and independent Auto switch rendered correctly on Bedroom Aircon. No real device command was sent.
 - Version 0.4.35 makes Climate card icon selection capability-aware: registry/state icons win, HVAC entities fall back to `mdi:air-conditioner`, thermostat-only entities retain `mdi:thermostat`, and the glyph receives an explicit centred 28px box.
 - Live 0.4.35 validation confirmed Bedroom Aircon renders the air-conditioner glyph and that its 28×28 glyph box and circular container share the exact same centre point.
+- Version 0.4.36 carries the same `mdi:air-conditioner` glyph into the Climate app manifest, keeping its home-screen launcher consistent with HVAC cards.
+- Live 0.4.36 validation confirmed the Climate dock launcher renders the air-conditioner glyph with the existing warm app-icon theme.
