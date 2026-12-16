@@ -12,12 +12,20 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   readonly mode = "mock" as const;
   private revision = 0;
   private note = "";
+  private configuration: ConfigurationEnvelope["configuration"] = { schemaVersion: 3, diagnosticNote: "", activeProfileId: "default", profiles: { default: mockProfile() } };
   private readonly listeners = new Set<() => void>();
   private readonly states: Record<string, HassEntity> = {
     "light.phase_zero_test": {
       entity_id: "light.phase_zero_test",
       state: "off",
       attributes: { friendly_name: "Mock Phase Zero Light", supported_color_modes: ["onoff"] },
+      last_changed: now,
+      last_updated: now,
+    },
+    "light.unavailable_fixture": {
+      entity_id: "light.unavailable_fixture",
+      state: "unavailable",
+      attributes: { friendly_name: "Unavailable fixture", supported_color_modes: ["brightness"] },
       last_changed: now,
       last_updated: now,
     },
@@ -35,8 +43,12 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     },
     "climate.living_room": {
       entity_id: "climate.living_room", state: "heat",
-      attributes: { friendly_name: "Living room", current_temperature: 21.5, temperature: 22 },
+      attributes: { friendly_name: "Living room", current_temperature: 21.5, temperature: 22, min_temp: 7, max_temp: 35, target_temp_step: 0.5, temperature_unit: "°C" },
       last_changed: now, last_updated: now,
+    },
+    "scene.evening": {
+      entity_id: "scene.evening", state: "scening",
+      attributes: { friendly_name: "Evening" }, last_changed: now, last_updated: now,
     },
     "switch.garden_pump": {
       entity_id: "switch.garden_pump", state: "off",
@@ -63,17 +75,18 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.3.9-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 3 };
+    return { version: "0.4.1-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 3 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
-    return { schemaVersion: 3, revision: this.revision, configuration: { schemaVersion: 3, diagnosticNote: this.note, activeProfileId: "default", profiles: { default: mockProfile() } } };
+    return { schemaVersion: 3, revision: this.revision, configuration: structuredClone(this.configuration) };
   }
 
   async saveDiagnosticNote(expectedRevision: number, note: string): Promise<ConfigurationEnvelope> {
     if (expectedRevision !== this.revision) throw new Error("Mock revision conflict");
     this.revision += 1;
     this.note = note;
+    this.configuration = { ...this.configuration, diagnosticNote: note };
     return this.getConfiguration();
   }
 
@@ -81,20 +94,23 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     if (expectedRevision !== this.revision) throw new Error("Mock revision conflict");
     this.revision += 1;
     this.note = configuration.diagnosticNote;
-    return { schemaVersion: 3, revision: this.revision, configuration: structuredClone(configuration) };
+    this.configuration = structuredClone(configuration);
+    return this.getConfiguration();
   }
 
   async callService(request: ServiceRequest): Promise<ServiceResult> {
     const target = request.target?.entity_id;
     const entityId = Array.isArray(target) ? target[0] : target;
     const entity = entityId ? this.states[entityId] : undefined;
-    if (request.domain !== "light" || !entityId?.startsWith("light.") || !entity) {
-      return { success: false, error: "Mock target is not an available light" };
-    }
-    if (request.service !== "turn_on" && request.service !== "turn_off") {
-      return { success: false, error: "Unsupported mock light service" };
-    }
-    entity.state = request.service === "turn_on" ? "on" : "off";
+    if (!entityId || !entity) return { success: false, error: "Mock target is unavailable" };
+    if (request.domain === "light" && entityId.startsWith("light.") && ["turn_on", "turn_off"].includes(request.service)) {
+      entity.state = request.service === "turn_on" ? "on" : "off";
+      if (typeof request.data?.brightness_pct === "number") entity.attributes.brightness = Math.round(request.data.brightness_pct * 2.55);
+    } else if (request.domain === "climate" && entityId.startsWith("climate.") && request.service === "set_temperature" && typeof request.data?.temperature === "number") {
+      entity.attributes.temperature = request.data.temperature;
+    } else if (request.domain === "scene" && entityId.startsWith("scene.") && request.service === "turn_on") {
+      entity.state = new Date().toISOString();
+    } else return { success: false, error: "Unsupported mock service" };
     entity.last_updated = new Date().toISOString();
     this.listeners.forEach((listener) => listener());
     return { success: true };
@@ -107,5 +123,5 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
 }
 
 function mockProfile() {
-  return { id: "default", name: "Home", newDevicePolicy: "ask" as const, discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {}, appearance: { wallpaper: "default-blue", iconSize: "medium" as const, showLabels: true, badgesEnabled: true }, homeScreen: { pages: [{ id: "main", name: "Home", items: [] }], dock: [] }, controlCentre: { items: [] } };
+  return { id: "default", name: "Home", newDevicePolicy: "ask" as const, discoveryInitialized: false, knownEntities: [], entityOverrides: {}, entityReferences: {}, groups: [], apps: {}, appearance: { wallpaper: "default-blue", iconSize: "medium" as const, showLabels: true, badgesEnabled: true, badgeApps: {} }, homeScreen: { pages: [{ id: "main", name: "Home", items: [] }], dock: [] }, controlCentre: { items: [] } };
 }

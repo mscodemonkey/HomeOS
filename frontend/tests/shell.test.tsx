@@ -1,20 +1,20 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { MockHomeAssistantAdapter } from "../src/mock/mock-adapter";
 import { HomeOSShell } from "../src/shell/HomeOSShell";
 
 describe("HomeOSShell", () => {
   it("renders a navigable mock shell from the app registry", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    expect(await screen.findByRole("heading", { name: "Good evening" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible();
     expect(await screen.findByRole("button", { name: /Lights:/ })).toBeVisible();
-    fireEvent.click(screen.getAllByRole("button", { name: /Settings/ })[0]!);
+    fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);
     expect(screen.getByRole("heading", { name: "Settings" })).toBeVisible();
   });
 
   it("supports explicit theme and glass quality controls", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    fireEvent.click(screen.getAllByRole("button", { name: /Settings/ })[0]!);
+    fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);
     fireEvent.click(screen.getByRole("button", { name: "dark" }));
     fireEvent.click(screen.getByRole("button", { name: "opaque" }));
     expect(document.documentElement.dataset.homeosTheme).toBe("dark");
@@ -25,7 +25,7 @@ describe("HomeOSShell", () => {
 
   it("keeps Phase 0 diagnostics reachable from settings", async () => {
     const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    fireEvent.click(screen.getAllByRole("button", { name: /Settings/ })[0]!);
+    fireEvent.click((await screen.findAllByRole("button", { name: /Settings/ }))[0]!);
     fireEvent.click(screen.getByRole("button", { name: /Open diagnostics/ }));
     expect(screen.getByRole("heading", { name: "Technical validation" })).toBeVisible();
     expect(container.querySelector("style")).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("HomeOSShell", () => {
 
   it("supports entity exclusion and revision-safe saving", async () => {
     const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Devices:/ }));
     expect(container.querySelector("style")).toBeInTheDocument();
     const included = await screen.findAllByRole("button", { name: "Included" });
     fireEvent.click(included[0]!);
@@ -44,7 +44,7 @@ describe("HomeOSShell", () => {
 
   it("supports the full virtual-group lifecycle", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Devices:/ }));
     const name = await screen.findByRole("textbox", { name: "New group name" });
     fireEvent.change(name, { target: { value: "Evening" } });
     fireEvent.click(screen.getByRole("button", { name: "Add group" }));
@@ -58,7 +58,7 @@ describe("HomeOSShell", () => {
 
   it("reorders adjacent unconfigured entities without skipping a neighbour", async () => {
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
-    fireEvent.click(screen.getByRole("button", { name: /Manage entities/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Devices:/ }));
     const firstDown = (await screen.findAllByRole("button", { name: /Move .* down/ }))[0]!;
     const before = screen.getAllByRole("article").map((row) => row.textContent);
     fireEvent.click(firstDown);
@@ -127,6 +127,7 @@ describe("HomeOSShell", () => {
   });
 
   it("adds, configures, resizes and removes an independent clock widget", async () => {
+    const clearInterval = vi.spyOn(window, "clearInterval");
     render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
     await screen.findByText("Recommended layout ready to save.");
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
@@ -135,8 +136,11 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Show seconds" }));
     fireEvent.click(screen.getByRole("button", { name: "2 × 2" }));
     expect(screen.getByRole("button", { name: "2 × 2" })).toHaveAttribute("aria-pressed", "true");
+    clearInterval.mockClear();
     fireEvent.click(screen.getByRole("button", { name: "Remove widget" }));
     expect(screen.queryByRole("button", { name: "Configure Clock" })).not.toBeInTheDocument();
+    expect(clearInterval).toHaveBeenCalled();
+    clearInterval.mockRestore();
   });
 
   it("injects home-screen and widget styles into the custom-panel document", async () => {
@@ -163,5 +167,103 @@ describe("HomeOSShell", () => {
     expect(batteryPicker.querySelectorAll("option")).toHaveLength(2);
     fireEvent.change(batteryPicker, { target: { value: "sensor.entry_battery" } });
     expect(screen.getByText(/68/)).toBeVisible();
+  });
+
+  it("runs capability-aware light, climate and scene widget actions", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    render(<HomeOSShell adapter={adapter} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+
+    fireEvent.click(screen.getByRole("button", { name: /LightToggle and brightness/ }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Light entity" }), { target: { value: "light.phase_zero_test" } });
+    fireEvent.click(screen.getByRole("button", { name: /ClimateTemperature and target/ }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Climate entity" }), { target: { value: "climate.living_room" } });
+    fireEvent.click(screen.getByRole("button", { name: /SceneActivate a scene/ }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Scene entity" }), { target: { value: "scene.evening" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    await screen.findByText("Layout saved at revision 1.");
+
+    fireEvent.click(screen.getByRole("button", { name: "Turn on Mock Phase Zero Light" }));
+    expect(await screen.findByText("Command sent")).toBeVisible();
+    expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on");
+    fireEvent.click(screen.getByRole("button", { name: "Increase target temperature" }));
+    expect(adapter.getEntity("climate.living_room")?.attributes.temperature).toBe(22.5);
+    fireEvent.click(screen.getByRole("button", { name: "Activate" }));
+    expect(adapter.getEntity("scene.evening")?.state).not.toBe("scening");
+  });
+
+  it("disables unavailable widget controls and exposes the state without relying on colour", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: /LightToggle and brightness/ }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Light entity" }), { target: { value: "light.unavailable_fixture" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    await screen.findByText("Layout saved at revision 1.");
+    expect(screen.getByText("Unavailable")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Turn on Unavailable fixture" })).toBeDisabled();
+  });
+
+  it("reports configuration loading errors", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    vi.spyOn(adapter, "getConfiguration").mockRejectedValueOnce(new Error("fixture failure"));
+    render(<HomeOSShell adapter={adapter} />);
+    expect(await screen.findByText(/Could not load layout: fixture failure/)).toBeVisible();
+  });
+
+  it("projects the rendered grid across mobile, tablet, desktop and expanded breakpoints", async () => {
+    const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    const grid = container.querySelector(".home-grid") as HTMLElement;
+    for (const [width, columns] of [[390, "4"], [800, "6"], [1200, "8"], [1600, "12"]] as const) {
+      Object.defineProperty(window, "innerWidth", { configurable: true, value: width });
+      fireEvent(window, new Event("resize"));
+      expect(grid.style.getPropertyValue("--home-columns")).toBe(columns);
+    }
+  });
+
+  it("adds and removes launchers and edits dock membership", async () => {
+    render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: /EnergyPower and energy flows/ }));
+    const launcher = screen.getByRole("button", { name: /Energy: Power and energy flows/ }).closest(".home-launcher") as HTMLElement;
+    fireEvent.click(within(launcher).getByRole("button", { name: "Add to dock" }));
+    const dock = screen.getByLabelText("Dock") as HTMLElement;
+    expect(within(dock).getByRole("button", { name: /Energy:/ })).toBeVisible();
+    fireEvent.click(within(dock).getByRole("button", { name: "Remove Energy" }));
+    expect(screen.queryByRole("button", { name: /Energy: Power and energy flows/ })).not.toBeInTheDocument();
+  });
+
+  it("persists wallpaper, icon, label and badge preferences with layout saves", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    render(<HomeOSShell adapter={adapter} />);
+    await screen.findByText("Recommended layout ready to save.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Wallpaper" }), { target: { value: "aurora" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Icon size" }), { target: { value: "large" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show labels" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Lights badges" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save layout" }));
+    await screen.findByText("Layout saved at revision 1.");
+    const profile = (await adapter.getConfiguration()).configuration.profiles.default!;
+    expect(profile.appearance).toMatchObject({ wallpaper: "aurora", iconSize: "large", showLabels: false, badgeApps: { lights: false } });
+  });
+
+  it("persists and runs an accessible Control Centre entity control", async () => {
+    const adapter = new MockHomeAssistantAdapter();
+    render(<HomeOSShell adapter={adapter} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open Control Centre" }));
+    const edit = await screen.findByRole("button", { name: "Edit controls" });
+    await waitFor(() => expect(edit).toBeEnabled());
+    fireEvent.click(edit);
+    fireEvent.change(screen.getByRole("combobox", { name: "Target" }), { target: { value: "light.phase_zero_test" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add control" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Saved revision 1.");
+    fireEvent.click(screen.getByRole("button", { name: "Mock Phase Zero Light control" }));
+    expect(adapter.getEntity("light.phase_zero_test")?.state).toBe("on");
+    expect((await adapter.getConfiguration()).configuration.profiles.default!.controlCentre.items).toHaveLength(1);
   });
 });

@@ -28,8 +28,9 @@ export type HomeScreenItem =
   | { id: string; type: "widget"; widgetType: string; configuration: Record<string, unknown>; position: LayoutPosition };
 export interface HomeScreenPage { id: string; name: string; items: HomeScreenItem[]; }
 export interface HomeScreenConfiguration { pages: HomeScreenPage[]; dock: string[]; }
-export interface AppearanceConfiguration { wallpaper: string; iconSize: "small" | "medium" | "large"; showLabels: boolean; badgesEnabled: boolean; }
-export interface ControlCentreConfiguration { items: Record<string, unknown>[]; }
+export interface AppearanceConfiguration { wallpaper: string; iconSize: "small" | "medium" | "large"; showLabels: boolean; badgesEnabled: boolean; badgeApps: Record<string, boolean>; }
+export interface ControlCentreItem { id: string; type: "entity" | "scene" | "script" | "app" | "group"; targetId: string; name: string; size: "small" | "wide"; }
+export interface ControlCentreConfiguration { items: ControlCentreItem[]; }
 export interface HomeOSProfile { id: string; name: string; newDevicePolicy: "auto_include" | "ask" | "keep_excluded"; discoveryInitialized: boolean; knownEntities: EntityReference[]; entityOverrides: Record<string, EntityOverride>; entityReferences: Record<string, EntityReference>; groups: HomeOSGroup[]; apps: Record<string, AppDiscoveryConfig>; appearance: AppearanceConfiguration; homeScreen: HomeScreenConfiguration; controlCentre: ControlCentreConfiguration; }
 export interface HomeOSConfiguration { schemaVersion: 3; diagnosticNote: string; activeProfileId: string; profiles: Record<string, HomeOSProfile>; }
 export interface ConfigurationEnvelope {

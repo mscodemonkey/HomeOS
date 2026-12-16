@@ -15,7 +15,7 @@ export function createDefaultHomeScreen(apps: AppDefinition[]): HomeScreenConfig
       height: 1,
     },
   }));
-  const preferredDock = ["lights", "climate", "switches", "settings"]
+  const preferredDock = ["lights", "climate", "switches"]
     .map((id) => `app-${id}`)
     .filter((id) => items.some((item) => item.id === id));
   return { pages: [{ id: "main", name: "Home", items }], dock: preferredDock };

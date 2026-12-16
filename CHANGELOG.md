@@ -15,6 +15,8 @@ All notable changes will be documented here.
 - Non-destructive app folders with stable launcher membership, member ordering, accessible editing and server-validated invariants.
 - Trusted typed widget registry and gallery with independent instances, error isolation, validated configuration, collision-safe resizing and a functional clock widget.
 - Shared entity-bound widget presentation with capability-filtered Generic Entity, Sensor and Battery widgets, live state/unit display, custom names and explicit missing/unavailable states.
+- Phase 3 launcher surfaces: interactive Light, Climate and Scene widgets; app launcher and favourites-dock editing; persisted wallpapers, icon sizes, labels and global/per-app badges; and a persistent accessible Control Centre for entity, scene, script, group and app controls.
+- Launcher-first navigation with card-free app icons, icon badges, swipeable pages, long-press rearrangement, page dots and normal Settings and Devices app launchers.
 
 ### Fixed
 

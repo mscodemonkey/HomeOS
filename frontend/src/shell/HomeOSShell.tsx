@@ -7,6 +7,7 @@ import { PhaseZeroPanel } from "./PhaseZeroPanel";
 import { applyAppearance, defaultAppearance, type AppearancePreferences, type GlassQuality, type ThemeMode } from "../themes/theme";
 import shellStyles from "./shell.css?inline";
 import { HomeScreen } from "../home-screen/HomeScreen";
+import { ControlCentre } from "../control-centre/ControlCentre";
 
 type Route = "home" | "manage" | "settings" | "diagnostics";
 
@@ -25,58 +26,36 @@ export function HomeOSShell({ adapter }: { adapter: HomeAssistantAdapter }) {
   const domainKey = [...domains].sort().join("|");
   const availableApps = useMemo(() => {
     const currentDomains = new Set(domainKey.split("|").filter(Boolean));
-    return appRegistry.filter((app) => app.id === "settings" || app.domains.some((domain) => currentDomains.has(domain)));
+    return appRegistry.filter((app) => ["settings", "devices"].includes(app.id) || app.domains.some((domain) => currentDomains.has(domain)));
   }, [domainKey]);
 
-  if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /></div>;
-  if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /></div>;
+  const openApp = (appId: string) => {
+    if (appId === "settings") setRoute("settings");
+    if (appId === "devices") setRoute("manage");
+  };
+  if (route === "diagnostics") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><PhaseZeroPanel adapter={adapter} onBack={() => setRoute("settings")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
+  if (route === "manage") return <div className="homeos-route-root" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}><style>{shellStyles}</style><EntityManager adapter={adapter} onBack={() => setRoute("home")} /><ControlCentre adapter={adapter} onOpenApp={openApp} /></div>;
 
   return (
     <div className="homeos-shell" data-homeos-theme={appearance.theme} data-homeos-glass={appearance.glass}>
       <style>{shellStyles}</style>
       <a className="skip-link" href="#homeos-content">Skip to content</a>
-      <aside className="sidebar" aria-label="HomeOS navigation">
-        <div className="brand-mark" aria-label="HomeOS">H</div>
-        <nav>
-          <button className={route === "home" ? "active" : ""} onClick={() => setRoute("home")} aria-current={route === "home" ? "page" : undefined}><span aria-hidden="true">⌂</span><span>Home</span></button>
-          <button onClick={() => setRoute("manage")}><span aria-hidden="true">☷</span><span>Manage</span></button>
-          <button className={route === "settings" ? "active" : ""} onClick={() => setRoute("settings")} aria-current={route === "settings" ? "page" : undefined}><span aria-hidden="true">⚙</span><span>Settings</span></button>
-        </nav>
-        <div className={`connection-dot ${info?.authenticated ? "online" : "mock"}`}><span aria-hidden="true" />{info?.authenticated ? "Connected" : "Mock mode"}</div>
-      </aside>
-
       <main id="homeos-content" className="shell-content">
         {route === "home" ? (
-          <>
-            <header className="hero">
-              <p className="eyebrow">HomeOS</p>
-              <h1>Good evening</h1>
-              <p>{adapter.mode === "mock" ? "Explore the responsive shell with safe fixture data." : "Your home, in one calm place."}</p>
-            </header>
-            <GlassSurface className="summary" aria-labelledby="summary-title">
-              <div><p className="eyebrow">At a glance</p><h2 id="summary-title">{states.length} live entities</h2></div>
-              <span className="status-chip">{info?.authenticated ? "Home Assistant" : "Standalone mock"}</span>
-            </GlassSurface>
-            <button type="button" className="manage-callout" onClick={() => setRoute("manage")}><span><strong>Manage entities</strong><small>Include, exclude, rename, order and group</small></span><span aria-hidden="true">›</span></button>
-            <HomeScreen adapter={adapter} apps={availableApps} onOpenApp={(appId) => appId === "settings" && setRoute("settings")} />
-          </>
+          <HomeScreen adapter={adapter} apps={availableApps} onOpenApp={openApp} />
         ) : (
-          <SettingsShell appearance={appearance} onChange={setAppearance} onDiagnostics={() => setRoute("diagnostics")} version={info?.version} />
+          <SettingsShell appearance={appearance} onChange={setAppearance} onBack={() => setRoute("home")} onDiagnostics={() => setRoute("diagnostics")} version={info?.version} />
         )}
       </main>
-
-      <nav className="bottom-nav" aria-label="HomeOS navigation">
-        <button className={route === "home" ? "active" : ""} onClick={() => setRoute("home")} aria-current={route === "home" ? "page" : undefined}><span aria-hidden="true">⌂</span>Home</button>
-        <button onClick={() => setRoute("manage")}><span aria-hidden="true">☷</span>Manage</button>
-        <button className={route === "settings" ? "active" : ""} onClick={() => setRoute("settings")} aria-current={route === "settings" ? "page" : undefined}><span aria-hidden="true">⚙</span>Settings</button>
-      </nav>
+      <ControlCentre adapter={adapter} onOpenApp={openApp} />
     </div>
   );
 }
 
-function SettingsShell({ appearance, onChange, onDiagnostics, version }: { appearance: AppearancePreferences; onChange: (next: AppearancePreferences) => void; onDiagnostics: () => void; version: string | undefined }) {
+function SettingsShell({ appearance, onChange, onBack, onDiagnostics, version }: { appearance: AppearancePreferences; onChange: (next: AppearancePreferences) => void; onBack: () => void; onDiagnostics: () => void; version: string | undefined }) {
   return (
     <div className="settings-shell">
+      <button type="button" className="back-button" onClick={onBack}>← Home</button>
       <header className="hero"><p className="eyebrow">HomeOS</p><h1>Settings</h1><p>Shape the interface without changing Home Assistant.</p></header>
       <GlassSurface aria-labelledby="appearance-title">
         <p className="eyebrow">Display</p><h2 id="appearance-title">Appearance</h2>

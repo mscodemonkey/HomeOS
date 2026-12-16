@@ -139,6 +139,7 @@ async def test_storage_rejects_dock_reference_to_missing_item(hass):
     with pytest.raises(InvalidConfigError):
         await storage.async_update(0, configuration)
 
+
 async def test_storage_validates_folder_membership(hass):
     storage = HomeOSStorage(hass)
     configuration = (await storage.async_load())["configuration"]
@@ -169,9 +170,9 @@ async def test_storage_validates_folder_membership(hass):
 
     saved = await storage.async_update(0, configuration)
 
-    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
-        "items"
-    ][1]["appIds"] == ["sensors"]
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["items"][1][
+        "appIds"
+    ] == ["sensors"]
 
 
 async def test_storage_rejects_missing_or_docked_folder_members(hass):
@@ -204,9 +205,9 @@ async def test_storage_rejects_missing_or_docked_folder_members(hass):
     with pytest.raises(InvalidConfigError):
         await storage.async_update(0, configuration)
 
-    configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"][1][
-        "appIds"
-    ] = ["sensors"]
+    configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"][1]["appIds"] = [
+        "sensors"
+    ]
     configuration["profiles"]["default"]["homeScreen"]["dock"] = ["sensors-app"]
     with pytest.raises(InvalidConfigError):
         await storage.async_update(0, configuration)
@@ -225,9 +226,12 @@ async def test_storage_validates_clock_widget_configuration_and_size(hass):
     configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"] = [widget]
 
     saved = await storage.async_update(0, configuration)
-    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
-        "items"
-    ][0]["widgetType"] == "clock"
+    assert (
+        saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["items"][0][
+            "widgetType"
+        ]
+        == "clock"
+    )
 
     widget["configuration"]["showSeconds"] = "yes"
     with pytest.raises(InvalidConfigError):
@@ -252,11 +256,16 @@ async def test_storage_validates_entity_widget_configuration_and_size(hass):
     configuration["profiles"]["default"]["homeScreen"]["pages"][0]["items"] = [widget]
 
     saved = await storage.async_update(0, configuration)
-    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0][
-        "items"
-    ][0]["configuration"] == {"entityId": "sensor.temperature", "name": "Room"}
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["pages"][0]["items"][0][
+        "configuration"
+    ] == {"entityId": "sensor.temperature", "name": "Room"}
 
     widget["configuration"]["entityId"] = "invalid"
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
+
+    widget["widgetType"] = "climate"
+    widget["position"] = {"x": 0, "y": 0, "width": 2, "height": 1}
     with pytest.raises(InvalidConfigError):
         await storage.async_update(1, configuration)
 
@@ -278,6 +287,31 @@ async def test_storage_validates_groups_and_entity_overrides(hass):
     saved = await storage.async_update(0, configuration)
 
     assert saved["configuration"]["profiles"]["default"]["groups"][0]["id"] == "evening"
+
+
+async def test_storage_validates_appearance_badges_and_control_centre(hass):
+    storage = HomeOSStorage(hass)
+    configuration = (await storage.async_load())["configuration"]
+    profile = configuration["profiles"]["default"]
+    profile["appearance"]["badgeApps"] = {"lights": False}
+    profile["controlCentre"]["items"] = [
+        {
+            "id": "light-control",
+            "type": "entity",
+            "targetId": "light.hall",
+            "name": "Hall light",
+            "size": "wide",
+        }
+    ]
+
+    saved = await storage.async_update(0, configuration)
+    saved_profile = saved["configuration"]["profiles"]["default"]
+    assert saved_profile["appearance"]["badgeApps"] == {"lights": False}
+    assert saved_profile["controlCentre"]["items"][0]["targetId"] == "light.hall"
+
+    profile["controlCentre"]["items"][0]["size"] = "huge"
+    with pytest.raises(InvalidConfigError):
+        await storage.async_update(1, configuration)
 
 
 async def test_storage_validates_app_rules_and_deduplicates_selections(hass):

@@ -1,6 +1,6 @@
 # Phase 3 — Home Screen and Widgets status
 
-Last updated: 2026-12-06 (Australia/Brisbane)
+Last updated: 2026-12-16 (Australia/Brisbane)
 
 **Gate: IN PROGRESS — do not start Phase 4.**
 
@@ -23,15 +23,15 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - [x] Add pure responsive grid and collision-placement engine with 4/6/desktop column policies.
 - [x] Replace the static launcher grid with persisted pages and dock defaults.
 - [x] Add page create, rename, reorder and non-destructive delete, plus launcher moves between pages.
-- [ ] Add edit mode with save, cancel, undo and restore defaults.
+- [x] Add edit mode with save, cancel, undo and restore defaults.
 - [x] Add pointer drag/drop plus keyboard/button alternatives.
 - [x] Add folder create, rename, member reorder and delete lifecycle.
 - [x] Add widget registry, gallery, independent instances, configuration and resizing.
-- [ ] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
-- [ ] Add wallpaper, icon size, optional labels and global/per-app badges.
-- [ ] Add persisted, accessible Control Centre editing and navigation.
-- [ ] Validate mock loading/empty/error/unavailable states and resource cleanup.
-- [ ] Validate responsive mobile/tablet/desktop layouts without collisions.
+- [x] Add initial light, climate, sensor, battery, scene, clock and generic widgets.
+- [x] Add wallpaper, icon size, optional labels and global/per-app badges.
+- [x] Add persisted, accessible Control Centre editing and navigation.
+- [x] Validate mock loading/empty/error/unavailable states and resource cleanup.
+- [x] Validate responsive mobile/tablet/desktop layouts without collisions.
 - [ ] Validate complete customisation through browser reload and Home Assistant restart.
 
 ## Increment 1 — versioned layout foundation
@@ -112,3 +112,13 @@ Complete home-screen customisation—including pages, apps, folders, dock, widge
 - Home-screen and entity-manager styles now follow the established panel-safe inline injection path used by the shell and diagnostic view. The integration bundle contains all panel CSS and produces no orphaned stylesheet dependency.
 - A regression test requires both inline style hosts. Local validation passes with 21 backend and 67 frontend tests, lint, strict TypeScript, mock/integration builds, package validation and a production-bundle CSS check.
 - Deployed 0.3.9, passed `ha core check`, restarted Core and visually confirmed the owner's existing 2 × 2 Clock widget renders inside a bordered translucent tile with centred, separated time and date. The owner's revision 23 widget configuration was preserved unchanged.
+
+## Increment 10 — launcher interaction and remaining Phase 3 surfaces
+
+- HomeOS 0.4.1 completes the local implementation of interactive Light, Climate and Scene widgets; launcher/dock membership editing; wallpaper, icon, label and badge preferences; and a persisted Control Centre. Confirmed service actions use the shared authenticated adapter, expose pending/error state and rebase configuration saves on the latest revision.
+- The home surface now follows a launcher-first navigation model. App and folder launchers are icon-and-label controls directly on the wallpaper, badges attach to icons, Settings and Devices are normal launchers, and the dock is reserved for favourites. Horizontal swipe, page dots, long press and the accessible Edit/directional alternatives cover page navigation and rearrangement.
+- ADRs 0016 and 0017 record action confirmation/revision rebasing and launcher-first navigation. Local frontend validation passes with 77 tests, ESLint, strict TypeScript and a production build.
+- Deployed 0.4.1 to Home Assistant 2026.12.2 after `ha core check`. A version bump from 0.4.0 was required because an outdated bundle had briefly populated the browser module cache under the 0.4.0 URL. The authenticated HTTPS panel then showed card-free icons and icon badges, Settings and Devices as normal apps, Lights/Climate/Switches as dock favourites, and the preserved 2 × 2 Clock widget.
+- The normalised layout saved at revision 26 and survived browser reload with Devices persisted and Settings absent from the dock. Settings and Devices launch correctly, long press enters edit mode, Control Centre opens, and the 390 × 844 launcher remains usable.
+- A temporary Light widget bound to `light.hue_go_martin` saved at revision 27. It reported the original Off state, turned the light On with live widget and badge feedback, and restored Off. The binding survived a Core restart, rendered explicit Unavailable while integrations restored, and recovered to an enabled Off control. Removing the probe restored the owner's launcher and Clock layout at revision 28.
+- Live multi-page swipe/page-dot persistence, appearance persistence and a populated Control Centre across restart remain to be exercised together before the Phase 3 exit criterion is marked passed.

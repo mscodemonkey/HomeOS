@@ -31,6 +31,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
                 "iconSize": "medium",
                 "showLabels": True,
                 "badgesEnabled": True,
+                "badgeApps": {},
             },
             "homeScreen": {
                 "pages": [{"id": "main", "name": "Home", "items": []}],
@@ -266,17 +267,31 @@ class HomeOSStorage:
         icon_size = value.get("iconSize")
         show_labels = value.get("showLabels")
         badges_enabled = value.get("badgesEnabled")
+        badge_apps = value.get("badgeApps", {})
         if not isinstance(wallpaper, str) or not wallpaper or len(wallpaper) > 100:
             raise InvalidConfigError("appearance wallpaper must be 1 to 100 characters")
         if icon_size not in {"small", "medium", "large"}:
             raise InvalidConfigError("appearance iconSize is invalid")
         if not isinstance(show_labels, bool) or not isinstance(badges_enabled, bool):
             raise InvalidConfigError("appearance label and badge settings must be booleans")
+        if (
+            not isinstance(badge_apps, dict)
+            or len(badge_apps) > 100
+            or any(
+                not isinstance(app_id, str)
+                or not app_id
+                or len(app_id) > 64
+                or not isinstance(enabled, bool)
+                for app_id, enabled in badge_apps.items()
+            )
+        ):
+            raise InvalidConfigError("appearance per-app badge settings are invalid")
         return {
             "wallpaper": wallpaper,
             "iconSize": icon_size,
             "showLabels": show_labels,
             "badgesEnabled": badges_enabled,
+            "badgeApps": deepcopy(badge_apps),
         }
 
     @staticmethod
@@ -320,9 +335,7 @@ class HomeOSStorage:
                 item_ids.add(validated_item["id"])
                 validated_items.append(validated_item)
             page_apps = {
-                item["appId"]: item["id"]
-                for item in validated_items
-                if item["type"] == "app"
+                item["appId"]: item["id"] for item in validated_items if item["type"] == "app"
             }
             page_app_ids = set(page_apps)
             page_folder_members: set[str] = set()
@@ -395,8 +408,7 @@ class HomeOSStorage:
                 raise InvalidConfigError("Widget configuration is too large")
             if widget_type == "clock":
                 if set(configuration) != {"showSeconds", "hour12"} or any(
-                    not isinstance(configuration[key], bool)
-                    for key in ("showSeconds", "hour12")
+                    not isinstance(configuration[key], bool) for key in ("showSeconds", "hour12")
                 ):
                     raise InvalidConfigError("Clock widget configuration is invalid")
                 if (coordinates["width"], coordinates["height"]) not in {
@@ -405,7 +417,7 @@ class HomeOSStorage:
                     (4, 1),
                 }:
                     raise InvalidConfigError("Clock widget size is unsupported")
-            if widget_type in {"sensor", "battery", "generic"}:
+            if widget_type in {"sensor", "battery", "generic", "light", "climate", "scene"}:
                 entity_id, name = configuration.get("entityId"), configuration.get("name")
                 if (
                     set(configuration) != {"entityId", "name"}
@@ -415,7 +427,17 @@ class HomeOSStorage:
                     or len(name) > 80
                 ):
                     raise InvalidConfigError("Entity widget configuration is invalid")
-                if (coordinates["width"], coordinates["height"]) not in {(2, 1), (2, 2)}:
+                supported_sizes = {
+                    "sensor": {(2, 1), (2, 2)},
+                    "battery": {(2, 1), (2, 2)},
+                    "generic": {(2, 1), (2, 2)},
+                    "light": {(2, 1), (2, 2), (4, 2)},
+                    "climate": {(2, 2), (4, 2)},
+                    "scene": {(2, 1), (2, 2)},
+                }
+                if (coordinates["width"], coordinates["height"]) not in supported_sizes[
+                    widget_type
+                ]:
                     raise InvalidConfigError("Entity widget size is unsupported")
             validated.update({"widgetType": widget_type, "configuration": deepcopy(configuration)})
         return validated
@@ -427,7 +449,36 @@ class HomeOSStorage:
         items = value["items"]
         if len(items) > 100 or any(not isinstance(item, dict) for item in items):
             raise InvalidConfigError("controlCentre contains invalid items")
-        return {"items": deepcopy(items)}
+        validated: list[dict[str, str]] = []
+        item_ids: set[str] = set()
+        for item in items:
+            item_id, item_type = item.get("id"), item.get("type")
+            target_id, name, size = item.get("targetId"), item.get("name"), item.get("size")
+            if (
+                not isinstance(item_id, str)
+                or not item_id
+                or len(item_id) > 64
+                or item_id in item_ids
+                or item_type not in {"entity", "scene", "script", "app", "group"}
+                or not isinstance(target_id, str)
+                or not target_id
+                or len(target_id) > 255
+                or not isinstance(name, str)
+                or len(name) > 80
+                or size not in {"small", "wide"}
+            ):
+                raise InvalidConfigError("controlCentre contains an invalid control")
+            item_ids.add(item_id)
+            validated.append(
+                {
+                    "id": item_id,
+                    "type": item_type,
+                    "targetId": target_id,
+                    "name": name,
+                    "size": size,
+                }
+            )
+        return {"items": validated}
 
     @staticmethod
     def _validate_entity_reference(reference: Any) -> dict[str, Any]:

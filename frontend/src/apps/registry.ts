@@ -20,5 +20,6 @@ export const appRegistry: AppDefinition[] = [
   { id: "energy", name: "Energy", description: "Power and energy flows", icon: "≋", domains: [], phase: 6 },
   { id: "media", name: "Media", description: "Players and speakers", icon: "▶", domains: ["media_player"], phase: 6 },
   { id: "automations", name: "Automations", description: "Routines and scripts", icon: "⌘", domains: ["automation", "script"], phase: 6 },
+  { id: "devices", name: "Devices", description: "Show, hide and organise devices", icon: "▦", domains: [], phase: 2 },
   { id: "settings", name: "Settings", description: "Appearance and HomeOS", icon: "⚙", domains: [], phase: 1 },
 ];

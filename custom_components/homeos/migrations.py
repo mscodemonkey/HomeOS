@@ -33,6 +33,7 @@ def migrate_envelope(value: dict[str, Any]) -> dict[str, Any]:
                     "iconSize": "medium",
                     "showLabels": True,
                     "badgesEnabled": True,
+                    "badgeApps": {},
                 },
                 "homeScreen": {"pages": [{"id": "main", "name": "Home", "items": []}], "dock": []},
                 "controlCentre": {"items": []},
