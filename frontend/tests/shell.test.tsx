@@ -76,6 +76,7 @@ describe("HomeOSShell", () => {
     expect(screen.getByText("22°C")).toBeVisible();
     const activeClimate = screen.getByRole("button", { name: /Turn off Living room\. Heat\. Current 21\.5°C\. Target 22°C/ });
     expect(activeClimate).toHaveAttribute("aria-pressed", "true");
+    expect(activeClimate.querySelector("ha-icon")).toHaveAttribute("icon", "mdi:air-conditioner");
     fireEvent.click(activeClimate);
     await waitFor(() => expect(adapter.getEntity("climate.living_room")?.state).toBe("off"));
     expect(activeClimate).toHaveAttribute("aria-pressed", "false");

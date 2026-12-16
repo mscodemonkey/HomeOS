@@ -42,6 +42,7 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Climate cards now prefer HA-assigned icons, use an air-conditioner fallback for HVAC entities, and explicitly centre their glyph box instead of relying on the optically bottom-heavy thermostat path.
 - The Climate fan control now uses a compact two-row hierarchy and reports `Automatic` instead of a contradictory manual speed while Auto is enabled.
 - Device identity eyebrows now have slightly more separation from their friendly-name headings.
 - Climate and Lights detail sheets now show a shared eyebrow identity above the friendly name, preferring Home Assistant manufacturer/model metadata and falling back to the entity integration name; their power switches now share the same compact geometry.
