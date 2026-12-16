@@ -8,6 +8,8 @@ All notable changes will be documented here.
 
 - Phase 4 core-app foundation started with an owner-approved transition from Phase 3; outstanding combined Phase 3 live validation remains documented rather than marked complete.
 - Capability-aware Lights detail sheet with entity-bounded brightness, colour temperature, RGB and effect controls, plus an explicit on/off-only state.
+- Home Assistant-native light icons and stateful pill controls: tap toggles, long press opens advanced controls, and capability metadata stays out of the everyday view.
+- Responsive HomeOS Alpine wallpaper family with independently composed light/dark landscape and portrait assets.
 
 - Phase 3 schema 3 foundation for profile-owned appearance, pages, app/folder/widget layout items, dock references and Control Centre configuration.
 - Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.

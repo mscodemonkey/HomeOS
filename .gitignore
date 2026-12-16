@@ -13,5 +13,7 @@ frontend/dist/
 custom_components/homeos/frontend/dist/*
 !custom_components/homeos/frontend/dist/.gitkeep
 !custom_components/homeos/frontend/dist/homeos-panel.js
+!custom_components/homeos/frontend/dist/wallpapers/
+!custom_components/homeos/frontend/dist/wallpapers/*.jpg
 playwright-report/
 test-results/
