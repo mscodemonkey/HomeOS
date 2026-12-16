@@ -131,3 +131,5 @@ Lights, Climate, Switches, Sensors and Scenes provide real Home Assistant contro
 - Live 0.4.35 validation confirmed Bedroom Aircon renders the air-conditioner glyph and that its 28×28 glyph box and circular container share the exact same centre point.
 - Version 0.4.36 carries the same `mdi:air-conditioner` glyph into the Climate app manifest, keeping its home-screen launcher consistent with HVAC cards.
 - Live 0.4.36 validation confirmed the Climate dock launcher renders the air-conditioner glyph with the existing warm app-icon theme.
+- Version 0.4.37 recalibrates launcher sizing below 600px after direct iOS comparison: Small/Medium/Large become 64/78/90px, MDI glyphs scale with their containers, labels and badges rise proportionally, and the four-column row rhythm remains approximately unchanged by trading row gap for icon occupancy. Widget spans are unchanged.
+- Live 0.4.37 validation at a 430×932 CSS-pixel phone viewport confirmed Medium launchers render at 78px—matching the approximately 80px iOS reference—while four columns, labels, badges, the 2×2 clock widget and dock remain usable without overlap.
