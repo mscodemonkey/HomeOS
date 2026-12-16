@@ -7,19 +7,19 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			} });
 		}
 		function r(e) {
-			return typeof e != "object" || !e ? null : (e = Se && e[Se] || e["@@iterator"], typeof e == "function" ? e : null);
+			return typeof e != "object" || !e ? null : (e = xe && e[xe] || e["@@iterator"], typeof e == "function" ? e : null);
 		}
 		function i(e, t) {
 			e = (e = e.constructor) && (e.displayName || e.name) || "ReactClass";
 			var n = e + "." + t;
-			Ce[n] || (console.error("Can't call %s on a component that is not yet mounted. This is a no-op, but it might indicate a bug in your application. Instead, assign to `this.state` directly or define a `state = {};` class property with the desired state in the %s component.", t, e), Ce[n] = !0);
+			Se[n] || (console.error("Can't call %s on a component that is not yet mounted. This is a no-op, but it might indicate a bug in your application. Instead, assign to `this.state` directly or define a `state = {};` class property with the desired state in the %s component.", t, e), Se[n] = !0);
 		}
 		function a(e, t, n) {
-			this.props = e, this.context = t, this.refs = Ee, this.updater = n || we;
+			this.props = e, this.context = t, this.refs = Te, this.updater = n || Ce;
 		}
 		function o() {}
 		function s(e, t, n) {
-			this.props = e, this.context = t, this.refs = Ee, this.updater = n || we;
+			this.props = e, this.context = t, this.refs = Te, this.updater = n || Ce;
 		}
 		function c() {}
 		function l(e) {
@@ -40,26 +40,26 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function d(e) {
 			if (e == null) return null;
-			if (typeof e == "function") return e.$$typeof === Oe ? null : e.displayName || e.name || null;
+			if (typeof e == "function") return e.$$typeof === De ? null : e.displayName || e.name || null;
 			if (typeof e == "string") return e;
 			switch (e) {
-				case T: return "Fragment";
-				case E: return "Profiler";
-				case me: return "StrictMode";
-				case _e: return "Suspense";
-				case ve: return "SuspenseList";
-				case xe: return "Activity";
-				case O: return "ViewTransition";
+				case E: return "Fragment";
+				case D: return "Profiler";
+				case pe: return "StrictMode";
+				case ge: return "Suspense";
+				case _e: return "SuspenseList";
+				case be: return "Activity";
+				case k: return "ViewTransition";
 			}
 			if (typeof e == "object") switch (typeof e.tag == "number" && console.error("Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."), e.$$typeof) {
-				case pe: return "Portal";
-				case ge: return e.displayName || "Context";
-				case he: return (e._context.displayName || "Context") + ".Consumer";
-				case D:
+				case fe: return "Portal";
+				case he: return e.displayName || "Context";
+				case me: return (e._context.displayName || "Context") + ".Consumer";
+				case O:
 					var t = e.render;
 					return e = e.displayName, e ||= (e = t.displayName || t.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
-				case ye: return t = e.displayName || null, t === null ? d(e.type) || "Memo" : t;
-				case be:
+				case ve: return t = e.displayName || null, t === null ? d(e.type) || "Memo" : t;
+				case ye:
 					t = e._payload, e = e._init;
 					try {
 						return d(e(t));
@@ -68,8 +68,8 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return null;
 		}
 		function f(e) {
-			if (e === T) return "<>";
-			if (typeof e == "object" && e && e.$$typeof === be) return "<...>";
+			if (e === E) return "<>";
+			if (typeof e == "object" && e && e.$$typeof === ye) return "<...>";
 			try {
 				var t = d(e);
 				return t ? "<" + t + ">" : "<...>";
@@ -78,14 +78,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 		}
 		function p() {
-			var e = A.A;
+			var e = j.A;
 			return e === null ? null : e.getOwner();
 		}
 		function m() {
 			return Error("react-stack-top-frame");
 		}
 		function h(e) {
-			if (ke.call(e, "key")) {
+			if (Oe.call(e, "key")) {
 				var t = Object.getOwnPropertyDescriptor(e, "key").get;
 				if (t && t.isReactWarning) return !1;
 			}
@@ -93,7 +93,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function g(e, t) {
 			function n() {
-				j || (j = !0, console.error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)", t));
+				M || (M = !0, console.error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)", t));
 			}
 			n.isReactWarning = !0, Object.defineProperty(e, "key", {
 				get: n,
@@ -102,12 +102,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function _() {
 			var e = d(this.type);
-			return Me[e] || (Me[e] = !0, console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.")), e = this.props.ref, e === void 0 ? null : e;
+			return je[e] || (je[e] = !0, console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.")), e = this.props.ref, e === void 0 ? null : e;
 		}
 		function v(e, t, n, r, i, a) {
 			var o = n.ref;
 			return e = {
-				$$typeof: fe,
+				$$typeof: de,
 				type: e,
 				key: t,
 				props: n,
@@ -144,10 +144,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return t = v(e.type, t, e.props, e._owner, e._debugStack, e._debugTask), e._store && (t._store.validated = e._store.validated), t;
 		}
 		function b(e) {
-			ee(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e && e.$$typeof === be && (e._payload.status === "fulfilled" ? ee(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
+			ee(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e && e.$$typeof === ye && (e._payload.status === "fulfilled" ? ee(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
 		}
 		function ee(e) {
-			return typeof e == "object" && !!e && e.$$typeof === fe;
+			return typeof e == "object" && !!e && e.$$typeof === de;
 		}
 		function x(e) {
 			var t = {
@@ -188,22 +188,22 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					s = !0;
 					break;
 				case "object": switch (e.$$typeof) {
+					case de:
 					case fe:
-					case pe:
 						s = !0;
 						break;
-					case be: return s = e._init, re(s(e._payload), t, n, i, a);
+					case ye: return s = e._init, re(s(e._payload), t, n, i, a);
 				}
 			}
 			if (s) {
 				s = e, a = a(s);
 				var c = i === "" ? "." + te(s, 0) : i;
-				return De(a) ? (n = "", c != null && (n = c.replace(Fe, "$&/") + "/"), re(a, t, n, "", function(e) {
+				return Ee(a) ? (n = "", c != null && (n = c.replace(Pe, "$&/") + "/"), re(a, t, n, "", function(e) {
 					return e;
-				})) : a != null && (ee(a) && (a.key != null && (s && s.key === a.key || u(a.key)), n = y(a, n + (a.key == null || s && s.key === a.key ? "" : ("" + a.key).replace(Fe, "$&/") + "/") + c), i !== "" && s != null && ee(s) && s.key == null && s._store && !s._store.validated && (n._store.validated = 2), a = n), t.push(a)), 1;
+				})) : a != null && (ee(a) && (a.key != null && (s && s.key === a.key || u(a.key)), n = y(a, n + (a.key == null || s && s.key === a.key ? "" : ("" + a.key).replace(Pe, "$&/") + "/") + c), i !== "" && s != null && ee(s) && s.key == null && s._store && !s._store.validated && (n._store.validated = 2), a = n), t.push(a)), 1;
 			}
-			if (s = 0, c = i === "" ? "." : i + ":", De(e)) for (var l = 0; l < e.length; l++) i = e[l], o = c + te(i, l), s += re(i, t, n, o, a);
-			else if (l = r(e), typeof l == "function") for (l === e.entries && (M || console.warn("Using Maps as children is not supported. Use an array of keyed ReactElements instead."), M = !0), e = l.call(e), l = 0; !(i = e.next()).done;) i = i.value, o = c + te(i, l++), s += re(i, t, n, o, a);
+			if (s = 0, c = i === "" ? "." : i + ":", Ee(e)) for (var l = 0; l < e.length; l++) i = e[l], o = c + te(i, l), s += re(i, t, n, o, a);
+			else if (l = r(e), typeof l == "function") for (l === e.entries && (N || console.warn("Using Maps as children is not supported. Use an array of keyed ReactElements instead."), N = !0), e = l.call(e), l = 0; !(i = e.next()).done;) i = i.value, o = c + te(i, l++), s += re(i, t, n, o, a);
 			else if (o === "object") {
 				if (typeof e.then == "function") return re(ne(e), t, n, i, a);
 				throw t = String(e), Error("Objects are not valid as a React child (found: " + (t === "[object Object]" ? "object with keys {" + Object.keys(e).join(", ") + "}" : t) + "). If you meant to render a collection of children, use an array instead.");
@@ -217,7 +217,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return t.call(n, e, i++);
 			}), r;
 		}
-		function ae(e) {
+		function S(e) {
 			if (e._status === -1) {
 				var t = null, n = null, r = e._ioInfo;
 				r != null && (r.start = r.end = performance.now(), r.value = new Promise(function(e, r) {
@@ -250,67 +250,67 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (e._status === 1) return r = e._result, r === void 0 && console.error("lazy: Expected the result of a dynamic import() call. Instead received: %s\n\nYour code should look like: \n  const MyComponent = lazy(() => import('./MyComponent'))\n\nDid you accidentally put curly braces around the import?", r), "default" in r || console.error("lazy: Expected the result of a dynamic import() call. Instead received: %s\n\nYour code should look like: \n  const MyComponent = lazy(() => import('./MyComponent'))", r), r.default;
 			throw e._result;
 		}
-		function S() {
-			var e = A.H;
+		function C() {
+			var e = j.H;
 			return e === null && console.error("Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:\n1. You might have mismatching versions of React and the renderer (such as React DOM)\n2. You might be breaking the Rules of Hooks\n3. You might have more than one copy of React in the same app\nSee https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem."), e;
 		}
-		function C() {
-			A.asyncTransitions--;
+		function w() {
+			j.asyncTransitions--;
 		}
-		function oe(e) {
-			var t = A.T, n = {};
-			n.types = t === null ? null : t.types, n._updatedFibers = /* @__PURE__ */ new Set(), A.T = n;
+		function ae(e) {
+			var t = j.T, n = {};
+			n.types = t === null ? null : t.types, n._updatedFibers = /* @__PURE__ */ new Set(), j.T = n;
 			try {
-				var r = e(), i = A.S;
-				i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && (A.asyncTransitions++, r.then(C, C), r.then(c, Ie));
+				var r = e(), i = j.S;
+				i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && (j.asyncTransitions++, r.then(w, w), r.then(c, Fe));
 			} catch (e) {
-				Ie(e);
+				Fe(e);
 			} finally {
-				t === null && n._updatedFibers && (e = n._updatedFibers.size, n._updatedFibers.clear(), 10 < e && console.warn("Detected a large number of updates inside startTransition. If this is due to a subscription please re-write it to use React provided hooks. Otherwise concurrent mode guarantees are off the table.")), t !== null && n.types !== null && (t.types !== null && t.types !== n.types && console.error("We expected inner Transitions to have transferred the outer types set and that you cannot add to the outer Transition while inside the inner.This is a bug in React."), t.types = n.types), A.T = t;
+				t === null && n._updatedFibers && (e = n._updatedFibers.size, n._updatedFibers.clear(), 10 < e && console.warn("Detected a large number of updates inside startTransition. If this is due to a subscription please re-write it to use React provided hooks. Otherwise concurrent mode guarantees are off the table.")), t !== null && n.types !== null && (t.types !== null && t.types !== n.types && console.error("We expected inner Transitions to have transferred the outer types set and that you cannot add to the outer Transition while inside the inner.This is a bug in React."), t.types = n.types), j.T = t;
 			}
 		}
-		function se(e) {
-			var t = A.T;
+		function oe(e) {
+			var t = j.T;
 			if (t !== null) {
 				var n = t.types;
 				n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e);
-			} else A.asyncTransitions === 0 && console.error("addTransitionType can only be called inside a `startTransition()` callback. It must be associated with a specific Transition."), oe(se.bind(null, e));
+			} else j.asyncTransitions === 0 && console.error("addTransitionType can only be called inside a `startTransition()` callback. It must be associated with a specific Transition."), ae(oe.bind(null, e));
 		}
-		function ce(e) {
-			if (N === null) try {
+		function se(e) {
+			if (Le === null) try {
 				var n = ("require" + Math.random()).slice(0, 7);
-				N = (t && t[n]).call(t, "timers").setImmediate;
+				Le = (t && t[n]).call(t, "timers").setImmediate;
 			} catch {
-				N = function(e) {
-					!1 === Le && (Le = !0, typeof MessageChannel > "u" && console.error("This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/issues if you encounter this warning."));
+				Le = function(e) {
+					!1 === Ie && (Ie = !0, typeof MessageChannel > "u" && console.error("This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/issues if you encounter this warning."));
 					var t = new MessageChannel();
 					t.port1.onmessage = e, t.port2.postMessage(void 0);
 				};
 			}
-			return N(e);
+			return Le(e);
 		}
-		function w(e) {
+		function T(e) {
 			return 1 < e.length && typeof AggregateError == "function" ? AggregateError(e) : e[0];
 		}
-		function le(e, t) {
+		function ce(e, t) {
 			t !== Re - 1 && console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. "), Re = t;
 		}
-		function ue(e, t, n) {
-			var r = A.actQueue;
+		function le(e, t, n) {
+			var r = j.actQueue;
 			if (r !== null) {
 				if (r.length !== 0) try {
-					de(r), ce(function() {
-						return ue(e, t, n);
+					ue(r), se(function() {
+						return le(e, t, n);
 					});
 					return;
 				} catch (e) {
-					A.thrownErrors.push(e);
+					j.thrownErrors.push(e);
 				}
-				else A.actQueue = null;
+				else j.actQueue = null;
 			}
-			0 < A.thrownErrors.length ? (r = w(A.thrownErrors), A.thrownErrors.length = 0, n(r)) : t(e);
+			0 < j.thrownErrors.length ? (r = T(j.thrownErrors), j.thrownErrors.length = 0, n(r)) : t(e);
 		}
-		function de(e) {
+		function ue(e) {
 			if (!Be) {
 				Be = !0;
 				var t = 0;
@@ -318,10 +318,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					for (; t < e.length; t++) {
 						var n = e[t];
 						do {
-							A.didUsePromise = !1;
+							j.didUsePromise = !1;
 							var r = n(!1);
 							if (r !== null) {
-								if (A.didUsePromise) {
+								if (j.didUsePromise) {
 									e[t] = n, e.splice(0, t);
 									return;
 								}
@@ -331,14 +331,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					}
 					e.length = 0;
 				} catch (n) {
-					e.splice(0, t + 1), A.thrownErrors.push(n);
+					e.splice(0, t + 1), j.thrownErrors.push(n);
 				} finally {
 					Be = !1;
 				}
 			}
 		}
 		typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart == "function" && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var fe = Symbol.for("react.transitional.element"), pe = Symbol.for("react.portal"), T = Symbol.for("react.fragment"), me = Symbol.for("react.strict_mode"), E = Symbol.for("react.profiler"), he = Symbol.for("react.consumer"), ge = Symbol.for("react.context"), D = Symbol.for("react.forward_ref"), _e = Symbol.for("react.suspense"), ve = Symbol.for("react.suspense_list"), ye = Symbol.for("react.memo"), be = Symbol.for("react.lazy"), xe = Symbol.for("react.activity"), O = Symbol.for("react.view_transition"), Se = Symbol.iterator, Ce = {}, we = {
+		var de = Symbol.for("react.transitional.element"), fe = Symbol.for("react.portal"), E = Symbol.for("react.fragment"), pe = Symbol.for("react.strict_mode"), D = Symbol.for("react.profiler"), me = Symbol.for("react.consumer"), he = Symbol.for("react.context"), O = Symbol.for("react.forward_ref"), ge = Symbol.for("react.suspense"), _e = Symbol.for("react.suspense_list"), ve = Symbol.for("react.memo"), ye = Symbol.for("react.lazy"), be = Symbol.for("react.activity"), k = Symbol.for("react.view_transition"), xe = Symbol.iterator, Se = {}, Ce = {
 			isMounted: function() {
 				return !1;
 			},
@@ -351,20 +351,20 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			enqueueSetState: function(e) {
 				i(e, "setState");
 			}
-		}, Te = Object.assign, Ee = {};
-		Object.freeze(Ee), a.prototype.isReactComponent = {}, a.prototype.setState = function(e, t) {
+		}, we = Object.assign, Te = {};
+		Object.freeze(Te), a.prototype.isReactComponent = {}, a.prototype.setState = function(e, t) {
 			if (typeof e != "object" && typeof e != "function" && e != null) throw Error("takes an object of state variables to update or a function which returns an object of state variables.");
 			this.updater.enqueueSetState(this, e, t, "setState");
 		}, a.prototype.forceUpdate = function(e) {
 			this.updater.enqueueForceUpdate(this, e, "forceUpdate");
 		};
-		var k = {
+		var A = {
 			isMounted: ["isMounted", "Instead, make sure to clean up subscriptions and pending requests in componentWillUnmount to prevent memory leaks."],
 			replaceState: ["replaceState", "Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236)."]
 		};
-		for (He in k) k.hasOwnProperty(He) && n(He, k[He]);
-		o.prototype = a.prototype, k = s.prototype = new o(), k.constructor = s, Te(k, a.prototype), k.isPureReactComponent = !0;
-		var De = Array.isArray, Oe = Symbol.for("react.client.reference"), A = {
+		for (He in A) A.hasOwnProperty(He) && n(He, A[He]);
+		o.prototype = a.prototype, A = s.prototype = new o(), A.constructor = s, we(A, a.prototype), A.isPureReactComponent = !0;
+		var Ee = Array.isArray, De = Symbol.for("react.client.reference"), j = {
 			H: null,
 			A: null,
 			T: null,
@@ -377,13 +377,13 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			thrownErrors: [],
 			getCurrentStack: null,
 			recentlyCreatedOwnerStacks: 0
-		}, ke = Object.prototype.hasOwnProperty, Ae = console.createTask ? console.createTask : function() {
+		}, Oe = Object.prototype.hasOwnProperty, ke = console.createTask ? console.createTask : function() {
 			return null;
 		};
-		k = { react_stack_bottom_frame: function(e) {
+		A = { react_stack_bottom_frame: function(e) {
 			return e();
 		} };
-		var j, je, Me = {}, Ne = k.react_stack_bottom_frame.bind(k, m)(), Pe = Ae(f(m)), M = !1, Fe = /\/+/g, Ie = typeof reportError == "function" ? reportError : function(e) {
+		var M, Ae, je = {}, Me = A.react_stack_bottom_frame.bind(A, m)(), Ne = ke(f(m)), N = !1, Pe = /\/+/g, Fe = typeof reportError == "function" ? reportError : function(e) {
 			if (typeof window == "object" && typeof window.ErrorEvent == "function") {
 				var t = new window.ErrorEvent("error", {
 					bubbles: !0,
@@ -397,15 +397,15 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return;
 			}
 			console.error(e);
-		}, Le = !1, N = null, Re = 0, ze = !1, Be = !1, Ve = typeof queueMicrotask == "function" ? function(e) {
+		}, Ie = !1, Le = null, Re = 0, ze = !1, Be = !1, Ve = typeof queueMicrotask == "function" ? function(e) {
 			queueMicrotask(function() {
 				return queueMicrotask(e);
 			});
-		} : ce;
-		k = Object.freeze({
+		} : se;
+		A = Object.freeze({
 			__proto__: null,
 			c: function(e) {
-				return S().useMemoCache(e);
+				return C().useMemoCache(e);
 			}
 		});
 		var He = {
@@ -431,71 +431,71 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return e;
 			}
 		};
-		e.Activity = xe, e.Children = He, e.Component = a, e.Fragment = T, e.Profiler = E, e.PureComponent = s, e.StrictMode = me, e.Suspense = _e, e.ViewTransition = O, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = A, e.__COMPILER_RUNTIME = k, e.act = function(e) {
-			var t = A.actQueue, n = Re;
+		e.Activity = be, e.Children = He, e.Component = a, e.Fragment = E, e.Profiler = D, e.PureComponent = s, e.StrictMode = pe, e.Suspense = ge, e.ViewTransition = k, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = j, e.__COMPILER_RUNTIME = A, e.act = function(e) {
+			var t = j.actQueue, n = Re;
 			Re++;
-			var r = A.actQueue = t === null ? [] : t, i = !1;
+			var r = j.actQueue = t === null ? [] : t, i = !1;
 			try {
 				var a = e();
 			} catch (e) {
-				A.thrownErrors.push(e);
+				j.thrownErrors.push(e);
 			}
-			if (0 < A.thrownErrors.length) throw le(t, n), e = w(A.thrownErrors), A.thrownErrors.length = 0, e;
+			if (0 < j.thrownErrors.length) throw ce(t, n), e = T(j.thrownErrors), j.thrownErrors.length = 0, e;
 			if (typeof a == "object" && a && typeof a.then == "function") {
 				var o = a;
 				return Ve(function() {
 					i || ze || (ze = !0, console.error("You called act(async () => ...) without await. This could lead to unexpected testing behaviour, interleaving multiple act calls and mixing their scopes. You should - await act(async () => ...);"));
 				}), { then: function(e, a) {
 					i = !0, o.then(function(i) {
-						if (le(t, n), n === 0) {
+						if (ce(t, n), n === 0) {
 							try {
-								de(r), ce(function() {
-									return ue(i, e, a);
+								ue(r), se(function() {
+									return le(i, e, a);
 								});
 							} catch (e) {
-								A.thrownErrors.push(e);
+								j.thrownErrors.push(e);
 							}
-							if (0 < A.thrownErrors.length) {
-								var o = w(A.thrownErrors);
-								A.thrownErrors.length = 0, a(o);
+							if (0 < j.thrownErrors.length) {
+								var o = T(j.thrownErrors);
+								j.thrownErrors.length = 0, a(o);
 							}
 						} else e(i);
 					}, function(e) {
-						le(t, n), 0 < A.thrownErrors.length && (e = w(A.thrownErrors), A.thrownErrors.length = 0), a(e);
+						ce(t, n), 0 < j.thrownErrors.length && (e = T(j.thrownErrors), j.thrownErrors.length = 0), a(e);
 					});
 				} };
 			}
 			var s = a;
-			if (le(t, n), n === 0 && (de(r), r.length !== 0 && Ve(function() {
+			if (ce(t, n), n === 0 && (ue(r), r.length !== 0 && Ve(function() {
 				i || ze || (ze = !0, console.error("A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:\n\nawait act(() => ...)"));
-			}), A.actQueue = null), 0 < A.thrownErrors.length) throw e = w(A.thrownErrors), A.thrownErrors.length = 0, e;
+			}), j.actQueue = null), 0 < j.thrownErrors.length) throw e = T(j.thrownErrors), j.thrownErrors.length = 0, e;
 			return { then: function(e, t) {
-				i = !0, n === 0 ? (A.actQueue = r, ce(function() {
-					return ue(s, e, t);
+				i = !0, n === 0 ? (j.actQueue = r, se(function() {
+					return le(s, e, t);
 				})) : e(s);
 			} };
-		}, e.addTransitionType = se, e.cache = function(e) {
+		}, e.addTransitionType = oe, e.cache = function(e) {
 			return function() {
 				return e.apply(null, arguments);
 			};
 		}, e.cacheSignal = function() {
 			return null;
 		}, e.captureOwnerStack = function() {
-			var e = A.getCurrentStack;
+			var e = j.getCurrentStack;
 			return e === null ? null : e();
 		}, e.cloneElement = function(e, t, n) {
 			if (e == null) throw Error("The argument must be a React element, but you passed " + e + ".");
-			var r = Te({}, e.props), i = e.key, a = e._owner;
+			var r = we({}, e.props), i = e.key, a = e._owner;
 			if (t != null) {
 				var o;
 				e: {
-					if (ke.call(t, "ref") && (o = Object.getOwnPropertyDescriptor(t, "ref").get) && o.isReactWarning) {
+					if (Oe.call(t, "ref") && (o = Object.getOwnPropertyDescriptor(t, "ref").get) && o.isReactWarning) {
 						o = !1;
 						break e;
 					}
 					o = t.ref !== void 0;
 				}
-				for (s in o && (a = p()), h(t) && (u(t.key), i = "" + t.key), t) !ke.call(t, s) || s === "key" || s === "__self" || s === "__source" || s === "ref" && t.ref === void 0 || (r[s] = t[s]);
+				for (s in o && (a = p()), h(t) && (u(t.key), i = "" + t.key), t) !Oe.call(t, s) || s === "key" || s === "__self" || s === "__source" || s === "ref" && t.ref === void 0 || (r[s] = t[s]);
 			}
 			var s = arguments.length - 2;
 			if (s === 1) r.children = n;
@@ -508,14 +508,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return r;
 		}, e.createContext = function(e) {
 			return e = {
-				$$typeof: ge,
+				$$typeof: he,
 				_currentValue: e,
 				_currentValue2: e,
 				_threadCount: 0,
 				Provider: null,
 				Consumer: null
 			}, e.Provider = e, e.Consumer = {
-				$$typeof: he,
+				$$typeof: me,
 				_context: e
 			}, e._currentRenderer = null, e._currentRenderer2 = null, e;
 		}, e.createElement = function(e, t, n) {
@@ -523,7 +523,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			var i;
 			r = {};
 			var a = null;
-			if (t != null) for (i in je || !("__self" in t) || "key" in t || (je = !0, console.warn("Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform")), h(t) && (u(t.key), a = "" + t.key), t) ke.call(t, i) && i !== "key" && i !== "__self" && i !== "__source" && (r[i] = t[i]);
+			if (t != null) for (i in Ae || !("__self" in t) || "key" in t || (Ae = !0, console.warn("Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform")), h(t) && (u(t.key), a = "" + t.key), t) Oe.call(t, i) && i !== "key" && i !== "__self" && i !== "__source" && (r[i] = t[i]);
 			var o = arguments.length - 2;
 			if (o === 1) r.children = n;
 			else if (1 < o) {
@@ -531,14 +531,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				Object.freeze && Object.freeze(s), r.children = s;
 			}
 			if (e && e.defaultProps) for (i in o = e.defaultProps, o) r[i] === void 0 && (r[i] = o[i]);
-			return a && g(r, typeof e == "function" ? e.displayName || e.name || "Unknown" : e), (i = 1e4 > A.recentlyCreatedOwnerStacks++) ? (s = Error.stackTraceLimit, Error.stackTraceLimit = 10, o = Error("react-stack-top-frame"), Error.stackTraceLimit = s) : o = Ne, v(e, a, r, p(), o, i ? Ae(f(e)) : Pe);
+			return a && g(r, typeof e == "function" ? e.displayName || e.name || "Unknown" : e), (i = 1e4 > j.recentlyCreatedOwnerStacks++) ? (s = Error.stackTraceLimit, Error.stackTraceLimit = 10, o = Error("react-stack-top-frame"), Error.stackTraceLimit = s) : o = Me, v(e, a, r, p(), o, i ? ke(f(e)) : Ne);
 		}, e.createRef = function() {
 			var e = { current: null };
 			return Object.seal(e), e;
 		}, e.forwardRef = function(e) {
-			e != null && e.$$typeof === ye ? console.error("forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).") : typeof e == "function" ? e.length !== 0 && e.length !== 2 && console.error("forwardRef render functions accept exactly two parameters: props and ref. %s", e.length === 1 ? "Did you forget to use the ref parameter?" : "Any additional parameter will be undefined.") : console.error("forwardRef requires a render function but was given %s.", e === null ? "null" : typeof e), e != null && e.defaultProps != null && console.error("forwardRef render functions do not support defaultProps. Did you accidentally pass a React component?");
+			e != null && e.$$typeof === ve ? console.error("forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).") : typeof e == "function" ? e.length !== 0 && e.length !== 2 && console.error("forwardRef render functions accept exactly two parameters: props and ref. %s", e.length === 1 ? "Did you forget to use the ref parameter?" : "Any additional parameter will be undefined.") : console.error("forwardRef requires a render function but was given %s.", e === null ? "null" : typeof e), e != null && e.defaultProps != null && console.error("forwardRef render functions do not support defaultProps. Did you accidentally pass a React component?");
 			var t = {
-				$$typeof: D,
+				$$typeof: O,
 				render: e
 			}, n;
 			return Object.defineProperty(t, "displayName", {
@@ -557,9 +557,9 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				_result: e
 			};
 			var t = {
-				$$typeof: be,
+				$$typeof: ye,
 				_payload: e,
-				_init: ae
+				_init: S
 			}, n = {
 				name: "lazy",
 				start: -1,
@@ -572,7 +572,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return e._ioInfo = n, t._debugInfo = [{ awaited: n }], t;
 		}, e.memo = function(e, t) {
 			e ?? console.error("memo: The first argument must be a component. Instead received: %s", e === null ? "null" : typeof e), t = {
-				$$typeof: ye,
+				$$typeof: ve,
 				type: e,
 				compare: t === void 0 ? null : t
 			};
@@ -587,47 +587,47 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					n = t, e.name || e.displayName || (Object.defineProperty(e, "name", { value: t }), e.displayName = t);
 				}
 			}), t;
-		}, e.startTransition = oe, e.unstable_useCacheRefresh = function() {
-			return S().useCacheRefresh();
+		}, e.startTransition = ae, e.unstable_useCacheRefresh = function() {
+			return C().useCacheRefresh();
 		}, e.use = function(e) {
-			return S().use(e);
+			return C().use(e);
 		}, e.useActionState = function(e, t, n) {
-			return S().useActionState(e, t, n);
+			return C().useActionState(e, t, n);
 		}, e.useCallback = function(e, t) {
-			return S().useCallback(e, t);
+			return C().useCallback(e, t);
 		}, e.useContext = function(e) {
-			var t = S();
-			return e.$$typeof === he && console.error("Calling useContext(Context.Consumer) is not supported and will cause bugs. Did you mean to call useContext(Context) instead?"), t.useContext(e);
+			var t = C();
+			return e.$$typeof === me && console.error("Calling useContext(Context.Consumer) is not supported and will cause bugs. Did you mean to call useContext(Context) instead?"), t.useContext(e);
 		}, e.useDebugValue = function(e, t) {
-			return S().useDebugValue(e, t);
+			return C().useDebugValue(e, t);
 		}, e.useDeferredValue = function(e, t) {
-			return S().useDeferredValue(e, t);
+			return C().useDeferredValue(e, t);
 		}, e.useEffect = function(e, t) {
-			return e ?? console.warn("React Hook useEffect requires an effect callback. Did you forget to pass a callback to the hook?"), S().useEffect(e, t);
+			return e ?? console.warn("React Hook useEffect requires an effect callback. Did you forget to pass a callback to the hook?"), C().useEffect(e, t);
 		}, e.useEffectEvent = function(e) {
-			return S().useEffectEvent(e);
+			return C().useEffectEvent(e);
 		}, e.useId = function() {
-			return S().useId();
+			return C().useId();
 		}, e.useImperativeHandle = function(e, t, n) {
-			return S().useImperativeHandle(e, t, n);
+			return C().useImperativeHandle(e, t, n);
 		}, e.useInsertionEffect = function(e, t) {
-			return e ?? console.warn("React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callback to the hook?"), S().useInsertionEffect(e, t);
+			return e ?? console.warn("React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callback to the hook?"), C().useInsertionEffect(e, t);
 		}, e.useLayoutEffect = function(e, t) {
-			return e ?? console.warn("React Hook useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"), S().useLayoutEffect(e, t);
+			return e ?? console.warn("React Hook useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"), C().useLayoutEffect(e, t);
 		}, e.useMemo = function(e, t) {
-			return S().useMemo(e, t);
+			return C().useMemo(e, t);
 		}, e.useOptimistic = function(e, t) {
-			return S().useOptimistic(e, t);
+			return C().useOptimistic(e, t);
 		}, e.useReducer = function(e, t, n) {
-			return S().useReducer(e, t, n);
+			return C().useReducer(e, t, n);
 		}, e.useRef = function(e) {
-			return S().useRef(e);
+			return C().useRef(e);
 		}, e.useState = function(e) {
-			return S().useState(e);
+			return C().useState(e);
 		}, e.useSyncExternalStore = function(e, t, n) {
-			return S().useSyncExternalStore(e, t, n);
+			return C().useSyncExternalStore(e, t, n);
 		}, e.useTransition = function() {
-			return S().useTransition();
+			return C().useTransition();
 		}, e.version = "19.3.1", typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop == "function" && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
 })), n = /* @__PURE__ */ e(((e, n) => {
@@ -637,7 +637,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function t() {
 			if (ee = !1, re) {
 				var t = e.unstable_now();
-				S = t;
+				C = t;
 				var n = !0;
 				try {
 					e: {
@@ -671,7 +671,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						n = void 0;
 					}
 				} finally {
-					n ? C() : re = !1;
+					n ? w() : re = !1;
 				}
 			}
 		}
@@ -714,7 +714,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function s(e) {
 			if (b = !1, o(e), !y) {
-				if (r(p) !== null) y = !0, re || (re = !0, C());
+				if (r(p) !== null) y = !0, re || (re = !0, w());
 				else {
 					var t = r(m);
 					t !== null && l(s, t.startTime - e);
@@ -722,7 +722,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 		}
 		function c() {
-			return ee ? !0 : !(e.unstable_now() - S < ae);
+			return ee ? !0 : !(e.unstable_now() - C < S);
 		}
 		function l(t, n) {
 			ie = x(function() {
@@ -740,22 +740,22 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return d.now() - f;
 			};
 		}
-		var p = [], m = [], h = 1, g = null, _ = 3, v = !1, y = !1, b = !1, ee = !1, x = typeof setTimeout == "function" ? setTimeout : null, te = typeof clearTimeout == "function" ? clearTimeout : null, ne = typeof setImmediate < "u" ? setImmediate : null, re = !1, ie = -1, ae = 5, S = -1;
-		if (typeof ne == "function") var C = function() {
+		var p = [], m = [], h = 1, g = null, _ = 3, v = !1, y = !1, b = !1, ee = !1, x = typeof setTimeout == "function" ? setTimeout : null, te = typeof clearTimeout == "function" ? clearTimeout : null, ne = typeof setImmediate < "u" ? setImmediate : null, re = !1, ie = -1, S = 5, C = -1;
+		if (typeof ne == "function") var w = function() {
 			ne(t);
 		};
 		else if (typeof MessageChannel < "u") {
-			var oe = new MessageChannel(), se = oe.port2;
-			oe.port1.onmessage = t, C = function() {
-				se.postMessage(null);
+			var ae = new MessageChannel(), oe = ae.port2;
+			ae.port1.onmessage = t, w = function() {
+				oe.postMessage(null);
 			};
-		} else C = function() {
+		} else w = function() {
 			x(t, 0);
 		};
 		e.unstable_IdlePriority = 5, e.unstable_ImmediatePriority = 1, e.unstable_LowPriority = 4, e.unstable_NormalPriority = 3, e.unstable_Profiling = null, e.unstable_UserBlockingPriority = 2, e.unstable_cancelCallback = function(e) {
 			e.callback = null;
 		}, e.unstable_forceFrameRate = function(e) {
-			0 > e || 125 < e ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : ae = 0 < e ? Math.floor(1e3 / e) : 5;
+			0 > e || 125 < e ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : S = 0 < e ? Math.floor(1e3 / e) : 5;
 		}, e.unstable_getCurrentPriorityLevel = function() {
 			return _;
 		}, e.unstable_next = function(e) {
@@ -816,7 +816,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				startTime: a,
 				expirationTime: c,
 				sortIndex: -1
-			}, a > o ? (t.sortIndex = a, n(m, t), r(p) === null && t === r(m) && (b ? (te(ie), ie = -1) : b = !0, l(s, a - o))) : (t.sortIndex = c, n(p, t), y || v || (y = !0, re || (re = !0, C()))), t;
+			}, a > o ? (t.sortIndex = a, n(m, t), r(p) === null && t === r(m) && (b ? (te(ie), ie = -1) : b = !0, l(s, a - o))) : (t.sortIndex = c, n(p, t), y || v || (y = !0, re || (re = !0, w()))), t;
 		}, e.unstable_shouldYield = c, e.unstable_wrapCallback = function(e) {
 			var t = _;
 			return function() {
@@ -1132,44 +1132,44 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return null;
 		}
-		function ae(e, t, n, r, i) {
-			S(e.child, !1, t, n, r, i);
+		function S(e, t, n, r, i) {
+			C(e.child, !1, t, n, r, i);
 		}
-		function S(e, t, n, r, i, a) {
+		function C(e, t, n, r, i, a) {
 			for (; e !== null;) {
-				if ((e.tag === 5 || e.tag === 27 || e.tag === 6) && n(e, r, i, a) || (e.tag !== 22 || e.memoizedState === null) && (t || e.tag !== 5 && e.tag !== 27) && S(e.child, t, n, r, i, a)) return !0;
+				if ((e.tag === 5 || e.tag === 27 || e.tag === 6) && n(e, r, i, a) || (e.tag !== 22 || e.memoizedState === null) && (t || e.tag !== 5 && e.tag !== 27) && C(e.child, t, n, r, i, a)) return !0;
 				e = e.sibling;
 			}
 			return !1;
 		}
-		function C(e) {
+		function w(e) {
 			for (e = e.return; e !== null;) {
 				if (e.tag === 3 || e.tag === 5 || e.tag === 27) return e;
 				e = e.return;
 			}
 			return null;
 		}
-		function oe(e) {
+		function ae(e) {
 			var t = !1;
 			for (e = e.return; e !== null && (e.tag === 4 && (t = !0), e.tag !== 3 && e.tag !== 5 && e.tag !== 27);) e = e.return;
 			return t;
 		}
-		function se(e) {
-			var t = [null, null], n = C(e);
-			return n === null || ce(t, e, n.child, { foundSelf: !1 }), t;
+		function oe(e) {
+			var t = [null, null], n = w(e);
+			return n === null || se(t, e, n.child, { foundSelf: !1 }), t;
 		}
-		function ce(e, t, n, r) {
+		function se(e, t, n, r) {
 			for (; n !== null;) {
 				if (n === t) r.foundSelf = !0;
 				else if (n.tag === 5 || n.tag === 27 || n.tag === 6) {
 					if (r.foundSelf) return e[1] = n, !0;
 					e[0] = n;
-				} else if ((n.tag !== 22 || n.memoizedState === null) && ce(e, t, n.child, r)) return !0;
+				} else if ((n.tag !== 22 || n.memoizedState === null) && se(e, t, n.child, r)) return !0;
 				n = n.sibling;
 			}
 			return !1;
 		}
-		function w(e) {
+		function T(e) {
 			switch (e.tag) {
 				case 5:
 				case 27:
@@ -1178,20 +1178,20 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				default: throw Error("Expected to find a host node. This is a bug in React.");
 			}
 		}
-		function le(e, t, n) {
+		function ce(e, t, n) {
 			return e === n || e === t && (Tm = e, !0);
 		}
-		function ue(e, t, n) {
+		function le(e, t, n) {
 			return e === n ? (Em = e, !1) : e === t && (Em !== null && (Tm = e), !0);
 		}
-		function de(e) {
+		function ue(e) {
 			if (e === null) return null;
 			do
 				e = e === null ? null : e.return;
 			while (e && e.tag !== 5 && e.tag !== 27 && e.tag !== 3);
 			return e || null;
 		}
-		function fe(e, t, n) {
+		function de(e, t, n) {
 			for (var r = 0, i = e; i; i = n(i)) r++;
 			i = 0;
 			for (var a = t; a; a = n(a)) i++;
@@ -1203,10 +1203,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return null;
 		}
-		function pe(e) {
+		function fe(e) {
 			return typeof e != "object" || !e ? null : (e = Gm && e[Gm] || e["@@iterator"], typeof e == "function" ? e : null);
 		}
-		function T(e) {
+		function E(e) {
 			if (e == null) return null;
 			if (typeof e == "function") return e.$$typeof === Km ? null : e.displayName || e.name || null;
 			if (typeof e == "string") return e;
@@ -1226,19 +1226,19 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case Fm:
 					var t = e.render;
 					return e = e.displayName, e ||= (e = t.displayName || t.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
-				case Rm: return t = e.displayName || null, t === null ? T(e.type) || "Memo" : t;
+				case Rm: return t = e.displayName || null, t === null ? E(e.type) || "Memo" : t;
 				case zm:
 					t = e._payload, e = e._init;
 					try {
-						return T(e(t));
+						return E(e(t));
 					} catch {}
 			}
 			return null;
 		}
-		function me(e) {
-			return typeof e.tag == "number" ? E(e) : typeof e.name == "string" ? e.name : null;
+		function pe(e) {
+			return typeof e.tag == "number" ? D(e) : typeof e.name == "string" ? e.name : null;
 		}
-		function E(e) {
+		function D(e) {
 			var t = e.type;
 			switch (e.tag) {
 				case 31: return "Activity";
@@ -1254,10 +1254,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 4: return "Portal";
 				case 3: return "Root";
 				case 6: return "Text";
-				case 16: return T(t);
+				case 16: return E(t);
 				case 8: return t === jm ? "StrictMode" : "Mode";
 				case 22:
-					if (e.return !== null) return E(e.return);
+					if (e.return !== null) return D(e.return);
 					break;
 				case 12: return "Profiler";
 				case 21: return "Scope";
@@ -1276,24 +1276,24 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (t = e._debugInfo, t != null) {
 						for (var n = t.length - 1; 0 <= n; n--) if (typeof t[n].name == "string") return t[n].name;
 					}
-					if (e.return !== null) return E(e.return);
+					if (e.return !== null) return D(e.return);
 			}
 			return null;
 		}
-		function he(e) {
+		function me(e) {
 			return { current: e };
 		}
-		function ge(e, t) {
+		function he(e, t) {
 			0 > Qm ? console.error("Unexpected pop.") : (t !== Zm[Qm] && console.error("Unexpected Fiber popped."), e.current = Xm[Qm], Xm[Qm] = null, Zm[Qm] = null, Qm--);
 		}
-		function D(e, t, n) {
+		function O(e, t, n) {
 			Qm++, Xm[Qm] = e.current, Zm[Qm] = n, e.current = t;
 		}
-		function _e(e) {
+		function ge(e) {
 			return e === null && console.error("Expected host context to exist. This error is likely caused by a bug in React. Please file an issue."), e;
 		}
-		function ve(e, t) {
-			D(th, t, e), D(eh, e, e), D($m, null, e);
+		function _e(e, t) {
+			O(th, t, e), O(eh, e, e), O($m, null, e);
 			var n = t.nodeType;
 			switch (n) {
 				case 9:
@@ -1314,34 +1314,34 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			n = n.toLowerCase(), n = $t(null, n), n = {
 				context: t,
 				ancestorInfo: n
-			}, ge($m, e), D($m, n, e);
+			}, he($m, e), O($m, n, e);
 		}
-		function ye(e) {
-			ge($m, e), ge(eh, e), ge(th, e);
+		function ve(e) {
+			he($m, e), he(eh, e), he(th, e);
 		}
-		function be() {
-			return _e($m.current);
+		function ye() {
+			return ge($m.current);
 		}
-		function xe(e) {
+		function be(e) {
 			var t = e.memoizedState;
-			t !== null && ($6._currentValue = t.memoizedState, D(nh, e, e)), t = _e($m.current);
+			t !== null && ($6._currentValue = t.memoizedState, O(nh, e, e)), t = ge($m.current);
 			var n = e.type, r = Yd(t.context, n);
 			n = $t(t.ancestorInfo, n), r = {
 				context: r,
 				ancestorInfo: n
-			}, t !== r && (D(eh, e, e), D($m, r, e));
+			}, t !== r && (O(eh, e, e), O($m, r, e));
 		}
-		function O(e) {
-			eh.current === e && (ge($m, e), ge(eh, e)), nh.current === e && (ge(nh, e), $6._currentValue = Q6);
+		function k(e) {
+			eh.current === e && (he($m, e), he(eh, e)), nh.current === e && (he(nh, e), $6._currentValue = Q6);
 		}
-		function Se() {}
-		function Ce() {
+		function xe() {}
+		function Se() {
 			if (rh === 0) {
 				ih = console.log, ah = console.info, oh = console.warn, sh = console.error, ch = console.group, lh = console.groupCollapsed, uh = console.groupEnd;
 				var e = {
 					configurable: !0,
 					enumerable: !0,
-					value: Se,
+					value: xe,
 					writable: !0
 				};
 				Object.defineProperties(console, {
@@ -1356,7 +1356,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			rh++;
 		}
-		function we() {
+		function Ce() {
 			if (rh--, rh === 0) {
 				var e = {
 					configurable: !0,
@@ -1375,13 +1375,13 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			0 > rh && console.error("disabledDepth fell below zero. This is a bug in React. Please file an issue.");
 		}
-		function Te(e) {
+		function we(e) {
 			var t = Error.prepareStackTrace;
 			if (Error.prepareStackTrace = void 0, e = e.stack, Error.prepareStackTrace = t, e.startsWith("Error: react-stack-top-frame\n") && (e = e.slice(29)), t = e.indexOf("\n"), t !== -1 && (e = e.slice(t + 1)), t = e.indexOf("react_stack_bottom_frame"), t !== -1 && (t = e.lastIndexOf("\n", t)), t !== -1) e = e.slice(0, t);
 			else return "";
 			return e;
 		}
-		function Ee(e) {
+		function Te(e) {
 			if (dh === void 0) try {
 				throw Error();
 			} catch (e) {
@@ -1390,13 +1390,13 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return "\n" + dh + e + fh;
 		}
-		function k(e, t) {
+		function A(e, t) {
 			if (!e || ph) return "";
 			var n = mh.get(e);
 			if (n !== void 0) return n;
 			ph = !0, n = Error.prepareStackTrace, Error.prepareStackTrace = void 0;
 			var r = null;
-			r = z.H, z.H = null, Ce();
+			r = z.H, z.H = null, Se();
 			try {
 				var i = { DetermineComponentFrameRoot: function() {
 					try {
@@ -1465,32 +1465,32 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					}
 				}
 			} finally {
-				ph = !1, z.H = r, we(), Error.prepareStackTrace = n;
+				ph = !1, z.H = r, Ce(), Error.prepareStackTrace = n;
 			}
-			return l = (l = e ? e.displayName || e.name : "") ? Ee(l) : "", typeof e == "function" && mh.set(e, l), l;
+			return l = (l = e ? e.displayName || e.name : "") ? Te(l) : "", typeof e == "function" && mh.set(e, l), l;
 		}
-		function De(e, t) {
+		function Ee(e, t) {
 			switch (e.tag) {
 				case 26:
 				case 27:
-				case 5: return Ee(e.type);
-				case 16: return Ee("Lazy");
-				case 13: return e.child !== t && t !== null ? Ee("Suspense Fallback") : Ee("Suspense");
-				case 19: return Ee("SuspenseList");
+				case 5: return Te(e.type);
+				case 16: return Te("Lazy");
+				case 13: return e.child !== t && t !== null ? Te("Suspense Fallback") : Te("Suspense");
+				case 19: return Te("SuspenseList");
 				case 0:
-				case 15: return k(e.type, !1);
-				case 11: return k(e.type.render, !1);
-				case 1: return k(e.type, !0);
-				case 31: return Ee("Activity");
-				case 30: return Ee("ViewTransition");
+				case 15: return A(e.type, !1);
+				case 11: return A(e.type.render, !1);
+				case 1: return A(e.type, !0);
+				case 31: return Te("Activity");
+				case 30: return Te("ViewTransition");
 				default: return "";
 			}
 		}
-		function Oe(e) {
+		function De(e) {
 			try {
 				var t = "", n = null;
 				do {
-					t += De(e, n);
+					t += Ee(e, n);
 					var r = e._debugInfo;
 					if (r) for (var i = r.length - 1; 0 <= i; i--) {
 						var a = r[i];
@@ -1499,13 +1499,13 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							e: {
 								var s = a.name, c = a.env, l = a.debugLocation;
 								if (l != null) {
-									var u = Te(l), d = u.lastIndexOf("\n"), f = d === -1 ? u : u.slice(d + 1);
+									var u = we(l), d = u.lastIndexOf("\n"), f = d === -1 ? u : u.slice(d + 1);
 									if (f.indexOf(s) !== -1) {
 										var p = "\n" + f;
 										break e;
 									}
 								}
-								p = Ee(s + (c ? " [" + c + "]" : ""));
+								p = Te(s + (c ? " [" + c + "]" : ""));
 							}
 							t = o + p;
 						}
@@ -1517,15 +1517,15 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return "\nError generating stack: " + e.message + "\n" + e.stack;
 			}
 		}
-		function A(e) {
-			return (e = e ? e.displayName || e.name : "") ? Ee(e) : "";
+		function j(e) {
+			return (e = e ? e.displayName || e.name : "") ? Te(e) : "";
 		}
-		function ke() {
+		function Oe() {
 			if (hh === null) return null;
 			var e = hh._debugOwner;
-			return e == null ? null : me(e);
+			return e == null ? null : pe(e);
 		}
-		function Ae() {
+		function ke() {
 			if (hh === null) return "";
 			var e = hh;
 			try {
@@ -1534,38 +1534,38 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					case 26:
 					case 27:
 					case 5:
-						t += Ee(e.type);
+						t += Te(e.type);
 						break;
 					case 13:
-						t += Ee("Suspense");
+						t += Te("Suspense");
 						break;
 					case 19:
-						t += Ee("SuspenseList");
+						t += Te("SuspenseList");
 						break;
 					case 31:
-						t += Ee("Activity");
+						t += Te("Activity");
 						break;
 					case 30:
-						t += Ee("ViewTransition");
+						t += Te("ViewTransition");
 						break;
 					case 0:
 					case 15:
 					case 1:
-						e._debugOwner || t !== "" || (t += A(e.type));
+						e._debugOwner || t !== "" || (t += j(e.type));
 						break;
-					case 11: e._debugOwner || t !== "" || (t += A(e.type.render));
+					case 11: e._debugOwner || t !== "" || (t += j(e.type.render));
 				}
 				for (; e;) if (typeof e.tag == "number") {
 					var n = e;
 					e = n._debugOwner;
 					var r = n._debugStack;
 					if (e && r) {
-						var i = Te(r);
+						var i = we(r);
 						i !== "" && (t += "\n" + i);
 					}
 				} else if (e.debugStack != null) {
 					var a = e.debugStack;
-					(e = e.owner) && a && (t += "\n" + Te(a));
+					(e = e.owner) && a && (t += "\n" + we(a));
 				} else break;
 				var o = t;
 			} catch (e) {
@@ -1573,42 +1573,42 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return o;
 		}
-		function j(e, t, n, r, i, a, o) {
+		function M(e, t, n, r, i, a, o) {
 			var s = hh;
-			je(e);
+			Ae(e);
 			try {
 				return e !== null && e._debugTask ? e._debugTask.run(t.bind(null, n, r, i, a, o)) : t(n, r, i, a, o);
 			} finally {
-				je(s);
+				Ae(s);
 			}
 			throw Error("runWithFiberInDEV should never be called in production. This is a bug in React.");
 		}
-		function je(e) {
-			z.getCurrentStack = e === null ? null : Ae, gh = !1, hh = e;
+		function Ae(e) {
+			z.getCurrentStack = e === null ? null : ke, gh = !1, hh = e;
 		}
-		function Me(e) {
+		function je(e) {
 			return typeof Symbol == "function" && Symbol.toStringTag && e[Symbol.toStringTag] || e.constructor.name || "Object";
 		}
-		function Ne(e) {
+		function Me(e) {
 			try {
-				return Pe(e), !1;
+				return Ne(e), !1;
 			} catch {
 				return !0;
 			}
 		}
-		function Pe(e) {
+		function Ne(e) {
 			return "" + e;
 		}
-		function M(e, t) {
-			if (Ne(e)) return console.error("The provided `%s` attribute is an unsupported type %s. This value must be coerced to a string before using it here.", t, Me(e)), Pe(e);
+		function N(e, t) {
+			if (Me(e)) return console.error("The provided `%s` attribute is an unsupported type %s. This value must be coerced to a string before using it here.", t, je(e)), Ne(e);
 		}
-		function Fe(e, t) {
-			if (Ne(e)) return console.error("The provided `%s` CSS property is an unsupported type %s. This value must be coerced to a string before using it here.", t, Me(e)), Pe(e);
+		function Pe(e, t) {
+			if (Me(e)) return console.error("The provided `%s` CSS property is an unsupported type %s. This value must be coerced to a string before using it here.", t, je(e)), Ne(e);
+		}
+		function Fe(e) {
+			if (Me(e)) return console.error("Form field values (value, checked, defaultValue, or defaultChecked props) must be strings, not %s. This value must be coerced to a string before using it here.", je(e)), Ne(e);
 		}
 		function Ie(e) {
-			if (Ne(e)) return console.error("Form field values (value, checked, defaultValue, or defaultChecked props) must be strings, not %s. This value must be coerced to a string before using it here.", Me(e)), Pe(e);
-		}
-		function Le(e) {
 			if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ > "u") return !1;
 			var t = __REACT_DEVTOOLS_GLOBAL_HOOK__;
 			if (t.isDisabled) return !0;
@@ -1620,7 +1620,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return !!t.checkDCE;
 		}
-		function N(e) {
+		function Le(e) {
 			if (typeof kh == "function" && Ah(e), Mh && typeof Mh.setStrictMode == "function") try {
 				Mh.setStrictMode(jh, e);
 			} catch (e) {
@@ -1907,7 +1907,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					}
 					return n === void 0 ? void 0 : null;
 				}
-				return e = t.toLowerCase() === "nonce" ? e.nonce : e.getAttribute(t), e === "" && !0 === n || (M(n, t), e === "" + n ? n : e);
+				return e = t.toLowerCase() === "nonce" ? e.nonce : e.getAttribute(t), e === "" && !0 === n || (N(n, t), e === "" + n ? n : e);
 			}
 		}
 		function gt(e, t, n) {
@@ -1927,7 +1927,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 								return;
 							}
 					}
-					M(n, t), e.setAttribute(t, n);
+					N(n, t), e.setAttribute(t, n);
 				}
 			}
 		}
@@ -1942,7 +1942,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						e.removeAttribute(t);
 						return;
 				}
-				M(n, t), e.setAttribute(t, n);
+				N(n, t), e.setAttribute(t, n);
 			}
 		}
 		function vt(e, t, n, r) {
@@ -1956,7 +1956,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						e.removeAttribute(n);
 						return;
 				}
-				M(r, n), e.setAttributeNS(t, n, r);
+				N(r, n), e.setAttributeNS(t, n, r);
 			}
 		}
 		function yt(e) {
@@ -1966,7 +1966,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "number":
 				case "string":
 				case "undefined": return e;
-				case "object": return Ie(e), e;
+				case "object": return Fe(e), e;
 				default: return "";
 			}
 		}
@@ -1984,14 +1984,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						return i.call(this);
 					},
 					set: function(e) {
-						Ie(e), n = "" + e, a.call(this, e);
+						Fe(e), n = "" + e, a.call(this, e);
 					}
 				}), Object.defineProperty(e, t, { enumerable: r.enumerable }), {
 					getValue: function() {
 						return n;
 					},
 					setValue: function(e) {
-						Ie(e), n = "" + e;
+						Fe(e), n = "" + e;
 					},
 					stopTracking: function() {
 						e._valueTracker = null, delete e[t];
@@ -2018,20 +2018,20 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			});
 		}
 		function Tt(e, t) {
-			t.checked === void 0 || t.defaultChecked === void 0 || ug || (console.error("%s contains an input of type %s with both checked and defaultChecked props. Input elements must be either controlled or uncontrolled (specify either the checked prop, or the defaultChecked prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. More info: https://react.dev/link/controlled-components", ke() || "A component", t.type), ug = !0), t.value === void 0 || t.defaultValue === void 0 || lg || (console.error("%s contains an input of type %s with both value and defaultValue props. Input elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. More info: https://react.dev/link/controlled-components", ke() || "A component", t.type), lg = !0);
+			t.checked === void 0 || t.defaultChecked === void 0 || ug || (console.error("%s contains an input of type %s with both checked and defaultChecked props. Input elements must be either controlled or uncontrolled (specify either the checked prop, or the defaultChecked prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. More info: https://react.dev/link/controlled-components", Oe() || "A component", t.type), ug = !0), t.value === void 0 || t.defaultValue === void 0 || lg || (console.error("%s contains an input of type %s with both value and defaultValue props. Input elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. More info: https://react.dev/link/controlled-components", Oe() || "A component", t.type), lg = !0);
 		}
 		function Et(e, t, n, r, i, a, o, s) {
-			e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? (M(o, "type"), e.type = o) : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + yt(t)) : e.value !== "" + yt(t) && (e.value = "" + yt(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : Ot(e, yt(n)) : o === "number" && e.value == t ? Ot(e, yt(e.value)) : Ot(e, yt(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? (M(s, "name"), e.name = "" + yt(s)) : e.removeAttribute("name");
+			e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? (N(o, "type"), e.type = o) : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + yt(t)) : e.value !== "" + yt(t) && (e.value = "" + yt(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : Ot(e, yt(n)) : o === "number" && e.value == t ? Ot(e, yt(e.value)) : Ot(e, yt(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? (N(s, "name"), e.name = "" + yt(s)) : e.removeAttribute("name");
 		}
 		function Dt(e, t, n, r, i, a, o, s) {
-			if (a != null && typeof a != "function" && typeof a != "symbol" && typeof a != "boolean" && (M(a, "type"), e.type = a), t != null || n != null) {
+			if (a != null && typeof a != "function" && typeof a != "symbol" && typeof a != "boolean" && (N(a, "type"), e.type = a), t != null || n != null) {
 				if (!(a !== "submit" && a !== "reset" || t != null)) {
 					St(e);
 					return;
 				}
 				n = n == null ? "" : "" + yt(n), t = t == null ? n : "" + yt(t), s || t === e.value || (e.value = t), e.defaultValue = t;
 			}
-			r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (M(o, "name"), e.name = o), St(e);
+			r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (N(o, "name"), e.name = o), St(e);
 		}
 		function Ot(e, t) {
 			e.defaultValue !== "" + t && (e.defaultValue = "" + t);
@@ -2042,7 +2042,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}) : t.dangerouslySetInnerHTML == null || pg || (pg = !0, console.error("Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected."))), t.selected == null || dg || (console.error("Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>."), dg = !0);
 		}
 		function At() {
-			var e = ke();
+			var e = Oe();
 			return e ? "\n\nCheck the render method of `" + e + "`." : "";
 		}
 		function jt(e, t, n, r) {
@@ -2072,7 +2072,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			t.value === void 0 || t.defaultValue === void 0 || mg || (console.error("Select elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled select element and remove one of these props. More info: https://react.dev/link/controlled-components"), mg = !0);
 		}
 		function Nt(e, t) {
-			t.value === void 0 || t.defaultValue === void 0 || gg || (console.error("%s contains a textarea with both value and defaultValue props. Textarea elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled textarea and remove one of these props. More info: https://react.dev/link/controlled-components", ke() || "A component"), gg = !0), t.children != null && t.value == null && console.error("Use the `defaultValue` or `value` props instead of setting children on <textarea>.");
+			t.value === void 0 || t.defaultValue === void 0 || gg || (console.error("%s contains a textarea with both value and defaultValue props. Textarea elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled textarea and remove one of these props. More info: https://react.dev/link/controlled-components", Oe() || "A component"), gg = !0), t.children != null && t.value == null && console.error("Use the `defaultValue` or `value` props instead of setting children on <textarea>.");
 		}
 		function Pt(e, t, n) {
 			t != null && (t = "" + yt(t), t !== e.value && (e.value = t), n == null) ? e.defaultValue !== t && (e.defaultValue = t) : e.defaultValue = n == null ? "" : "" + yt(n);
@@ -2142,7 +2142,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "object":
 					if (e === null) return "null";
 					if (qm(e)) return "[...]";
-					if (e.$$typeof === Om) return (t = T(e.type)) ? "<" + t + ">" : "<...>";
+					if (e.$$typeof === Om) return (t = E(e.type)) ? "<" + t + ">" : "<...>";
 					var n = Ut(e);
 					if (n === "Object") {
 						for (var r in n = "", t -= 2, e) if (e.hasOwnProperty(r)) {
@@ -2372,7 +2372,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (t = String(!!n) + "|" + e + "|" + r, Cg[t]) return !1;
 			Cg[t] = !0;
 			var i = (t = hh) ? nn(t.return, r) : null, a = t !== null && i !== null ? Qt(i, t, null) : "", o = "<" + e + ">";
-			return n ? (n = "", r === "table" && e === "tr" && (n += " Add a <tbody>, <thead> or <tfoot> to your code to match the DOM tree generated by the browser."), console.error("In HTML, %s cannot be a child of <%s>.%s\nThis will cause a hydration error.%s", o, r, n, a)) : console.error("In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s", o, r, a), t && (e = t.return, i === null || e === null || i === e && e._debugOwner === t._debugOwner || j(i, function() {
+			return n ? (n = "", r === "table" && e === "tr" && (n += " Add a <tbody>, <thead> or <tfoot> to your code to match the DOM tree generated by the browser."), console.error("In HTML, %s cannot be a child of <%s>.%s\nThis will cause a hydration error.%s", o, r, n, a)) : console.error("In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s", o, r, a), t && (e = t.return, i === null || e === null || i === e && e._debugOwner === t._debugOwner || M(i, function() {
 				console.error("<%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace.", r, o);
 			})), !1;
 		}
@@ -2400,7 +2400,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function cn(e, t, n) {
 			var r = t.indexOf("--") === 0;
-			r || (-1 < t.indexOf("-") ? jg.hasOwnProperty(t) && jg[t] || (jg[t] = !0, console.error("Unsupported style property %s. Did you mean %s?", t, sn(t.replace(Og, "ms-")))) : Dg.test(t) ? jg.hasOwnProperty(t) && jg[t] || (jg[t] = !0, console.error("Unsupported vendor-prefixed style property %s. Did you mean %s?", t, t.charAt(0).toUpperCase() + t.slice(1))) : !Ag.test(n) || Mg.hasOwnProperty(n) && Mg[n] || (Mg[n] = !0, console.error("Style property values shouldn't contain a semicolon. Try \"%s: %s\" instead.", t, n.replace(Ag, ""))), typeof n == "number" && (isNaN(n) ? Ng || (Ng = !0, console.error("`NaN` is an invalid value for the `%s` css style property.", t)) : isFinite(n) || Pg || (Pg = !0, console.error("`Infinity` is an invalid value for the `%s` css style property.", t)))), n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || Fg.has(t) ? t === "float" ? e.cssFloat = n : (Fe(n, t), e[t] = ("" + n).trim()) : e[t] = n + "px";
+			r || (-1 < t.indexOf("-") ? jg.hasOwnProperty(t) && jg[t] || (jg[t] = !0, console.error("Unsupported style property %s. Did you mean %s?", t, sn(t.replace(Og, "ms-")))) : Dg.test(t) ? jg.hasOwnProperty(t) && jg[t] || (jg[t] = !0, console.error("Unsupported vendor-prefixed style property %s. Did you mean %s?", t, t.charAt(0).toUpperCase() + t.slice(1))) : !Ag.test(n) || Mg.hasOwnProperty(n) && Mg[n] || (Mg[n] = !0, console.error("Style property values shouldn't contain a semicolon. Try \"%s: %s\" instead.", t, n.replace(Ag, ""))), typeof n == "number" && (isNaN(n) ? Ng || (Ng = !0, console.error("`NaN` is an invalid value for the `%s` css style property.", t)) : isFinite(n) || Pg || (Pg = !0, console.error("`Infinity` is an invalid value for the `%s` css style property.", t)))), n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || Fg.has(t) ? t === "float" ? e.cssFloat = n : (Pe(n, t), e[t] = ("" + n).trim()) : e[t] = n + "px";
 		}
 		function ln(e, t, n) {
 			if (t != null && typeof t != "object") throw Error("The `style` prop expects a mapping from style properties to values, not a string. For example, style={{marginRight: spacing + 'em'}} when using JSX.");
@@ -2593,7 +2593,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					case "input":
 						if (Et(e, n.value, n.defaultValue, n.defaultValue, n.checked, n.defaultChecked, n.type, n.name), t = n.name, n.type === "radio" && t != null) {
 							for (n = e; n.parentNode;) n = n.parentNode;
-							for (M(t, "name"), n = n.querySelectorAll("input[name=\"" + wt("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
+							for (N(t, "name"), n = n.querySelectorAll("input[name=\"" + wt("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
 								var r = n[t];
 								if (r !== e && r.form === e.form) {
 									var i = r[qh] || null;
@@ -2927,7 +2927,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						break;
 					}
 					if (cr(t) === Om) {
-						var a = T(t.type) || "…", o = t.key;
+						var a = E(t.type) || "…", o = t.key;
 						t = t.props;
 						var s = Object.keys(t), c = s.length;
 						if (o == null && c === 0) {
@@ -3013,7 +3013,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							if (typeof s == "object" && typeof c == "object" && s !== null && c !== null && cr(s) === cr(c)) {
 								if (cr(c) === Om) {
 									if (s.type === c.type && s.key === c.key) {
-										s = T(c.type) || "…", i = "\xA0\xA0".repeat(r) + o, s = "<" + s + " … />", n.push([S1 + i, s], [C1 + i, s]), i = !1;
+										s = E(c.type) || "…", i = "\xA0\xA0".repeat(r) + o, s = "<" + s + " … />", n.push([S1 + i, s], [C1 + i, s]), i = !1;
 										continue;
 									}
 								} else {
@@ -3045,7 +3045,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			fr(e, t, n, "Reconnect");
 		}
 		function mr(e, t, n, r, i) {
-			var a = E(e);
+			var a = D(e);
 			if (a !== null && T1) {
 				var o = e.alternate, s = e.actualDuration;
 				if (o === null || o.child !== e.child) for (var c = e.child; c !== null; c = c.sibling) s -= c.actualDuration;
@@ -3056,7 +3056,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function hr(e, t, n, r) {
 			if (T1) {
-				var i = E(e);
+				var i = D(e);
 				if (i !== null) {
 					for (var a = null, o = [], s = 0; s < r.length; s++) {
 						var c = r[s];
@@ -3078,7 +3078,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function gr(e, t, n, r, i) {
 			if (i !== null) {
 				if (T1) {
-					var a = E(e);
+					var a = D(e);
 					if (a !== null) {
 						r = [];
 						for (var o = 0; o < i.length; o++) {
@@ -3097,7 +3097,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						}, e = e._debugTask, n = "​" + a, e ? e.run(performance.measure.bind(performance, n, t)) : performance.measure(n, t), performance.clearMeasures(n);
 					}
 				}
-			} else a = E(e), a !== null && T1 && (i = 1 > r ? "secondary-light" : 100 > r ? "secondary" : 500 > r ? "secondary-dark" : "error", (e = e._debugTask) ? e.run(console.timeStamp.bind(console, a, t, n, E1, void 0, i)) : console.timeStamp(a, t, n, E1, void 0, i));
+			} else a = D(e), a !== null && T1 && (i = 1 > r ? "secondary-light" : 100 > r ? "secondary" : 500 > r ? "secondary-dark" : "error", (e = e._debugTask) ? e.run(console.timeStamp.bind(console, a, t, n, E1, void 0, i)) : console.timeStamp(a, t, n, E1, void 0, i));
 		}
 		function _r(e, t, n, r) {
 			!T1 || t <= e || (n = (n & 738197653) === n ? "tertiary-dark" : "primary-dark", r ? r.run(console.timeStamp.bind(console, "Prewarm", e, t, H, V, n)) : console.timeStamp("Prewarm", e, t, H, V, n));
@@ -3260,7 +3260,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function Rr(e, t, n, r, i, a) {
 			var o = 0, s = Ar(e);
 			if (typeof s == "function") Fr(s) && (o = 1);
-			else if (typeof s == "string") o = be(), o = Fp(e, n, o) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
+			else if (typeof s == "string") o = ye(), o = Fp(e, n, o) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 			else e: switch (s) {
 				case Bm: return t = g(31, n, t, i), t.elementType = Bm, t.lanes = a, t;
 				case Am: return Br(n.children, i, a, t);
@@ -3298,7 +3298,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							o = 16, s = null;
 							break e;
 					}
-					n = "", (e === void 0 || typeof e == "object" && e && Object.keys(e).length === 0) && (n += " You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports."), e === null ? s = "null" : qm(e) ? s = "array" : e !== void 0 && e.$$typeof === Om ? (s = "<" + (T(e.type) || "Unknown") + " />", n = " Did you accidentally export a JSX literal instead of a component?") : s = typeof e, (o = r ? me(r) : null) && (n += "\n\nCheck the render method of `" + o + "`."), o = 29, n = Error("Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: " + (s + ".") + n), s = null;
+					n = "", (e === void 0 || typeof e == "object" && e && Object.keys(e).length === 0) && (n += " You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports."), e === null ? s = "null" : qm(e) ? s = "array" : e !== void 0 && e.$$typeof === Om ? (s = "<" + (E(e.type) || "Unknown") + " />", n = " Did you accidentally export a JSX literal instead of a component?") : s = typeof e, (o = r ? pe(r) : null) && (n += "\n\nCheck the render method of `" + o + "`."), o = 29, n = Error("Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: " + (s + ".") + n), s = null;
 			}
 			return t = g(o, n, t, i), t.elementType = e, t.type = s, t.lanes = a, t._debugOwner = r, t;
 		}
@@ -3328,13 +3328,13 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				return n === void 0 ? (t = {
 					value: e,
 					source: t,
-					stack: Oe(t)
+					stack: De(t)
 				}, K1.set(e, t), t) : n;
 			}
 			return {
 				value: e,
 				source: t,
-				stack: Oe(t)
+				stack: De(t)
 			};
 		}
 		function Gr(e, t) {
@@ -3493,7 +3493,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (e !== null) {
 				a0 = null;
 				for (var t = Zt(e); 0 < e.children.length;) e = e.children[0];
-				j(e.fiber, function() {
+				M(e.fiber, function() {
 					console.error("A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s", "https://react.dev/link/hydration-mismatch", t);
 				});
 			}
@@ -3502,12 +3502,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			p0 = f0 = null, m0 = !1;
 		}
 		function ui(e, t, n) {
-			D(l0, t._currentValue, e), t._currentValue = n, D(u0, t._currentRenderer, e), t._currentRenderer !== void 0 && t._currentRenderer !== null && t._currentRenderer !== d0 && console.error("Detected multiple renderers concurrently rendering the same context provider. This is currently unsupported."), t._currentRenderer = d0;
+			O(l0, t._currentValue, e), t._currentValue = n, O(u0, t._currentRenderer, e), t._currentRenderer !== void 0 && t._currentRenderer !== null && t._currentRenderer !== d0 && console.error("Detected multiple renderers concurrently rendering the same context provider. This is currently unsupported."), t._currentRenderer = d0;
 		}
 		function di(e, t) {
 			e._currentValue = l0.current;
 			var n = u0.current;
-			ge(u0, t), e._currentRenderer = n, ge(l0, t);
+			he(u0, t), e._currentRenderer = n, he(l0, t);
 		}
 		function fi(e, t, n) {
 			for (; e !== null;) {
@@ -3635,7 +3635,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return e.transitionTypes = null, t;
 		}
 		function Ti(e, t, n) {
-			e & 127 ? 0 > P0 && (P0 = b0(), F0 = x0(t), L0 = t, n != null && (R0 = E(n)), (Z & (i4 | a4)) !== r4 && (M0 = !0, I0 = S0), e = tf(), t = ef(), e !== V0 || t !== B0 ? V0 = -1.1 : t !== null && (I0 = S0), z0 = e, B0 = t) : e & 4194048 && 0 > G0 && (G0 = b0(), q0 = x0(t), J0 = t, n != null && (Y0 = E(n)), 0 > W0) && (e = tf(), t = ef(), (e !== Q0 || t !== Z0) && (Q0 = -1.1), X0 = e, Z0 = t);
+			e & 127 ? 0 > P0 && (P0 = b0(), F0 = x0(t), L0 = t, n != null && (R0 = D(n)), (Z & (i4 | a4)) !== r4 && (M0 = !0, I0 = S0), e = tf(), t = ef(), e !== V0 || t !== B0 ? V0 = -1.1 : t !== null && (I0 = S0), z0 = e, B0 = t) : e & 4194048 && 0 > G0 && (G0 = b0(), q0 = x0(t), J0 = t, n != null && (Y0 = D(n)), 0 > W0) && (e = tf(), t = ef(), (e !== Q0 || t !== Z0) && (Q0 = -1.1), X0 = e, Z0 = t);
 		}
 		function Ei(e) {
 			if (0 > P0) {
@@ -3754,7 +3754,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return e === null ? p4.pooledCache : e;
 		}
 		function Ji(e, t) {
-			t === null ? D(pv, pv.current, e) : D(pv, t.pool, e);
+			t === null ? O(pv, pv.current, e) : O(pv, t.pool, e);
 		}
 		function Yi() {
 			var e = qi();
@@ -3849,7 +3849,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			for (var r = Object.keys(e.props), i = 0; i < r.length; i++) {
 				var a = r[i];
 				if (a !== "children" && a !== "key" && a !== "ref") {
-					t === null && (t = zr(e, n.mode, 0), t._debugInfo = J, t.return = n), j(t, function(e) {
+					t === null && (t = zr(e, n.mode, 0), t._debugInfo = J, t.return = n), M(t, function(e) {
 						console.error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key`, `ref`, and `children` props.", e);
 					}, a);
 					break;
@@ -3871,7 +3871,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			n === null ? ca(e, t) : n.run(ca.bind(null, e, t));
 		}
 		function ua(e, t) {
-			var n = E(e) || "Component";
+			var n = D(e) || "Component";
 			ry[n] || (ry[n] = !0, t = t.displayName || t.name || "Component", e.tag === 3 ? console.error("Functions are not valid as a React child. This may happen if you return %s instead of <%s /> from render. Or maybe you meant to call this function rather than return it.\n  root.render(%s)", t, t, t) : console.error("Functions are not valid as a React child. This may happen if you return %s instead of <%s /> from render. Or maybe you meant to call this function rather than return it.\n  <%s>{%s}</%s>", t, t, n, t, n));
 		}
 		function da(e, t) {
@@ -3879,7 +3879,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			n === null ? ua(e, t) : n.run(ua.bind(null, e, t));
 		}
 		function fa(e, t) {
-			var n = E(e) || "Component";
+			var n = D(e) || "Component";
 			iy[n] || (iy[n] = !0, t = String(t), e.tag === 3 ? console.error("Symbols are not valid as a React child.\n  root.render(%s)", t) : console.error("Symbols are not valid as a React child.\n  <%s>%s</%s>", n, t, n));
 		}
 		function pa(e, t) {
@@ -3934,7 +3934,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							var r = ra(t._debugInfo);
 							return t = $i(t), e = d(e, t, n), J = r, e;
 					}
-					if (qm(t) || pe(t)) return n = Br(t, e.mode, n, null), n.return = e, n._debugOwner = e, n._debugTask = e._debugTask, e = ra(t._debugInfo), n._debugInfo = J, J = e, n;
+					if (qm(t) || fe(t)) return n = Br(t, e.mode, n, null), n.return = e, n._debugOwner = e, n._debugTask = e._debugTask, e = ra(t._debugInfo), n._debugInfo = J, J = e, n;
 					if (typeof t.then == "function") return r = ra(t._debugInfo), e = d(e, oa(t), n), J = r, e;
 					if (t.$$typeof === Pm) return d(e, vi(e, t), n);
 					la(e, t);
@@ -3950,7 +3950,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						case km: return n.key === i ? l(e, t, n, r) : null;
 						case zm: return i = ra(n._debugInfo), n = $i(n), e = f(e, t, n, r), J = i, e;
 					}
-					if (qm(n) || pe(n)) return i === null ? (i = ra(n._debugInfo), e = u(e, t, n, r, null), J = i, e) : null;
+					if (qm(n) || fe(n)) return i === null ? (i = ra(n._debugInfo), e = u(e, t, n, r, null), J = i, e) : null;
 					if (typeof n.then == "function") return i = ra(n._debugInfo), e = f(e, t, oa(n), r), J = i, e;
 					if (n.$$typeof === Pm) return f(e, t, vi(e, n), r);
 					la(e, n);
@@ -3967,7 +3967,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							var a = ra(r._debugInfo);
 							return r = $i(r), t = p(e, t, n, r, i), J = a, t;
 					}
-					if (qm(r) || pe(r)) return n = e.get(n) || null, e = ra(r._debugInfo), t = u(t, n, r, i, null), J = e, t;
+					if (qm(r) || fe(r)) return n = e.get(n) || null, e = ra(r._debugInfo), t = u(t, n, r, i, null), J = e, t;
 					if (typeof r.then == "function") return a = ra(r._debugInfo), t = p(e, t, n, oa(r), i), J = a, t;
 					if (r.$$typeof === Pm) return p(e, t, n, vi(t, r), i);
 					la(t, r);
@@ -3990,7 +3990,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							r.add(i);
 							break;
 						}
-						j(t, function() {
+						M(t, function() {
 							console.error("Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.", i);
 						});
 						break;
@@ -4083,8 +4083,8 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						case zm: return c = ra(a._debugInfo), a = $i(a), e = y(e, r, a, s), J = c, e;
 					}
 					if (qm(a)) return _(e, r, a, s);
-					if (pe(a)) {
-						if (c = a, a = pe(c), typeof a != "function") throw Error("An object is not an iterable. This error is likely caused by a bug in React. Please file an issue.");
+					if (fe(a)) {
+						if (c = a, a = fe(c), typeof a != "function") throw Error("An object is not an iterable. This error is likely caused by a bug in React. Please file an issue.");
 						return l = a.call(c), l === c ? (e.tag !== 0 || Object.prototype.toString.call(e.type) !== "[object GeneratorFunction]" || Object.prototype.toString.call(l) !== "[object Generator]") && (ty || console.error("Using Iterators as children is unsupported and will likely yield unexpected results because enumerating a generator mutates it. You may convert it to an array with `Array.from()` or the `[...spread]` operator before rendering. You can also use an Iterable that can iterate multiple times over the same items."), ty = !0) : c.entries !== a || ey || (console.error("Using Maps as children is not supported. Use an array of keyed ReactElements instead."), ey = !0), v(e, r, l, s);
 					}
 					if (typeof a.then == "function") return c = ra(a._debugInfo), e = y(e, r, oa(a), s), J = c, e;
@@ -4119,7 +4119,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function ha(e, t) {
 			var n = qm(e);
-			return e = !n && typeof pe(e) == "function", n || e ? (n = n ? "array" : "iterable", console.error("A nested %s was passed to row #%s in <SuspenseList />. Wrap it in an additional SuspenseList to configure its revealOrder: <SuspenseList revealOrder=...> ... <SuspenseList revealOrder=...>{%s}</SuspenseList> ... </SuspenseList>", n, t, n), !1) : !0;
+			return e = !n && typeof fe(e) == "function", n || e ? (n = n ? "array" : "iterable", console.error("A nested %s was passed to row #%s in <SuspenseList />. Wrap it in an additional SuspenseList to configure its revealOrder: <SuspenseList revealOrder=...> ... <SuspenseList revealOrder=...>{%s}</SuspenseList> ... </SuspenseList>", n, t, n), !1) : !0;
 		}
 		function ga(e) {
 			e.updateQueue = {
@@ -4156,7 +4156,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			var r = e.updateQueue;
 			if (r === null) return null;
 			if (r = r.shared, py === r && !fy) {
-				var i = E(e);
+				var i = D(e);
 				console.error("An update (setState, replaceState, or forceUpdate) was scheduled from inside an update function. Update functions should be pure, with zero side-effects. Consider using componentDidUpdate or a callback.\n\nPlease update the following component: %s", i), fy = !0;
 			}
 			return (Z & i4) === r4 ? (Tr(e, r, t, n), kr(e)) : (i = r.pending, i === null ? t.next = t : (t.next = i.next, i.next = t), r.pending = t, t = kr(e), Or(e, null, n), t);
@@ -4233,11 +4233,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 										m0 = !0;
 										var _ = m.call(g, d, h);
 										if (f.mode & H1) {
-											N(!0);
+											Le(!0);
 											try {
 												m.call(g, d, h);
 											} finally {
-												N(!1);
+												Le(!1);
 											}
 										}
 										m0 = !1, d = _;
@@ -4249,11 +4249,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 								case sy:
 									if (_ = m.payload, typeof _ == "function") {
 										if (m0 = !0, m = _.call(g, d, h), f.mode & H1) {
-											N(!0);
+											Le(!0);
 											try {
 												_.call(g, d, h);
 											} finally {
-												N(!1);
+												Le(!1);
 											}
 										}
 										m0 = !1;
@@ -4295,35 +4295,35 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Da(e, t) {
 			var n = k4;
-			D(gy, n, e), D(hy, t, e), k4 = n | t.baseLanes;
+			O(gy, n, e), O(hy, t, e), k4 = n | t.baseLanes;
 		}
 		function Oa(e) {
-			D(gy, k4, e), D(hy, hy.current, e);
+			O(gy, k4, e), O(hy, hy.current, e);
 		}
 		function ka(e) {
-			k4 = gy.current, ge(hy, e), ge(gy, e);
+			k4 = gy.current, he(hy, e), he(gy, e);
 		}
 		function Aa(e) {
 			var t = e.alternate;
-			D(xy, xy.current & yy, e), D(_y, e, e), vy === null && (t === null || hy.current !== null || t.memoizedState !== null) && (vy = e);
+			O(xy, xy.current & yy, e), O(_y, e, e), vy === null && (t === null || hy.current !== null || t.memoizedState !== null) && (vy = e);
 		}
 		function ja(e) {
-			D(xy, xy.current, e), D(_y, e, e), vy === null && (vy = e);
+			O(xy, xy.current, e), O(_y, e, e), vy === null && (vy = e);
 		}
 		function Ma(e) {
-			e.tag === 22 ? (D(xy, xy.current, e), D(_y, e, e), vy === null && (vy = e)) : Na(e);
+			e.tag === 22 ? (O(xy, xy.current, e), O(_y, e, e), vy === null && (vy = e)) : Na(e);
 		}
 		function Na(e) {
-			D(xy, xy.current, e), D(_y, _y.current, e);
+			O(xy, xy.current, e), O(_y, _y.current, e);
 		}
 		function Pa(e) {
-			ge(_y, e), vy === e && (vy = null), ge(xy, e);
+			he(_y, e), vy === e && (vy = null), he(xy, e);
 		}
 		function Fa(e, t) {
-			D(_y, _y.current, e), D(xy, t, e);
+			O(_y, _y.current, e), O(xy, t, e);
 		}
 		function Ia(e) {
-			ge(xy, e), ge(_y, e), vy === e && (vy = null);
+			he(xy, e), he(_y, e), vy === e && (vy = null);
 		}
 		function La(e) {
 			for (var t = e; t !== null;) {
@@ -4352,7 +4352,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function F() {
 			var e = X;
 			if (Uy !== null && (Wy++, Uy[Wy] !== e)) {
-				var t = E(Y);
+				var t = D(Y);
 				if (!Oy.has(t) && (Oy.add(t), Uy !== null)) {
 					for (var n = "", r = 0; r <= Wy; r++) {
 						var i = Uy[r], a = r === Wy ? e : i;
@@ -4367,7 +4367,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			e == null || qm(e) || console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", X, typeof e);
 		}
 		function za() {
-			var e = E(Y);
+			var e = D(Y);
 			jy.has(e) || (jy.add(e), console.error("ReactDOM.useFormState has been renamed to React.useActionState. Please update %s to use React.useActionState.", e));
 		}
 		function Ba() {
@@ -4381,14 +4381,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return !0;
 		}
 		function Ha(e, t, n, r, i, a) {
-			My = a, Y = t, Uy = e === null ? null : e._debugHookTypes, Wy = -1, Gy = e !== null && e.type !== t.type, (Object.prototype.toString.call(n) === "[object AsyncFunction]" || Object.prototype.toString.call(n) === "[object AsyncGeneratorFunction]") && (a = E(Y), Ay.has(a) || (Ay.add(a), console.error("%s is an async Client Component. Only Server Components can be async at the moment. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.", a === null ? "An unknown Component" : "<" + a + ">"))), t.memoizedState = null, t.updateQueue = null, t.lanes = 0, z.H = e !== null && e.memoizedState !== null ? Yy : Uy === null ? qy : Jy, Ly = a = (t.mode & H1) !== U;
+			My = a, Y = t, Uy = e === null ? null : e._debugHookTypes, Wy = -1, Gy = e !== null && e.type !== t.type, (Object.prototype.toString.call(n) === "[object AsyncFunction]" || Object.prototype.toString.call(n) === "[object AsyncGeneratorFunction]") && (a = D(Y), Ay.has(a) || (Ay.add(a), console.error("%s is an async Client Component. Only Server Components can be async at the moment. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.", a === null ? "An unknown Component" : "<" + a + ">"))), t.memoizedState = null, t.updateQueue = null, t.lanes = 0, z.H = e !== null && e.memoizedState !== null ? Yy : Uy === null ? qy : Jy, Ly = a = (t.mode & H1) !== U;
 			var o = Ev(n, r, i);
 			if (Ly = !1, Iy && (o = Wa(t, n, r, i)), a) {
-				N(!0);
+				Le(!0);
 				try {
 					o = Wa(t, n, r, i);
 				} finally {
-					N(!1);
+					Le(!1);
 				}
 			}
 			return Ua(e, t), o;
@@ -4401,7 +4401,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}) : t.dependencies._debugThenableState = By;
 			var n = By;
 			if (qv !== null && na(qv, t) && (n !== null || Jv === null || Yv || (Yv = !0, console.error(Jv)), Jv = qv = null), z.H = Ky, n = Ny !== null && Ny.next !== null, My = 0, Uy = X = Py = Ny = Y = null, Wy = -1, e !== null && (e.flags & 0x47f00000) != (t.flags & 0x47f00000) && console.error("Internal React error: Expected static flag was missing. Please notify the React team."), Fy = !1, zy = 0, By = null, n) throw Error("Rendered fewer hooks than expected. This may be caused by an accidental early return statement.");
-			e === null || h2 || (e = e.dependencies, e !== null && hi(e) && (h2 = !0)), Zv ? (Zv = !1, e = !0) : e = !1, e && (t = E(t) || "Unknown", ky.has(t) || Ay.has(t) || (ky.add(t), console.error("`use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.")));
+			e === null || h2 || (e = e.dependencies, e !== null && hi(e) && (h2 = !0)), Zv ? (Zv = !1, e = !0) : e = !1, e && (t = D(t) || "Unknown", ky.has(t) || Ay.has(t) || (ky.add(t), console.error("`use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.")));
 		}
 		function Wa(e, t, n, r) {
 			Y = e;
@@ -4512,11 +4512,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (n !== void 0) {
 				var i = n(t);
 				if (Ly) {
-					N(!0);
+					Le(!0);
 					try {
 						n(t);
 					} finally {
-						N(!1);
+						Le(!1);
 					}
 				}
 			} else i = t;
@@ -4667,11 +4667,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (typeof e == "function") {
 				var n = e;
 				if (e = n(), Ly) {
-					N(!0);
+					Le(!0);
 					try {
 						n();
 					} finally {
-						N(!1);
+						Le(!1);
 					}
 				}
 			}
@@ -4941,11 +4941,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			t = t === void 0 ? null : t;
 			var r = e();
 			if (Ly) {
-				N(!0);
+				Le(!0);
 				try {
 					e();
 				} finally {
-					N(!1);
+					Le(!1);
 				}
 			}
 			return n.memoizedState = [r, t], r;
@@ -4956,11 +4956,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			var r = n.memoizedState;
 			if (t !== null && Va(t, r[1])) return r[0];
 			if (r = e(), Ly) {
-				N(!0);
+				Le(!0);
 				try {
 					e();
 				} finally {
-					N(!1);
+					Le(!1);
 				}
 			}
 			return n.memoizedState = [r, t], r;
@@ -5170,33 +5170,33 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function ys(e, t, n, r) {
 			var i = e.memoizedState, a = n(r, i);
 			if (e.mode & H1) {
-				N(!0);
+				Le(!0);
 				try {
 					a = n(r, i);
 				} finally {
-					N(!1);
+					Le(!1);
 				}
 			}
-			a === void 0 && (t = T(t) || "Component", o2.has(t) || (o2.add(t), console.error("%s.getDerivedStateFromProps(): A valid state object (or null) must be returned. You have returned undefined.", t))), i = a == null ? i : R({}, i, a), e.memoizedState = i, e.lanes === 0 && (e.updateQueue.baseState = i);
+			a === void 0 && (t = E(t) || "Component", o2.has(t) || (o2.add(t), console.error("%s.getDerivedStateFromProps(): A valid state object (or null) must be returned. You have returned undefined.", t))), i = a == null ? i : R({}, i, a), e.memoizedState = i, e.lanes === 0 && (e.updateQueue.baseState = i);
 		}
 		function bs(e, t, n, r, i, a, o) {
 			var s = e.stateNode;
 			if (typeof s.shouldComponentUpdate == "function") {
 				if (n = s.shouldComponentUpdate(r, a, o), e.mode & H1) {
-					N(!0);
+					Le(!0);
 					try {
 						n = s.shouldComponentUpdate(r, a, o);
 					} finally {
-						N(!1);
+						Le(!1);
 					}
 				}
-				return n === void 0 && console.error("%s.shouldComponentUpdate(): Returned undefined instead of a boolean value. Make sure to return true or false.", T(t) || "Component"), n;
+				return n === void 0 && console.error("%s.shouldComponentUpdate(): Returned undefined instead of a boolean value. Make sure to return true or false.", E(t) || "Component"), n;
 			}
 			return t.prototype && t.prototype.isPureReactComponent ? !Kn(n, r) || !Kn(i, a) : !0;
 		}
 		function xs(e, t, n, r) {
 			var i = t.state;
-			typeof t.componentWillReceiveProps == "function" && t.componentWillReceiveProps(n, r), typeof t.UNSAFE_componentWillReceiveProps == "function" && t.UNSAFE_componentWillReceiveProps(n, r), t.state !== i && (e = E(e) || "Component", t2.has(e) || (t2.add(e), console.error("%s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", e)), d2.enqueueReplaceState(t, t.state, null));
+			typeof t.componentWillReceiveProps == "function" && t.componentWillReceiveProps(n, r), typeof t.UNSAFE_componentWillReceiveProps == "function" && t.UNSAFE_componentWillReceiveProps(n, r), t.state !== i && (e = D(e) || "Component", t2.has(e) || (t2.add(e), console.error("%s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", e)), d2.enqueueReplaceState(t, t.state, null));
 		}
 		function Ss(e, t) {
 			var n = t;
@@ -5224,7 +5224,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Es(e, t) {
 			try {
-				f2 = t.source ? E(t.source) : null, p2 = null;
+				f2 = t.source ? D(t.source) : null, p2 = null;
 				var n = t.value;
 				z.actQueue === null ? (0, e.onUncaughtError)(n, { componentStack: t.stack }) : z.thrownErrors.push(n);
 			} catch (e) {
@@ -5235,7 +5235,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Ds(e, t, n) {
 			try {
-				f2 = n.source ? E(n.source) : null, p2 = E(t), (0, e.onCaughtError)(n.value, {
+				f2 = n.source ? D(n.source) : null, p2 = D(t), (0, e.onCaughtError)(n.value, {
 					componentStack: n.stack,
 					errorBoundary: t.tag === 1 ? t.stateNode : null
 				});
@@ -5247,7 +5247,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Os(e, t, n) {
 			return n = va(n), n.tag = uy, n.payload = { element: null }, n.callback = function() {
-				j(t.source, Es, e, t);
+				M(t.source, Es, e, t);
 			}, n;
 		}
 		function ks(e) {
@@ -5260,12 +5260,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				e.payload = function() {
 					return i(a);
 				}, e.callback = function() {
-					Mr(n), j(r.source, Ds, t, n, r);
+					Mr(n), M(r.source, Ds, t, n, r);
 				};
 			}
 			var o = n.stateNode;
 			o !== null && typeof o.componentDidCatch == "function" && (e.callback = function() {
-				Mr(n), j(r.source, Ds, t, n, r), typeof i != "function" && (K4 === null ? K4 = /* @__PURE__ */ new Set([this]) : K4.add(this)), Pv(this, r), typeof i == "function" || !(n.lanes & 2) && console.error("%s: Error boundaries should implement getDerivedStateFromError(). In that method, return a state update to display an error message or fallback UI.", E(n) || "Unknown");
+				Mr(n), M(r.source, Ds, t, n, r), typeof i != "function" && (K4 === null ? K4 = /* @__PURE__ */ new Set([this]) : K4.add(this)), Pv(this, r), typeof i == "function" || !(n.lanes & 2) && console.error("%s: Error boundaries should implement getDerivedStateFromError(). In that method, return a state update to display an error message or fallback UI.", D(n) || "Unknown");
 			});
 		}
 		function js(e, t, n, r, i) {
@@ -5434,10 +5434,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Us(e, t, n, r, i) {
 			if (n.prototype && typeof n.prototype.render == "function") {
-				var a = T(n) || "Unknown";
+				var a = E(n) || "Unknown";
 				g2[a] || (console.error("The <%s /> component appears to have a render method, but doesn't extend React.Component. This is likely to cause errors. Change %s to extend React.Component instead.", a, a), g2[a] = !0);
 			}
-			return t.mode & H1 && mv.recordLegacyContextWarning(t, null), e === null && (qs(t, t.type), n.contextTypes && (a = T(n) || "Unknown", v2[a] || (v2[a] = !0, console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with React.useContext() instead. (https://react.dev/link/legacy-context)", a)))), gi(t), n = Ha(e, t, n, r, void 0, i), r = Ka(), e !== null && !h2 ? (qa(e, t, i), sc(e, t, i)) : (G && r && qr(t), t.flags |= 1, Ms(e, t, n, i), t.child);
+			return t.mode & H1 && mv.recordLegacyContextWarning(t, null), e === null && (qs(t, t.type), n.contextTypes && (a = E(n) || "Unknown", v2[a] || (v2[a] = !0, console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with React.useContext() instead. (https://react.dev/link/legacy-context)", a)))), gi(t), n = Ha(e, t, n, r, void 0, i), r = Ka(), e !== null && !h2 ? (qa(e, t, i), sc(e, t, i)) : (G && r && qr(t), t.flags |= 1, Ms(e, t, n, i), t.child);
 		}
 		function Ws(e, t, n, r, i, a) {
 			return gi(t), Wy = -1, Gy = e !== null && e.type !== t.type, t.updateQueue = null, n = Wa(t, r, n, i), Ua(e, t), r = Ka(), e !== null && !h2 ? (qa(e, t, a), sc(e, t, a)) : (G && r && qr(t), t.flags |= 1, Ms(e, t, n, a), t.child);
@@ -5455,23 +5455,23 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					s = ks(s), As(s, o, t, Wr(a, t)), xa(t, s);
 			}
 			if (gi(t), t.stateNode === null) {
-				if (o = R1, a = n.contextType, "contextType" in n && a !== null && (a === void 0 || a.$$typeof !== Pm) && !l2.has(n) && (l2.add(n), s = a === void 0 ? " However, it is set to undefined. This can be caused by a typo or by mixing up named and default imports. This can also happen due to a circular dependency, so try moving the createContext() call to a separate file." : typeof a == "object" ? a.$$typeof === Nm ? " Did you accidentally pass the Context.Consumer instead?" : " However, it is set to an object with keys {" + Object.keys(a).join(", ") + "}." : " However, it is set to a " + typeof a + ".", console.error("%s defines an invalid contextType. contextType should point to the Context object returned by React.createContext().%s", T(n) || "Component", s)), typeof a == "object" && a && (o = _i(a)), a = new n(r, o), t.mode & H1) {
-					N(!0);
+				if (o = R1, a = n.contextType, "contextType" in n && a !== null && (a === void 0 || a.$$typeof !== Pm) && !l2.has(n) && (l2.add(n), s = a === void 0 ? " However, it is set to undefined. This can be caused by a typo or by mixing up named and default imports. This can also happen due to a circular dependency, so try moving the createContext() call to a separate file." : typeof a == "object" ? a.$$typeof === Nm ? " Did you accidentally pass the Context.Consumer instead?" : " However, it is set to an object with keys {" + Object.keys(a).join(", ") + "}." : " However, it is set to a " + typeof a + ".", console.error("%s defines an invalid contextType. contextType should point to the Context object returned by React.createContext().%s", E(n) || "Component", s)), typeof a == "object" && a && (o = _i(a)), a = new n(r, o), t.mode & H1) {
+					Le(!0);
 					try {
 						a = new n(r, o);
 					} finally {
-						N(!1);
+						Le(!1);
 					}
 				}
-				if (o = t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = d2, t.stateNode = a, a._reactInternals = t, a._reactInternalInstance = e2, typeof n.getDerivedStateFromProps == "function" && o === null && (o = T(n) || "Component", n2.has(o) || (n2.add(o), console.error("`%s` uses `getDerivedStateFromProps` but its initial state is %s. This is not recommended. Instead, define the initial state by assigning an object to `this.state` in the constructor of `%s`. This ensures that `getDerivedStateFromProps` arguments have a consistent shape.", o, a.state === null ? "null" : "undefined", o))), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function") {
+				if (o = t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = d2, t.stateNode = a, a._reactInternals = t, a._reactInternalInstance = e2, typeof n.getDerivedStateFromProps == "function" && o === null && (o = E(n) || "Component", n2.has(o) || (n2.add(o), console.error("`%s` uses `getDerivedStateFromProps` but its initial state is %s. This is not recommended. Instead, define the initial state by assigning an object to `this.state` in the constructor of `%s`. This ensures that `getDerivedStateFromProps` arguments have a consistent shape.", o, a.state === null ? "null" : "undefined", o))), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function") {
 					var c = s = o = null;
 					if (typeof a.componentWillMount == "function" && !0 !== a.componentWillMount.__suppressDeprecationWarning ? o = "componentWillMount" : typeof a.UNSAFE_componentWillMount == "function" && (o = "UNSAFE_componentWillMount"), typeof a.componentWillReceiveProps == "function" && !0 !== a.componentWillReceiveProps.__suppressDeprecationWarning ? s = "componentWillReceiveProps" : typeof a.UNSAFE_componentWillReceiveProps == "function" && (s = "UNSAFE_componentWillReceiveProps"), typeof a.componentWillUpdate == "function" && !0 !== a.componentWillUpdate.__suppressDeprecationWarning ? c = "componentWillUpdate" : typeof a.UNSAFE_componentWillUpdate == "function" && (c = "UNSAFE_componentWillUpdate"), o !== null || s !== null || c !== null) {
-						a = T(n) || "Component";
+						a = E(n) || "Component";
 						var l = typeof n.getDerivedStateFromProps == "function" ? "getDerivedStateFromProps()" : "getSnapshotBeforeUpdate()";
 						i2.has(a) || (i2.add(a), console.error("Unsafe legacy lifecycles will not be called for components using new component APIs.\n\n%s uses %s but also contains the following legacy lifecycles:%s%s%s\n\nThe above lifecycles should be removed. Learn more about this warning here:\nhttps://react.dev/link/unsafe-component-lifecycles", a, l, o === null ? "" : "\n  " + o, s === null ? "" : "\n  " + s, c === null ? "" : "\n  " + c));
 					}
 				}
-				a = t.stateNode, o = T(n) || "Component", a.render || (n.prototype && typeof n.prototype.render == "function" ? console.error("No `render` method found on the %s instance: did you accidentally return an object from the constructor?", o) : console.error("No `render` method found on the %s instance: you may have forgotten to define `render`.", o)), !a.getInitialState || a.getInitialState.isReactClassApproved || a.state || console.error("getInitialState was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Did you mean to define a state property instead?", o), a.getDefaultProps && !a.getDefaultProps.isReactClassApproved && console.error("getDefaultProps was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Use a static property to define defaultProps instead.", o), a.contextType && console.error("contextType was defined as an instance property on %s. Use a static property to define contextType instead.", o), n.childContextTypes && !c2.has(n) && (c2.add(n), console.error("%s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://react.dev/link/legacy-context)", o)), n.contextTypes && !s2.has(n) && (s2.add(n), console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead. (https://react.dev/link/legacy-context)", o)), typeof a.componentShouldUpdate == "function" && console.error("%s has a method called componentShouldUpdate(). Did you mean shouldComponentUpdate()? The name is phrased as a question because the function is expected to return a value.", o), n.prototype && n.prototype.isPureReactComponent && a.shouldComponentUpdate !== void 0 && console.error("%s has a method called shouldComponentUpdate(). shouldComponentUpdate should not be used when extending React.PureComponent. Please extend React.Component if shouldComponentUpdate is used.", T(n) || "A pure component"), typeof a.componentDidUnmount == "function" && console.error("%s has a method called componentDidUnmount(). But there is no such lifecycle method. Did you mean componentWillUnmount()?", o), typeof a.componentDidReceiveProps == "function" && console.error("%s has a method called componentDidReceiveProps(). But there is no such lifecycle method. If you meant to update the state in response to changing props, use componentWillReceiveProps(). If you meant to fetch data or run side-effects or mutations after React has updated the UI, use componentDidUpdate().", o), typeof a.componentWillRecieveProps == "function" && console.error("%s has a method called componentWillRecieveProps(). Did you mean componentWillReceiveProps()?", o), typeof a.UNSAFE_componentWillRecieveProps == "function" && console.error("%s has a method called UNSAFE_componentWillRecieveProps(). Did you mean UNSAFE_componentWillReceiveProps()?", o), s = a.props !== r, a.props !== void 0 && s && console.error("When calling super() in `%s`, make sure to pass up the same props that your component's constructor was passed.", o), a.defaultProps && console.error("Setting defaultProps as an instance property on %s is not supported and will be ignored. Instead, define defaultProps as a static property on %s.", o, o), typeof a.getSnapshotBeforeUpdate != "function" || typeof a.componentDidUpdate == "function" || r2.has(n) || (r2.add(n), console.error("%s: getSnapshotBeforeUpdate() should be used with componentDidUpdate(). This component defines getSnapshotBeforeUpdate() only.", T(n))), typeof a.getDerivedStateFromProps == "function" && console.error("%s: getDerivedStateFromProps() is defined as an instance method and will be ignored. Instead, declare it as a static method.", o), typeof a.getDerivedStateFromError == "function" && console.error("%s: getDerivedStateFromError() is defined as an instance method and will be ignored. Instead, declare it as a static method.", o), typeof n.getSnapshotBeforeUpdate == "function" && console.error("%s: getSnapshotBeforeUpdate() is defined as a static method and will be ignored. Instead, declare it as an instance method.", o), (s = a.state) && (typeof s != "object" || qm(s)) && console.error("%s.state: must be set to an object or null", o), typeof a.getChildContext == "function" && typeof n.childContextTypes != "object" && console.error("%s.getChildContext(): childContextTypes must be defined in order to use getChildContext().", o), a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, ga(t), o = n.contextType, a.context = typeof o == "object" && o ? _i(o) : R1, a.state === r && (o = T(n) || "Component", a2.has(o) || (a2.add(o), console.error("%s: It is not recommended to assign props directly to state because updates to props won't be reflected in state. In most cases, it is better to use props directly.", o))), t.mode & H1 && mv.recordLegacyContextWarning(t, a), mv.recordUnsafeLifecycleWarnings(t, a), a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (ys(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && (console.error("%s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", E(t) || "Component"), d2.enqueueReplaceState(a, a.state, null)), Ca(t, r, a, i), Sa(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), (t.mode & U1) !== U && (t.flags |= 268435456), a = !0;
+				a = t.stateNode, o = E(n) || "Component", a.render || (n.prototype && typeof n.prototype.render == "function" ? console.error("No `render` method found on the %s instance: did you accidentally return an object from the constructor?", o) : console.error("No `render` method found on the %s instance: you may have forgotten to define `render`.", o)), !a.getInitialState || a.getInitialState.isReactClassApproved || a.state || console.error("getInitialState was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Did you mean to define a state property instead?", o), a.getDefaultProps && !a.getDefaultProps.isReactClassApproved && console.error("getDefaultProps was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Use a static property to define defaultProps instead.", o), a.contextType && console.error("contextType was defined as an instance property on %s. Use a static property to define contextType instead.", o), n.childContextTypes && !c2.has(n) && (c2.add(n), console.error("%s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://react.dev/link/legacy-context)", o)), n.contextTypes && !s2.has(n) && (s2.add(n), console.error("%s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead. (https://react.dev/link/legacy-context)", o)), typeof a.componentShouldUpdate == "function" && console.error("%s has a method called componentShouldUpdate(). Did you mean shouldComponentUpdate()? The name is phrased as a question because the function is expected to return a value.", o), n.prototype && n.prototype.isPureReactComponent && a.shouldComponentUpdate !== void 0 && console.error("%s has a method called shouldComponentUpdate(). shouldComponentUpdate should not be used when extending React.PureComponent. Please extend React.Component if shouldComponentUpdate is used.", E(n) || "A pure component"), typeof a.componentDidUnmount == "function" && console.error("%s has a method called componentDidUnmount(). But there is no such lifecycle method. Did you mean componentWillUnmount()?", o), typeof a.componentDidReceiveProps == "function" && console.error("%s has a method called componentDidReceiveProps(). But there is no such lifecycle method. If you meant to update the state in response to changing props, use componentWillReceiveProps(). If you meant to fetch data or run side-effects or mutations after React has updated the UI, use componentDidUpdate().", o), typeof a.componentWillRecieveProps == "function" && console.error("%s has a method called componentWillRecieveProps(). Did you mean componentWillReceiveProps()?", o), typeof a.UNSAFE_componentWillRecieveProps == "function" && console.error("%s has a method called UNSAFE_componentWillRecieveProps(). Did you mean UNSAFE_componentWillReceiveProps()?", o), s = a.props !== r, a.props !== void 0 && s && console.error("When calling super() in `%s`, make sure to pass up the same props that your component's constructor was passed.", o), a.defaultProps && console.error("Setting defaultProps as an instance property on %s is not supported and will be ignored. Instead, define defaultProps as a static property on %s.", o, o), typeof a.getSnapshotBeforeUpdate != "function" || typeof a.componentDidUpdate == "function" || r2.has(n) || (r2.add(n), console.error("%s: getSnapshotBeforeUpdate() should be used with componentDidUpdate(). This component defines getSnapshotBeforeUpdate() only.", E(n))), typeof a.getDerivedStateFromProps == "function" && console.error("%s: getDerivedStateFromProps() is defined as an instance method and will be ignored. Instead, declare it as a static method.", o), typeof a.getDerivedStateFromError == "function" && console.error("%s: getDerivedStateFromError() is defined as an instance method and will be ignored. Instead, declare it as a static method.", o), typeof n.getSnapshotBeforeUpdate == "function" && console.error("%s: getSnapshotBeforeUpdate() is defined as a static method and will be ignored. Instead, declare it as an instance method.", o), (s = a.state) && (typeof s != "object" || qm(s)) && console.error("%s.state: must be set to an object or null", o), typeof a.getChildContext == "function" && typeof n.childContextTypes != "object" && console.error("%s.getChildContext(): childContextTypes must be defined in order to use getChildContext().", o), a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, ga(t), o = n.contextType, a.context = typeof o == "object" && o ? _i(o) : R1, a.state === r && (o = E(n) || "Component", a2.has(o) || (a2.add(o), console.error("%s: It is not recommended to assign props directly to state because updates to props won't be reflected in state. In most cases, it is better to use props directly.", o))), t.mode & H1 && mv.recordLegacyContextWarning(t, a), mv.recordUnsafeLifecycleWarnings(t, a), a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (ys(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && (console.error("%s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.", D(t) || "Component"), d2.enqueueReplaceState(a, a.state, null)), Ca(t, r, a, i), Sa(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), (t.mode & U1) !== U && (t.flags |= 268435456), a = !0;
 			} else if (e === null) {
 				a = t.stateNode;
 				var d = t.memoizedProps;
@@ -5486,24 +5486,24 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				o !== l || p !== m || dy || e !== null && e.dependencies !== null && hi(e.dependencies) ? (typeof d == "function" && (ys(t, n, d, r), m = t.memoizedState), (c = dy || bs(t, n, c, r, p, m, s) || e !== null && e.dependencies !== null && hi(e.dependencies)) ? (f || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, m, s), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, m, s)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && p === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && p === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = m), a.props = r, a.state = m, a.context = s, a = c) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && p === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && p === e.memoizedState || (t.flags |= 1024), a = !1);
 			}
 			if (s = a, Hs(e, t), o = !!(t.flags & 128), s || o) {
-				if (s = t.stateNode, je(t), o && typeof n.getDerivedStateFromError != "function") n = null, O0 = -1;
+				if (s = t.stateNode, Ae(t), o && typeof n.getDerivedStateFromError != "function") n = null, O0 = -1;
 				else if (n = Ov(s), t.mode & H1) {
-					N(!0);
+					Le(!0);
 					try {
 						Ov(s);
 					} finally {
-						N(!1);
+						Le(!1);
 					}
 				}
 				t.flags |= 1, e !== null && o ? (t.child = ay(t, e.child, null, i), t.child = ay(t, null, n, i)) : Ms(e, t, n, i), t.memoizedState = s.state, e = t.child;
 			} else e = sc(e, t, i);
-			return i = t.stateNode, a && i.props !== r && (b2 || console.error("It looks like %s is reassigning its own `this.props` while rendering. This is not supported and can lead to confusing bugs.", E(t) || "a component"), b2 = !0), e;
+			return i = t.stateNode, a && i.props !== r && (b2 || console.error("It looks like %s is reassigning its own `this.props` while rendering. This is not supported and can lead to confusing bugs.", D(t) || "a component"), b2 = !0), e;
 		}
 		function Ks(e, t, n, r) {
 			return ai(), t.flags |= 256, Ms(e, t, n, r), t.child;
 		}
 		function qs(e, t) {
-			t && t.childContextTypes && console.error("childContextTypes cannot be defined on a function component.\n  %s.childContextTypes = ...", t.displayName || t.name || "Component"), typeof t.getDerivedStateFromProps == "function" && (e = T(t) || "Unknown", y2[e] || (console.error("%s: Function components do not support getDerivedStateFromProps.", e), y2[e] = !0)), typeof t.contextType == "object" && t.contextType !== null && (t = T(t) || "Unknown", _2[t] || (console.error("%s: Function components do not support contextType.", t), _2[t] = !0));
+			t && t.childContextTypes && console.error("childContextTypes cannot be defined on a function component.\n  %s.childContextTypes = ...", t.displayName || t.name || "Component"), typeof t.getDerivedStateFromProps == "function" && (e = E(t) || "Unknown", y2[e] || (console.error("%s: Function components do not support getDerivedStateFromProps.", e), y2[e] = !0)), typeof t.contextType == "object" && t.contextType !== null && (t = E(t) || "Unknown", _2[t] || (console.error("%s: Function components do not support contextType.", t), _2[t] = !0));
 		}
 		function Js(e) {
 			return {
@@ -5648,7 +5648,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			e: if ((i == null || i === "forwards" || i === "backwards" || i === "unstable_legacy-backwards") && o != null && !1 !== o) {
 				if (qm(o)) {
 					for (s = 0; s < o.length; s++) if (!ha(o[s], s)) break e;
-				} else if (s = pe(o), typeof s == "function") {
+				} else if (s = fe(o), typeof s == "function") {
 					if (s = s.call(o)) for (var c = s.next(), l = 0; !c.done; c = s.next()) {
 						if (!ha(c.value, l)) break e;
 						l++;
@@ -5716,14 +5716,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function lc(e, t, n) {
 			switch (t.tag) {
 				case 3:
-					ve(t, t.stateNode.containerInfo), ui(t, v0, e.memoizedState.cache), ai();
+					_e(t, t.stateNode.containerInfo), ui(t, v0, e.memoizedState.cache), ai();
 					break;
 				case 27:
 				case 5:
-					xe(t);
+					be(t);
 					break;
 				case 4:
-					ve(t, t.stateNode.containerInfo);
+					_e(t, t.stateNode.containerInfo);
 					break;
 				case 10:
 					ui(t, t.type, t.memoizedProps.value);
@@ -5797,14 +5797,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 								break e;
 							}
 						}
-						throw t = "", typeof e == "object" && e && e.$$typeof === zm && (t = " Did you wrap a component in React.lazy() more than once?"), n = T(e) || e, Error("Element type is invalid. Received a promise that resolves to: " + n + ". Lazy element type must resolve to a class or function." + t);
+						throw t = "", typeof e == "object" && e && e.$$typeof === zm && (t = " Did you wrap a component in React.lazy() more than once?"), n = E(e) || e, Error("Element type is invalid. Received a promise that resolves to: " + n + ". Lazy element type must resolve to a class or function." + t);
 					}
 					return t;
 				case 0: return Us(e, t, t.type, t.pendingProps, n);
 				case 1: return r = t.type, i = Ss(r, t.pendingProps), Gs(e, t, r, i, n);
 				case 3:
 					e: {
-						if (ve(t, t.stateNode.containerInfo), e === null) throw Error("Should have a current fiber. This is a bug in React.");
+						if (_e(t, t.stateNode.containerInfo), e === null) throw Error("Should have a current fiber. This is a bug in React.");
 						r = t.pendingProps;
 						var a = t.memoizedState;
 						i = a.element, _a(e, t), Ca(t, r, null, n);
@@ -5833,12 +5833,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						t = t.child;
 					}
 					return t;
-				case 26: return Hs(e, t), e === null ? (n = xp(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : G || (t.stateNode = Xd(t.type, t.pendingProps, _e(th.current), t)) : t.memoizedState = xp(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
-				case 27: return xe(t), e === null && G && (r = _e(th.current), i = be(), r = t.stateNode = hp(t.type, t.pendingProps, r, i, !1), i0 || (i = Ud(r, t.type, t.pendingProps, i), i !== null && (Qr(t, 0).serverProps = i)), n0 = t, s0 = !0, i = r0, uf(t.type) ? (F6 = i, r0 = ap(r.firstChild)) : r0 = i), Ms(e, t, t.pendingProps.children, n), Hs(e, t), e === null && (t.flags |= 4194304), t.child;
-				case 5: return e === null && G && (a = be(), r = rn(t.type, a.ancestorInfo), i = r0, (o = !i) || (o = $f(i, t.type, t.pendingProps, s0), o === null ? a = !1 : (t.stateNode = o, i0 || (a = Ud(o, t.type, t.pendingProps, a), a !== null && (Qr(t, 0).serverProps = a)), n0 = t, r0 = ap(o.firstChild), s0 = !1, a = !0), o = !a), o && (r && ei(t, i), ti(t))), xe(t), i = t.type, a = t.pendingProps, o = e === null ? null : e.memoizedProps, r = a.children, Qd(i, a) ? r = null : o !== null && Qd(i, o) && (t.flags |= 32), t.memoizedState !== null && (i = Ha(e, t, Ga, null, null, n), $6._currentValue = i), Hs(e, t), Ms(e, t, r, n), t.child;
-				case 6: return e === null && G && (n = t.pendingProps, e = be(), r = e.ancestorInfo.current, n = r == null || an(n, r.tag, e.ancestorInfo.implicitRootScope), e = r0, (r = !e) || (r = ep(e, t.pendingProps, s0), r === null ? r = !1 : (t.stateNode = r, n0 = t, r0 = null, r = !0), r = !r), r && (n && ei(t, e), ti(t))), null;
+				case 26: return Hs(e, t), e === null ? (n = xp(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : G || (t.stateNode = Xd(t.type, t.pendingProps, ge(th.current), t)) : t.memoizedState = xp(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
+				case 27: return be(t), e === null && G && (r = ge(th.current), i = ye(), r = t.stateNode = hp(t.type, t.pendingProps, r, i, !1), i0 || (i = Ud(r, t.type, t.pendingProps, i), i !== null && (Qr(t, 0).serverProps = i)), n0 = t, s0 = !0, i = r0, uf(t.type) ? (F6 = i, r0 = ap(r.firstChild)) : r0 = i), Ms(e, t, t.pendingProps.children, n), Hs(e, t), e === null && (t.flags |= 4194304), t.child;
+				case 5: return e === null && G && (a = ye(), r = rn(t.type, a.ancestorInfo), i = r0, (o = !i) || (o = $f(i, t.type, t.pendingProps, s0), o === null ? a = !1 : (t.stateNode = o, i0 || (a = Ud(o, t.type, t.pendingProps, a), a !== null && (Qr(t, 0).serverProps = a)), n0 = t, r0 = ap(o.firstChild), s0 = !1, a = !0), o = !a), o && (r && ei(t, i), ti(t))), be(t), i = t.type, a = t.pendingProps, o = e === null ? null : e.memoizedProps, r = a.children, Qd(i, a) ? r = null : o !== null && Qd(i, o) && (t.flags |= 32), t.memoizedState !== null && (i = Ha(e, t, Ga, null, null, n), $6._currentValue = i), Hs(e, t), Ms(e, t, r, n), t.child;
+				case 6: return e === null && G && (n = t.pendingProps, e = ye(), r = e.ancestorInfo.current, n = r == null || an(n, r.tag, e.ancestorInfo.implicitRootScope), e = r0, (r = !e) || (r = ep(e, t.pendingProps, s0), r === null ? r = !1 : (t.stateNode = r, n0 = t, r0 = null, r = !0), r = !r), r && (n && ei(t, e), ti(t))), null;
 				case 13: return Xs(e, t, n);
-				case 4: return ve(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = ay(t, null, r, n) : Ms(e, t, r, n), t.child;
+				case 4: return _e(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = ay(t, null, r, n) : Ms(e, t, r, n), t.child;
 				case 11: return Ns(e, t, t.type, t.pendingProps, n);
 				case 7: return r = t.pendingProps, Hs(e, t), Ms(e, t, r, n), t.child;
 				case 8: return Ms(e, t, t.pendingProps.children, n), t.child;
@@ -5929,31 +5929,31 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 9:
 				case 14:
 				case 1: return gc(t), null;
-				case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), di(v0, t), ye(t), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ii(t) ? (ci(), dc(t)) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, oi())), gc(t), null;
+				case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), di(v0, t), ve(t), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ii(t) ? (ci(), dc(t)) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, oi())), gc(t), null;
 				case 26:
 					var i = t.type, a = t.memoizedState;
 					return e === null ? (dc(t), a === null ? (gc(t), fc(t, i, null, r, n)) : (gc(t), pc(t, a))) : a ? a === e.memoizedState ? (gc(t), t.flags &= -16777217) : (dc(t), gc(t), pc(t, a)) : (e = e.memoizedProps, e !== r && dc(t), gc(t), fc(t, i, e, r, n)), null;
 				case 27:
-					if (O(t), n = _e(th.current), i = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && dc(t);
+					if (k(t), n = ge(th.current), i = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && dc(t);
 					else {
 						if (!r) {
 							if (t.stateNode === null) throw Error("We must have new props for new mounts. This error is likely caused by a bug in React. Please file an issue.");
 							return gc(t), t.subtreeFlags &= -33554433, null;
 						}
-						e = be(), ii(t) ? ni(t, e) : (e = hp(i, r, n, e, !0), t.stateNode = e, dc(t));
+						e = ye(), ii(t) ? ni(t, e) : (e = hp(i, r, n, e, !0), t.stateNode = e, dc(t));
 					}
 					return gc(t), t.subtreeFlags &= -33554433, null;
 				case 5:
-					if (O(t), i = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && dc(t);
+					if (k(t), i = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && dc(t);
 					else {
 						if (!r) {
 							if (t.stateNode === null) throw Error("We must have new props for new mounts. This error is likely caused by a bug in React. Please file an issue.");
 							return gc(t), t.subtreeFlags &= -33554433, null;
 						}
-						var o = be();
+						var o = ye();
 						if (ii(t)) ni(t, o);
 						else {
-							switch (a = _e(th.current), rn(i, o.ancestorInfo), o = o.context, a = qd(a), o) {
+							switch (a = ge(th.current), rn(i, o.ancestorInfo), o = o.context, a = qd(a), o) {
 								case v6:
 									a = a.createElementNS(Lg, i);
 									break;
@@ -6010,7 +6010,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (e && t.stateNode != null) e.memoizedProps !== r && dc(t);
 					else {
 						if (typeof r != "string" && t.stateNode === null) throw Error("We must have new props for new mounts. This error is likely caused by a bug in React. Please file an issue.");
-						if (e = _e(th.current), n = be(), ii(t)) {
+						if (e = ge(th.current), n = ye(), ii(t)) {
 							if (e = t.stateNode, n = t.memoizedProps, i = !i0, r = null, a = n0, a !== null) switch (a.tag) {
 								case 3:
 									i && (i = sp(e, n, r), i !== null && (Qr(t, 0).serverProps = i));
@@ -6049,7 +6049,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						if (!i) return t.flags & 256 ? (Pa(t), t) : (Pa(t), null);
 					}
 					return Pa(t), t.flags & 128 ? (t.lanes = n, (t.mode & W) !== U && Ui(t), t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, i = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (i = r.alternate.memoizedState.cachePool.pool), a = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (a = r.memoizedState.cachePool.pool), a !== i && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), mc(t, t.updateQueue), gc(t), (t.mode & W) !== U && n && (e = t.child, e !== null && (t.treeBaseDuration -= e.treeBaseDuration)), null);
-				case 4: return ye(t), e === null && hd(t.stateNode.containerInfo), t.flags |= 67108864, gc(t), null;
+				case 4: return ve(t), e === null && hd(t.stateNode.containerInfo), t.flags |= 67108864, gc(t), null;
 				case 10: return di(t.type, t), gc(t), null;
 				case 19:
 					if (Ia(t), r = t.memoizedState, r === null) return gc(t), null;
@@ -6085,11 +6085,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							}
 							n = !0;
 						}
-						return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Sh(), e.sibling = null, a = xy.current, a = i ? a & yy | by : a & yy, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || G ? Fa(t, a) : (n = a, D(_y, t, t), D(xy, n, t), vy === null && (vy = t)), G && Gr(t, r.treeForkCount), e;
+						return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Sh(), e.sibling = null, a = xy.current, a = i ? a & yy | by : a & yy, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || G ? Fa(t, a) : (n = a, O(_y, t, t), O(xy, n, t), vy === null && (vy = t)), G && Gr(t, r.treeForkCount), e;
 					}
 					return gc(t), null;
 				case 22:
-				case 23: return Pa(t), ka(t), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (gc(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : gc(t), n = t.updateQueue, n !== null && mc(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && ge(pv, t), null;
+				case 23: return Pa(t), ka(t), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (gc(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : gc(t), n = t.updateQueue, n !== null && mc(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && he(pv, t), null;
 				case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), di(v0, t), gc(t), null;
 				case 25: return null;
 				case 30: return t.flags |= 33554432, gc(t), null;
@@ -6099,10 +6099,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function vc(e, t) {
 			switch (Jr(t), t.tag) {
 				case 1: return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, (t.mode & W) !== U && Ui(t), t) : null;
-				case 3: return di(v0, t), ye(t), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+				case 3: return di(v0, t), ve(t), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
 				case 26:
 				case 27:
-				case 5: return O(t), null;
+				case 5: return k(t), null;
 				case 31:
 					if (t.memoizedState !== null) {
 						if (Pa(t), t.alternate === null) throw Error("Threw in newly mounted dehydrated component. This is likely a bug in React. Please file an issue.");
@@ -6116,10 +6116,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					}
 					return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, (t.mode & W) !== U && Ui(t), t) : null;
 				case 19: return Ia(t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, e = t.memoizedState, e !== null && (e.rendering = null, e.tail = null), t.flags |= 4, t) : null;
-				case 4: return ye(t), null;
+				case 4: return ve(t), null;
 				case 10: return di(t.type, t), null;
 				case 22:
-				case 23: return Pa(t), ka(t), e !== null && ge(pv, t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, (t.mode & W) !== U && Ui(t), t) : null;
+				case 23: return Pa(t), ka(t), e !== null && he(pv, t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, (t.mode & W) !== U && Ui(t), t) : null;
 				case 24: return di(v0, t), null;
 				default: return null;
 			}
@@ -6127,15 +6127,15 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function yc(e, t) {
 			switch (Jr(t), t.tag) {
 				case 3:
-					di(v0, t), ye(t);
+					di(v0, t), ve(t);
 					break;
 				case 26:
 				case 27:
 				case 5:
-					O(t);
+					k(t);
 					break;
 				case 4:
-					ye(t);
+					ve(t);
 					break;
 				case 31:
 					t.memoizedState !== null && Pa(t);
@@ -6151,7 +6151,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					break;
 				case 22:
 				case 23:
-					Pa(t), ka(t), e !== null && ge(pv, t);
+					Pa(t), ka(t), e !== null && he(pv, t);
 					break;
 				case 24: di(v0, t);
 			}
@@ -6172,11 +6172,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					var i = r.next;
 					n = i;
 					do {
-						if ((n.tag & e) === e && (r = void 0, (e & wy) !== Sy && (T3 = !0), r = j(t, Rv, n), (e & wy) !== Sy && (T3 = !1), r !== void 0 && typeof r != "function")) {
+						if ((n.tag & e) === e && (r = void 0, (e & wy) !== Sy && (T3 = !0), r = M(t, Rv, n), (e & wy) !== Sy && (T3 = !1), r !== void 0 && typeof r != "function")) {
 							var a = void 0;
 							a = (n.tag & Ty) === 0 ? (n.tag & wy) === 0 ? "useEffect" : "useInsertionEffect" : "useLayoutEffect";
 							var o = void 0;
-							o = r === null ? " You returned null. If your effect does not require clean up, return undefined (or nothing)." : typeof r.then == "function" ? "\n\nIt looks like you wrote " + a + "(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\n" + a + "(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching" : " You returned: " + r, j(t, function(e, t) {
+							o = r === null ? " You returned null. If your effect does not require clean up, return undefined (or nothing)." : typeof r.then == "function" ? "\n\nIt looks like you wrote " + a + "(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\n" + a + "(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching" : " You returned: " + r, M(t, function(e, t) {
 								console.error("%s must not return anything besides a function, which is used for clean-up.%s", e, t);
 							}, a, o);
 						}
@@ -6196,7 +6196,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					do {
 						if ((r.tag & e) === e) {
 							var o = r.inst, s = o.destroy;
-							s !== void 0 && (o.destroy = void 0, (e & wy) !== Sy && (T3 = !0), i = t, j(i, Bv, i, n, s), (e & wy) !== Sy && (T3 = !1));
+							s !== void 0 && (o.destroy = void 0, (e & wy) !== Sy && (T3 = !0), i = t, M(i, Bv, i, n, s), (e & wy) !== Sy && (T3 = !1));
 						}
 						r = r.next;
 					} while (r !== a);
@@ -6215,9 +6215,9 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			var t = e.updateQueue;
 			if (t !== null) {
 				var n = e.stateNode;
-				e.type.defaultProps || "ref" in e.memoizedProps || b2 || (n.props !== e.memoizedProps && console.error("Expected %s props to match memoized props before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", E(e) || "instance"), n.state !== e.memoizedState && console.error("Expected %s state to match memoized state before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", E(e) || "instance"));
+				e.type.defaultProps || "ref" in e.memoizedProps || b2 || (n.props !== e.memoizedProps && console.error("Expected %s props to match memoized props before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", D(e) || "instance"), n.state !== e.memoizedState && console.error("Expected %s state to match memoized state before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", D(e) || "instance"));
 				try {
-					j(e, Ea, t, n);
+					M(e, Ea, t, n);
 				} catch (t) {
 					I(e, e.return, t);
 				}
@@ -6228,18 +6228,18 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function kc(e, t) {
 			var n = t.memoizedProps, r = t.memoizedState;
-			t = e.stateNode, e.type.defaultProps || "ref" in e.memoizedProps || b2 || (t.props !== e.memoizedProps && console.error("Expected %s props to match memoized props before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", E(e) || "instance"), t.state !== e.memoizedState && console.error("Expected %s state to match memoized state before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", E(e) || "instance"));
+			t = e.stateNode, e.type.defaultProps || "ref" in e.memoizedProps || b2 || (t.props !== e.memoizedProps && console.error("Expected %s props to match memoized props before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", D(e) || "instance"), t.state !== e.memoizedState && console.error("Expected %s state to match memoized state before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", D(e) || "instance"));
 			try {
-				var i = Ss(e.type, n), a = j(e, Oc, t, i, r);
-				n = E2, a !== void 0 || n.has(e.type) || (n.add(e.type), j(e, function() {
-					console.error("%s.getSnapshotBeforeUpdate(): A snapshot value (or null) must be returned. You have returned undefined.", E(e));
+				var i = Ss(e.type, n), a = M(e, Oc, t, i, r);
+				n = E2, a !== void 0 || n.has(e.type) || (n.add(e.type), M(e, function() {
+					console.error("%s.getSnapshotBeforeUpdate(): A snapshot value (or null) must be returned. You have returned undefined.", D(e));
 				})), t.__reactInternalSnapshotBeforeUpdate = a;
 			} catch (t) {
 				I(e, e.return, t);
 			}
 		}
 		function Ac(e, t, n) {
-			n.props = Ss(e.type, e.memoizedProps), n.state = e.memoizedState, bc(e) ? (Hi(), j(e, Iv, e, t, n), Bi()) : j(e, Iv, e, t, n);
+			n.props = Ss(e.type, e.memoizedProps), n.state = e.memoizedState, bc(e) ? (Hi(), M(e, Iv, e, t, n), Bi()) : M(e, Iv, e, t, n);
 		}
 		function jc(e) {
 			var t = e.ref;
@@ -6256,7 +6256,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						(n.ref === null || n.ref.name !== r) && (n.ref = Mf(r)), n = n.ref;
 						break;
 					case 7:
-						e.stateNode === null && (n = new Nf(e), ae(e, Jf, n), e.stateNode = n), n = e.stateNode;
+						e.stateNode === null && (n = new Nf(e), S(e, Jf, n), e.stateNode = n), n = e.stateNode;
 						break;
 					default: n = e.stateNode;
 				}
@@ -6267,12 +6267,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						Bi();
 					}
 					else e.refCleanup = t(n);
-				} else typeof t == "string" ? console.error("String refs are no longer supported.") : t.hasOwnProperty("current") || console.error("Unexpected ref object provided for %s. Use either a ref-setter function or React.createRef().", E(e)), t.current = n;
+				} else typeof t == "string" ? console.error("String refs are no longer supported.") : t.hasOwnProperty("current") || console.error("Unexpected ref object provided for %s. Use either a ref-setter function or React.createRef().", D(e)), t.current = n;
 			}
 		}
 		function Mc(e, t) {
 			try {
-				j(e, jc, e);
+				M(e, jc, e);
 			} catch (n) {
 				I(e, t, n);
 			}
@@ -6282,11 +6282,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (n !== null) {
 				if (typeof r == "function") try {
 					if (bc(e)) try {
-						Hi(), j(e, r);
+						Hi(), M(e, r);
 					} finally {
 						Bi(e);
 					}
-					else j(e, r);
+					else M(e, r);
 				} catch (n) {
 					I(e, t, n);
 				} finally {
@@ -6294,11 +6294,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				}
 				else if (typeof n == "function") try {
 					if (bc(e)) try {
-						Hi(), j(e, n, null);
+						Hi(), M(e, n, null);
 					} finally {
 						Bi(e);
 					}
-					else j(e, n, null);
+					else M(e, n, null);
 				} catch (n) {
 					I(e, t, n);
 				}
@@ -6331,14 +6331,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function Vc(e) {
 			var t = e.type, n = e.memoizedProps, r = e.stateNode;
 			try {
-				j(e, rf, r, t, n, e);
+				M(e, rf, r, t, n, e);
 			} catch (t) {
 				I(e, e.return, t);
 			}
 		}
 		function Hc(e, t, n) {
 			try {
-				j(e, of, e.stateNode, e.type, n, t, e);
+				M(e, of, e.stateNode, e.type, n, t, e);
 			} catch (t) {
 				I(e, e.return, t);
 			}
@@ -6404,7 +6404,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function Jc(e) {
 			var t = e.stateNode, n = e.memoizedProps;
 			try {
-				j(e, gp, e.type, n, t, e);
+				M(e, gp, e.type, n, t, e);
 			} catch (t) {
 				I(e, e.return, t);
 			}
@@ -6558,9 +6558,9 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (n !== e && n !== e.alternate && !M2[t]) {
 						M2[t] = !0;
 						var r = JSON.stringify(t);
-						j(e, function() {
+						M(e, function() {
 							console.error("There are two <ViewTransition name=%s> components with the same name mounted at the same time. This is not supported and will cause View Transitions to error. Try to use a more unique name e.g. by using a namespace prefix and adding the id of an item to the name.", r);
-						}), j(n, function() {
+						}), M(n, function() {
 							console.error("The existing <ViewTransition name=%s> duplicate has this stack trace.", r);
 						});
 					}
@@ -6690,10 +6690,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					break;
 				case 1:
 					if (Ml(e, n), s & 4) {
-						if (e = n.stateNode, t === null) n.type.defaultProps || "ref" in n.memoizedProps || b2 || (e.props !== n.memoizedProps && console.error("Expected %s props to match memoized props before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", E(n) || "instance"), e.state !== n.memoizedState && console.error("Expected %s state to match memoized state before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", E(n) || "instance")), bc(n) ? (Hi(), j(n, Av, n, e), Bi()) : j(n, Av, n, e);
+						if (e = n.stateNode, t === null) n.type.defaultProps || "ref" in n.memoizedProps || b2 || (e.props !== n.memoizedProps && console.error("Expected %s props to match memoized props before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", D(n) || "instance"), e.state !== n.memoizedState && console.error("Expected %s state to match memoized state before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", D(n) || "instance")), bc(n) ? (Hi(), M(n, Av, n, e), Bi()) : M(n, Av, n, e);
 						else {
 							var c = Ss(n.type, t.memoizedProps);
-							t = t.memoizedState, n.type.defaultProps || "ref" in n.memoizedProps || b2 || (e.props !== n.memoizedProps && console.error("Expected %s props to match memoized props before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", E(n) || "instance"), e.state !== n.memoizedState && console.error("Expected %s state to match memoized state before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", E(n) || "instance")), bc(n) ? (Hi(), j(n, Mv, n, e, c, t, e.__reactInternalSnapshotBeforeUpdate), Bi()) : j(n, Mv, n, e, c, t, e.__reactInternalSnapshotBeforeUpdate);
+							t = t.memoizedState, n.type.defaultProps || "ref" in n.memoizedProps || b2 || (e.props !== n.memoizedProps && console.error("Expected %s props to match memoized props before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.", D(n) || "instance"), e.state !== n.memoizedState && console.error("Expected %s state to match memoized state before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.", D(n) || "instance")), bc(n) ? (Hi(), M(n, Mv, n, e, c, t, e.__reactInternalSnapshotBeforeUpdate), Bi()) : M(n, Mv, n, e, c, t, e.__reactInternalSnapshotBeforeUpdate);
 						}
 					}
 					s & 64 && Dc(n), s & 512 && Mc(n, n.return);
@@ -6706,7 +6706,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 							case 1: c = n.child.stateNode;
 						}
 						try {
-							j(n, Ea, s, c);
+							M(n, Ea, s, c);
 						} catch (e) {
 							I(n, n.return, e);
 						}
@@ -6721,7 +6721,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						else if (s & 64) {
 							e = n.type, t = n.memoizedProps, c = n.stateNode;
 							try {
-								j(n, af, c, e, t, n);
+								M(n, af, c, e, t, n);
 							} catch (e) {
 								I(n, n.return, e);
 							}
@@ -6733,7 +6733,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (s & 4) {
 						s = Di(), Ml(e, n), e = n.stateNode, e.effectDuration += ki(s);
 						try {
-							j(n, Pc, n, t, T0, e.effectDuration);
+							M(n, Pc, n, t, T0, e.effectDuration);
 						} catch (e) {
 							I(n, n.return, e);
 						}
@@ -6768,7 +6768,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 26:
 					try {
 						var n = e.stateNode;
-						t ? j(e, gf, n) : j(e, yf, e.stateNode, e.memoizedProps);
+						t ? M(e, gf, n) : M(e, yf, e.stateNode, e.memoizedProps);
 					} catch (t) {
 						I(e, e.return, t);
 					}
@@ -6777,7 +6777,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 6:
 					try {
 						var r = e.stateNode;
-						t ? j(e, _f, r) : j(e, bf, r, e.memoizedProps), B = !0;
+						t ? M(e, _f, r) : M(e, bf, r, e.memoizedProps), B = !0;
 					} catch (t) {
 						I(e, e.return, t);
 					}
@@ -6785,7 +6785,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 18:
 					try {
 						var i = e.stateNode;
-						t ? j(e, hf, i) : j(e, vf, e.stateNode);
+						t ? M(e, hf, i) : M(e, vf, e.stateNode);
 					} catch (t) {
 						I(e, e.return, t);
 					}
@@ -6835,18 +6835,18 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case 27:
 					L2 || Nc(n, t), Rc(n);
 					var s = J2, c = Y2;
-					uf(n.type) && (J2 = n.stateNode, Y2 = !1), bl(e, t, n), j(n, _p, n.stateNode, n.type, n.memoizedProps), J2 = s, Y2 = c;
+					uf(n.type) && (J2 = n.stateNode, Y2 = !1), bl(e, t, n), M(n, _p, n.stateNode, n.type, n.memoizedProps), J2 = s, Y2 = c;
 					break;
 				case 5: L2 || Nc(n, t), Rc(n);
 				case 6:
 					if (n.tag === 6 && Rc(n), s = J2, c = Y2, J2 = null, bl(e, t, n), J2 = s, Y2 = c, J2 !== null) {
 						if (Y2) try {
-							j(n, ff, J2, n.stateNode), B = !0;
+							M(n, ff, J2, n.stateNode), B = !0;
 						} catch (e) {
 							I(n, t, e);
 						}
 						else try {
-							j(n, df, J2, n.stateNode), B = !0;
+							M(n, df, J2, n.stateNode), B = !0;
 						} catch (e) {
 							I(n, t, e);
 						}
@@ -6887,7 +6887,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (t.memoizedState === null && (e = t.alternate, e !== null && (e = e.memoizedState, e !== null))) {
 				e = e.dehydrated;
 				try {
-					j(t, dp, e);
+					M(t, dp, e);
 				} catch (e) {
 					I(t, t.return, e);
 				}
@@ -6895,7 +6895,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Cl(e, t) {
 			if (t.memoizedState === null && (e = t.alternate, e !== null && (e = e.memoizedState, e !== null && (e = e.dehydrated, e !== null)))) try {
-				j(t, fp, e);
+				M(t, fp, e);
 			} catch (e) {
 				I(t, t.return, e);
 			}
@@ -6991,7 +6991,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 													break;
 												case "meta":
 													if (l = Np("meta", "content", c).get(t + (n.content || ""))) {
-														for (u = 0; u < l.length; u++) if (s = l[u], M(n.content, "content"), s.getAttribute("content") === (n.content == null ? null : "" + n.content) && s.getAttribute("name") === (n.name == null ? null : n.name) && s.getAttribute("property") === (n.property == null ? null : n.property) && s.getAttribute("http-equiv") === (n.httpEquiv == null ? null : n.httpEquiv) && s.getAttribute("charset") === (n.charSet == null ? null : n.charSet)) {
+														for (u = 0; u < l.length; u++) if (s = l[u], N(n.content, "content"), s.getAttribute("content") === (n.content == null ? null : "" + n.content) && s.getAttribute("name") === (n.name == null ? null : n.name) && s.getAttribute("property") === (n.property == null ? null : n.property) && s.getAttribute("http-equiv") === (n.httpEquiv == null ? null : n.httpEquiv) && s.getAttribute("charset") === (n.charSet == null ? null : n.charSet)) {
 															l.splice(u, 1);
 															break t;
 														}
@@ -7016,7 +7016,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (l = R2, R2 = !1, El(t, e, n), R2 = l, Ol(e), c & 512 && (L2 || s === null || Nc(s, s.return)), e.flags & 32) {
 						t = e.stateNode;
 						try {
-							j(e, sf, t), B = !0;
+							M(e, sf, t), B = !0;
 						} catch (t) {
 							I(e, e.return, t);
 						}
@@ -7028,7 +7028,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						if (e.stateNode === null) throw Error("This should have a text node initialized. This error is likely caused by a bug in React. Please file an issue.");
 						t = e.memoizedProps, n = s === null ? t : s.memoizedProps, c = e.stateNode;
 						try {
-							j(e, cf, c, n, t), B = !0;
+							M(e, cf, c, n, t), B = !0;
 						} catch (t) {
 							I(e, e.return, t);
 						}
@@ -7036,7 +7036,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					break;
 				case 3:
 					if (l = Di(), B = !1, G6 = null, u = X2, X2 = yp(t.containerInfo), El(t, e, n), X2 = u, Ol(e), c & 4 && s !== null && s.memoizedState.isDehydrated) try {
-						j(e, up, t.containerInfo);
+						M(e, up, t.containerInfo);
 					} catch (t) {
 						I(e, e.return, t);
 					}
@@ -7075,7 +7075,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			var t = e.flags;
 			if (t & 2) {
 				try {
-					j(e, qc, e);
+					M(e, qc, e);
 				} catch (t) {
 					I(e, e.return, t);
 				}
@@ -7165,7 +7165,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					var o = e.stateNode;
 					typeof o.componentWillUnmount == "function" && Ac(e, e.return, o), Pl(e, t);
 					break;
-				case 27: (t & F2) !== N2 && j(e, _p, e.stateNode, e.type, e.memoizedProps);
+				case 27: (t & F2) !== N2 && M(e, _p, e.stateNode, e.type, e.memoizedProps);
 				case 5:
 					Nc(e, e.return), e.tag !== 5 && e.tag !== 27 || Rc(e), Pl(e, t);
 					break;
@@ -7198,10 +7198,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					Il(e, n, r), xc(n, Ty);
 					break;
 				case 1:
-					if (Il(e, n, r), t = n.stateNode, typeof t.componentDidMount == "function" && j(n, Av, n, t), t = n.updateQueue, t !== null) {
+					if (Il(e, n, r), t = n.stateNode, typeof t.componentDidMount == "function" && M(n, Av, n, t), t = n.updateQueue, t !== null) {
 						e = n.stateNode;
 						try {
-							j(n, Ta, t, e);
+							M(n, Ta, t, e);
 						} catch (e) {
 							I(n, n.return, e);
 						}
@@ -7223,7 +7223,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (l && c & 4) {
 						c = Di(), Il(e, n, r), l = n.stateNode, l.effectDuration += ki(c);
 						try {
-							j(n, Pc, n, t, T0, l.effectDuration);
+							M(n, Pc, n, t, T0, l.effectDuration);
 						} catch (e) {
 							I(n, n.return, e);
 						}
@@ -7282,7 +7282,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (d & 2048) {
 						d = Di(), zl(e, t, n, r, i), e = t.stateNode, e.passiveEffectDuration += ki(d);
 						try {
-							j(t, Fc, t, t.alternate, T0, e.passiveEffectDuration);
+							M(t, Fc, t, t.alternate, T0, e.passiveEffectDuration);
 						} catch (e) {
 							I(t, t.return, e);
 						}
@@ -7516,7 +7516,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					case 0:
 					case 11:
 					case 15:
-						e = Q && E(Q) || "Unknown", k3.has(e) || (k3.add(e), t = E(t) || "Unknown", console.error("Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-render", t, e, e));
+						e = Q && D(Q) || "Unknown", k3.has(e) || (k3.add(e), t = D(t) || "Unknown", console.error("Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-render", t, e, e));
 						break;
 					case 1: O3 ||= (console.error("Cannot update during an existing state transition (such as within `render`). Render methods should be a pure function of props and state."), !0);
 				}
@@ -7855,10 +7855,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}
 		function Su(e) {
 			var t = e.alternate;
-			(e.mode & W) === U ? t = j(e, uc, t, e, k4) : (Li(e), t = j(e, uc, t, e, k4), Ri(e)), e.memoizedProps = e.pendingProps, t === null ? Eu(e) : Q = t;
+			(e.mode & W) === U ? t = M(e, uc, t, e, k4) : (Li(e), t = M(e, uc, t, e, k4), Ri(e)), e.memoizedProps = e.pendingProps, t === null ? Eu(e) : Q = t;
 		}
 		function Cu(e) {
-			var t = j(e, wu, e);
+			var t = M(e, wu, e);
 			e.memoizedProps = e.pendingProps, t === null ? Eu(e) : Q = t;
 		}
 		function wu(e) {
@@ -7902,7 +7902,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					return;
 				}
 				var n = t.alternate;
-				if (e = t.return, Li(t), n = j(t, _c, n, t, k4), (t.mode & W) !== U && zi(t), n !== null) {
+				if (e = t.return, Li(t), n = M(t, _c, n, t, k4), (t.mode & W) !== U && zi(t), n !== null) {
 					Q = n;
 					return;
 				}
@@ -8110,7 +8110,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						var l = t.onRecoverableError;
 						for (r = 0; r < i.length; r++) {
 							var u = i[r], d = Lu(u.stack);
-							j(u.source, l, u.value, d);
+							M(u.source, l, u.value, d);
 						}
 					} finally {
 						z.T = s, Jm.p = c;
@@ -8232,15 +8232,15 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function qu(e, t, n) {
 			if (t.subtreeFlags & 0x8002000) for (t = t.child; t !== null;) {
 				var r = e, i = t, a = i.type === jm;
-				a = n || a, i.tag === 22 ? i.memoizedState === null && (a && i.flags & 0x8002000 ? j(i, Ju, r, i) : i.subtreeFlags & 0x8000000 && j(i, qu, r, i, a)) : i.flags & 0x8000000 ? a && j(i, Ju, r, i) : qu(r, i, a), t = t.sibling;
+				a = n || a, i.tag === 22 ? i.memoizedState === null && (a && i.flags & 0x8002000 ? M(i, Ju, r, i) : i.subtreeFlags & 0x8000000 && M(i, qu, r, i, a)) : i.flags & 0x8000000 ? a && M(i, Ju, r, i) : qu(r, i, a), t = t.sibling;
 			}
 		}
 		function Ju(e, t) {
-			N(!0);
+			Le(!0);
 			try {
 				Nl(t, N2), Xl(t), Fl(e, t.alternate, t, N2), Hl(e, t, 0, null, !1, 0);
 			} finally {
-				N(!1);
+				Le(!1);
 			}
 		}
 		function Yu(e) {
@@ -8251,11 +8251,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if ((Z & i4) === r4) {
 				var t = e.tag;
 				if (t === 3 || t === 1 || t === 0 || t === 11 || t === 14 || t === 15) {
-					if (t = E(e) || "ReactComponent", D3 !== null) {
+					if (t = D(e) || "ReactComponent", D3 !== null) {
 						if (D3.has(t)) return;
 						D3.add(t);
 					} else D3 = /* @__PURE__ */ new Set([t]);
-					j(e, function() {
+					M(e, function() {
 						console.error("Can't perform a React state update on a component that hasn't mounted yet. This indicates that you have a side-effect in your render function that asynchronously tries to update the component. Move this work to useEffect instead.");
 					});
 				}
@@ -8271,8 +8271,8 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return n === null ? vh(e, t) : (n.push(t), A3);
 		}
 		function $u(e) {
-			$l() && z.actQueue === null && j(e, function() {
-				console.error("An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act", E(e));
+			$l() && z.actQueue === null && M(e, function() {
+				console.error("An update to %s inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act", D(e));
 			});
 		}
 		function ed(e) {
@@ -8368,7 +8368,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return L3;
 		}
 		function ud(e) {
-			return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : (M(e, "action"), gn(e));
+			return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : (N(e, "action"), gn(e));
 		}
 		function dd(e, t, n, r, i) {
 			if (t === "submit" && n && n.stateNode === i) {
@@ -8420,11 +8420,11 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (r = r.listeners, t) for (var o = r.length - 1; 0 <= o; o--) {
 						var s = r[o], c = s.instance, l = s.currentTarget;
 						if (s = s.listener, c !== i && a.isPropagationStopped()) break e;
-						c === null ? fd(a, s, l) : j(c, fd, a, s, l), i = c;
+						c === null ? fd(a, s, l) : M(c, fd, a, s, l), i = c;
 					}
 					else for (o = 0; o < r.length; o++) {
 						if (s = r[o], c = s.instance, l = s.currentTarget, s = s.listener, c !== i && a.isPropagationStopped()) break e;
-						c === null ? fd(a, s, l) : j(c, fd, a, s, l), i = c;
+						c === null ? fd(a, s, l) : M(c, fd, a, s, l), i = c;
 					}
 				}
 			}
@@ -8590,7 +8590,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				if (!(t & 7)) {
 					e: {
 						if (c = e === "mouseover" || e === "pointerover", s = e === "mouseout" || e === "pointerout", c && n !== Zg && (l = n.relatedTarget || n.fromElement) && (it(l) || l[Jh])) break e;
-						(s || c) && (l = i.window === i ? i : (c = i.ownerDocument) ? c.defaultView || c.parentWindow : window, s ? (c = n.relatedTarget || n.toElement, s = r, c = c ? it(c) : null, c !== null && (d = ee(c), u = c.tag, c !== d || u !== 5 && u !== 27 && u !== 6) && (c = null)) : (s = null, c = r), s !== c && (u = h_, h = "onMouseLeave", f = "onMouseEnter", p = "mouse", (e === "pointerout" || e === "pointerover") && (u = E_, h = "onPointerLeave", f = "onPointerEnter", p = "pointer"), d = s == null ? l : ot(s), m = c == null ? l : ot(c), l = new u(h, p + "leave", s, n, i), l.target = d, l.relatedTarget = m, h = null, it(i) === r && (u = new u(f, p + "enter", c, n, i), u.target = m, u.relatedTarget = d, h = u), d = h, u = s && c ? fe(s, c, bd) : null, s !== null && xd(o, l, s, u, !1), c !== null && d !== null && xd(o, d, c, u, !0)));
+						(s || c) && (l = i.window === i ? i : (c = i.ownerDocument) ? c.defaultView || c.parentWindow : window, s ? (c = n.relatedTarget || n.toElement, s = r, c = c ? it(c) : null, c !== null && (d = ee(c), u = c.tag, c !== d || u !== 5 && u !== 27 && u !== 6) && (c = null)) : (s = null, c = r), s !== c && (u = h_, h = "onMouseLeave", f = "onMouseEnter", p = "mouse", (e === "pointerout" || e === "pointerover") && (u = E_, h = "onPointerLeave", f = "onPointerEnter", p = "pointer"), d = s == null ? l : ot(s), m = c == null ? l : ot(c), l = new u(h, p + "leave", s, n, i), l.target = d, l.relatedTarget = m, h = null, it(i) === r && (u = new u(f, p + "enter", c, n, i), u.target = m, u.relatedTarget = d, h = u), d = h, u = s && c ? de(s, c, bd) : null, s !== null && xd(o, l, s, u, !1), c !== null && d !== null && xd(o, d, c, u, !0)));
 					}
 					e: {
 						if (s = r ? ot(r) : window, c = s.nodeName && s.nodeName.toLowerCase(), c === "select" || c === "input" && s.type === "file") var g = Rn;
@@ -8717,7 +8717,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return e = e.namespaceURI === Ig || e.namespaceURI === Lg ? e.ownerDocument.createElementNS(e.namespaceURI, e.tagName) : e.ownerDocument.createElement(e.tagName), e.innerHTML = t, e.innerHTML;
 		}
 		function kd(e) {
-			return Ne(e) && (console.error("The provided HTML markup uses a value of unsupported type %s. This value must be coerced to a string before using it here.", Me(e)), Pe(e)), (typeof e == "string" ? e : "" + e).replace(X3, "\n").replace(Z3, "");
+			return Me(e) && (console.error("The provided HTML markup uses a value of unsupported type %s. This value must be coerced to a string before using it here.", je(e)), Ne(e)), (typeof e == "string" ? e : "" + e).replace(X3, "\n").replace(Z3, "");
 		}
 		function Ad(e, t) {
 			return t = kd(t), kd(e) === t;
@@ -8759,7 +8759,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						e.removeAttribute(n);
 						break;
 					}
-					M(r, n), r = gn(r), e.setAttribute(n, r);
+					N(r, n), r = gn(r), e.setAttribute(n, r);
 					break;
 				case "action":
 				case "formAction":
@@ -8771,7 +8771,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						e.removeAttribute(n);
 						break;
 					}
-					M(r, n), r = gn(r), e.setAttribute(n, r);
+					N(r, n), r = gn(r), e.setAttribute(n, r);
 					break;
 				case "onClick":
 					r != null && (typeof r != "function" && Dd(n, r), e.onclick = _n);
@@ -8809,7 +8809,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						e.removeAttribute("xlink:href");
 						break;
 					}
-					M(r, n), n = gn(r), e.setAttributeNS(Q3, "xlink:href", n);
+					N(r, n), n = gn(r), e.setAttributeNS(Q3, "xlink:href", n);
 					break;
 				case "contentEditable":
 				case "spellCheck":
@@ -8819,7 +8819,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "externalResourcesRequired":
 				case "focusable":
 				case "preserveAlpha":
-					r != null && typeof r != "function" && typeof r != "symbol" ? (M(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
+					r != null && typeof r != "function" && typeof r != "symbol" ? (N(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
 					break;
 				case "inert": r !== "" || Y3[n] || (Y3[n] = !0, console.error("Received an empty string for a boolean attribute `%s`. This will treat the attribute as if it were false. Either pass `false` to silence this warning, or pass `true` if you used an empty string in earlier versions of React to indicate this attribute is true.", n));
 				case "allowFullScreen":
@@ -8849,17 +8849,17 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					break;
 				case "capture":
 				case "download":
-					!0 === r ? e.setAttribute(n, "") : !1 !== r && r != null && typeof r != "function" && typeof r != "symbol" ? (M(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
+					!0 === r ? e.setAttribute(n, "") : !1 !== r && r != null && typeof r != "function" && typeof r != "symbol" ? (N(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
 					break;
 				case "cols":
 				case "rows":
 				case "size":
 				case "span":
-					r != null && typeof r != "function" && typeof r != "symbol" && !isNaN(r) && 1 <= r ? (M(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
+					r != null && typeof r != "function" && typeof r != "symbol" && !isNaN(r) && 1 <= r ? (N(r, n), e.setAttribute(n, r)) : e.removeAttribute(n);
 					break;
 				case "rowSpan":
 				case "start":
-					r == null || typeof r == "function" || typeof r == "symbol" || isNaN(r) ? e.removeAttribute(n) : (M(r, n), e.setAttribute(n, r));
+					r == null || typeof r == "function" || typeof r == "symbol" || isNaN(r) ? e.removeAttribute(n) : (N(r, n), e.setAttribute(n, r));
 					break;
 				case "popover":
 					L("beforetoggle", e), L("toggle", e), gt(e, "popover", r);
@@ -9239,7 +9239,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				var r, i = r = "", a;
 				for (a in t) if (t.hasOwnProperty(a)) {
 					var o = t[a];
-					o != null && typeof o != "boolean" && o !== "" && (a.indexOf("--") === 0 ? (Fe(o, a), r += i + a + ":" + ("" + o).trim()) : typeof o != "number" || o === 0 || Fg.has(a) ? (Fe(o, a), r += i + a.replace(Tg, "-$1").toLowerCase().replace(Eg, "-ms-") + ":" + ("" + o).trim()) : r += i + a.replace(Tg, "-$1").toLowerCase().replace(Eg, "-ms-") + ":" + o + "px", i = ";");
+					o != null && typeof o != "boolean" && o !== "" && (a.indexOf("--") === 0 ? (Pe(o, a), r += i + a + ":" + ("" + o).trim()) : typeof o != "number" || o === 0 || Fg.has(a) ? (Pe(o, a), r += i + a.replace(Tg, "-$1").toLowerCase().replace(Eg, "-ms-") + ":" + ("" + o).trim()) : r += i + a.replace(Tg, "-$1").toLowerCase().replace(Eg, "-ms-") + ":" + o + "px", i = ";");
 				}
 				r ||= null, t = e.getAttribute("style"), t !== r && (r = kd(r), t = kd(t), t === r || t[t.length - 1] === ";" && wd(e) || (n.style = Id(e)));
 			}
@@ -9255,7 +9255,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "function":
 				case "symbol":
 				case "boolean": break;
-				default: if (M(r, t), e === "" + r) return;
+				default: if (N(r, t), e === "" + r) return;
 			}
 			Cd(t, e, r, a);
 		}
@@ -9282,7 +9282,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			else if (r != null) switch (typeof r) {
 				case "function":
 				case "symbol": break;
-				default: if (M(r, n), e === "" + r) return;
+				default: if (N(r, n), e === "" + r) return;
 			}
 			Cd(t, e, r, a);
 		}
@@ -9298,7 +9298,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "function":
 				case "symbol":
 				case "boolean": break;
-				default: if (!isNaN(r) && (M(r, t), e === "" + r)) return;
+				default: if (!isNaN(r) && (N(r, t), e === "" + r)) return;
 			}
 			Cd(t, e, r, a);
 		}
@@ -9313,7 +9313,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				case "function":
 				case "symbol":
 				case "boolean": break;
-				default: if (M(r, t), n = gn("" + r), e === n) return;
+				default: if (N(r, t), n = gn("" + r), e === n) return;
 			}
 			Cd(t, e, r, a);
 		}
@@ -9487,7 +9487,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 								case "boolean":
 									if (!0 === c && s === "") break e;
 									break;
-								default: if (M(c, o), s === "" + c) break e;
+								default: if (N(c, o), s === "" + c) break e;
 							}
 							Cd(o, s, c, d);
 						}
@@ -9508,7 +9508,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 								case "function":
 								case "symbol":
 								case "boolean": break;
-								default: if (!(isNaN(c) || 1 > c) && (M(c, o), s === "" + c)) break e;
+								default: if (!(isNaN(c) || 1 > c) && (N(c, o), s === "" + c)) break e;
 							}
 							Cd(o, s, c, d);
 						}
@@ -9555,7 +9555,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					default: if (!(2 < l.length) || l[0] !== "o" && l[0] !== "O" || l[1] !== "n" && l[1] !== "N") {
 						s = dn(l), o = !1, r.context === _6 && t !== "svg" && t !== "math" ? a.delete(s.toLowerCase()) : (u = l.toLowerCase(), u = zg.hasOwnProperty(u) && zg[u] || null, u !== null && u !== l && (o = !0, a.delete(u)), a.delete(s));
 						e: if (u = e, d = s, s = c, pt(d)) {
-							if (u.hasAttribute(d)) u = d.toLowerCase() === "nonce" ? u.nonce : u.getAttribute(d), M(s, d), s = u === "" + s ? s : u;
+							if (u.hasAttribute(d)) u = d.toLowerCase() === "nonce" ? u.nonce : u.getAttribute(d), N(s, d), s = u === "" + s ? s : u;
 							else {
 								switch (typeof s) {
 									case "function":
@@ -9698,9 +9698,9 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				var t = e[qh] || null;
 				if (t !== null) {
 					var n = at(e);
-					n !== null && (typeof t.children == "string" || typeof t.children == "number" ? (e.__reactWarnedAboutChildrenConflict = !0, j(n, function() {
+					n !== null && (typeof t.children == "string" || typeof t.children == "number" ? (e.__reactWarnedAboutChildrenConflict = !0, M(n, function() {
 						console.error("Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets \"children\" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.");
-					})) : t.dangerouslySetInnerHTML != null && (e.__reactWarnedAboutChildrenConflict = !0, j(n, function() {
+					})) : t.dangerouslySetInnerHTML != null && (e.__reactWarnedAboutChildrenConflict = !0, M(n, function() {
 						console.error("Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets \"dangerouslySetInnerHTML\" using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.");
 					})));
 				}
@@ -9775,7 +9775,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		function xf(e) {
 			for (var t = e.firstChild; t != null;) {
 				if (t.nodeType === 1 && getComputedStyle(t).display === "block") {
-					j(at(t) || at(e), function(e, t) {
+					M(at(t) || at(e), function(e, t) {
 						console.error("You're about to start a <ViewTransition> around a display: inline element <%s>, which itself has a display: block element <%s> inside it. This might trigger a bug in Safari which causes the View Transition to be skipped with a duplicate name error.\nhttps://bugs.webkit.org/show_bug.cgi?id=290923", e.toLocaleLowerCase(), t.toLocaleLowerCase());
 					}, e.tagName, t.tagName);
 					break;
@@ -9919,10 +9919,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			this._fragmentFiber = e, this._observers = this._eventListeners = null;
 		}
 		function Pf(e, t, n, r) {
-			return w(e).addEventListener(t, n, r), !1;
+			return T(e).addEventListener(t, n, r), !1;
 		}
 		function Ff(e, t, n, r) {
-			return w(e).removeEventListener(t, n, r), !1;
+			return T(e).removeEventListener(t, n, r), !1;
 		}
 		function If(e) {
 			return e != null && typeof e != "boolean" && (!0 === e.once || e.signal instanceof AbortSignal) ? {
@@ -9943,19 +9943,19 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			return -1;
 		}
 		function zf(e, t) {
-			return e.tag !== 6 && (e = w(e), pp(e, t));
+			return e.tag !== 6 && (e = T(e), pp(e, t));
 		}
 		function Bf(e, t) {
 			return t.push(e), !1;
 		}
 		function Vf(e, t) {
-			return e.tag !== 6 && (e = w(e), e === t || e.contains(t) ? (t.blur(), !0) : !1);
+			return e.tag !== 6 && (e = T(e), e === t || e.contains(t) ? (t.blur(), !0) : !1);
 		}
 		function Hf(e, t) {
-			return e.tag === 6 || (e = w(e), t.observe(e)), !1;
+			return e.tag === 6 || (e = T(e), t.observe(e)), !1;
 		}
 		function Uf(e, t) {
-			return e.tag === 6 || (e = w(e), t.unobserve(e)), !1;
+			return e.tag === 6 || (e = T(e), t.unobserve(e)), !1;
 		}
 		function Wf(e, t, n) {
 			N6.push({
@@ -9977,7 +9977,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				e = e.stateNode;
 				var n = e.ownerDocument.createRange();
 				n.selectNodeContents(e), t.push.apply(t, n.getClientRects());
-			} else e = w(e), t.push.apply(t, e.getClientRects());
+			} else e = T(e), t.push.apply(t, e.getClientRects());
 			return !1;
 		}
 		function Kf(e, t, n, r, i) {
@@ -9998,7 +9998,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (e & Node.DOCUMENT_POSITION_CONTAINS) {
 				if (a === null) return a = i.ownerDocument, i === a || i === a.documentElement || i === a.body;
 				e: {
-					for (a = t, t = C(t); a !== null;) {
+					for (a = t, t = w(t); a !== null;) {
 						if (!(a.tag !== 5 && a.tag !== 3 && a.tag !== 27 || a !== t && a.alternate !== t)) {
 							a = !0;
 							break e;
@@ -10009,14 +10009,14 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				}
 				return a;
 			}
-			return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = fe(n, a, de), t === null ? t = !1 : (S(t, !0, le, a, n), a = Tm, Tm = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = fe(r, a, de), t === null ? t = !1 : (S(t, !0, ue, a, r), a = Tm, Em = Tm = null, t = a !== null)), t) : !1;
+			return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = de(n, a, ue), t === null ? t = !1 : (C(t, !0, ce, a, n), a = Tm, Tm = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = de(r, a, ue), t === null ? t = !1 : (C(t, !0, le, a, r), a = Tm, Em = Tm = null, t = a !== null)), t) : !1;
 		}
 		function qf(e, t) {
 			var n = e.ownerDocument.createRange();
 			n.selectNodeContents(e), e = n.getBoundingClientRect(), window.scrollTo(window.scrollX + e.left, t ? window.scrollY + e.top : window.scrollY + e.bottom - window.innerHeight);
 		}
 		function Jf(e, t) {
-			return e = w(e), Yf(e, t), !1;
+			return e = T(e), Yf(e, t), !1;
 		}
 		function Yf(e, t) {
 			e.reactFragments ??= /* @__PURE__ */ new Set(), e.reactFragments.add(t);
@@ -10069,7 +10069,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 					if (!r && (e.nodeName !== "INPUT" || e.type !== "hidden")) break;
 				} else if (!r) {
 					if (t === "input" && e.type === "hidden") {
-						M(i.name, "name");
+						N(i.name, "name");
 						var a = i.name == null ? null : "" + i.name;
 						if (i.type === "hidden" && e.getAttribute("name") === a) return e;
 					} else return e;
@@ -10555,7 +10555,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			} catch (e) {
 				Nh || (Nh = !0, console.error("React instrumentation encountered an error: %o", e));
 			}
-			i = Yp(i), r.context === null ? r.context = i : r.pendingContext = i, gh && hh !== null && !ab && (ab = !0, console.error("Render methods should be a pure function of props and state; triggering nested component updates from render is not allowed. If necessary, trigger nested updates in componentDidUpdate.\n\nCheck the render method of %s.", E(hh) || "Unknown")), r = va(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (typeof a != "function" && console.error("Expected the last optional `callback` argument to be a function. Instead received: %s.", a), r.callback = a), n = ya(e, r, t), n !== null && (Ti(t, "root.render()", null), ru(n, e, t), ba(n, e, t));
+			i = Yp(i), r.context === null ? r.context = i : r.pendingContext = i, gh && hh !== null && !ab && (ab = !0, console.error("Render methods should be a pure function of props and state; triggering nested component updates from render is not allowed. If necessary, trigger nested updates in componentDidUpdate.\n\nCheck the render method of %s.", D(hh) || "Unknown")), r = va(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (typeof a != "function" && console.error("Expected the last optional `callback` argument to be a function. Instead received: %s.", a), r.callback = a), n = ya(e, r, t), n !== null && (Ti(t, "root.render()", null), ru(n, e, t), ba(n, e, t));
 		}
 		function Zp(e, t) {
 			if (e = e.memoizedState, e !== null && e.dehydrated !== null) {
@@ -10924,8 +10924,8 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			data: null,
 			method: null,
 			action: null
-		}), Xm = [], Zm = [], Qm = -1, $m = he(null), eh = he(null), th = he(null), nh = he(null), rh = 0, ih, ah, oh, sh, ch, lh, uh;
-		Se.__reactDisabledLog = !0;
+		}), Xm = [], Zm = [], Qm = -1, $m = me(null), eh = me(null), th = me(null), nh = me(null), rh = 0, ih, ah, oh, sh, ch, lh, uh;
+		xe.__reactDisabledLog = !0;
 		var dh, fh, ph = !1, mh = new (typeof WeakMap == "function" ? WeakMap : Map)(), hh = null, gh = !1, _h = Object.prototype.hasOwnProperty, vh = Sm.unstable_scheduleCallback, yh = Sm.unstable_cancelCallback, bh = Sm.unstable_shouldYield, xh = Sm.unstable_requestPaint, Sh = Sm.unstable_now, Ch = Sm.unstable_getCurrentPriorityLevel, wh = Sm.unstable_ImmediatePriority, Th = Sm.unstable_UserBlockingPriority, Eh = Sm.unstable_NormalPriority, Dh = Sm.unstable_LowPriority, Oh = Sm.unstable_IdlePriority, kh = Sm.log, Ah = Sm.unstable_setDisableYieldValue, jh = null, Mh = null, Nh = !1, Ph = typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u", Fh = Math.clz32 ? Math.clz32 : Re, Ih = Math.log, Lh = Math.LN2, Rh = 256, zh = 262144, Bh = 4194304, Vh = 2, Hh = 8, Uh = 32, Wh = 268435456, Gh = Math.random().toString(36).slice(2), Kh = "__reactFiber$" + Gh, qh = "__reactProps$" + Gh, Jh = "__reactContainer$" + Gh, Yh = "__reactEvents$" + Gh, Xh = "__reactListeners$" + Gh, Zh = "__reactHandles$" + Gh, Qh = "__reactResources$" + Gh, $h = "__reactMarker$" + Gh, eg = "__reactLoad$" + Gh, tg = /* @__PURE__ */ new Set(), ng = {}, rg = {}, ig = {
 			button: !0,
 			checkbox: !0,
@@ -12039,7 +12039,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		} catch {
 			G1 = !0;
 		}
-		var K1 = /* @__PURE__ */ new WeakMap(), q1 = [], J1 = 0, Y1 = null, X1 = 0, Z1 = [], Q1 = 0, $1 = null, e0 = 1, t0 = "", n0 = null, r0 = null, G = !1, i0 = !1, a0 = null, o0 = null, s0 = !1, c0 = Error("Hydration Mismatch Exception: This is not a real error, and should not leak into userspace. If you're seeing this, it's likely a bug in React."), l0 = he(null), u0 = he(null), d0 = {}, f0 = null, p0 = null, m0 = !1, h0 = typeof AbortController < "u" ? AbortController : function() {
+		var K1 = /* @__PURE__ */ new WeakMap(), q1 = [], J1 = 0, Y1 = null, X1 = 0, Z1 = [], Q1 = 0, $1 = null, e0 = 1, t0 = "", n0 = null, r0 = null, G = !1, i0 = !1, a0 = null, o0 = null, s0 = !1, c0 = Error("Hydration Mismatch Exception: This is not a real error, and should not leak into userspace. If you're seeing this, it's likely a bug in React."), l0 = me(null), u0 = me(null), d0 = {}, f0 = null, p0 = null, m0 = !1, h0 = typeof AbortController < "u" ? AbortController : function() {
 			var e = [], t = this.signal = {
 				aborted: !1,
 				addEventListener: function(t, n) {
@@ -12085,7 +12085,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			fv !== null && fv(e, t);
 		};
-		var pv = he(null), mv = {
+		var pv = me(null), mv = {
 			recordUnsafeLifecycleWarnings: function() {},
 			flushPendingUnsafeLifecycleWarnings: function() {},
 			recordLegacyContextWarning: function() {},
@@ -12097,27 +12097,27 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}, mv.flushPendingUnsafeLifecycleWarnings = function() {
 			var e = /* @__PURE__ */ new Set();
 			0 < hv.length && (hv.forEach(function(t) {
-				e.add(E(t) || "Component"), xv.add(t.type);
+				e.add(D(t) || "Component"), xv.add(t.type);
 			}), hv = []);
 			var t = /* @__PURE__ */ new Set();
 			0 < gv.length && (gv.forEach(function(e) {
-				t.add(E(e) || "Component"), xv.add(e.type);
+				t.add(D(e) || "Component"), xv.add(e.type);
 			}), gv = []);
 			var n = /* @__PURE__ */ new Set();
 			0 < _v.length && (_v.forEach(function(e) {
-				n.add(E(e) || "Component"), xv.add(e.type);
+				n.add(D(e) || "Component"), xv.add(e.type);
 			}), _v = []);
 			var r = /* @__PURE__ */ new Set();
 			0 < vv.length && (vv.forEach(function(e) {
-				r.add(E(e) || "Component"), xv.add(e.type);
+				r.add(D(e) || "Component"), xv.add(e.type);
 			}), vv = []);
 			var i = /* @__PURE__ */ new Set();
 			0 < yv.length && (yv.forEach(function(e) {
-				i.add(E(e) || "Component"), xv.add(e.type);
+				i.add(D(e) || "Component"), xv.add(e.type);
 			}), yv = []);
 			var a = /* @__PURE__ */ new Set();
 			if (0 < bv.length && (bv.forEach(function(e) {
-				a.add(E(e) || "Component"), xv.add(e.type);
+				a.add(D(e) || "Component"), xv.add(e.type);
 			}), bv = []), 0 < t.size) {
 				var o = h(t);
 				console.error("Using UNSAFE_componentWillMount in strict mode is not recommended and may indicate bugs in your code. See https://react.dev/link/unsafe-component-lifecycles for details.\n\n* Move code with side effects to componentDidMount, and set initial state in the constructor.\n\nPlease update the following components: %s", o);
@@ -12133,10 +12133,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				if (e.length !== 0) {
 					var t = e[0], n = /* @__PURE__ */ new Set();
 					e.forEach(function(e) {
-						n.add(E(e) || "Component"), Cv.add(e.type);
+						n.add(D(e) || "Component"), Cv.add(e.type);
 					});
 					var r = h(n);
-					j(t, function() {
+					M(t, function() {
 						console.error("Legacy context API has been detected within a strict-mode tree.\n\nThe old API will be supported in all 16.x releases, but applications using it should migrate to the new version.\n\nPlease update the following components: %s\n\nLearn more about this warning here: https://react.dev/link/legacy-context", r);
 					});
 				}
@@ -12199,19 +12199,19 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			if (typeof n == "object" && n && n._store && (!n._store.validated && n.key == null || n._store.validated === 2)) {
 				if (typeof n._store != "object") throw Error("React Component in warnForMissingKey should have a _store. This error is likely caused by a bug in React. Please file an issue.");
 				n._store.validated = 1;
-				var r = E(e), i = r || "null";
+				var r = D(e), i = r || "null";
 				if (!ny[i]) {
 					ny[i] = !0, n = n._owner, e = e._debugOwner;
 					var a = "";
-					e && typeof e.tag == "number" && (i = E(e)) && (a = "\n\nCheck the render method of `" + i + "`."), a || r && (a = "\n\nCheck the top-level render call using <" + r + ">.");
+					e && typeof e.tag == "number" && (i = D(e)) && (a = "\n\nCheck the render method of `" + i + "`."), a || r && (a = "\n\nCheck the top-level render call using <" + r + ">.");
 					var o = "";
-					n != null && e !== n && (r = null, typeof n.tag == "number" ? r = E(n) : typeof n.name == "string" && (r = n.name), r && (o = " It was passed a child from " + r + ".")), j(t, function() {
+					n != null && e !== n && (r = null, typeof n.tag == "number" ? r = D(n) : typeof n.name == "string" && (r = n.name), r && (o = " It was passed a child from " + r + ".")), M(t, function() {
 						console.error("Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.", a, o);
 					});
 				}
 			}
 		};
-		var ay = ma(!0), oy = ma(!1), sy = 0, cy = 1, ly = 2, uy = 3, dy = !1, fy = !1, py = null, my = !1, hy = he(null), gy = he(0), _y = he(null), vy = null, yy = 1, by = 2, xy = he(0), Sy = 0, Cy = 1, wy = 2, Ty = 4, Ey = 8, Dy, Oy = /* @__PURE__ */ new Set(), ky = /* @__PURE__ */ new Set(), Ay = /* @__PURE__ */ new Set(), jy = /* @__PURE__ */ new Set(), My = 0, Y = null, Ny = null, Py = null, Fy = !1, Iy = !1, Ly = !1, Ry = 0, zy = 0, By = null, Vy = 0, Hy = 25, X = null, Uy = null, Wy = -1, Gy = !1, Ky = {
+		var ay = ma(!0), oy = ma(!1), sy = 0, cy = 1, ly = 2, uy = 3, dy = !1, fy = !1, py = null, my = !1, hy = me(null), gy = me(0), _y = me(null), vy = null, yy = 1, by = 2, xy = me(0), Sy = 0, Cy = 1, wy = 2, Ty = 4, Ey = 8, Dy, Oy = /* @__PURE__ */ new Set(), ky = /* @__PURE__ */ new Set(), Ay = /* @__PURE__ */ new Set(), jy = /* @__PURE__ */ new Set(), My = 0, Y = null, Ny = null, Py = null, Fy = !1, Iy = !1, Ly = !1, Ry = 0, zy = 0, By = null, Vy = 0, Hy = 25, X = null, Uy = null, Wy = -1, Gy = !1, Ky = {
 			readContext: _i,
 			use: $a,
 			useCallback: Ba,
@@ -12951,7 +12951,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 						optionsOrUseCapture: n,
 						attachedListener: s,
 						cleanup: i
-					}), ae(this._fragmentFiber, Pf, e, s, r);
+					}), S(this._fragmentFiber, Pf, e, s, r);
 				}
 				this._eventListeners = a;
 			}
@@ -12961,12 +12961,12 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				var i = r[t];
 				n = i.attachedListener;
 				var a = i.cleanup;
-				i = If(i.optionsOrUseCapture), ae(this._fragmentFiber, Ff, e, n, i), r.splice(t, 1), a !== null && a();
+				i = If(i.optionsOrUseCapture), S(this._fragmentFiber, Ff, e, n, i), r.splice(t, 1), a !== null && a();
 			}
 		}, Nf.prototype.dispatchEvent = function(e) {
-			var t = C(this._fragmentFiber);
+			var t = w(this._fragmentFiber);
 			if (t === null) return !0;
-			t = w(t);
+			t = T(t);
 			var n = this._eventListeners;
 			if (n !== null && 0 < n.length || !e.bubbles) {
 				var r = t.nodeType === 9 ? t.createComment("") : document.createTextNode("");
@@ -12979,25 +12979,25 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			return t.dispatchEvent(e);
 		}, Nf.prototype.focus = function(e) {
-			S(this._fragmentFiber.child, !0, zf, e, void 0, void 0);
+			C(this._fragmentFiber.child, !0, zf, e, void 0, void 0);
 		}, Nf.prototype.focusLast = function(e) {
 			var t = [];
-			S(this._fragmentFiber.child, !0, Bf, t, void 0, void 0);
+			C(this._fragmentFiber.child, !0, Bf, t, void 0, void 0);
 			for (var n = t.length - 1; 0 <= n && !zf(t[n], e); n--);
 		}, Nf.prototype.blur = function() {
-			var e = C(this._fragmentFiber);
-			e !== null && (e = w(e), e = qd(e).activeElement, e !== null && ae(this._fragmentFiber, Vf, e));
+			var e = w(this._fragmentFiber);
+			e !== null && (e = T(e), e = qd(e).activeElement, e !== null && S(this._fragmentFiber, Vf, e));
 		}, Nf.prototype.observeUsing = function(e) {
 			var t = !1, n = !1;
-			ae(this._fragmentFiber, function(e) {
+			S(this._fragmentFiber, function(e) {
 				if (e.tag === 6) t = !0;
 				else return n = !0;
 				return !1;
-			}), t && !n && console.error("observeUsing() was called on a FragmentInstance with only text children. Observers do not work on text nodes."), this._observers === null && (this._observers = /* @__PURE__ */ new Set()), this._observers.add(e), ae(this._fragmentFiber, Hf, e);
+			}), t && !n && console.error("observeUsing() was called on a FragmentInstance with only text children. Observers do not work on text nodes."), this._observers === null && (this._observers = /* @__PURE__ */ new Set()), this._observers.add(e), S(this._fragmentFiber, Hf, e);
 		}, Nf.prototype.unobserveUsing = function(e) {
 			var t = this._observers;
 			if (t !== null && t.has(e)) {
-				t.delete(e), ae(this._fragmentFiber, Uf, e);
+				t.delete(e), S(this._fragmentFiber, Uf, e);
 				for (var n = t = 0; n < N6.length; n++) {
 					var r = N6[n];
 					r.fragmentInstance === this && r.observer === e ? e.unobserve(r.instance) : N6[t++] = r;
@@ -13008,18 +13008,18 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		var N6 = [], P6 = !1;
 		Nf.prototype.getClientRects = function() {
 			var e = [];
-			return ae(this._fragmentFiber, Gf, e), e;
+			return S(this._fragmentFiber, Gf, e), e;
 		}, Nf.prototype.getRootNode = function(e) {
-			var t = C(this._fragmentFiber);
-			return t === null ? this : w(t).getRootNode(e);
+			var t = w(this._fragmentFiber);
+			return t === null ? this : T(t).getRootNode(e);
 		}, Nf.prototype.compareDocumentPosition = function(e) {
-			var t = C(this._fragmentFiber);
+			var t = w(this._fragmentFiber);
 			if (t === null) return Node.DOCUMENT_POSITION_DISCONNECTED;
 			var n = [];
-			ae(this._fragmentFiber, Bf, n);
-			var r = w(t);
+			S(this._fragmentFiber, Bf, n);
+			var r = T(t);
 			if (n.length === 0) {
-				if (t = r, oe(this._fragmentFiber)) {
+				if (t = r, ae(this._fragmentFiber)) {
 					e: {
 						for (n = this._fragmentFiber.return; n !== null;) {
 							if (n.tag === 4) {
@@ -13035,10 +13035,10 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				}
 				n = this._fragmentFiber;
 				var i = r = t.compareDocumentPosition(e);
-				return t === e ? i = Node.DOCUMENT_POSITION_CONTAINS : r & Node.DOCUMENT_POSITION_CONTAINED_BY && (n = se(n)[1], n === null ? i = Node.DOCUMENT_POSITION_PRECEDING : (e = w(n).compareDocumentPosition(e), i = e === 0 || e & Node.DOCUMENT_POSITION_FOLLOWING ? Node.DOCUMENT_POSITION_FOLLOWING : Node.DOCUMENT_POSITION_PRECEDING)), i |= Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC;
+				return t === e ? i = Node.DOCUMENT_POSITION_CONTAINS : r & Node.DOCUMENT_POSITION_CONTAINED_BY && (n = oe(n)[1], n === null ? i = Node.DOCUMENT_POSITION_PRECEDING : (e = T(n).compareDocumentPosition(e), i = e === 0 || e & Node.DOCUMENT_POSITION_FOLLOWING ? Node.DOCUMENT_POSITION_FOLLOWING : Node.DOCUMENT_POSITION_PRECEDING)), i |= Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC;
 			}
-			t = w(n[0]), i = w(n[n.length - 1]);
-			var a = oe(this._fragmentFiber) ? t.parentElement : r;
+			t = T(n[0]), i = T(n[n.length - 1]);
+			var a = ae(this._fragmentFiber) ? t.parentElement : r;
 			if (a == null) return Node.DOCUMENT_POSITION_DISCONNECTED;
 			r = a.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_CONTAINED_BY, a = a.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_CONTAINED_BY;
 			var o = t.compareDocumentPosition(e), s = i.compareDocumentPosition(e), c = o & Node.DOCUMENT_POSITION_CONTAINED_BY || s & Node.DOCUMENT_POSITION_CONTAINED_BY;
@@ -13046,16 +13046,16 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 		}, Nf.prototype.scrollIntoView = function(e) {
 			if (typeof e == "object") throw Error("FragmentInstance.scrollIntoView() does not support scrollIntoViewOptions. Use the alignToTop boolean instead.");
 			var t = [];
-			ae(this._fragmentFiber, Bf, t);
+			S(this._fragmentFiber, Bf, t);
 			var n = !1 !== e;
 			if (t.length === 0) {
-				var r = se(this._fragmentFiber);
-				if (r = n ? r[1] || r[0] || C(this._fragmentFiber) : r[0] || r[1], r === null) return;
+				var r = oe(this._fragmentFiber);
+				if (r = n ? r[1] || r[0] || w(this._fragmentFiber) : r[0] || r[1], r === null) return;
 				if (r.tag === 6) {
-					e = w(r), qf(e, n);
+					e = T(r), qf(e, n);
 					return;
 				}
-				if (r = w(r), r.nodeType !== 9) {
+				if (r = T(r), r.nodeType !== 9) {
 					if (r.nodeType === 11) {
 						n = "host" in r ? r.host : null, n === null ? console.warn("You are attempting to scroll a FragmentInstance that is only mounted inside a detached DocumentFragment. No scroll was performed.") : n.scrollIntoView(e);
 						return;
@@ -13065,7 +13065,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			}
 			for (r = n ? t.length - 1 : 0; r !== (n ? -1 : t.length);) {
 				var i = t[r];
-				i.tag === 6 ? (i = w(i), qf(i, n)) : w(i).scrollIntoView(e), r += n ? -1 : 1;
+				i.tag === 6 ? (i = T(i), qf(i, n)) : T(i).scrollIntoView(e), r += n ? -1 : 1;
 			}
 		};
 		var F6 = null, I6 = 0, L6 = 1, R6 = 2, z6 = 3, B6 = 4, V6 = /* @__PURE__ */ new Map(), H6 = /* @__PURE__ */ new Set(), U6 = Jm.d;
@@ -13281,7 +13281,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 				currentDispatcherRef: z,
 				reconcilerVersion: "19.3.1"
 			};
-			return e.overrideHookState = ob, e.overrideHookStateDeletePath = sb, e.overrideHookStateRenamePath = cb, e.overrideProps = lb, e.overridePropsDeletePath = ub, e.overridePropsRenamePath = db, e.scheduleUpdate = fb, e.scheduleRetry = pb, e.setErrorHandler = mb, e.setSuspenseHandler = hb, e.scheduleRefresh = v, e.scheduleRoot = _, e.setRefreshHandler = y, e.getCurrentFiber = tm, Le(e);
+			return e.overrideHookState = ob, e.overrideHookStateDeletePath = sb, e.overrideHookStateRenamePath = cb, e.overrideProps = lb, e.overridePropsDeletePath = ub, e.overridePropsRenamePath = db, e.scheduleUpdate = fb, e.scheduleRetry = pb, e.setErrorHandler = mb, e.setSuspenseHandler = hb, e.scheduleRefresh = v, e.scheduleRoot = _, e.setRefreshHandler = y, e.getCurrentFiber = tm, Ie(e);
 		})() && t_ && window.top === window.self && (-1 < navigator.userAgent.indexOf("Chrome") && navigator.userAgent.indexOf("Edge") === -1 || -1 < navigator.userAgent.indexOf("Firefox"))) {
 			var Db = window.location.protocol;
 			/^(https?|file):$/.test(Db) && console.info("%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools" + (Db === "file:" ? "\nYou might need to use a local HTTP server (instead of file://): https://react.dev/link/react-devtools-faq" : ""), "font-weight:bold");
@@ -13412,6 +13412,27 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			last_changed: p,
 			last_updated: p
 		},
+		"light.advanced_fixture": {
+			entity_id: "light.advanced_fixture",
+			state: "on",
+			attributes: {
+				friendly_name: "Advanced colour light",
+				supported_color_modes: ["color_temp", "rgb"],
+				brightness: 128,
+				min_color_temp_kelvin: 2e3,
+				max_color_temp_kelvin: 6500,
+				color_temp_kelvin: 3e3,
+				rgb_color: [
+					255,
+					128,
+					64
+				],
+				effect: "None",
+				effect_list: ["None", "Pulse"]
+			},
+			last_changed: p,
+			last_updated: p
+		},
 		"sensor.mock_temperature": {
 			entity_id: "sensor.mock_temperature",
 			state: "22.4",
@@ -13491,7 +13512,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 	}
 	async getInfo() {
 		return {
-			version: "0.4.2-mock",
+			version: "0.4.4-mock",
 			authenticated: !1,
 			userId: "mock-user",
 			isAdmin: !0,
@@ -13522,7 +13543,7 @@ var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e
 			success: !1,
 			error: "Mock target is unavailable"
 		};
-		if (e.domain === "light" && n.startsWith("light.") && ["turn_on", "turn_off"].includes(e.service)) r.state = e.service === "turn_on" ? "on" : "off", typeof e.data?.brightness_pct == "number" && (r.attributes.brightness = Math.round(e.data.brightness_pct * 2.55));
+		if (e.domain === "light" && n.startsWith("light.") && ["turn_on", "turn_off"].includes(e.service)) r.state = e.service === "turn_on" ? "on" : "off", typeof e.data?.brightness_pct == "number" && (r.attributes.brightness = Math.round(e.data.brightness_pct * 2.55)), typeof e.data?.color_temp_kelvin == "number" && (r.attributes.color_temp_kelvin = e.data.color_temp_kelvin), Array.isArray(e.data?.rgb_color) && (r.attributes.rgb_color = e.data.rgb_color), typeof e.data?.effect == "string" && (r.attributes.effect = e.data.effect);
 		else if (e.domain === "climate" && n.startsWith("climate.") && e.service === "set_temperature" && typeof e.data?.temperature == "number") r.attributes.temperature = e.data.temperature;
 		else if (e.domain === "scene" && n.startsWith("scene.") && e.service === "turn_on") r.state = (/* @__PURE__ */ new Date()).toISOString();
 		else return {
@@ -13569,7 +13590,7 @@ var g = /* @__PURE__ */ e(((e) => {
 	(function() {
 		function t(e) {
 			if (e == null) return null;
-			if (typeof e == "function") return e.$$typeof === oe ? null : e.displayName || e.name || null;
+			if (typeof e == "function") return e.$$typeof === ae ? null : e.displayName || e.name || null;
 			if (typeof e == "string") return e;
 			switch (e) {
 				case v: return "Fragment";
@@ -13577,8 +13598,8 @@ var g = /* @__PURE__ */ e(((e) => {
 				case y: return "StrictMode";
 				case ne: return "Suspense";
 				case re: return "SuspenseList";
-				case S: return "Activity";
-				case C: return "ViewTransition";
+				case C: return "Activity";
+				case w: return "ViewTransition";
 			}
 			if (typeof e == "object") switch (typeof e.tag == "number" && console.error("Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."), e.$$typeof) {
 				case _: return "Portal";
@@ -13588,7 +13609,7 @@ var g = /* @__PURE__ */ e(((e) => {
 					var n = e.render;
 					return e = e.displayName, e ||= (e = n.displayName || n.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
 				case ie: return n = e.displayName || null, n === null ? t(e.type) || "Memo" : n;
-				case ae:
+				case S:
 					n = e._payload, e = e._init;
 					try {
 						return t(e(n));
@@ -13614,7 +13635,7 @@ var g = /* @__PURE__ */ e(((e) => {
 		}
 		function a(e) {
 			if (e === v) return "<>";
-			if (typeof e == "object" && e && e.$$typeof === ae) return "<...>";
+			if (typeof e == "object" && e && e.$$typeof === S) return "<...>";
 			try {
 				var n = t(e);
 				return n ? "<" + n + ">" : "<...>";
@@ -13623,14 +13644,14 @@ var g = /* @__PURE__ */ e(((e) => {
 			}
 		}
 		function o() {
-			var e = se.A;
+			var e = oe.A;
 			return e === null ? null : e.getOwner();
 		}
 		function s() {
 			return Error("react-stack-top-frame");
 		}
 		function c(e) {
-			if (ce.call(e, "key")) {
+			if (se.call(e, "key")) {
 				var t = Object.getOwnPropertyDescriptor(e, "key").get;
 				if (t && t.isReactWarning) return !1;
 			}
@@ -13638,7 +13659,7 @@ var g = /* @__PURE__ */ e(((e) => {
 		}
 		function l(e, t) {
 			function n() {
-				ue || (ue = !0, console.error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)", t));
+				le || (le = !0, console.error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)", t));
 			}
 			n.isReactWarning = !0, Object.defineProperty(e, "key", {
 				get: n,
@@ -13647,7 +13668,7 @@ var g = /* @__PURE__ */ e(((e) => {
 		}
 		function u() {
 			var e = t(this.type);
-			return de[e] || (de[e] = !0, console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.")), e = this.props.ref, e === void 0 ? null : e;
+			return ue[e] || (ue[e] = !0, console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.")), e = this.props.ref, e === void 0 ? null : e;
 		}
 		function d(e, t, n, r, i, a) {
 			var o = n.ref;
@@ -13689,54 +13710,54 @@ var g = /* @__PURE__ */ e(((e) => {
 			var f = n.children;
 			if (f !== void 0) {
 				if (a) {
-					if (w(f)) {
+					if (T(f)) {
 						for (a = 0; a < f.length; a++) p(f[a]);
 						Object.freeze && Object.freeze(f);
 					} else console.error("React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead.");
 				} else p(f);
 			}
-			if (ce.call(n, "key")) {
+			if (se.call(n, "key")) {
 				f = t(e);
 				var m = Object.keys(n).filter(function(e) {
 					return e !== "key";
 				});
-				a = 0 < m.length ? "{key: someKey, " + m.join(": ..., ") + ": ...}" : "{key: someKey}", T[f + a] || (m = 0 < m.length ? "{" + m.join(": ..., ") + ": ...}" : "{}", console.error("A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={someKey} {...props} />", a, f, m, f), T[f + a] = !0);
+				a = 0 < m.length ? "{key: someKey, " + m.join(": ..., ") + ": ...}" : "{key: someKey}", E[f + a] || (m = 0 < m.length ? "{" + m.join(": ..., ") + ": ...}" : "{}", console.error("A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={someKey} {...props} />", a, f, m, f), E[f + a] = !0);
 			}
 			if (f = null, r !== void 0 && (i(r), f = "" + r), c(n) && (i(n.key), f = "" + n.key), "key" in n) for (var h in r = {}, n) h !== "key" && (r[h] = n[h]);
 			else r = n;
 			return f && l(r, typeof e == "function" ? e.displayName || e.name || "Unknown" : e), d(e, f, r, o(), s, u);
 		}
 		function p(e) {
-			m(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e && e.$$typeof === ae && (e._payload.status === "fulfilled" ? m(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
+			m(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e && e.$$typeof === S && (e._payload.status === "fulfilled" ? m(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
 		}
 		function m(e) {
 			return typeof e == "object" && !!e && e.$$typeof === g;
 		}
-		var h = n(), g = Symbol.for("react.transitional.element"), _ = Symbol.for("react.portal"), v = Symbol.for("react.fragment"), y = Symbol.for("react.strict_mode"), b = Symbol.for("react.profiler"), ee = Symbol.for("react.consumer"), x = Symbol.for("react.context"), te = Symbol.for("react.forward_ref"), ne = Symbol.for("react.suspense"), re = Symbol.for("react.suspense_list"), ie = Symbol.for("react.memo"), ae = Symbol.for("react.lazy"), S = Symbol.for("react.activity"), C = Symbol.for("react.view_transition"), oe = Symbol.for("react.client.reference"), se = h.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ce = Object.prototype.hasOwnProperty, w = Array.isArray, le = console.createTask ? console.createTask : function() {
+		var h = n(), g = Symbol.for("react.transitional.element"), _ = Symbol.for("react.portal"), v = Symbol.for("react.fragment"), y = Symbol.for("react.strict_mode"), b = Symbol.for("react.profiler"), ee = Symbol.for("react.consumer"), x = Symbol.for("react.context"), te = Symbol.for("react.forward_ref"), ne = Symbol.for("react.suspense"), re = Symbol.for("react.suspense_list"), ie = Symbol.for("react.memo"), S = Symbol.for("react.lazy"), C = Symbol.for("react.activity"), w = Symbol.for("react.view_transition"), ae = Symbol.for("react.client.reference"), oe = h.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, se = Object.prototype.hasOwnProperty, T = Array.isArray, ce = console.createTask ? console.createTask : function() {
 			return null;
 		};
 		h = { react_stack_bottom_frame: function(e) {
 			return e();
 		} };
-		var ue, de = {}, fe = h.react_stack_bottom_frame.bind(h, s)(), pe = le(a(s)), T = {};
+		var le, ue = {}, de = h.react_stack_bottom_frame.bind(h, s)(), fe = ce(a(s)), E = {};
 		e.Fragment = v, e.jsx = function(e, t, n) {
-			var r = 1e4 > se.recentlyCreatedOwnerStacks++;
+			var r = 1e4 > oe.recentlyCreatedOwnerStacks++;
 			if (r) {
 				var i = Error.stackTraceLimit;
 				Error.stackTraceLimit = 10;
 				var o = Error("react-stack-top-frame");
 				Error.stackTraceLimit = i;
-			} else o = fe;
-			return f(e, t, n, !1, o, r ? le(a(e)) : pe);
+			} else o = de;
+			return f(e, t, n, !1, o, r ? ce(a(e)) : fe);
 		}, e.jsxs = function(e, t, n) {
-			var r = 1e4 > se.recentlyCreatedOwnerStacks++;
+			var r = 1e4 > oe.recentlyCreatedOwnerStacks++;
 			if (r) {
 				var i = Error.stackTraceLimit;
 				Error.stackTraceLimit = 10;
 				var o = Error("react-stack-top-frame");
 				Error.stackTraceLimit = i;
-			} else o = fe;
-			return f(e, t, n, !0, o, r ? le(a(e)) : pe);
+			} else o = de;
+			return f(e, t, n, !0, o, r ? ce(a(e)) : fe);
 		};
 	})();
 })), _ = (/* @__PURE__ */ e(((e, t) => {
@@ -13932,7 +13953,7 @@ var re = {
 	"rgbww",
 	"xy"
 ]);
-function ae(e) {
+function S(e) {
 	if (!e) return [];
 	let [t] = e.entity_id.split("."), n = e.attributes, r = /* @__PURE__ */ new Set();
 	if ([
@@ -13943,45 +13964,45 @@ function ae(e) {
 		"climate",
 		"media_player"
 	].includes(t ?? "") && r.add("on_off"), t === "light") {
-		let e = S(n.supported_color_modes);
-		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => ie.has(e)) && r.add("colour"), S(n.effect_list).length > 0 && r.add("effects");
+		let e = C(n.supported_color_modes);
+		e.some((e) => e !== "onoff" && e !== "unknown") && r.add("brightness"), e.includes("color_temp") && r.add("colour_temperature"), e.some((e) => ie.has(e)) && r.add("colour"), C(n.effect_list).length > 0 && r.add("effects");
 	}
-	t === "climate" && ((C(n, "temperature") || C(n, "min_temp")) && r.add("target_temperature"), (C(n, "target_temp_low") || C(n, "target_temp_high")) && r.add("temperature_range"), S(n.fan_modes).length > 0 && r.add("fan_speed"), S(n.preset_modes).length > 0 && r.add("presets")), t === "fan" && ((C(n, "percentage") || C(n, "percentage_step")) && r.add("fan_speed"), S(n.preset_modes).length > 0 && r.add("presets")), t === "cover" && (r.add("open_close"), C(n, "current_position") && r.add("position"), C(n, "current_tilt_position") && r.add("tilt")), t === "lock" && r.add("secure"), t === "alarm_control_panel" && r.add("alarm_modes"), t === "media_player" && (r.add("playback"), C(n, "volume_level") && r.add("volume"), S(n.source_list).length > 0 && r.add("source"));
+	t === "climate" && ((w(n, "temperature") || w(n, "min_temp")) && r.add("target_temperature"), (w(n, "target_temp_low") || w(n, "target_temp_high")) && r.add("temperature_range"), C(n.fan_modes).length > 0 && r.add("fan_speed"), C(n.preset_modes).length > 0 && r.add("presets")), t === "fan" && ((w(n, "percentage") || w(n, "percentage_step")) && r.add("fan_speed"), C(n.preset_modes).length > 0 && r.add("presets")), t === "cover" && (r.add("open_close"), w(n, "current_position") && r.add("position"), w(n, "current_tilt_position") && r.add("tilt")), t === "lock" && r.add("secure"), t === "alarm_control_panel" && r.add("alarm_modes"), t === "media_player" && (r.add("playback"), w(n, "volume_level") && r.add("volume"), C(n.source_list).length > 0 && r.add("source"));
 	let i = typeof n.device_class == "string" ? n.device_class : "";
 	return i === "battery" && r.add("battery"), i === "power" && r.add("power"), i === "energy" && r.add("energy"), [...r].sort();
 }
-function S(e) {
+function C(e) {
 	return typeof e == "string" ? [e] : Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 }
-function C(e, t) {
+function w(e, t) {
 	return typeof e[t] == "number";
 }
 // src/core/discovery/references.ts
-function oe(e) {
+function ae(e) {
 	return {
 		entityId: e.entity_id,
 		...e.platform ? { platform: e.platform } : {},
 		...e.unique_id ? { uniqueId: e.unique_id } : {}
 	};
 }
-function se(e, t, n) {
+function oe(e, t, n) {
 	if (n.some((t) => t.entity_id === e)) return e;
 	let r = t[e];
 	if (r?.platform && r.uniqueId) return n.find((e) => e.platform === r.platform && e.unique_id === r.uniqueId)?.entity_id;
 }
-function ce(e, t) {
+function se(e, t) {
 	return t[e.entity_id] || !e.platform || !e.unique_id ? e.entity_id : Object.entries(t).find(([, t]) => t.platform === e.platform && t.uniqueId === e.unique_id)?.[0] ?? e.entity_id;
 }
-function w(e, t, n) {
+function T(e, t, n) {
 	return [...new Set(e.flatMap((e) => {
-		let r = se(e, t, n);
+		let r = oe(e, t, n);
 		return r ? [r] : [];
 	}))];
 }
-function le(e, t) {
-	return Object.keys(e).filter((n) => !se(n, e, t));
+function ce(e, t) {
+	return Object.keys(e).filter((n) => !oe(n, e, t));
 }
-function ue(e, t) {
+function le(e, t) {
 	let n = /* @__PURE__ */ new Set([
 		...Object.keys(e.entityOverrides),
 		...e.groups.flatMap((e) => e.entityIds),
@@ -13989,25 +14010,25 @@ function ue(e, t) {
 	]), r = { ...e.entityReferences };
 	return n.forEach((e) => {
 		let n = t.find((t) => t.entity_id === e);
-		n && (r[e] = oe(n));
+		n && (r[e] = ae(n));
 	}), r;
 }
 // src/core/discovery/new-devices.ts
-function de(e, t) {
+function ue(e, t) {
 	if (!e.discoveryInitialized) return {
 		profile: {
 			...e,
 			discoveryInitialized: !0,
-			knownEntities: t.map(oe)
+			knownEntities: t.map(ae)
 		},
 		newEntityIds: []
 	};
-	let n = t.filter((t) => !e.knownEntities.some((e) => T(e, t)));
+	let n = t.filter((t) => !e.knownEntities.some((e) => E(e, t)));
 	if (e.newDevicePolicy === "ask") return {
 		profile: e,
 		newEntityIds: n.map((e) => e.entity_id)
 	};
-	let r = pe(e.knownEntities, n);
+	let r = fe(e.knownEntities, n);
 	if (e.newDevicePolicy === "auto_include") return {
 		profile: {
 			...e,
@@ -14017,11 +14038,11 @@ function de(e, t) {
 	};
 	let i = { ...e.entityOverrides }, a = { ...e.entityReferences };
 	return n.forEach((e) => {
-		let t = ce(e, a);
+		let t = se(e, a);
 		i[t] || (i[t] = {
 			included: !1,
 			order: Object.keys(i).length
-		}), a[t] = oe(e);
+		}), a[t] = ae(e);
 	}), {
 		profile: {
 			...e,
@@ -14032,14 +14053,14 @@ function de(e, t) {
 		newEntityIds: []
 	};
 }
-function fe(e, t, n) {
-	let r = ce(t, e.entityReferences), i = e.entityOverrides[r] ?? {
+function de(e, t, n) {
+	let r = se(t, e.entityReferences), i = e.entityOverrides[r] ?? {
 		order: Object.keys(e.entityOverrides).length,
 		included: n
 	};
 	return {
 		...e,
-		knownEntities: pe(e.knownEntities, [t]),
+		knownEntities: fe(e.knownEntities, [t]),
 		entityOverrides: {
 			...e.entityOverrides,
 			[r]: {
@@ -14049,21 +14070,21 @@ function fe(e, t, n) {
 		},
 		entityReferences: {
 			...e.entityReferences,
-			[r]: oe(t)
+			[r]: ae(t)
 		}
 	};
 }
-function pe(e, t) {
+function fe(e, t) {
 	let n = [...e];
 	return t.forEach((e) => {
-		n.some((t) => T(t, e)) || n.push(oe(e));
+		n.some((t) => E(t, e)) || n.push(ae(e));
 	}), n;
 }
-function T(e, t) {
+function E(e, t) {
 	return e.platform && e.uniqueId && t.platform && t.unique_id ? e.platform === t.platform && e.uniqueId === t.unique_id : e.entityId === t.entity_id;
 }
 // src/components/virtual-range.ts
-function me(e, t, n, r, i = 4) {
+function pe(e, t, n, r, i = 4) {
 	if (e === 0) return {
 		start: 0,
 		end: 0
@@ -14075,14 +14096,14 @@ function me(e, t, n, r, i = 4) {
 	};
 }
 // src/components/VirtualList.tsx
-function E({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel: i, getKey: a, renderItem: o, className: s = "" }) {
+function D({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel: i, getKey: a, renderItem: o, className: s = "" }) {
 	let c = (0, l.useRef)(null), [u, d] = (0, l.useState)(0), [f, p] = (0, l.useState)(() => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(max-width: 599px)").matches);
 	(0, l.useEffect)(() => {
 		if (typeof window.matchMedia != "function") return;
 		let e = window.matchMedia("(max-width: 599px)"), t = () => p(e.matches);
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
-	let m = f && n ? n : t, h = (0, l.useMemo)(() => me(e.length, u, r, m), [
+	let m = f && n ? n : t, h = (0, l.useMemo)(() => pe(e.length, u, r, m), [
 		r,
 		e.length,
 		m,
@@ -14117,14 +14138,14 @@ function E({ items: e, itemHeight: t, mobileItemHeight: n, height: r, ariaLabel:
 	});
 }
 // src/core/ids/local-id.ts
-function he(e, t = globalThis.crypto, n = Date.now, r = Math.random) {
+function me(e, t = globalThis.crypto, n = Date.now, r = Math.random) {
 	return typeof t?.randomUUID == "function" ? `${e}-${t.randomUUID()}` : `${e}-${n().toString(36)}-${Math.floor(r() * (2 ** 53 - 1)).toString(36).padStart(11, "0")}`;
 }
 // src/core/discovery/entity-manager.css?inline
-var ge = ".group-actions{align-items:end;gap:10px;padding-top:12px;display:flex}.group-actions label{flex:1;gap:6px;font-size:.78rem;font-weight:700;display:grid}.group-actions input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-actions button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#9d2d3d33;border-radius:12px;padding:8px 14px;font-weight:800}@media (width<=599px){.group-actions{flex-direction:column;align-items:stretch}}";
+var he = ".group-actions{align-items:end;gap:10px;padding-top:12px;display:flex}.group-actions label{flex:1;gap:6px;font-size:.78rem;font-weight:700;display:grid}.group-actions input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-actions button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#9d2d3d33;border-radius:12px;padding:8px 14px;font-weight:800}@media (width<=599px){.group-actions{flex-direction:column;align-items:stretch}}";
 // src/core/discovery/EntityManager.tsx
-function D({ adapter: e, onBack: t }) {
-	let [n, r] = (0, l.useState)(), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(!1), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)("all"), [p, m] = (0, l.useState)("all"), [h, g] = (0, l.useState)("Loading entities…"), [v, b] = (0, l.useState)(""), [x, te] = (0, l.useState)(""), [ne, ie] = (0, l.useState)(""), [ae, S] = (0, l.useState)(""), [C, se] = (0, l.useState)(""), [pe, T] = (0, l.useState)(""), [me, D] = (0, l.useState)(""), [O, Se] = (0, l.useState)("lights"), [Ce, we] = (0, l.useState)({}), [Te, Ee] = (0, l.useState)([]);
+function O({ adapter: e, onBack: t }) {
+	let [n, r] = (0, l.useState)(), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(!1), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)("all"), [p, m] = (0, l.useState)("all"), [h, g] = (0, l.useState)("Loading entities…"), [v, b] = (0, l.useState)(""), [x, te] = (0, l.useState)(""), [ne, ie] = (0, l.useState)(""), [S, C] = (0, l.useState)(""), [w, oe] = (0, l.useState)(""), [fe, E] = (0, l.useState)(""), [pe, O] = (0, l.useState)(""), [k, xe] = (0, l.useState)("lights"), [Se, Ce] = (0, l.useState)({}), [we, Te] = (0, l.useState)([]);
 	(0, l.useEffect)(() => {
 		Promise.all([
 			e.getConfiguration(),
@@ -14133,8 +14154,8 @@ function D({ adapter: e, onBack: t }) {
 		]).then(([e, t, n]) => {
 			let i = e.configuration.profiles[e.configuration.activeProfileId], o = i ? {
 				...i,
-				entityReferences: ue(i, t.entities)
-			} : void 0, c = o ? de(o, t.entities) : void 0, l = c ? {
+				entityReferences: le(i, t.entities)
+			} : void 0, c = o ? ue(o, t.entities) : void 0, l = c ? {
 				...e,
 				configuration: {
 					...e.configuration,
@@ -14144,50 +14165,50 @@ function D({ adapter: e, onBack: t }) {
 					}
 				}
 			} : e;
-			Ee(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
+			Te(c?.newEntityIds ?? []), r(l), a(t), s(n.isAdmin), g("Ready");
 		}).catch((e) => g(`Could not load entity management: ${String(e)}`));
 	}, [e]);
-	let k = n?.configuration.profiles[n.configuration.activeProfileId], De = (0, l.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), Oe = (0, l.useMemo)(() => !i || !k ? [] : [...i.entities].sort((e, t) => (ve(e, k)?.order ?? De.get(e.entity_id) ?? 0) - (ve(t, k)?.order ?? De.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
-		let n = ye(t, k, Te), r = _e(t, k).toLowerCase(), a = xe(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
-		return (d === "all" || (d === "included" ? n : !n)) && (p === "all" || (p === "unavailable" ? o : !o)) && (!c || r.includes(c.toLowerCase()) || t.entity_id.includes(c.toLowerCase())) && (!x || a.domain === x) && (!ne || a.areaId === ne) && (!ae || a.floorId === ae) && (!C || a.labelIds.includes(C)) && (!pe || a.deviceClass === pe) && (!me || a.capabilities.includes(me));
+	let A = n?.configuration.profiles[n.configuration.activeProfileId], Ee = (0, l.useMemo)(() => new Map([...i?.entities ?? []].sort((e, t) => e.entity_id.localeCompare(t.entity_id)).map((e, t) => [e.entity_id, t])), [i]), De = (0, l.useMemo)(() => !i || !A ? [] : [...i.entities].sort((e, t) => (_e(e, A)?.order ?? Ee.get(e.entity_id) ?? 0) - (_e(t, A)?.order ?? Ee.get(t.entity_id) ?? 0) || e.entity_id.localeCompare(t.entity_id)).filter((t) => {
+		let n = ve(t, A, we), r = ge(t, A).toLowerCase(), a = be(t, i, e), o = e.getEntity(t.entity_id)?.state === "unavailable";
+		return (d === "all" || (d === "included" ? n : !n)) && (p === "all" || (p === "unavailable" ? o : !o)) && (!c || r.includes(c.toLowerCase()) || t.entity_id.includes(c.toLowerCase())) && (!x || a.domain === x) && (!ne || a.areaId === ne) && (!S || a.floorId === S) && (!w || a.labelIds.includes(w)) && (!fe || a.deviceClass === fe) && (!pe || a.capabilities.includes(pe));
 	}), [
 		e,
 		ne,
 		p,
-		me,
-		De,
 		pe,
+		Ee,
+		fe,
 		x,
 		d,
-		ae,
-		C,
-		Te,
-		k,
+		S,
+		w,
+		we,
+		A,
 		c,
 		i
-	]), A = y.find((e) => e.id === O), ke = k?.apps[O] ?? {
+	]), j = y.find((e) => e.id === k), Oe = A?.apps[k] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
 		excludedEntities: [],
 		rules: []
-	}, Ae = i && k ? {
-		...ke,
-		explicitEntities: w(ke.explicitEntities, k.entityReferences, i.entities),
-		excludedEntities: w(ke.excludedEntities, k.entityReferences, i.entities)
-	} : ke, j = i && k ? i.entities.filter((t) => ee({
-		...xe(t, i, e),
-		compatible: A.domains.length === 0 || A.domains.includes(t.entity_id.split(".")[0] ?? "")
-	}, Ae)).length : 0, je = i && k ? le(k.entityReferences, i.entities) : [], Me = [
+	}, ke = i && A ? {
+		...Oe,
+		explicitEntities: T(Oe.explicitEntities, A.entityReferences, i.entities),
+		excludedEntities: T(Oe.excludedEntities, A.entityReferences, i.entities)
+	} : Oe, M = i && A ? i.entities.filter((t) => ee({
+		...be(t, i, e),
+		compatible: j.domains.length === 0 || j.domains.includes(t.entity_id.split(".")[0] ?? "")
+	}, ke)).length : 0, Ae = i && A ? ce(A.entityReferences, i.entities) : [], je = [
 		c,
 		d,
 		p,
 		x,
 		ne,
-		ae,
-		C,
-		pe,
-		me
-	].join("|"), Ne = (e) => {
+		S,
+		w,
+		fe,
+		pe
+	].join("|"), Me = (e) => {
 		n && r({
 			...n,
 			configuration: {
@@ -14198,35 +14219,35 @@ function D({ adapter: e, onBack: t }) {
 				}
 			}
 		});
-	}, Pe = (e, t) => {
-		if (!k || !i) return;
+	}, Ne = (e, t) => {
+		if (!A || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
 		if (!n) return;
-		let r = ce(n, k.entityReferences), a = k.entityOverrides[r] ?? {
+		let r = se(n, A.entityReferences), a = A.entityOverrides[r] ?? {
 			included: !0,
-			order: Object.keys(k.entityOverrides).length
+			order: Object.keys(A.entityOverrides).length
 		};
-		Ne({
-			...k,
+		Me({
+			...A,
 			entityOverrides: {
-				...k.entityOverrides,
+				...A.entityOverrides,
 				[r]: {
 					...a,
 					...t
 				}
 			},
 			entityReferences: {
-				...k.entityReferences,
-				[r]: oe(n)
+				...A.entityReferences,
+				[r]: ae(n)
 			}
 		});
-	}, M = (e, t) => {
-		let n = Oe.findIndex((t) => t.entity_id === e), r = Oe[n], i = Oe[n + t];
-		if (!k || !r || n < 0 || !i) return;
+	}, N = (e, t) => {
+		let n = De.findIndex((t) => t.entity_id === e), r = De[n], i = De[n + t];
+		if (!A || !r || n < 0 || !i) return;
 		let a = {
-			...k,
-			entityOverrides: { ...k.entityOverrides }
-		}, o = ce(r, k.entityReferences), s = ce(i, k.entityReferences), c = a.entityOverrides[o]?.order ?? De.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? De.get(i.entity_id) ?? n + t;
+			...A,
+			entityOverrides: { ...A.entityOverrides }
+		}, o = se(r, A.entityReferences), s = se(i, A.entityReferences), c = a.entityOverrides[o]?.order ?? Ee.get(r.entity_id) ?? n, l = a.entityOverrides[s]?.order ?? Ee.get(i.entity_id) ?? n + t;
 		a.entityOverrides[o] = {
 			...a.entityOverrides[o] ?? {
 				included: !0,
@@ -14241,149 +14262,149 @@ function D({ adapter: e, onBack: t }) {
 			order: c
 		}, a.entityReferences = {
 			...a.entityReferences,
-			[o]: oe(r),
-			[s]: oe(i)
-		}, Ne(a);
-	}, Fe = () => {
-		if (!k || !v.trim()) return;
-		let e = he("group");
-		Ne({
-			...k,
-			groups: [...k.groups, {
+			[o]: ae(r),
+			[s]: ae(i)
+		}, Me(a);
+	}, Pe = () => {
+		if (!A || !v.trim()) return;
+		let e = me("group");
+		Me({
+			...A,
+			groups: [...A.groups, {
 				id: e,
 				name: v.trim(),
 				entityIds: []
 			}]
 		}), b("");
-	}, Ie = (e, t) => {
-		k && Ne({
-			...k,
-			groups: k.groups.map((n) => n.id === e ? {
+	}, Fe = (e, t) => {
+		A && Me({
+			...A,
+			groups: A.groups.map((n) => n.id === e ? {
 				...n,
 				name: t
 			} : n)
 		});
-	}, Le = (e) => {
-		if (!k) return;
-		let t = k.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
+	}, Ie = (e) => {
+		if (!A) return;
+		let t = A.groups.filter((t) => t.id !== e), n = /* @__PURE__ */ new Set([
 			...t.flatMap((e) => e.entityIds),
-			...Object.keys(k.entityOverrides),
-			...Object.values(k.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
-		]), r = Object.fromEntries(Object.entries(k.entityReferences).filter(([e]) => n.has(e)));
-		Ne({
-			...k,
+			...Object.keys(A.entityOverrides),
+			...Object.values(A.apps).flatMap((e) => [...e.explicitEntities, ...e.excludedEntities])
+		]), r = Object.fromEntries(Object.entries(A.entityReferences).filter(([e]) => n.has(e)));
+		Me({
+			...A,
 			groups: t,
 			entityReferences: r
 		});
-	}, N = (e) => {
-		if (!k) return;
-		let t = { ...k.entityOverrides }, n = { ...k.entityReferences };
-		Oe.forEach((r, i) => {
-			let a = ce(r, n);
+	}, Le = (e) => {
+		if (!A) return;
+		let t = { ...A.entityOverrides }, n = { ...A.entityReferences };
+		De.forEach((r, i) => {
+			let a = se(r, n);
 			t[a] = {
 				...t[a] ?? { order: i },
 				included: e
-			}, n[a] = oe(r);
-		}), Ne({
-			...k,
+			}, n[a] = ae(r);
+		}), Me({
+			...A,
 			entityOverrides: t,
 			entityReferences: n
 		});
 	}, Re = (e) => {
-		k && Ne({
-			...k,
+		A && Me({
+			...A,
 			apps: {
-				...k.apps,
-				[O]: {
-					...ke,
+				...A.apps,
+				[k]: {
+					...Oe,
 					...e
 				}
 			}
 		});
 	}, ze = (e) => {
-		if (!k) return;
-		let t = ce(e, k.entityReferences), n = { ...k.entityOverrides };
+		if (!A) return;
+		let t = se(e, A.entityReferences), n = { ...A.entityOverrides };
 		delete n[t];
-		let r = k.groups.some((e) => e.entityIds.includes(t)) || Object.values(k.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...k.entityReferences };
-		r || delete i[t], Ne({
-			...k,
+		let r = A.groups.some((e) => e.entityIds.includes(t)) || Object.values(A.apps).some((e) => e.explicitEntities.includes(t) || e.excludedEntities.includes(t)), i = { ...A.entityReferences };
+		r || delete i[t], Me({
+			...A,
 			entityOverrides: n,
 			entityReferences: i
 		});
 	}, Be = (e) => {
-		if (!k || !i) return;
-		let t = Ce[e], n = i.entities.find((e) => e.entity_id === t);
-		n && (Ne({
-			...k,
+		if (!A || !i) return;
+		let t = Se[e], n = i.entities.find((e) => e.entity_id === t);
+		n && (Me({
+			...A,
 			entityReferences: {
-				...k.entityReferences,
-				[e]: oe(n)
+				...A.entityReferences,
+				[e]: ae(n)
 			}
-		}), we((t) => {
+		}), Ce((t) => {
 			let n = { ...t };
 			return delete n[e], n;
 		}));
 	}, Ve = (e) => {
-		if (!k || !i) return;
-		let t = de({
-			...k,
+		if (!A || !i) return;
+		let t = ue({
+			...A,
 			newDevicePolicy: e
 		}, i.entities);
-		Ne(t.profile), Ee(t.newEntityIds);
+		Me(t.profile), Te(t.newEntityIds);
 	}, He = (e, t) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let n = i.entities.find((t) => t.entity_id === e);
-		n && (Ne(fe(k, n, t)), Ee((t) => t.filter((t) => t !== e)));
+		n && (Me(de(A, n, t)), Te((t) => t.filter((t) => t !== e)));
 	}, Ue = () => {
-		if (!k) return;
+		if (!A) return;
 		let e = {
-			id: he("rule"),
+			id: me("rule"),
 			areaIds: ne ? [ne] : [],
-			floorIds: ae ? [ae] : [],
-			labelIds: C ? [C] : [],
-			domains: x ? [x] : [...A.domains],
-			deviceClasses: pe ? [pe] : [],
-			capabilities: me ? [me] : []
+			floorIds: S ? [S] : [],
+			labelIds: w ? [w] : [],
+			domains: x ? [x] : [...j.domains],
+			deviceClasses: fe ? [fe] : [],
+			capabilities: pe ? [pe] : []
 		};
 		Re({
 			inclusionMode: "rules",
-			rules: [...ke.rules, e]
+			rules: [...Oe.rules, e]
 		});
 	}, We = (e) => {
-		if (!k) return;
-		let t = Oe.map((e) => ce(e, k.entityReferences)), n = { ...k.entityReferences };
-		Oe.forEach((e) => {
-			n[ce(e, n)] = oe(e);
+		if (!A) return;
+		let t = De.map((e) => se(e, A.entityReferences)), n = { ...A.entityReferences };
+		De.forEach((e) => {
+			n[se(e, n)] = ae(e);
 		});
 		let r = e === "select" ? {
-			...ke,
-			explicitEntities: be([...ke.explicitEntities, ...t]),
-			excludedEntities: ke.excludedEntities.filter((e) => !t.includes(e))
+			...Oe,
+			explicitEntities: ye([...Oe.explicitEntities, ...t]),
+			excludedEntities: Oe.excludedEntities.filter((e) => !t.includes(e))
 		} : {
-			...ke,
-			excludedEntities: be([...ke.excludedEntities, ...t]),
-			explicitEntities: ke.explicitEntities.filter((e) => !t.includes(e))
+			...Oe,
+			excludedEntities: ye([...Oe.excludedEntities, ...t]),
+			explicitEntities: Oe.explicitEntities.filter((e) => !t.includes(e))
 		};
-		Ne({
-			...k,
+		Me({
+			...A,
 			entityReferences: n,
 			apps: {
-				...k.apps,
-				[O]: r
+				...A.apps,
+				[k]: r
 			}
 		});
 	}, Ge = (e, t) => {
-		if (!k || !i) return;
+		if (!A || !i) return;
 		let n = i.entities.find((e) => e.entity_id === t);
 		if (!n) return;
-		let r = ce(n, k.entityReferences), a = w(e.entityIds, k.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
-		Ne({
-			...k,
+		let r = se(n, A.entityReferences), a = T(e.entityIds, A.entityReferences, i.entities).includes(t) ? e.entityIds.filter((e) => e !== r) : [...e.entityIds, r];
+		Me({
+			...A,
 			entityReferences: {
-				...k.entityReferences,
-				[r]: oe(n)
+				...A.entityReferences,
+				[r]: ae(n)
 			},
-			groups: k.groups.map((t) => t.id === e.id ? {
+			groups: A.groups.map((t) => t.id === e.id ? {
 				...t,
 				entityIds: a
 			} : t)
@@ -14395,7 +14416,7 @@ function D({ adapter: e, onBack: t }) {
 		children: [
 			/* @__PURE__ */ (0, _.jsx)("style", {
 				"data-homeos-styles": "entity-manager",
-				children: ge
+				children: he
 			}),
 			/* @__PURE__ */ (0, _.jsx)("button", {
 				type: "button",
@@ -14465,7 +14486,7 @@ function D({ adapter: e, onBack: t }) {
 						children: [/* @__PURE__ */ (0, _.jsx)("option", {
 							value: "",
 							children: "All domains"
-						}), be(i?.entities.map((e) => e.entity_id.split(".")[0] ?? "") ?? []).map((e) => /* @__PURE__ */ (0, _.jsx)("option", { children: e }, e))]
+						}), ye(i?.entities.map((e) => e.entity_id.split(".")[0] ?? "") ?? []).map((e) => /* @__PURE__ */ (0, _.jsx)("option", { children: e }, e))]
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Area", /* @__PURE__ */ (0, _.jsxs)("select", {
 						value: ne,
@@ -14479,8 +14500,8 @@ function D({ adapter: e, onBack: t }) {
 						}, e.area_id))]
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Floor", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: ae,
-						onChange: (e) => S(e.target.value),
+						value: S,
+						onChange: (e) => C(e.target.value),
 						children: [/* @__PURE__ */ (0, _.jsx)("option", {
 							value: "",
 							children: "All floors"
@@ -14490,8 +14511,8 @@ function D({ adapter: e, onBack: t }) {
 						}, e.floor_id))]
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Label", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: C,
-						onChange: (e) => se(e.target.value),
+						value: w,
+						onChange: (e) => oe(e.target.value),
 						children: [/* @__PURE__ */ (0, _.jsx)("option", {
 							value: "",
 							children: "All labels"
@@ -14501,16 +14522,16 @@ function D({ adapter: e, onBack: t }) {
 						}, e.label_id))]
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Device class", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: pe,
-						onChange: (e) => T(e.target.value),
+						value: fe,
+						onChange: (e) => E(e.target.value),
 						children: [/* @__PURE__ */ (0, _.jsx)("option", {
 							value: "",
 							children: "All device classes"
-						}), be(e.getStates().map((e) => typeof e.attributes.device_class == "string" ? e.attributes.device_class : "")).map((e) => /* @__PURE__ */ (0, _.jsx)("option", { children: e }, e))]
+						}), ye(e.getStates().map((e) => typeof e.attributes.device_class == "string" ? e.attributes.device_class : "")).map((e) => /* @__PURE__ */ (0, _.jsx)("option", { children: e }, e))]
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Capability", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: me,
-						onChange: (e) => D(e.target.value),
+						value: pe,
+						onChange: (e) => O(e.target.value),
 						children: [/* @__PURE__ */ (0, _.jsx)("option", {
 							value: "",
 							children: "All capabilities"
@@ -14523,19 +14544,19 @@ function D({ adapter: e, onBack: t }) {
 						className: "bulk-actions",
 						children: [/* @__PURE__ */ (0, _.jsx)("button", {
 							type: "button",
-							onClick: () => N(!0),
-							disabled: !o || Oe.length === 0,
+							onClick: () => Le(!0),
+							disabled: !o || De.length === 0,
 							children: "Include filtered"
 						}), /* @__PURE__ */ (0, _.jsx)("button", {
 							type: "button",
-							onClick: () => N(!1),
-							disabled: !o || Oe.length === 0,
+							onClick: () => Le(!1),
+							disabled: !o || De.length === 0,
 							children: "Exclude filtered"
 						})]
 					})
 				]
 			}),
-			k && /* @__PURE__ */ (0, _.jsxs)("section", {
+			A && /* @__PURE__ */ (0, _.jsxs)("section", {
 				className: "new-device-policy",
 				children: [
 					/* @__PURE__ */ (0, _.jsxs)("div", { children: [/* @__PURE__ */ (0, _.jsx)("p", {
@@ -14543,7 +14564,7 @@ function D({ adapter: e, onBack: t }) {
 						children: "Discovery"
 					}), /* @__PURE__ */ (0, _.jsx)("h2", { children: "New-device policy" })] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["After initial discovery", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: k.newDevicePolicy,
+						value: A.newDevicePolicy,
 						onChange: (e) => Ve(e.target.value),
 						disabled: !o,
 						children: [
@@ -14562,17 +14583,17 @@ function D({ adapter: e, onBack: t }) {
 						]
 					})] }),
 					/* @__PURE__ */ (0, _.jsx)("p", { children: "The first registry snapshot is included automatically. This policy applies only to entities discovered later and never resets existing overrides." }),
-					Te.length > 0 && i && /* @__PURE__ */ (0, _.jsxs)("div", {
+					we.length > 0 && i && /* @__PURE__ */ (0, _.jsxs)("div", {
 						className: "new-entity-list",
 						children: [/* @__PURE__ */ (0, _.jsxs)("strong", { children: [
-							Te.length,
+							we.length,
 							" new ",
-							Te.length === 1 ? "entity" : "entities",
+							we.length === 1 ? "entity" : "entities",
 							" need a decision"
-						] }), Te.map((e) => {
+						] }), we.map((e) => {
 							let t = i.entities.find((t) => t.entity_id === e);
 							return t ? /* @__PURE__ */ (0, _.jsxs)("article", { children: [
-								/* @__PURE__ */ (0, _.jsxs)("span", { children: [_e(t, k), /* @__PURE__ */ (0, _.jsx)("code", { children: e })] }),
+								/* @__PURE__ */ (0, _.jsxs)("span", { children: [ge(t, A), /* @__PURE__ */ (0, _.jsx)("code", { children: e })] }),
 								/* @__PURE__ */ (0, _.jsx)("button", {
 									type: "button",
 									onClick: () => He(e, !0),
@@ -14590,7 +14611,7 @@ function D({ adapter: e, onBack: t }) {
 					})
 				]
 			}),
-			k && /* @__PURE__ */ (0, _.jsxs)("section", {
+			A && /* @__PURE__ */ (0, _.jsxs)("section", {
 				className: "policy-editor",
 				children: [
 					/* @__PURE__ */ (0, _.jsxs)("div", { children: [/* @__PURE__ */ (0, _.jsx)("p", {
@@ -14598,15 +14619,15 @@ function D({ adapter: e, onBack: t }) {
 						children: "App discovery"
 					}), /* @__PURE__ */ (0, _.jsx)("h2", { children: "Inclusion policy" })] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["App", /* @__PURE__ */ (0, _.jsx)("select", {
-						value: O,
-						onChange: (e) => Se(e.target.value),
+						value: k,
+						onChange: (e) => xe(e.target.value),
 						children: y.filter((e) => e.id !== "settings").map((e) => /* @__PURE__ */ (0, _.jsx)("option", {
 							value: e.id,
 							children: e.name
 						}, e.id))
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Mode", /* @__PURE__ */ (0, _.jsxs)("select", {
-						value: ke.inclusionMode,
+						value: Oe.inclusionMode,
 						onChange: (e) => Re({ inclusionMode: e.target.value }),
 						disabled: !o,
 						children: [
@@ -14626,7 +14647,7 @@ function D({ adapter: e, onBack: t }) {
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("div", {
 						className: "rule-preview",
-						children: [/* @__PURE__ */ (0, _.jsx)("strong", { children: j }), /* @__PURE__ */ (0, _.jsxs)("span", { children: ["entities currently resolve into ", A.name] })]
+						children: [/* @__PURE__ */ (0, _.jsx)("strong", { children: M }), /* @__PURE__ */ (0, _.jsxs)("span", { children: ["entities currently resolve into ", j.name] })]
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
@@ -14648,7 +14669,7 @@ function D({ adapter: e, onBack: t }) {
 							children: "Exclude filtered from app"
 						})]
 					}),
-					ke.rules.length > 0 && /* @__PURE__ */ (0, _.jsx)("ul", { children: ke.rules.map((e) => /* @__PURE__ */ (0, _.jsx)("li", { children: [
+					Oe.rules.length > 0 && /* @__PURE__ */ (0, _.jsx)("ul", { children: Oe.rules.map((e) => /* @__PURE__ */ (0, _.jsx)("li", { children: [
 						...e.domains,
 						...e.areaIds,
 						...e.floorIds,
@@ -14659,7 +14680,7 @@ function D({ adapter: e, onBack: t }) {
 					/* @__PURE__ */ (0, _.jsx)("p", { children: "Explicit exclusions always override rules and manual selections." })
 				]
 			}),
-			k && /* @__PURE__ */ (0, _.jsxs)("section", {
+			A && /* @__PURE__ */ (0, _.jsxs)("section", {
 				className: "group-editor",
 				children: [
 					/* @__PURE__ */ (0, _.jsxs)("div", { children: [/* @__PURE__ */ (0, _.jsx)("p", {
@@ -14676,12 +14697,12 @@ function D({ adapter: e, onBack: t }) {
 							disabled: !o
 						}), /* @__PURE__ */ (0, _.jsx)("button", {
 							type: "button",
-							onClick: Fe,
+							onClick: Pe,
 							disabled: !o || !v.trim(),
 							children: "Add group"
 						})]
 					}),
-					k.groups.map((e) => /* @__PURE__ */ (0, _.jsxs)("details", { children: [
+					A.groups.map((e) => /* @__PURE__ */ (0, _.jsxs)("details", { children: [
 						/* @__PURE__ */ (0, _.jsxs)("summary", { children: [
 							e.name,
 							" ",
@@ -14692,33 +14713,33 @@ function D({ adapter: e, onBack: t }) {
 							children: [/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Group name", /* @__PURE__ */ (0, _.jsx)("input", {
 								"aria-label": `Name for ${e.name}`,
 								value: e.name,
-								onChange: (t) => Ie(e.id, t.target.value),
+								onChange: (t) => Fe(e.id, t.target.value),
 								disabled: !o
 							})] }), /* @__PURE__ */ (0, _.jsx)("button", {
 								type: "button",
-								onClick: () => Le(e.id),
+								onClick: () => Ie(e.id),
 								disabled: !o,
 								children: "Delete group"
 							})]
 						}),
-						/* @__PURE__ */ (0, _.jsx)(E, {
+						/* @__PURE__ */ (0, _.jsx)(D, {
 							className: "membership-grid",
-							items: Oe,
+							items: De,
 							itemHeight: 48,
 							height: 280,
 							ariaLabel: `${e.name} entity membership`,
 							getKey: (e) => e.entity_id,
 							renderItem: (t) => /* @__PURE__ */ (0, _.jsxs)("label", { children: [/* @__PURE__ */ (0, _.jsx)("input", {
 								type: "checkbox",
-								checked: !!(i && w(e.entityIds, k.entityReferences, i.entities).includes(t.entity_id)),
+								checked: !!(i && T(e.entityIds, A.entityReferences, i.entities).includes(t.entity_id)),
 								onChange: () => Ge(e, t.entity_id),
 								disabled: !o
-							}), _e(t, k)] })
-						}, `${e.id}-${Me}`)
+							}), ge(t, A)] })
+						}, `${e.id}-${je}`)
 					] }, e.id))
 				]
 			}),
-			je.length > 0 && i && /* @__PURE__ */ (0, _.jsxs)("section", {
+			Ae.length > 0 && i && /* @__PURE__ */ (0, _.jsxs)("section", {
 				className: "missing-entities",
 				"aria-label": "Missing entities",
 				children: [
@@ -14727,14 +14748,14 @@ function D({ adapter: e, onBack: t }) {
 						children: "Needs attention"
 					}), /* @__PURE__ */ (0, _.jsx)("h2", { children: "Missing entities" })] }),
 					/* @__PURE__ */ (0, _.jsx)("p", { children: "These configured entities are no longer present in Home Assistant. Their HomeOS settings have been preserved. Choose a replacement only when it is the same logical device." }),
-					/* @__PURE__ */ (0, _.jsx)("ul", { children: je.map((e) => {
+					/* @__PURE__ */ (0, _.jsx)("ul", { children: Ae.map((e) => {
 						let t = e.split(".")[0], n = i.entities.filter((e) => e.entity_id.split(".")[0] === t);
 						return /* @__PURE__ */ (0, _.jsxs)("li", { children: [
 							/* @__PURE__ */ (0, _.jsx)("code", { children: e }),
 							/* @__PURE__ */ (0, _.jsxs)("select", {
 								"aria-label": `Replacement for ${e}`,
-								value: Ce[e] ?? "",
-								onChange: (t) => we((n) => ({
+								value: Se[e] ?? "",
+								onChange: (t) => Ce((n) => ({
 									...n,
 									[e]: t.target.value
 								})),
@@ -14745,7 +14766,7 @@ function D({ adapter: e, onBack: t }) {
 								}), n.map((e) => /* @__PURE__ */ (0, _.jsxs)("option", {
 									value: e.entity_id,
 									children: [
-										_e(e, k),
+										ge(e, A),
 										" · ",
 										e.entity_id
 									]
@@ -14754,37 +14775,37 @@ function D({ adapter: e, onBack: t }) {
 							/* @__PURE__ */ (0, _.jsx)("button", {
 								type: "button",
 								onClick: () => Be(e),
-								disabled: !o || !Ce[e],
+								disabled: !o || !Se[e],
 								children: "Replace"
 							})
 						] }, e);
 					}) })
 				]
 			}),
-			Oe.length === 0 ? /* @__PURE__ */ (0, _.jsx)("section", {
+			De.length === 0 ? /* @__PURE__ */ (0, _.jsx)("section", {
 				className: "entity-list",
 				"aria-label": "Entities",
 				children: /* @__PURE__ */ (0, _.jsx)("p", {
 					className: "empty-state",
 					children: "No entities match these filters."
 				})
-			}) : /* @__PURE__ */ (0, _.jsx)(E, {
+			}) : /* @__PURE__ */ (0, _.jsx)(D, {
 				className: "entity-list",
-				items: Oe,
+				items: De,
 				itemHeight: 112,
 				mobileItemHeight: 208,
 				height: 720,
 				ariaLabel: "Entities",
 				getKey: (e) => e.entity_id,
 				renderItem: (t, n) => {
-					let r = k ? ve(t, k) : void 0, i = !k || ye(t, k, Te);
+					let r = A ? _e(t, A) : void 0, i = !A || ve(t, A, we);
 					return /* @__PURE__ */ (0, _.jsxs)("article", {
 						className: `entity-row ${i ? "" : "excluded"}`,
 						children: [
 							/* @__PURE__ */ (0, _.jsxs)("div", {
 								className: "entity-identity",
 								children: [
-									/* @__PURE__ */ (0, _.jsx)("strong", { children: _e(t, k) }),
+									/* @__PURE__ */ (0, _.jsx)("strong", { children: ge(t, A) }),
 									/* @__PURE__ */ (0, _.jsx)("code", { children: t.entity_id }),
 									e.getEntity(t.entity_id)?.state === "unavailable" && /* @__PURE__ */ (0, _.jsx)("span", {
 										className: "unavailable-state",
@@ -14796,7 +14817,7 @@ function D({ adapter: e, onBack: t }) {
 								className: "rename",
 								children: ["HomeOS name", /* @__PURE__ */ (0, _.jsx)("input", {
 									value: r?.displayName ?? "",
-									onChange: (e) => Pe(t.entity_id, { displayName: e.target.value }),
+									onChange: (e) => Ne(t.entity_id, { displayName: e.target.value }),
 									placeholder: "Use HA name",
 									disabled: !o
 								})]
@@ -14805,7 +14826,7 @@ function D({ adapter: e, onBack: t }) {
 								type: "button",
 								className: "include-button",
 								"aria-pressed": i,
-								onClick: () => Pe(t.entity_id, { included: !i }),
+								onClick: () => Ne(t.entity_id, { included: !i }),
 								disabled: !o,
 								children: i ? "Included" : "Excluded"
 							}),
@@ -14820,25 +14841,25 @@ function D({ adapter: e, onBack: t }) {
 								className: "reorder",
 								children: [/* @__PURE__ */ (0, _.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${_e(t, k)} up`,
-									onClick: () => M(t.entity_id, -1),
+									"aria-label": `Move ${ge(t, A)} up`,
+									onClick: () => N(t.entity_id, -1),
 									disabled: !o || n === 0,
 									children: "↑"
 								}), /* @__PURE__ */ (0, _.jsx)("button", {
 									type: "button",
-									"aria-label": `Move ${_e(t, k)} down`,
-									onClick: () => M(t.entity_id, 1),
-									disabled: !o || n === Oe.length - 1,
+									"aria-label": `Move ${ge(t, A)} down`,
+									onClick: () => N(t.entity_id, 1),
+									disabled: !o || n === De.length - 1,
 									children: "↓"
 								})]
 							})
 						]
 					}, t.entity_id);
 				}
-			}, Me),
+			}, je),
 			/* @__PURE__ */ (0, _.jsxs)("div", {
 				className: "save-bar",
-				children: [/* @__PURE__ */ (0, _.jsxs)("span", { children: [Oe.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, _.jsx)("button", {
+				children: [/* @__PURE__ */ (0, _.jsxs)("span", { children: [De.length, " shown · rendered on demand"] }), /* @__PURE__ */ (0, _.jsx)("button", {
 					type: "button",
 					onClick: async () => {
 						if (n && o) {
@@ -14858,35 +14879,35 @@ function D({ adapter: e, onBack: t }) {
 		]
 	});
 }
+function ge(e, t) {
+	return (t ? _e(e, t)?.displayName : void 0) || e.name || e.original_name || e.entity_id;
+}
 function _e(e, t) {
-	return (t ? ve(e, t)?.displayName : void 0) || e.name || e.original_name || e.entity_id;
+	return t.entityOverrides[se(e, t.entityReferences)];
 }
-function ve(e, t) {
-	return t.entityOverrides[ce(e, t.entityReferences)];
-}
-function ye(e, t, n) {
-	let r = ve(e, t);
+function ve(e, t, n) {
+	let r = _e(e, t);
 	return r ? r.included : !(t.newDevicePolicy === "ask" && n.includes(e.entity_id));
 }
-function be(e) {
+function ye(e) {
 	return [...new Set(e.filter(Boolean))].sort();
 }
-function xe(e, t, n) {
+function be(e, t, n) {
 	let r = t.devices.find((t) => t.id === e.device_id), i = e.area_id ?? r?.area_id ?? void 0, a = t.areas.find((e) => e.area_id === i), o = n.getEntity(e.entity_id), s = typeof o?.attributes.device_class == "string" ? o.attributes.device_class : void 0;
 	return {
 		entityId: e.entity_id,
 		domain: e.entity_id.split(".")[0] ?? "",
-		labelIds: be([...e.labels ?? [], ...r?.labels ?? []]),
+		labelIds: ye([...e.labels ?? [], ...r?.labels ?? []]),
 		...i ? { areaId: i } : {},
 		...a?.floor_id ? { floorId: a.floor_id } : {},
 		...s ? { deviceClass: s } : {},
-		capabilities: ae(o)
+		capabilities: S(o)
 	};
 }
 // src/shell/phase-zero.css?inline
-var O = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
+var k = ":root{color:#17202a;background:#eef3f8;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:32px 20px 64px}header{margin-bottom:24px}h1{margin:4px 0 8px;font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:0}.eyebrow{color:#315c8c;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.mode,.status,section{border-radius:12px;margin:16px 0;padding:16px}.mode{font-weight:800}.mode.mock{color:#4b3100;background:#ffe29a;border:2px solid #986500}.mode.home-assistant{color:#063b2d;background:#bcebdc;border:2px solid #16805f}.status{background:#dbe9f8}section{background:#fff;box-shadow:0 2px 12px #243b5314}dl{gap:8px;display:grid}dl div{grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;display:grid}dt{text-transform:capitalize;font-weight:700}dd{overflow-wrap:anywhere;margin:0}label{margin:12px 0 6px;font-weight:700;display:block}input,textarea,button{font:inherit;min-height:44px}input,textarea{border:1px solid #718096;border-radius:8px;width:100%;padding:10px}textarea{resize:vertical;min-height:90px}button{color:#fff;cursor:pointer;background:#1769aa;border:0;border-radius:8px;margin-top:12px;padding:8px 16px;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-offset:2px;outline:3px solid #f09d25}.actions{flex-wrap:wrap;gap:12px;display:flex}@media (width<=520px){dl div{grid-template-columns:1fr;gap:2px}main{padding:20px 12px 48px}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}";
 // src/shell/PhaseZeroPanel.tsx
-function Se({ adapter: e, onBack: t }) {
+function xe({ adapter: e, onBack: t }) {
 	let [, n] = (0, l.useState)(0), [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(""), [f, p] = (0, l.useState)(""), [m, h] = (0, l.useState)("Loading Phase 0 diagnostics…");
 	(0, l.useEffect)(() => e.subscribe(() => n((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		let t = !0;
@@ -14922,7 +14943,7 @@ function Se({ adapter: e, onBack: t }) {
 		h(r.success ? `${t} accepted; verify confirmed state for ${f}.` : `${t} failed: ${r.error}`);
 	}, y = e.getStates(), b = e.getEntity(f);
 	return /* @__PURE__ */ (0, _.jsxs)("main", { children: [
-		/* @__PURE__ */ (0, _.jsx)("style", { children: O }),
+		/* @__PURE__ */ (0, _.jsx)("style", { children: k }),
 		/* @__PURE__ */ (0, _.jsxs)("header", { children: [
 			t && /* @__PURE__ */ (0, _.jsx)("button", {
 				type: "button",
@@ -15038,26 +15059,26 @@ function Se({ adapter: e, onBack: t }) {
 	] });
 }
 // src/themes/theme.ts
-var Ce = {
+var Se = {
 	theme: "system",
 	glass: "full"
 };
-function we(e) {
+function Ce(e) {
 	let t = document.documentElement;
 	t.dataset.homeosTheme = e.theme, t.dataset.homeosGlass = e.glass;
 }
 // src/shell/shell.css?inline
-var Te = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings,.app-devices{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
+var we = ":root,.homeos-shell,.homeos-route-root{color:var(--text-primary);background:var(--wallpaper);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--radius-card:24px;--radius-icon:22%;--touch-target:44px;--transition:.22s;--blur:20px;--text-primary:#f7fbff;--text-secondary:#c5d2e1;--text-muted:#91a2b5;--accent:#84caff;--accent-strong:#2599ed;--focus:#ffd166;--surface:#11213794;--surface-strong:#111f32c7;--edge:#fff3;--wallpaper:radial-gradient(circle at 20% 5%, #275883 0, transparent 38%), radial-gradient(circle at 90% 35%, #5b396e 0, transparent 35%), linear-gradient(145deg, #071522, #18263d 70%, #111827);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,sans-serif}:root[data-homeos-theme=light],.homeos-shell[data-homeos-theme=light],.homeos-route-root[data-homeos-theme=light]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:light){:root[data-homeos-theme=system],.homeos-shell[data-homeos-theme=system],.homeos-route-root[data-homeos-theme=system]{--text-primary:#132034;--text-secondary:#3f5269;--text-muted:#65788f;--surface:#ffffff9e;--surface-strong:#ffffffdb;--edge:#ffffffbf;--wallpaper:radial-gradient(circle at 20% 5%,#b9e1ff 0,transparent 40%),radial-gradient(circle at 90% 30%,#e8c8ef 0,transparent 38%),linear-gradient(145deg,#eef7ff,#d8e6f7);--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}:root[data-homeos-glass=reduced],.homeos-shell[data-homeos-glass=reduced],.homeos-route-root[data-homeos-glass=reduced]{--blur:8px;--surface:#142337d1}:root[data-homeos-glass=opaque],.homeos-shell[data-homeos-glass=opaque],.homeos-route-root[data-homeos-glass=opaque]{--blur:0px;--surface:#182a41;--surface-strong:#122136}:root[data-homeos-wallpaper=aurora]{--wallpaper:radial-gradient(circle at 12% 10%,#1a8f85 0,transparent 42%),radial-gradient(circle at 85% 30%,#694f9e 0,transparent 38%),linear-gradient(145deg,#071d29,#16263e)}:root[data-homeos-wallpaper=sunset]{--wallpaper:radial-gradient(circle at 75% 12%,#d46b66 0,transparent 42%),radial-gradient(circle at 18% 45%,#6b3c73 0,transparent 42%),linear-gradient(145deg,#20152b,#17243b)}:root[data-homeos-wallpaper=midnight]{--wallpaper:radial-gradient(circle at 50% -10%,#263f64 0,transparent 45%),linear-gradient(160deg,#050a12,#101b2d 70%,#070b14)}*{box-sizing:border-box}body{min-width:320px;min-height:100vh;margin:0}.homeos-route-root{min-height:100vh;color:var(--text-primary);background:var(--wallpaper)}button,input,textarea{font:inherit}button{min-height:var(--touch-target)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.homeos-shell{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);transition:color var(--transition), background var(--transition);background-attachment:fixed}.skip-link{z-index:20;color:#111;background:#fff;border-radius:12px;padding:10px 14px;position:fixed;top:8px;left:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}.sidebar{z-index:10;background:var(--surface-strong);border-right:1px solid var(--edge);width:92px;-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);flex-direction:column;align-items:center;gap:28px;padding:24px 12px;display:flex;position:fixed;inset:0 auto 0 0}.brand-mark{border-radius:var(--radius-icon);color:#07223a;background:linear-gradient(145deg,#91d4ff,#278ad0);place-items:center;width:48px;height:48px;font-size:1.35rem;font-weight:900;display:grid;box-shadow:inset 0 1px #fffa,0 10px 30px #00152d66}.sidebar nav{gap:12px;width:100%;display:grid}.sidebar button,.bottom-nav button{color:var(--text-secondary);cursor:pointer;transition:background var(--transition),color var(--transition),transform var(--transition);background:0 0;border:0;border-radius:16px}.sidebar button{justify-items:center;gap:4px;padding:9px 4px;font-size:.72rem;display:grid}.sidebar button span:first-child{font-size:1.35rem}.sidebar button.active,.bottom-nav button.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text-primary)}.connection-dot{color:var(--text-muted);text-align:center;justify-items:center;gap:6px;margin-top:auto;font-size:.65rem;display:grid}.connection-dot span{background:#f1bc57;border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 4px #f1bc5722}.connection-dot.online span{background:#6ee7a8;box-shadow:0 0 0 4px #6ee7a822}.shell-content{width:min(1180px,100%);margin-inline:auto;padding:clamp(18px,4vw,48px)}.hero{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;font-size:.72rem;font-weight:800}.hero h1{letter-spacing:-.055em;margin:0;font-size:clamp(2.4rem,7vw,5rem);line-height:.98}.hero p:last-child{color:var(--text-secondary);font-size:clamp(1rem,2vw,1.2rem)}.glass-surface{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur)) saturate(145%);backdrop-filter:blur(var(--blur)) saturate(145%);padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff1f,0 20px 60px #0010202e}.glass-surface:before{content:\"\";pointer-events:none;background:linear-gradient(145deg,#ffffff14,#0000 38%);position:absolute;inset:0}.summary{justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px;display:flex}.manage-callout{border:1px solid var(--edge);background:var(--surface);width:100%;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px;padding:16px 20px;display:flex}.manage-callout span:first-child{gap:3px;display:grid}.manage-callout small{color:var(--text-secondary)}.summary h2,.settings-shell h2{margin:4px 0 0;font-size:clamp(1.45rem,3vw,2rem)}.status-chip,.phase-label{border:1px solid var(--edge);color:var(--text-secondary);background:#ffffff0e;border-radius:999px;padding:7px 11px;font-size:.75rem}.section-heading{justify-content:space-between;align-items:end;margin-bottom:18px;display:flex}.section-heading h2{margin:0;font-size:1.8rem}.section-heading>span{color:var(--text-muted)}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.app-tile{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);min-height:190px;color:var(--text-primary);text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));transition:transform var(--transition),background var(--transition);flex-direction:column;align-items:flex-start;gap:8px;padding:20px;display:flex;position:relative}.app-tile:hover{background:color-mix(in srgb,var(--surface) 85%,white 15%);transform:translateY(-3px)}.app-icon{border-radius:var(--radius-icon);color:#fff;background:linear-gradient(145deg,#86d5ff,#267fc4);place-items:center;width:58px;height:58px;margin-bottom:8px;font-size:1.8rem;display:grid;box-shadow:inset 0 1px #fff9,0 12px 25px #00142a55}.app-climate,.app-energy{background:linear-gradient(145deg,#ffbc76,#e45f56)}.app-sensors,.app-scenes{background:linear-gradient(145deg,#bf9cff,#7655cc)}.app-switches,.app-settings,.app-devices{background:linear-gradient(145deg,#d5dce5,#768599)}.app-security,.app-access{background:linear-gradient(145deg,#8fe0bd,#238a75)}.app-cameras,.app-media{background:linear-gradient(145deg,#ff9bc1,#b83f77)}.app-name{font-size:1.05rem;font-weight:800}.app-description{color:var(--text-secondary);font-size:.82rem;line-height:1.35}.phase-label{margin-top:auto;padding:4px 8px;font-size:.65rem}.settings-shell{max-width:850px}.settings-shell>.glass-surface{margin-bottom:18px}.settings-shell fieldset{border:0;margin:24px 0 0;padding:0}.settings-shell legend{margin-bottom:10px;font-weight:750}.segmented{border:1px solid var(--edge);background:#00000016;border-radius:16px;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;display:grid}.segmented button{color:var(--text-secondary);text-transform:capitalize;cursor:pointer;background:0 0;border:0;border-radius:12px}.segmented button[aria-pressed=true]{background:var(--surface-strong);color:var(--text-primary);box-shadow:0 4px 16px #0010202b}.row-action{border:1px solid var(--edge);width:100%;color:var(--text-primary);cursor:pointer;text-align:left;background:#ffffff0a;border-radius:16px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 14px;display:flex}.version{color:var(--text-muted);font-size:.78rem}.bottom-nav{display:none}.fatal-error{background:var(--wallpaper);min-height:100vh;color:var(--text-primary);place-content:center;padding:32px;display:grid}.back-button{color:inherit;background:0 0;border:1px solid;margin:0 0 20px}.manager-shell{min-height:100vh;color:var(--text-primary);background:var(--wallpaper);padding:clamp(24px,5vw,64px)}.manager-shell>.hero{margin-bottom:20px}.manager-status,.manager-tools,.group-editor,.entity-list,.save-bar{max-width:1180px;margin-inline:auto}.manager-status{color:var(--text-secondary)}.manager-tools,.group-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));margin-bottom:16px;padding:20px}.manager-tools{grid-template-columns:minmax(240px,1fr) auto;align-items:end;gap:16px;display:grid}.manager-tools label,.rename{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools input,.group-create input,.rename input{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#0002;border-radius:12px;padding:10px 12px}.group-editor h2{margin:4px 0 16px}.group-create{gap:8px;display:flex}.group-create input{flex:1}.group-create button,.save-bar button{background:var(--accent-strong);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:800}.group-editor details{border-top:1px solid var(--edge);padding:12px 0}.group-editor summary{cursor:pointer;font-weight:800}.group-editor summary span{color:var(--text-muted)}.membership-grid{grid-template-columns:repeat(3,1fr);gap:8px;max-height:280px;padding:12px 0;display:grid;overflow:auto}.membership-grid label{align-items:center;gap:8px;font-size:.8rem;display:flex}.entity-list{gap:8px;padding-bottom:88px;display:grid}.entity-row{border:1px solid var(--edge);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:14px 16px;display:grid}.entity-row.excluded{opacity:.68}.entity-identity{gap:4px;min-width:0;display:grid}.entity-identity code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.include-button,.reorder button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.include-button[aria-pressed=true]{background:#2d9d6d55}.reorder{gap:5px;display:flex}.reorder button{width:44px}.save-bar{z-index:12;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:space-between;align-items:center;padding:12px 16px;display:flex;position:fixed;inset:auto 20px 18px;box-shadow:0 14px 40px #0006}.manager-status,.policy-editor{max-width:1180px;margin-inline:auto}.manager-tools{grid-template-columns:repeat(4,minmax(140px,1fr))}.manager-tools label,.policy-editor label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.manager-tools select,.policy-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.bulk-actions{gap:8px;display:flex}.bulk-actions button,.policy-editor button{border:1px solid var(--edge);min-height:44px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:8px 12px}.policy-editor{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr 180px 180px 1fr auto;align-items:end;gap:16px;margin-bottom:16px;padding:20px;display:grid}.policy-editor h2{margin:4px 0 0}.rule-preview{display:grid}.rule-preview strong{font-size:1.7rem}.rule-preview span,.policy-editor>p{color:var(--text-secondary);font-size:.78rem}.policy-editor ul,.policy-editor>p{grid-column:1/-1}.new-device-policy{border:1px solid var(--edge);border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));grid-template-columns:1fr minmax(220px,280px);align-items:end;gap:16px;margin:0 auto 16px;padding:20px;display:grid}.new-device-policy h2{margin:4px 0 0}.new-device-policy label{gap:6px;font-size:.78rem;font-weight:700;display:grid}.new-device-policy select{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px;padding:10px 12px}.new-device-policy>p,.new-entity-list{grid-column:1/-1}.new-device-policy>p{color:var(--text-secondary);margin:0;font-size:.82rem}.new-entity-list{gap:8px;display:grid}.new-entity-list article{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px 0;display:grid}.new-entity-list span{gap:3px;min-width:0;display:grid}.new-entity-list code{color:var(--text-muted);text-overflow:ellipsis;overflow:hidden}.new-entity-list button{border:1px solid var(--edge);min-height:40px;color:var(--text-primary);background:#ffffff0d;border-radius:12px;padding:7px 11px}.missing-entities{border-radius:var(--radius-card);background:var(--surface);max-width:1180px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border:1px solid #d99a3d88;margin:0 auto 16px;padding:20px}.missing-entities h2{margin:4px 0 8px}.missing-entities p{color:var(--text-secondary)}.missing-entities code{color:var(--text-primary)}@media (width<=1023px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manager-tools,.policy-editor{grid-template-columns:repeat(2,1fr)}}@media (width<=599px){.shell-content{width:100%;margin:0;padding:18px 12px 88px}.hero h1{font-size:3rem}.summary{flex-direction:column;align-items:flex-start}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app-tile{min-height:170px;padding:16px}.app-icon{width:52px;height:52px}.segmented{grid-template-columns:1fr}.manager-shell{padding:24px 12px 100px}.manager-tools,.policy-editor,.new-device-policy{grid-template-columns:1fr}.policy-editor ul,.policy-editor>p,.new-device-policy>p,.new-entity-list{grid-column:1}.new-entity-list article{grid-template-columns:1fr 1fr}.new-entity-list article span{grid-column:1/-1}.entity-row{grid-template-columns:1fr auto}.rename{grid-column:1/-1}.membership-grid{grid-template-columns:1fr}.save-bar{inset:auto 10px 10px}.save-bar span{font-size:.72rem}}.entity-row{grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto auto auto}.include-button,.reset-button,.reorder button{min-height:44px}.reset-button{border:1px solid var(--edge);color:var(--text-primary);background:#ffffff0b;border-radius:12px}.unavailable-state{background:#a94a4555;border-radius:999px;width:max-content;padding:2px 7px;font-size:.7rem;font-weight:800}.missing-entities ul{gap:8px;padding:0;list-style:none;display:grid}.missing-entities li{grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) auto;align-items:center;gap:10px;display:grid}.missing-entities select,.missing-entities button{border:1px solid var(--edge);background:var(--surface-strong);min-height:44px;color:var(--text-primary);border-radius:12px}@media (width<=599px){.entity-row{grid-template-columns:1fr auto}.missing-entities li{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.virtual-list{overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;overflow:auto}.virtual-list:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.virtual-list-space{width:100%;position:relative}.virtual-list-item{padding-bottom:8px;position:absolute;inset:0 0 auto}.entity-list.virtual-list{max-width:1180px;margin-inline:auto;padding-bottom:0;display:block}.entity-list .entity-row{min-height:100%}.membership-grid.virtual-list{padding:0;display:block}.membership-grid .virtual-list-item{padding:4px 0}.membership-grid .virtual-list-item label{min-height:40px;padding:0 4px}";
 // src/home-screen/folder-management.ts
-function Ee(e) {
+function Te(e) {
 	return new Set(e.items.flatMap((e) => e.type === "folder" ? e.appIds : []));
 }
-function k(e) {
-	let t = Ee(e);
+function A(e) {
+	let t = Te(e);
 	return e.items.filter((e) => e.type !== "app" || !t.has(e.appId));
 }
-function De(e, t, n, r, i) {
-	let a = e.pages.find((e) => e.id === t), o = r.trim(), s = a ? Ee(a) : /* @__PURE__ */ new Set(), c = a?.items.filter((t) => t.type === "app" && !e.dock.includes(t.id) && !s.has(t.appId)) ?? [], l = [...new Set(i)].filter((e) => c.some((t) => t.appId === e)), u = c.find((e) => e.appId === l[0]);
+function Ee(e, t, n, r, i) {
+	let a = e.pages.find((e) => e.id === t), o = r.trim(), s = a ? Te(a) : /* @__PURE__ */ new Set(), c = a?.items.filter((t) => t.type === "app" && !e.dock.includes(t.id) && !s.has(t.appId)) ?? [], l = [...new Set(i)].filter((e) => c.some((t) => t.appId === e)), u = c.find((e) => e.appId === l[0]);
 	if (!a || !o || !u || l.length === 0 || a.items.some((e) => e.id === n)) return e;
 	let d = {
 		id: n,
@@ -15066,28 +15087,28 @@ function De(e, t, n, r, i) {
 		appIds: l,
 		position: { ...u.position }
 	};
-	return Me(e, {
+	return je(e, {
 		...a,
 		items: [...a.items, d]
 	});
 }
-function Oe(e, t, n, r) {
+function De(e, t, n, r) {
 	let i = r.trim();
-	return i ? je(e, t, n, (e) => ({
+	return i ? Ae(e, t, n, (e) => ({
 		...e,
 		name: i
 	})) : e;
 }
-function A(e, t, n) {
+function j(e, t, n) {
 	let r = e.pages.find((e) => e.id === t);
-	return !r || !r.items.some((e) => e.id === n && e.type === "folder") ? e : Me(e, {
+	return !r || !r.items.some((e) => e.id === n && e.type === "folder") ? e : je(e, {
 		...r,
 		items: r.items.filter((e) => e.id !== n)
 	});
 }
-function ke(e, t, n, r) {
+function Oe(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t), a = i?.items.some((t) => t.type === "app" && t.appId === r && !e.dock.includes(t.id));
-	return !i || !a ? e : Me(e, {
+	return !i || !a ? e : je(e, {
 		...i,
 		items: i.items.map((e) => e.type === "folder" && e.id !== n ? {
 			...e,
@@ -15098,14 +15119,14 @@ function ke(e, t, n, r) {
 		appIds: [...e.appIds, r]
 	});
 }
-function Ae(e, t, n, r) {
-	return je(e, t, n, (e) => ({
+function ke(e, t, n, r) {
+	return Ae(e, t, n, (e) => ({
 		...e,
 		appIds: e.appIds.filter((e) => e !== r)
 	}));
 }
-function j(e, t, n, r, i) {
-	return je(e, t, n, (e) => {
+function M(e, t, n, r, i) {
+	return Ae(e, t, n, (e) => {
 		let t = e.appIds.indexOf(r), n = i === "up" ? t - 1 : t + 1;
 		if (t < 0 || n < 0 || n >= e.appIds.length) return e;
 		let a = [...e.appIds];
@@ -15115,11 +15136,11 @@ function j(e, t, n, r, i) {
 		};
 	});
 }
-function je(e, t, n, r) {
+function Ae(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t);
-	return !i || !i.items.some((e) => e.id === n && e.type === "folder") ? e : Me(e, i, n, r);
+	return !i || !i.items.some((e) => e.id === n && e.type === "folder") ? e : je(e, i, n, r);
 }
-function Me(e, t, n, r) {
+function je(e, t, n, r) {
 	let i = n && r ? {
 		...t,
 		items: t.items.map((e) => e.id === n && e.type === "folder" ? r(e) : e)
@@ -15130,18 +15151,18 @@ function Me(e, t, n, r) {
 	};
 }
 // src/home-screen/layout-engine.ts
-function Ne(e) {
+function Me(e) {
 	return e < 600 ? 4 : e < 1024 ? 6 : e < 1440 ? 8 : 12;
 }
-function Pe(e, t) {
+function Ne(e, t) {
 	return e.x < t.x + t.width && e.x + e.width > t.x && e.y < t.y + t.height && e.y + e.height > t.y;
 }
-function M(e, t, n, r) {
-	return He(t, n) && !e.some((e) => e.id !== r && Pe(e.position, t));
+function N(e, t, n, r) {
+	return He(t, n) && !e.some((e) => e.id !== r && Ne(e.position, t));
 }
-function Fe(e, t, n, r, i) {
+function Pe(e, t, n, r, i) {
 	let a = Ve(n, r);
-	if (!We(a, i) && M(e, a, r, t.id)) return Ue(t, a);
+	if (!We(a, i) && N(e, a, r, t.id)) return Ue(t, a);
 	let o = Math.max(a.y + e.length * 4 + 8, 16);
 	for (let n = 1; n <= o + r; n += 1) {
 		let s = [];
@@ -15151,7 +15172,7 @@ function Fe(e, t, n, r, i) {
 			y: e
 		});
 		s.sort((e, t) => e.y - t.y || e.x - t.x);
-		let c = s.find((n) => !We(n, i) && M(e, n, r, t.id));
+		let c = s.find((n) => !We(n, i) && N(e, n, r, t.id));
 		if (c) return Ue(t, c);
 	}
 	return Ue(t, {
@@ -15160,30 +15181,30 @@ function Fe(e, t, n, r, i) {
 		y: o + 1
 	});
 }
-function Ie(e, t, n) {
+function Fe(e, t, n) {
 	return [...e].sort((e, t) => e.position.y - t.position.y || e.position.x - t.position.x || e.id.localeCompare(t.id)).reduce((e, r) => {
 		let i = Math.min(r.position.width, n), a = Math.max(1, t - r.position.width), o = Math.max(0, n - i), s = Math.round(r.position.x / a * o);
-		return [...e, Fe(e, r, {
+		return [...e, Pe(e, r, {
 			...r.position,
 			x: s,
 			width: i
 		}, n)];
 	}, []);
 }
-function Le(e, t, n, r) {
+function Ie(e, t, n, r) {
 	let i = e.find((e) => e.id === t);
 	if (!i) return [...e];
-	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = Fe(e, i, {
+	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = Pe(e, i, {
 		...i.position,
 		x: i.position.x + a[0],
 		y: i.position.y + a[1]
 	}, r, i.position);
 	return e.map((e) => e.id === t ? o : e);
 }
-function N(e, t, n, r, i) {
+function Le(e, t, n, r, i) {
 	let a = e.find((e) => e.id === t);
 	if (!a) return [...e];
-	let o = Fe(e, a, {
+	let o = Pe(e, a, {
 		...a.position,
 		x: n,
 		y: r
@@ -15209,7 +15230,7 @@ function Be(e, t, n, r, i) {
 		width: n,
 		height: r
 	}, i);
-	return M(e, o, i, t) ? e.map((e) => e.id === t ? Ue(a, o) : e) : [...e];
+	return N(e, o, i, t) ? e.map((e) => e.id === t ? Ue(a, o) : e) : [...e];
 }
 function Ve(e, t) {
 	let n = Math.max(1, Math.min(Math.trunc(e.width), t)), r = Math.max(1, Math.min(Math.trunc(e.height), 12));
@@ -15292,7 +15313,7 @@ function Ye(e, t, n, r, i) {
 	if (n === r) return e;
 	let a = e.pages.find((e) => e.id === n), o = e.pages.find((e) => e.id === r), s = a?.items.find((e) => e.id === t);
 	if (!a || !o || !s || e.dock.includes(t)) return e;
-	let c = Fe(o.items, s, s.position, i);
+	let c = Pe(o.items, s, s.position, i);
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === n ? {
@@ -15310,7 +15331,7 @@ function Xe(e, t, n) {
 	if (!r || i.length === e.pages.length) return e;
 	let a = i[0], o = r.items.reduce((e, t) => ({
 		...e,
-		items: [...e.items, Fe(e.items, t, t.position, n)]
+		items: [...e.items, Pe(e.items, t, t.position, n)]
 	}), a);
 	return {
 		...e,
@@ -15333,7 +15354,7 @@ function Ze(e, t, n, r, i) {
 		appId: r,
 		position: o
 	};
-	return et(e, t, [...a.items, Fe(a.items, s, o, i)]);
+	return et(e, t, [...a.items, Pe(a.items, s, o, i)]);
 }
 function Qe(e, t) {
 	let n = e.pages.flatMap((e) => e.items).find((e) => e.id === t);
@@ -15416,7 +15437,7 @@ function it({ configuration: e, adapter: t, interactive: n }) {
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
 	});
-	let m = i.state === "unavailable" || i.state === "unknown", h = ae(i).includes("brightness"), g = !n || m || o, v = () => void c({
+	let m = i.state === "unavailable" || i.state === "unknown", h = S(i).includes("brightness"), g = !n || m || o, v = () => void c({
 		domain: "light",
 		service: i.state === "on" ? "turn_off" : "turn_on",
 		target: { entity_id: r }
@@ -15778,7 +15799,7 @@ function gt(e, t, n, r, i) {
 		widgetType: r.id,
 		configuration: structuredClone(r.defaultConfiguration),
 		position: o
-	}, c = Fe(a.items, s, o, i);
+	}, c = Pe(a.items, s, o, i);
 	return xt(e, t, [...a.items, c]);
 }
 function _t(e, t, n, r, i) {
@@ -15815,10 +15836,10 @@ function xt(e, t, n) {
 var St = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .launcher-button .app-icon,.home-layout.editing .folder-icon{outline:1px dashed var(--focus);outline-offset:4px}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging{z-index:4;cursor:grabbing;opacity:.62;transform:scale(.96)}.home-grid.is-dragging{outline:2px solid var(--focus);outline-offset:6px;border-radius:18px}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.edit-toolbar{z-index:8;border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex;position:sticky;top:12px}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.home-widget.dragging{z-index:4;opacity:.62;transform:scale(.98)}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:96px;gap:10px}.launcher-button .app-icon{width:50px;height:50px}.home-dock{margin-bottom:14px;position:relative}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}}";
 // src/home-screen/HomeScreen.tsx
 function Ct({ adapter: e, apps: t, onOpenApp: n }) {
-	let [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(!1), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(), [f, p] = (0, l.useState)(), [m, h] = (0, l.useState)(), [g, v] = (0, l.useState)([]), [b, ee] = (0, l.useState)("main"), [x, te] = (0, l.useState)(!1), [ne, re] = (0, l.useState)("Loading layout…"), [ie, ae] = (0, l.useState)(() => window.innerWidth), [S, C] = (0, l.useState)(), [oe, se] = (0, l.useState)(""), [ce, w] = (0, l.useState)(""), [le, ue] = (0, l.useState)(""), [de, fe] = (0, l.useState)([]), [pe, T] = (0, l.useState)(), [me, E] = (0, l.useState)(""), [ge, D] = (0, l.useState)(), _e = (0, l.useRef)(null), ve = (0, l.useRef)(void 0), ye = (0, l.useRef)(void 0), be = (0, l.useRef)(!1), xe = (0, l.useMemo)(() => Ge(t), [t]);
+	let [r, i] = (0, l.useState)(), [a, o] = (0, l.useState)(!1), [s, c] = (0, l.useState)(), [u, d] = (0, l.useState)(), [f, p] = (0, l.useState)(), [m, h] = (0, l.useState)(), [g, v] = (0, l.useState)([]), [b, ee] = (0, l.useState)("main"), [x, te] = (0, l.useState)(!1), [ne, re] = (0, l.useState)("Loading layout…"), [ie, S] = (0, l.useState)(() => window.innerWidth), [C, w] = (0, l.useState)(), [ae, oe] = (0, l.useState)(""), [se, T] = (0, l.useState)(""), [ce, le] = (0, l.useState)(""), [ue, de] = (0, l.useState)([]), [fe, E] = (0, l.useState)(), [pe, D] = (0, l.useState)(""), [he, O] = (0, l.useState)(), ge = (0, l.useRef)(null), _e = (0, l.useRef)(void 0), ve = (0, l.useRef)(void 0), ye = (0, l.useRef)(!1), be = (0, l.useMemo)(() => Ge(t), [t]);
 	if ((0, l.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
-			let n = e.configuration.profiles[e.configuration.activeProfileId], r = jt(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : xe);
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = jt(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : be);
 			if (i(e), o(t.isAdmin), c(structuredClone(r)), d(structuredClone(r)), n) {
 				let e = {
 					...n.appearance,
@@ -15826,10 +15847,10 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 				};
 				p(structuredClone(e)), h(structuredClone(e));
 			}
-			ee(r.pages[0]?.id ?? "main"), w(r.pages[0]?.name ?? "Home"), re(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
+			ee(r.pages[0]?.id ?? "main"), T(r.pages[0]?.name ?? "Home"), re(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
 		}).catch((e) => re(`Could not load layout: ${Nt(e)}`));
-	}, [e, xe]), (0, l.useEffect)(() => {
-		let e = () => ae(window.innerWidth);
+	}, [e, be]), (0, l.useEffect)(() => {
+		let e = () => S(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
 	}, []), (0, l.useEffect)(() => {
 		f && (document.documentElement.dataset.homeosWallpaper = f.wallpaper);
@@ -15838,48 +15859,48 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 		role: "status",
 		children: ne
 	});
-	let O = s.pages.find((e) => e.id === b) ?? s.pages[0], Se = Ne(ie), Ce = Ie(k(O), 4, Se), we = new Set(s.dock), Te = Ce.filter((e) => !we.has(e.id)), Oe = s.pages.flatMap((e) => e.items), ke = s.dock.map((e) => Oe.find((t) => t.id === e)).filter((e) => !!e), Ae = (e) => {
+	let k = s.pages.find((e) => e.id === b) ?? s.pages[0], xe = Me(ie), Se = Fe(A(k), 4, xe), Ce = new Set(s.dock), we = Se.filter((e) => !Ce.has(e.id)), De = s.pages.flatMap((e) => e.items), Oe = s.dock.map((e) => De.find((t) => t.id === e)).filter((e) => !!e), ke = (e) => {
 		v((e) => [...e.slice(-19), {
 			homeScreen: structuredClone(s),
 			appearance: structuredClone(f)
 		}]), c(e);
-	}, j = (e) => {
+	}, M = (e) => {
 		v((e) => [...e.slice(-19), {
 			homeScreen: structuredClone(s),
 			appearance: structuredClone(f)
 		}]), p(e);
-	}, je = (e, t) => {
-		let n = s.pages.map((n) => n.id === O.id ? {
+	}, Ae = (e, t) => {
+		let n = s.pages.map((n) => n.id === k.id ? {
 			...n,
-			items: Le(n.items, e, t, 4)
+			items: Ie(n.items, e, t, 4)
 		} : n);
-		Ae({
+		ke({
 			...s,
 			pages: n
 		});
-	}, Me = (e, t) => {
-		x && !t.target.closest(".launcher-moves") && (ve.current = {
+	}, je = (e, t) => {
+		x && !t.target.closest(".launcher-moves") && (_e.current = {
 			itemId: e,
 			pointerId: t.pointerId,
 			startX: t.clientX,
 			startY: t.clientY,
 			active: !1
 		});
-	}, Pe = (e) => {
-		let t = ve.current;
-		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), C(t.itemId), e.preventDefault()));
-	}, M = (e) => {
-		let t = ve.current;
-		if (ve.current = void 0, C(void 0), !t?.active || t.pointerId !== e.pointerId || !_e.current) return;
-		let n = _e.current.getBoundingClientRect(), r = window.getComputedStyle(_e.current), i = ze(Number.parseFloat(r.getPropertyValue("--home-row-height")), _e.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = Re(e.clientX, e.clientY, n, Se, 4, i), o = s.pages.map((e) => e.id === O.id ? {
+	}, Ne = (e) => {
+		let t = _e.current;
+		t && t.pointerId === e.pointerId && (!t.active && Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < 8 || (t.active = !0, e.currentTarget.setPointerCapture?.(e.pointerId), w(t.itemId), e.preventDefault()));
+	}, N = (e) => {
+		let t = _e.current;
+		if (_e.current = void 0, w(void 0), !t?.active || t.pointerId !== e.pointerId || !ge.current) return;
+		let n = ge.current.getBoundingClientRect(), r = window.getComputedStyle(ge.current), i = ze(Number.parseFloat(r.getPropertyValue("--home-row-height")), ge.current.querySelector(".home-launcher")?.getBoundingClientRect().height ?? 0, Number.parseFloat(r.rowGap || r.gap || "0")), a = Re(e.clientX, e.clientY, n, xe, 4, i), o = s.pages.map((e) => e.id === k.id ? {
 			...e,
-			items: N(e.items, t.itemId, a.x, a.y, 4)
+			items: Le(e.items, t.itemId, a.x, a.y, 4)
 		} : e);
-		Ae({
+		ke({
 			...s,
 			pages: o
 		}), re("Layout changed. Save to keep it.");
-	}, Fe = async () => {
+	}, Pe = async () => {
 		if (!r || !a) return;
 		re("Saving layout…");
 		let t = r.configuration.activeProfileId;
@@ -15908,51 +15929,51 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 		e && (c(e.homeScreen), p(e.appearance), v((e) => e.slice(0, -1)));
 	}, He = (e) => {
 		let t = s.pages.find((t) => t.id === e);
-		ee(e), w(t?.name ?? "");
+		ee(e), T(t?.name ?? "");
 	}, Ue = (e) => {
 		if (x || !a) return;
 		let t = window.setTimeout(() => {
-			be.current = !0, window.setTimeout(() => {
-				be.current = !1;
-			}, 750), te(!0), re("Editing home screen. Drag icons or use the accessible move controls."), ye.current = void 0;
+			ye.current = !0, window.setTimeout(() => {
+				ye.current = !1;
+			}, 750), te(!0), re("Editing home screen. Drag icons or use the accessible move controls."), ve.current = void 0;
 		}, 550);
-		ye.current = {
+		ve.current = {
 			pointerId: e.pointerId,
 			startX: e.clientX,
 			startY: e.clientY,
 			timer: t
 		};
 	}, We = (e) => {
-		let t = ye.current;
+		let t = ve.current;
 		if (!t || t.pointerId !== e.pointerId) return;
-		window.clearTimeout(t.timer), ye.current = void 0;
+		window.clearTimeout(t.timer), ve.current = void 0;
 		let n = e.clientX - t.startX, r = e.clientY - t.startY;
 		if (Math.abs(n) < 50 || Math.abs(n) <= Math.abs(r)) return;
-		be.current = !0, window.setTimeout(() => {
-			be.current = !1;
+		ye.current = !0, window.setTimeout(() => {
+			ye.current = !1;
 		}, 0);
-		let i = s.pages.findIndex((e) => e.id === O.id), a = s.pages[i + (n < 0 ? 1 : -1)];
+		let i = s.pages.findIndex((e) => e.id === k.id), a = s.pages[i + (n < 0 ? 1 : -1)];
 		a && He(a.id);
 	}, et = () => {
-		let e = oe.trim();
+		let e = ae.trim();
 		if (!e) return;
-		let t = he("page");
-		Ae(Ke(s, t, e)), ee(t), w(e), se("");
+		let t = me("page");
+		ke(Ke(s, t, e)), ee(t), T(e), oe("");
 	}, tt = () => {
-		let e = Xe(s, O.id, 4);
-		e !== s && (Ae(e), ee(e.pages[0].id), w(e.pages[0].name));
+		let e = Xe(s, k.id, 4);
+		e !== s && (ke(e), ee(e.pages[0].id), T(e.pages[0].name));
 	}, nt = (e, t) => {
-		Ae(Ye(s, e, O.id, t, 4)), re("Launcher moved. Save to keep it.");
-	}, rt = O.items.find((e) => e.id === pe && e.type === "folder"), it = Ee(O), at = O.items.filter((e) => e.type === "app" && !we.has(e.id) && !it.has(e.appId)), ot = () => {
-		let e = he("folder"), t = De(s, O.id, e, le, de);
-		t !== s && (Ae(t), T(e), E(le.trim()), ue(""), fe([]));
-	}, st = O.items.find((e) => e.id === ge && e.type === "widget"), ct = (e) => {
+		ke(Ye(s, e, k.id, t, 4)), re("Launcher moved. Save to keep it.");
+	}, rt = k.items.find((e) => e.id === fe && e.type === "folder"), it = Te(k), at = k.items.filter((e) => e.type === "app" && !Ce.has(e.id) && !it.has(e.appId)), ot = () => {
+		let e = me("folder"), t = Ee(s, k.id, e, ce, ue);
+		t !== s && (ke(t), E(e), D(ce.trim()), le(""), de([]));
+	}, st = k.items.find((e) => e.id === he && e.type === "widget"), ct = (e) => {
 		let t = mt(e);
 		if (!t) return;
-		let n = he("widget");
-		Ae(gt(s, O.id, n, t, 4)), D(n);
-	}, lt = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), ut = (e) => Ae(Ze(s, O.id, he("app"), e, 4)), dt = (e) => Ae(Qe(s, e)), ft = (e) => Ae($e(s, e, !s.dock.includes(e))), ht = (e) => {
-		be.current ? be.current = !1 : n(e);
+		let n = me("widget");
+		ke(gt(s, k.id, n, t, 4)), O(n);
+	}, lt = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), ut = (e) => ke(Ze(s, k.id, me("app"), e, 4)), dt = (e) => ke(Qe(s, e)), ft = (e) => ke($e(s, e, !s.dock.includes(e))), ht = (e) => {
+		ye.current ? ye.current = !1 : n(e);
 	};
 	return /* @__PURE__ */ (0, _.jsxs)("section", {
 		className: `home-layout ${x ? "editing" : ""}`,
@@ -15971,7 +15992,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					children: "Home screen"
 				}), /* @__PURE__ */ (0, _.jsx)("h2", {
 					id: "home-layout-title",
-					children: O.name
+					children: k.name
 				})] }), /* @__PURE__ */ (0, _.jsx)("button", {
 					type: "button",
 					className: "edit-layout",
@@ -15992,7 +16013,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 				children: s.pages.map((e) => /* @__PURE__ */ (0, _.jsx)("button", {
 					type: "button",
 					role: "tab",
-					"aria-selected": e.id === O.id,
+					"aria-selected": e.id === k.id,
 					onClick: () => He(e.id),
 					children: e.name
 				}, e.id))
@@ -16009,7 +16030,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
-						onClick: () => Ae(xe),
+						onClick: () => ke(be),
 						children: "Restore defaults"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
@@ -16020,7 +16041,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						className: "primary",
-						onClick: () => void Fe(),
+						onClick: () => void Pe(),
 						children: "Save layout"
 					})
 				]
@@ -16035,7 +16056,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					}), /* @__PURE__ */ (0, _.jsx)("h3", { children: "Home screen style" })] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Wallpaper", /* @__PURE__ */ (0, _.jsxs)("select", {
 						value: f.wallpaper,
-						onChange: (e) => j({
+						onChange: (e) => M({
 							...f,
 							wallpaper: e.target.value
 						}),
@@ -16060,7 +16081,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					})] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Icon size", /* @__PURE__ */ (0, _.jsxs)("select", {
 						value: f.iconSize,
-						onChange: (e) => j({
+						onChange: (e) => M({
 							...f,
 							iconSize: e.target.value
 						}),
@@ -16082,7 +16103,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: [/* @__PURE__ */ (0, _.jsx)("input", {
 						type: "checkbox",
 						checked: f.showLabels,
-						onChange: (e) => j({
+						onChange: (e) => M({
 							...f,
 							showLabels: e.target.checked
 						})
@@ -16090,7 +16111,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: [/* @__PURE__ */ (0, _.jsx)("input", {
 						type: "checkbox",
 						checked: f.badgesEnabled,
-						onChange: (e) => j({
+						onChange: (e) => M({
 							...f,
 							badgesEnabled: e.target.checked
 						})
@@ -16102,7 +16123,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 								type: "checkbox",
 								checked: f.badgeApps[e.id] !== !1,
 								disabled: !f.badgesEnabled,
-								onChange: (t) => j({
+								onChange: (t) => M({
 									...f,
 									badgeApps: {
 										...f.badgeApps,
@@ -16122,26 +16143,26 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 				children: [
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["Page name", /* @__PURE__ */ (0, _.jsx)("input", {
 						"aria-label": "Current page name",
-						value: ce,
+						value: se,
 						maxLength: 80,
-						onChange: (e) => w(e.target.value)
+						onChange: (e) => T(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
-						onClick: () => Ae(qe(s, O.id, ce)),
-						disabled: !ce.trim() || ce.trim() === O.name,
+						onClick: () => ke(qe(s, k.id, se)),
+						disabled: !se.trim() || se.trim() === k.name,
 						children: "Rename"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
-						onClick: () => Ae(Je(s, O.id, "left")),
-						disabled: s.pages[0]?.id === O.id,
+						onClick: () => ke(Je(s, k.id, "left")),
+						disabled: s.pages[0]?.id === k.id,
 						children: "Move page left"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
-						onClick: () => Ae(Je(s, O.id, "right")),
-						disabled: s.pages.at(-1)?.id === O.id,
+						onClick: () => ke(Je(s, k.id, "right")),
+						disabled: s.pages.at(-1)?.id === k.id,
 						children: "Move page right"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
@@ -16152,14 +16173,14 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					}),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["New page", /* @__PURE__ */ (0, _.jsx)("input", {
 						"aria-label": "New page name",
-						value: oe,
+						value: ae,
 						maxLength: 80,
-						onChange: (e) => se(e.target.value)
+						onChange: (e) => oe(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						onClick: et,
-						disabled: !oe.trim() || s.pages.length >= 20,
+						disabled: !ae.trim() || s.pages.length >= 20,
 						children: "Add page"
 					})
 				]
@@ -16195,9 +16216,9 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					}), /* @__PURE__ */ (0, _.jsx)("h3", { children: "Group app launchers" })] }),
 					/* @__PURE__ */ (0, _.jsxs)("label", { children: ["New folder name", /* @__PURE__ */ (0, _.jsx)("input", {
 						"aria-label": "New folder name",
-						value: le,
+						value: ce,
 						maxLength: 80,
-						onChange: (e) => ue(e.target.value)
+						onChange: (e) => le(e.target.value)
 					})] }),
 					/* @__PURE__ */ (0, _.jsx)("div", {
 						className: "folder-candidates",
@@ -16205,28 +16226,28 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 							let t = y.find((t) => t.id === e.appId);
 							return t && /* @__PURE__ */ (0, _.jsxs)("label", { children: [/* @__PURE__ */ (0, _.jsx)("input", {
 								type: "checkbox",
-								checked: de.includes(e.appId),
-								onChange: () => fe((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
+								checked: ue.includes(e.appId),
+								onChange: () => de((t) => t.includes(e.appId) ? t.filter((t) => t !== e.appId) : [...t, e.appId])
 							}), t.name] }, e.id);
 						})
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						onClick: ot,
-						disabled: !le.trim() || de.length === 0,
+						disabled: !ce.trim() || ue.length === 0,
 						children: "Add folder"
 					}),
 					rt && /* @__PURE__ */ (0, _.jsx)(Ot, {
 						folder: rt,
 						apps: y,
-						pageItems: O.items,
-						name: me || rt.name,
-						onNameChange: E,
-						onUpdate: (e) => Ae(e),
+						pageItems: k.items,
+						name: pe || rt.name,
+						onNameChange: D,
+						onUpdate: (e) => ke(e),
 						configuration: s,
-						pageId: O.id,
+						pageId: k.id,
 						onDelete: () => {
-							Ae(A(s, O.id, rt.id)), T(void 0), E("");
+							ke(j(s, k.id, rt.id)), E(void 0), D("");
 						}
 					})
 				]
@@ -16258,58 +16279,58 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 						item: st,
 						adapter: e,
 						configuration: s,
-						pageId: O.id,
-						onUpdate: Ae,
+						pageId: k.id,
+						onUpdate: ke,
 						onDelete: () => {
-							Ae(yt(s, O.id, st.id)), D(void 0);
+							ke(yt(s, k.id, st.id)), O(void 0);
 						}
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, _.jsx)("div", {
-				ref: _e,
-				className: `home-grid ${S ? "is-dragging" : ""}`,
-				style: { "--home-columns": Se },
+				ref: ge,
+				className: `home-grid ${C ? "is-dragging" : ""}`,
+				style: { "--home-columns": xe },
 				onPointerDown: Ue,
 				onPointerUp: We,
 				onPointerCancel: We,
-				children: Te.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, _.jsx)(Dt, {
+				children: we.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, _.jsx)(Dt, {
 					item: t,
 					apps: y,
 					editing: x,
 					onOpenApp: ht,
 					onSelect: () => {
-						T(t.id), E(t.name);
+						E(t.id), D(t.name);
 					},
-					onMove: je
+					onMove: Ae
 				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, _.jsx)(wt, {
 					item: t,
 					adapter: e,
 					editing: x,
-					dragging: S === t.id,
-					onSelect: () => D(t.id),
-					onMove: je,
-					onPointerDown: Me,
-					onPointerMove: Pe,
-					onPointerUp: M,
-					onPointerCancel: M
+					dragging: C === t.id,
+					onSelect: () => O(t.id),
+					onMove: Ae,
+					onPointerDown: je,
+					onPointerMove: Ne,
+					onPointerUp: N,
+					onPointerCancel: N
 				}, t.id) : /* @__PURE__ */ (0, _.jsx)(kt, {
 					item: t,
 					apps: y,
 					editing: x,
-					dragging: S === t.id,
-					pages: s.pages.filter((e) => e.id !== O.id),
+					dragging: C === t.id,
+					pages: s.pages.filter((e) => e.id !== k.id),
 					docked: s.dock.includes(t.id),
 					badge: f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? At(t.appId, e) : void 0,
 					onOpenApp: ht,
-					onMove: je,
+					onMove: Ae,
 					onMoveToPage: nt,
 					onRemove: dt,
 					onToggleDock: ft,
-					onPointerDown: Me,
-					onPointerMove: Pe,
-					onPointerUp: M,
-					onPointerCancel: M
+					onPointerDown: je,
+					onPointerMove: Ne,
+					onPointerUp: N,
+					onPointerCancel: N
 				}, t.id))
 			}),
 			s.pages.length > 1 && !x && /* @__PURE__ */ (0, _.jsx)("div", {
@@ -16320,7 +16341,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					type: "button",
 					role: "tab",
 					"aria-label": `Open ${e.name} page`,
-					"aria-selected": e.id === O.id,
+					"aria-selected": e.id === k.id,
 					onClick: () => He(e.id)
 				}, e.id))
 			}),
@@ -16331,7 +16352,7 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					className: "section-heading",
 					children: [/* @__PURE__ */ (0, _.jsx)("h3", { children: rt.name }), /* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
-						onClick: () => T(void 0),
+						onClick: () => E(void 0),
 						children: "Close folder"
 					})]
 				}), /* @__PURE__ */ (0, _.jsx)("div", {
@@ -16351,17 +16372,17 @@ function Ct({ adapter: e, apps: t, onOpenApp: n }) {
 					})
 				})]
 			}),
-			ke.length > 0 && /* @__PURE__ */ (0, _.jsx)("div", {
+			Oe.length > 0 && /* @__PURE__ */ (0, _.jsx)("div", {
 				className: "home-dock",
 				"aria-label": "Dock",
-				children: ke.map((t) => /* @__PURE__ */ (0, _.jsx)(kt, {
+				children: Oe.map((t) => /* @__PURE__ */ (0, _.jsx)(kt, {
 					item: t,
 					apps: y,
 					editing: x,
 					docked: !0,
 					badge: t.type === "app" && f.badgesEnabled && f.badgeApps[t.appId] !== !1 ? At(t.appId, e) : void 0,
 					onOpenApp: ht,
-					onMove: je,
+					onMove: Ae,
 					onRemove: dt,
 					onToggleDock: ft,
 					dock: !0
@@ -16590,7 +16611,7 @@ function Ot({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 			})] }),
 			/* @__PURE__ */ (0, _.jsx)("button", {
 				type: "button",
-				onClick: () => s(Oe(i, a, e.id, r)),
+				onClick: () => s(De(i, a, e.id, r)),
 				disabled: !r.trim() || r.trim() === e.name,
 				children: "Rename folder"
 			}),
@@ -16607,20 +16628,20 @@ function Ot({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 						type: "button",
 						"aria-label": `Move ${o?.name ?? n} up in ${e.name}`,
 						disabled: r === 0,
-						onClick: () => s(j(i, a, e.id, n, "up")),
+						onClick: () => s(M(i, a, e.id, n, "up")),
 						children: "↑"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						"aria-label": `Move ${o?.name ?? n} down in ${e.name}`,
 						disabled: r === e.appIds.length - 1,
-						onClick: () => s(j(i, a, e.id, n, "down")),
+						onClick: () => s(M(i, a, e.id, n, "down")),
 						children: "↓"
 					}),
 					/* @__PURE__ */ (0, _.jsx)("button", {
 						type: "button",
 						"aria-label": `Remove ${o?.name ?? n} from ${e.name}`,
-						onClick: () => s(Ae(i, a, e.id, n)),
+						onClick: () => s(ke(i, a, e.id, n)),
 						children: "Remove"
 					})
 				] }, n);
@@ -16629,7 +16650,7 @@ function Ot({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 				"aria-label": `Add app to ${e.name}`,
 				defaultValue: "",
 				onChange: (t) => {
-					t.target.value && s(ke(i, a, e.id, t.target.value)), t.target.value = "";
+					t.target.value && s(Oe(i, a, e.id, t.target.value)), t.target.value = "";
 				},
 				children: [/* @__PURE__ */ (0, _.jsx)("option", {
 					value: "",
@@ -16813,18 +16834,18 @@ function Ft({ adapter: e, onOpenApp: t }) {
 	]), ie = () => {
 		let e = re.find((e) => e.id === v);
 		!e || c.length >= 24 || (u((t) => [...t, {
-			id: he("control"),
+			id: me("control"),
 			type: h,
 			targetId: v,
 			name: e.name,
 			size: "small"
 		}]), b(""));
-	}, ae = (e, t) => u((n) => {
+	}, S = (e, t) => u((n) => {
 		let r = e + t;
 		if (r < 0 || r >= n.length) return n;
 		let i = [...n];
 		return [i[e], i[r]] = [i[r], i[e]], i;
-	}), S = async () => {
+	}), C = async () => {
 		if (o && ne && p) {
 			x("Saving…");
 			try {
@@ -16944,8 +16965,8 @@ function Ft({ adapter: e, onOpenApp: t }) {
 							...e,
 							size: e.size === "small" ? "wide" : "small"
 						} : e)),
-						onMoveUp: () => ae(a, -1),
-						onMoveDown: () => ae(a, 1),
+						onMoveUp: () => S(a, -1),
+						onMoveDown: () => S(a, 1),
 						first: a === 0,
 						last: a === c.length - 1
 					}, n.id))]
@@ -16958,7 +16979,7 @@ function Ft({ adapter: e, onOpenApp: t }) {
 					children: "Cancel"
 				}), /* @__PURE__ */ (0, _.jsx)("button", {
 					type: "button",
-					onClick: () => void S(),
+					onClick: () => void C(),
 					children: "Save"
 				})] }) : /* @__PURE__ */ (0, _.jsx)("button", {
 					type: "button",
@@ -17093,8 +17114,38 @@ function Bt({ children: e }) {
 		children: [/* @__PURE__ */ (0, _.jsx)("h2", { children: "Could not load this app" }), /* @__PURE__ */ (0, _.jsx)("p", { children: e })]
 	});
 }
+// src/components/BottomSheet.tsx
+function Vt({ title: e, onClose: t, children: n }) {
+	return (0, l.useEffect)(() => {
+		let e = (e) => {
+			e.key === "Escape" && t();
+		};
+		return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
+	}, [t]), /* @__PURE__ */ (0, _.jsx)("div", {
+		className: "bottom-sheet-backdrop",
+		role: "presentation",
+		onMouseDown: (e) => {
+			e.target === e.currentTarget && t();
+		},
+		children: /* @__PURE__ */ (0, _.jsxs)("section", {
+			className: "bottom-sheet",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "light-detail-title",
+			children: [/* @__PURE__ */ (0, _.jsxs)("header", { children: [/* @__PURE__ */ (0, _.jsx)("h2", {
+				id: "light-detail-title",
+				children: e
+			}), /* @__PURE__ */ (0, _.jsx)("button", {
+				type: "button",
+				onClick: t,
+				"aria-label": `Close ${e} details`,
+				children: "×"
+			})] }), n]
+		})
+	});
+}
 // src/apps/shared/resolve-app-entities.ts
-function Vt(e, t, n, r, i) {
+function Ht(e, t, n, r, i) {
 	let a = r.apps[e] ?? {
 		inclusionMode: "automatic",
 		explicitEntities: [],
@@ -17107,13 +17158,13 @@ function Vt(e, t, n, r, i) {
 			entityId: e.entity_id,
 			domain: o,
 			labelIds: [.../* @__PURE__ */ new Set([...e.labels ?? [], ...s?.labels ?? []])],
-			capabilities: ae(u),
+			capabilities: S(u),
 			compatible: t.includes(o),
 			...c ? { areaId: c } : {},
 			...l?.floor_id ? { floorId: l.floor_id } : {},
 			...typeof u?.attributes.device_class == "string" ? { deviceClass: u.attributes.device_class } : {}
 		}, a)) return [];
-		let d = r.entityOverrides[ce(e, r.entityReferences)];
+		let d = r.entityOverrides[se(e, r.entityReferences)];
 		return d?.included === !1 ? [] : [{
 			registry: e,
 			...c ? { areaId: c } : {},
@@ -17123,20 +17174,20 @@ function Vt(e, t, n, r, i) {
 	}).sort((e, t) => e.areaName.localeCompare(t.areaName) || e.displayName.localeCompare(t.displayName));
 }
 // src/apps/lights/lights-app.css?inline
-var Ht = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}}";
+var Ut = ".core-app{min-height:100vh;color:var(--text-primary)}.core-app-header{grid-template-columns:auto 1fr auto;align-items:start;gap:18px;margin-bottom:28px;display:grid}.core-app-header h1{letter-spacing:-.05em;margin:0;font-size:clamp(2.4rem,7vw,4.8rem)}.core-app-header p:last-child{color:var(--text-secondary);margin:7px 0 0}.core-app-actions button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.app-loading,.app-state{border:1px solid var(--edge);background:var(--surface);border-radius:24px;padding:28px}.room-sections{gap:28px;display:grid}.room-section>header{justify-content:space-between;align-items:end;margin-bottom:12px;display:flex}.room-section h2{margin:0;font-size:1.45rem}.room-section>header span{color:var(--text-muted)}.device-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;display:grid}.device-card{border:1px solid var(--edge);background:var(--surface);min-width:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:22px;padding:10px}.device-card.on{background:color-mix(in srgb,#ffd166 26%,var(--surface))}.device-toggle{width:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;display:grid}.device-toggle>span{background:var(--surface-strong);border-radius:14px;grid-row:1/3;place-items:center;width:44px;height:44px;font-size:1.35rem;display:grid}.device-toggle strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.device-toggle small{color:var(--text-muted)}.capability-summary{flex-wrap:wrap;gap:4px;padding:7px 4px 0;display:flex}.capability-summary span{background:var(--surface-strong);color:var(--text-muted);text-transform:capitalize;border-radius:999px;padding:3px 6px;font-size:.62rem}.details-button{background:var(--surface-strong);width:100%;min-height:34px;color:var(--text-primary);border:0;border-radius:10px;margin-top:7px}.device-card>p{color:var(--text-muted);margin:6px 4px 0;font-size:.7rem}.bottom-sheet-backdrop{z-index:30;background:#03101e88;place-items:end center;padding:20px;display:grid;position:fixed;inset:0}.bottom-sheet{border:1px solid var(--edge);background:var(--surface-strong);width:min(680px,100%);max-height:min(760px,100vh - 40px);color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:28px;padding:20px;overflow:auto;box-shadow:0 28px 90px #0009}.bottom-sheet>header{justify-content:space-between;align-items:center;gap:16px;display:flex}.bottom-sheet h2{margin:0}.bottom-sheet>header button{background:var(--surface);width:44px;color:var(--text-primary);border:0;border-radius:50%;font-size:1.5rem}.light-detail-controls{gap:14px;margin-top:20px;display:grid}.light-detail-controls label{background:var(--surface);border-radius:17px;grid-template-columns:minmax(130px,auto) minmax(100px,1fr) auto;align-items:center;gap:10px;padding:14px;font-weight:750;display:grid}.light-detail-controls input[type=range]{min-width:0;accent-color:var(--accent)}.light-detail-controls input[type=color]{background:0 0;border:0;width:100%;min-height:44px}.light-detail-controls select,.light-detail-controls button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:12px;padding:7px 10px}.light-detail-controls label>button{grid-column:2/4}@media (width<=599px){.core-app-header{grid-template-columns:1fr auto}.core-app-header>.back-button{grid-column:1/-1;width:max-content}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-card{padding:7px}.core-app-actions button{padding-inline:10px}.bottom-sheet-backdrop{padding:8px}.light-detail-controls label{grid-template-columns:1fr auto}.light-detail-controls input[type=range],.light-detail-controls select,.light-detail-controls label>button{grid-column:1/3}}";
 // src/apps/lights/LightsApp.tsx
-function Ut({ adapter: e, onBack: t, onManage: n }) {
-	let [, r] = (0, l.useState)(0), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)(/* @__PURE__ */ new Set()), [p, m] = (0, l.useState)({});
+function Wt({ adapter: e, onBack: t, onManage: n }) {
+	let [, r] = (0, l.useState)(0), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(), [c, u] = (0, l.useState)(""), [d, f] = (0, l.useState)(/* @__PURE__ */ new Set()), [p, m] = (0, l.useState)({}), [h, g] = (0, l.useState)();
 	(0, l.useEffect)(() => e.subscribe(() => r((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		Promise.all([e.getRegistries(), e.getConfiguration()]).then(([e, t]) => {
 			a(e), s(t);
 		}).catch((e) => u(e instanceof Error ? e.message : String(e)));
 	}, [e]);
-	let h = o?.configuration.profiles[o.configuration.activeProfileId], g = (0, l.useMemo)(() => i && h ? Vt("lights", ["light"], i, h, e) : [], [
+	let v = o?.configuration.profiles[o.configuration.activeProfileId], y = (0, l.useMemo)(() => i && v ? Ht("lights", ["light"], i, v, e) : [], [
 		e,
-		h,
+		v,
 		i
-	]), v = (0, l.useMemo)(() => Gt(g), [g]), y = g.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, b = async (t, n) => {
+	]), b = (0, l.useMemo)(() => qt(y), [y]), ee = y.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, x = async (t, n) => {
 		f((e) => new Set(e).add(t)), m((e) => ({
 			...e,
 			[t]: ""
@@ -17153,85 +17204,217 @@ function Ut({ adapter: e, onBack: t, onManage: n }) {
 			...e,
 			[t]: r.success ? "Command sent" : r.error ?? "Action failed"
 		}));
-	};
+	}, te = y.find(({ registry: e }) => e.entity_id === h);
 	return /* @__PURE__ */ (0, _.jsxs)(Rt, {
 		title: "Lights",
-		subtitle: `${y} of ${g.length} on`,
+		subtitle: `${ee} of ${y.length} on`,
 		onBack: t,
 		actions: /* @__PURE__ */ (0, _.jsx)("button", {
 			type: "button",
 			onClick: n,
 			children: "Manage devices"
 		}),
-		children: [/* @__PURE__ */ (0, _.jsx)("style", { children: Ht }), c ? /* @__PURE__ */ (0, _.jsx)(Bt, { children: c }) : !i || !o ? /* @__PURE__ */ (0, _.jsx)("p", {
-			className: "app-loading",
-			role: "status",
-			children: "Loading lights…"
-		}) : g.length === 0 ? /* @__PURE__ */ (0, _.jsx)(zt, {
-			title: "No lights included",
-			children: "Add compatible lights from Devices or change the Lights inclusion policy."
-		}) : /* @__PURE__ */ (0, _.jsx)("div", {
-			className: "room-sections",
-			children: [...v.entries()].map(([t, n]) => /* @__PURE__ */ (0, _.jsxs)("section", {
-				className: "room-section",
-				"aria-labelledby": `room-${Wt(t)}`,
-				children: [/* @__PURE__ */ (0, _.jsxs)("header", { children: [/* @__PURE__ */ (0, _.jsx)("h2", {
-					id: `room-${Wt(t)}`,
-					children: t
-				}), /* @__PURE__ */ (0, _.jsxs)("span", { children: [n.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, " on"] })] }), /* @__PURE__ */ (0, _.jsx)("div", {
-					className: "device-grid",
-					children: n.map(({ registry: t, displayName: n }) => {
-						let r = e.getEntity(t.entity_id), i = !r || ["unavailable", "unknown"].includes(r.state), a = r?.state === "on", o = ae(r);
-						return /* @__PURE__ */ (0, _.jsxs)("article", {
-							className: `device-card ${a ? "on" : ""}`,
-							children: [
-								/* @__PURE__ */ (0, _.jsxs)("button", {
-									type: "button",
-									className: "device-toggle",
-									"aria-label": `${a ? "Turn off" : "Turn on"} ${n}`,
-									"aria-pressed": a,
-									disabled: i || d.has(t.entity_id),
-									onClick: () => void b(t.entity_id, !a),
-									children: [
-										/* @__PURE__ */ (0, _.jsx)("span", {
-											"aria-hidden": "true",
-											children: "◉"
-										}),
-										/* @__PURE__ */ (0, _.jsx)("strong", { children: n }),
-										/* @__PURE__ */ (0, _.jsx)("small", { children: i ? "Unavailable" : a ? "On" : "Off" })
-									]
-								}),
-								/* @__PURE__ */ (0, _.jsx)("div", {
-									className: "capability-summary",
-									"aria-label": `${n} capabilities`,
-									children: o.filter((e) => e !== "on_off").map((e) => /* @__PURE__ */ (0, _.jsx)("span", { children: e.replaceAll("_", " ") }, e))
-								}),
-								p[t.entity_id] && /* @__PURE__ */ (0, _.jsx)("p", {
-									role: p[t.entity_id] === "Command sent" ? "status" : "alert",
-									children: p[t.entity_id]
-								})
-							]
-						}, t.entity_id);
-					})
-				})]
-			}, t))
-		})]
+		children: [
+			/* @__PURE__ */ (0, _.jsx)("style", { children: Ut }),
+			c ? /* @__PURE__ */ (0, _.jsx)(Bt, { children: c }) : !i || !o ? /* @__PURE__ */ (0, _.jsx)("p", {
+				className: "app-loading",
+				role: "status",
+				children: "Loading lights…"
+			}) : y.length === 0 ? /* @__PURE__ */ (0, _.jsx)(zt, {
+				title: "No lights included",
+				children: "Add compatible lights from Devices or change the Lights inclusion policy."
+			}) : /* @__PURE__ */ (0, _.jsx)("div", {
+				className: "room-sections",
+				children: [...b.entries()].map(([t, n]) => /* @__PURE__ */ (0, _.jsxs)("section", {
+					className: "room-section",
+					"aria-labelledby": `room-${Kt(t)}`,
+					children: [/* @__PURE__ */ (0, _.jsxs)("header", { children: [/* @__PURE__ */ (0, _.jsx)("h2", {
+						id: `room-${Kt(t)}`,
+						children: t
+					}), /* @__PURE__ */ (0, _.jsxs)("span", { children: [n.filter(({ registry: t }) => e.getEntity(t.entity_id)?.state === "on").length, " on"] })] }), /* @__PURE__ */ (0, _.jsx)("div", {
+						className: "device-grid",
+						children: n.map(({ registry: t, displayName: n }) => {
+							let r = e.getEntity(t.entity_id), i = !r || ["unavailable", "unknown"].includes(r.state), a = r?.state === "on", o = S(r);
+							return /* @__PURE__ */ (0, _.jsxs)("article", {
+								className: `device-card ${a ? "on" : ""}`,
+								children: [
+									/* @__PURE__ */ (0, _.jsxs)("button", {
+										type: "button",
+										className: "device-toggle",
+										"aria-label": `${a ? "Turn off" : "Turn on"} ${n}`,
+										"aria-pressed": a,
+										disabled: i || d.has(t.entity_id),
+										onClick: () => void x(t.entity_id, !a),
+										children: [
+											/* @__PURE__ */ (0, _.jsx)("span", {
+												"aria-hidden": "true",
+												children: "◉"
+											}),
+											/* @__PURE__ */ (0, _.jsx)("strong", { children: n }),
+											/* @__PURE__ */ (0, _.jsx)("small", { children: i ? "Unavailable" : a ? "On" : "Off" })
+										]
+									}),
+									/* @__PURE__ */ (0, _.jsx)("div", {
+										className: "capability-summary",
+										"aria-label": `${n} capabilities`,
+										children: o.filter((e) => e !== "on_off").map((e) => /* @__PURE__ */ (0, _.jsx)("span", { children: e.replaceAll("_", " ") }, e))
+									}),
+									/* @__PURE__ */ (0, _.jsx)("button", {
+										type: "button",
+										className: "details-button",
+										onClick: () => g(t.entity_id),
+										disabled: i,
+										children: "Details"
+									}),
+									p[t.entity_id] && /* @__PURE__ */ (0, _.jsx)("p", {
+										role: p[t.entity_id] === "Command sent" ? "status" : "alert",
+										children: p[t.entity_id]
+									})
+								]
+							}, t.entity_id);
+						})
+					})]
+				}, t))
+			}),
+			te && /* @__PURE__ */ (0, _.jsx)(Gt, {
+				adapter: e,
+				entityId: te.registry.entity_id,
+				name: te.displayName,
+				onClose: () => g(void 0)
+			})
+		]
 	});
 }
-function Wt(e) {
+function Gt({ adapter: e, entityId: t, name: n, onClose: r }) {
+	let i = e.getEntity(t), a = S(i), [o, s] = (0, l.useState)(() => typeof i?.attributes.brightness == "number" ? Math.max(1, Math.round(i.attributes.brightness / 2.55)) : 100), c = Jt(i?.attributes.min_color_temp_kelvin, 2e3), u = Jt(i?.attributes.max_color_temp_kelvin, 6500), [d, f] = (0, l.useState)(() => Yt(Jt(i?.attributes.color_temp_kelvin, Math.round((c + u) / 2)), c, u, 50)), [p, m] = (0, l.useState)(() => Xt(i?.attributes.rgb_color)), [h, g] = (0, l.useState)(() => typeof i?.attributes.effect == "string" ? i.attributes.effect : ""), [v, y] = (0, l.useState)(""), [b, ee] = (0, l.useState)(!1), x = async (n) => {
+		ee(!0), y("");
+		let r = await e.callService({
+			domain: "light",
+			service: "turn_on",
+			target: { entity_id: t },
+			data: n
+		});
+		ee(!1), y(r.success ? "Command sent" : r.error ?? "Action failed");
+	}, te = Array.isArray(i?.attributes.effect_list) ? i.attributes.effect_list.filter((e) => typeof e == "string") : [];
+	return /* @__PURE__ */ (0, _.jsx)(Vt, {
+		title: n,
+		onClose: r,
+		children: /* @__PURE__ */ (0, _.jsxs)("div", {
+			className: "light-detail-controls",
+			children: [
+				a.includes("brightness") && /* @__PURE__ */ (0, _.jsxs)("label", { children: [
+					"Brightness ",
+					/* @__PURE__ */ (0, _.jsx)("input", {
+						"aria-label": `${n} brightness`,
+						type: "range",
+						min: "1",
+						max: "100",
+						value: o,
+						disabled: b,
+						onChange: (e) => s(Number(e.target.value))
+					}),
+					/* @__PURE__ */ (0, _.jsxs)("span", { children: [o, "%"] }),
+					/* @__PURE__ */ (0, _.jsx)("button", {
+						type: "button",
+						disabled: b,
+						onClick: () => void x({ brightness_pct: o }),
+						children: "Apply brightness"
+					})
+				] }),
+				a.includes("colour_temperature") && /* @__PURE__ */ (0, _.jsxs)("label", { children: [
+					"Colour temperature ",
+					/* @__PURE__ */ (0, _.jsx)("input", {
+						"aria-label": `${n} colour temperature`,
+						type: "range",
+						min: c,
+						max: u,
+						step: "50",
+						value: d,
+						disabled: b,
+						onChange: (e) => f(Number(e.target.value))
+					}),
+					/* @__PURE__ */ (0, _.jsxs)("span", { children: [d, " K"] }),
+					/* @__PURE__ */ (0, _.jsx)("button", {
+						type: "button",
+						disabled: b,
+						onClick: () => void x({ color_temp_kelvin: d }),
+						children: "Apply temperature"
+					})
+				] }),
+				a.includes("colour") && /* @__PURE__ */ (0, _.jsxs)("label", { children: [
+					"Colour ",
+					/* @__PURE__ */ (0, _.jsx)("input", {
+						"aria-label": `${n} colour`,
+						type: "color",
+						value: p,
+						disabled: b,
+						onChange: (e) => m(e.target.value)
+					}),
+					/* @__PURE__ */ (0, _.jsx)("button", {
+						type: "button",
+						disabled: b,
+						onClick: () => void x({ rgb_color: Zt(p) }),
+						children: "Apply colour"
+					})
+				] }),
+				a.includes("effects") && /* @__PURE__ */ (0, _.jsxs)("label", { children: [
+					"Effect ",
+					/* @__PURE__ */ (0, _.jsxs)("select", {
+						"aria-label": `${n} effect`,
+						value: h,
+						disabled: b,
+						onChange: (e) => g(e.target.value),
+						children: [/* @__PURE__ */ (0, _.jsx)("option", {
+							value: "",
+							children: "Choose effect…"
+						}), te.map((e) => /* @__PURE__ */ (0, _.jsx)("option", { children: e }, e))]
+					}),
+					/* @__PURE__ */ (0, _.jsx)("button", {
+						type: "button",
+						disabled: b || !h,
+						onClick: () => void x({ effect: h }),
+						children: "Apply effect"
+					})
+				] }),
+				a.length === 1 && /* @__PURE__ */ (0, _.jsx)("p", { children: "This light supports on/off only." }),
+				v && /* @__PURE__ */ (0, _.jsx)("p", {
+					role: v === "Command sent" ? "status" : "alert",
+					children: v
+				})
+			]
+		})
+	});
+}
+function Kt(e) {
 	return e.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
-function Gt(e) {
+function qt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.areaName, [...t.get(n.areaName) ?? [], n]);
 	return t;
 }
+function Jt(e, t) {
+	return typeof e == "number" ? e : t;
+}
+function Yt(e, t, n, r) {
+	return Math.min(n, Math.max(t, t + Math.round((e - t) / r) * r));
+}
+function Xt(e) {
+	return !Array.isArray(e) || e.length < 3 || !e.slice(0, 3).every((e) => typeof e == "number") ? "#ffffff" : `#${e.slice(0, 3).map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`;
+}
+function Zt(e) {
+	return [
+		1,
+		3,
+		5
+	].map((t) => Number.parseInt(e.slice(t, t + 2), 16));
+}
 // src/shell/HomeOSShell.tsx
-function Kt({ adapter: e }) {
-	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(Ce);
+function Qt({ adapter: e }) {
+	let [, t] = (0, l.useState)(0), [n, r] = (0, l.useState)("home"), [i, a] = (0, l.useState)(), [o, s] = (0, l.useState)(Se);
 	(0, l.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, l.useEffect)(() => {
 		e.getInfo().then(a);
-	}, [e]), (0, l.useEffect)(() => we(o), [o]);
+	}, [e]), (0, l.useEffect)(() => Ce(o), [o]);
 	let c = e.getStates(), u = [...new Set(c.map((e) => e.entity_id.split(".")[0]))].sort().join("|"), d = (0, l.useMemo)(() => {
 		let e = new Set(u.split("|").filter(Boolean));
 		return y.filter((t) => ["settings", "devices"].includes(t.id) || t.domains.some((t) => e.has(t)));
@@ -17243,8 +17426,8 @@ function Kt({ adapter: e }) {
 		"data-homeos-theme": o.theme,
 		"data-homeos-glass": o.glass,
 		children: [
-			/* @__PURE__ */ (0, _.jsx)("style", { children: Te }),
-			/* @__PURE__ */ (0, _.jsx)(Se, {
+			/* @__PURE__ */ (0, _.jsx)("style", { children: we }),
+			/* @__PURE__ */ (0, _.jsx)(xe, {
 				adapter: e,
 				onBack: () => r("settings")
 			}),
@@ -17258,8 +17441,8 @@ function Kt({ adapter: e }) {
 		"data-homeos-theme": o.theme,
 		"data-homeos-glass": o.glass,
 		children: [
-			/* @__PURE__ */ (0, _.jsx)("style", { children: Te }),
-			/* @__PURE__ */ (0, _.jsx)(D, {
+			/* @__PURE__ */ (0, _.jsx)("style", { children: we }),
+			/* @__PURE__ */ (0, _.jsx)(O, {
 				adapter: e,
 				onBack: () => r("home")
 			}),
@@ -17273,10 +17456,10 @@ function Kt({ adapter: e }) {
 		"data-homeos-theme": o.theme,
 		"data-homeos-glass": o.glass,
 		children: [
-			/* @__PURE__ */ (0, _.jsx)("style", { children: Te }),
+			/* @__PURE__ */ (0, _.jsx)("style", { children: we }),
 			/* @__PURE__ */ (0, _.jsx)("div", {
 				className: "shell-content",
-				children: /* @__PURE__ */ (0, _.jsx)(Ut, {
+				children: /* @__PURE__ */ (0, _.jsx)(Wt, {
 					adapter: e,
 					onBack: () => r("home"),
 					onManage: () => r("manage")
@@ -17292,7 +17475,7 @@ function Kt({ adapter: e }) {
 		"data-homeos-theme": o.theme,
 		"data-homeos-glass": o.glass,
 		children: [
-			/* @__PURE__ */ (0, _.jsx)("style", { children: Te }),
+			/* @__PURE__ */ (0, _.jsx)("style", { children: we }),
 			/* @__PURE__ */ (0, _.jsx)("a", {
 				className: "skip-link",
 				href: "#homeos-content",
@@ -17305,7 +17488,7 @@ function Kt({ adapter: e }) {
 					adapter: e,
 					apps: d,
 					onOpenApp: f
-				}) : /* @__PURE__ */ (0, _.jsx)(qt, {
+				}) : /* @__PURE__ */ (0, _.jsx)($t, {
 					appearance: o,
 					onChange: s,
 					onBack: () => r("home"),
@@ -17320,7 +17503,7 @@ function Kt({ adapter: e }) {
 		]
 	});
 }
-function qt({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
+function $t({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
 	return /* @__PURE__ */ (0, _.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -17417,7 +17600,7 @@ function qt({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 	});
 }
 // src/main.tsx
-var Jt = class extends HTMLElement {
+var en = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -17430,11 +17613,11 @@ var Jt = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(Kt, { adapter: e }) }) }));
+		this.root = (0, u.createRoot)(this), this.root.render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(Qt, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", Jt);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", en);
 {
 	let e = document.getElementById("root");
-	e && (0, u.createRoot)(e).render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(Kt, { adapter: new m() }) }) }));
+	e && (0, u.createRoot)(e).render(/* @__PURE__ */ (0, _.jsx)(l.StrictMode, { children: /* @__PURE__ */ (0, _.jsx)(v, { children: /* @__PURE__ */ (0, _.jsx)(Qt, { adapter: new m() }) }) }));
 }

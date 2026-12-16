@@ -29,6 +29,13 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
       last_changed: now,
       last_updated: now,
     },
+    "light.advanced_fixture": {
+      entity_id: "light.advanced_fixture",
+      state: "on",
+      attributes: { friendly_name: "Advanced colour light", supported_color_modes: ["color_temp", "rgb"], brightness: 128, min_color_temp_kelvin: 2000, max_color_temp_kelvin: 6500, color_temp_kelvin: 3000, rgb_color: [255, 128, 64], effect: "None", effect_list: ["None", "Pulse"] },
+      last_changed: now,
+      last_updated: now,
+    },
     "sensor.mock_temperature": {
       entity_id: "sensor.mock_temperature",
       state: "22.4",
@@ -75,7 +82,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.4.2-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
+    return { version: "0.4.4-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {
@@ -106,6 +113,9 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
     if (request.domain === "light" && entityId.startsWith("light.") && ["turn_on", "turn_off"].includes(request.service)) {
       entity.state = request.service === "turn_on" ? "on" : "off";
       if (typeof request.data?.brightness_pct === "number") entity.attributes.brightness = Math.round(request.data.brightness_pct * 2.55);
+      if (typeof request.data?.color_temp_kelvin === "number") entity.attributes.color_temp_kelvin = request.data.color_temp_kelvin;
+      if (Array.isArray(request.data?.rgb_color)) entity.attributes.rgb_color = request.data.rgb_color;
+      if (typeof request.data?.effect === "string") entity.attributes.effect = request.data.effect;
     } else if (request.domain === "climate" && entityId.startsWith("climate.") && request.service === "set_temperature" && typeof request.data?.temperature === "number") {
       entity.attributes.temperature = request.data.temperature;
     } else if (request.domain === "scene" && entityId.startsWith("scene.") && request.service === "turn_on") {
