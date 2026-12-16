@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Climate now follows the Lights interaction model: tap toggles power with confirmed-state feedback, while long press or Shift+Enter opens an HA-capability-aware temperature arc and immediate mode selector.
 - Typed build-time HomeOS app discovery, manifest-owned glyph and colour schemes, lazy app hosting, render-failure isolation and a bundled-app SDK; Lights no longer requires shell-specific routing or icon CSS.
 - Phase 4 core-app foundation started with an owner-approved transition from Phase 3; outstanding combined Phase 3 live validation remains documented rather than marked complete.
 - Capability-aware Lights detail sheet with entity-bounded brightness, colour temperature, RGB and effect controls, plus an explicit on/off-only state.

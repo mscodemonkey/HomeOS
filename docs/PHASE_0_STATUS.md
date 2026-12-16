@@ -105,6 +105,7 @@ These results validate the local implementation only. They do not satisfy the re
 - The panel read five real climate entities, HA area assignments, availability, HVAC activity, Celsius units and current/target temperatures without a manual token. No climate service was called during this validation.
 - The launcher rendered Lights as a labelled home-screen app at grid row 1, column 1 and did not include it in the dock, confirming the responsive layout fix on the live panel.
 - HomeOS 0.4.22 subsequently passed the same authenticated-panel path after `ha core check` and restart; a mobile-width live check confirmed the SDK-owned fixed dialog/backdrop presentation used by Climate.
+- HomeOS 0.4.23 passed `ha core check`, restart and authenticated mobile-width rendering with real Climate ranges and HVAC mode metadata. This validation was read-only.
 
 
 Phase 1 design-system and shell work is authorised. Discovery policy, home-screen editing, widgets, and production app functionality remain gated to their later phases.
