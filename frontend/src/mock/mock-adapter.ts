@@ -73,8 +73,8 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
 
   async getRegistries(): Promise<RegistrySnapshot> {
     return {
-      entities: Object.keys(this.states).map((entity_id) => ({ entity_id })),
-      devices: [{ id: "mock-device" }],
+      entities: Object.keys(this.states).map((entity_id) => ({ entity_id, ...(entity_id === "climate.living_room" ? { device_id: "mock-climate-device", platform: "mock_climate" } : {}), ...(entity_id === "light.advanced_fixture" ? { device_id: "mock-light-device", platform: "hue" } : {}) })),
+      devices: [{ id: "mock-device" }, { id: "mock-climate-device", manufacturer: "Mockair", model: "Breeze 2000" }, { id: "mock-light-device", manufacturer: "Philips", model: "Hue colour lamp" }],
       areas: [{ area_id: "mock-room" }],
       floors: [{ floor_id: "mock-floor" }],
       labels: [{ label_id: "mock-label" }],
@@ -83,7 +83,7 @@ export class MockHomeAssistantAdapter implements HomeAssistantAdapter {
   }
 
   async getInfo() {
-    return { version: "0.4.28-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
+    return { version: "0.4.31-mock", authenticated: false, userId: "mock-user", isAdmin: true, phase: 4 };
   }
 
   async getConfiguration(): Promise<ConfigurationEnvelope> {

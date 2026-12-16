@@ -31,7 +31,7 @@ export interface RegistrySnapshot {
 }
 
 export interface EntityRegistryEntry { entity_id: string; unique_id?: string; platform?: string; device_id?: string | null; area_id?: string | null; name?: string | null; original_name?: string | null; icon?: string | null; disabled_by?: string | null; hidden_by?: string | null; labels?: string[]; }
-export interface DeviceRegistryEntry { id: string; name?: string | null; name_by_user?: string | null; area_id?: string | null; labels?: string[]; }
+export interface DeviceRegistryEntry { id: string; name?: string | null; name_by_user?: string | null; area_id?: string | null; labels?: string[]; manufacturer?: string | null; model?: string | null; model_id?: string | null; }
 export interface AreaRegistryEntry { area_id: string; name?: string; floor_id?: string | null; }
 export interface FloorRegistryEntry { floor_id: string; name?: string; }
 export interface LabelRegistryEntry { label_id: string; name?: string; }

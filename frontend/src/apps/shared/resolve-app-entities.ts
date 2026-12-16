@@ -3,12 +3,14 @@ import { isIncluded, type DiscoveryCandidate } from "../../core/discovery/policy
 import { configurationKeyForEntity } from "../../core/discovery/references";
 import type { HomeAssistantAdapter, HomeOSProfile } from "../../core/services/adapter";
 import type { EntityRegistryEntry, RegistrySnapshot } from "../../types/home-assistant";
+import { deviceIdentity } from "../framework/deviceIdentity";
 
 export interface ResolvedAppEntity {
   registry: EntityRegistryEntry;
   areaId?: string;
   areaName: string;
   displayName: string;
+  deviceIdentity?: string;
 }
 
 export function resolveAppEntities(appId: string, compatibleDomains: string[], registries: RegistrySnapshot, profile: HomeOSProfile, adapter: HomeAssistantAdapter): ResolvedAppEntity[] {
@@ -32,6 +34,7 @@ export function resolveAppEntities(appId: string, compatibleDomains: string[], r
     if (!isIncluded(candidate, config)) return [];
     const override = profile.entityOverrides[configurationKeyForEntity(entity, profile.entityReferences)];
     if (override?.included === false) return [];
-    return [{ registry: entity, ...(areaId ? { areaId } : {}), areaName: area?.name ?? "Other", displayName: override?.displayName || entity.name || entity.original_name || (typeof state?.attributes.friendly_name === "string" ? state.attributes.friendly_name : entity.entity_id) }];
+    const identity = deviceIdentity(entity, registries.devices);
+    return [{ registry: entity, ...(areaId ? { areaId } : {}), areaName: area?.name ?? "Other", displayName: override?.displayName || entity.name || entity.original_name || (typeof state?.attributes.friendly_name === "string" ? state.attributes.friendly_name : entity.entity_id), ...(identity ? { deviceIdentity: identity } : {}) }];
   }).sort((left, right) => left.areaName.localeCompare(right.areaName) || left.displayName.localeCompare(right.displayName));
 }

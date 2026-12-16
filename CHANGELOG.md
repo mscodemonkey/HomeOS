@@ -41,6 +41,8 @@ All notable changes will be documented here.
 
 ### Fixed
 
+- Climate and Lights detail sheets now show a shared eyebrow identity above the friendly name, preferring Home Assistant manufacturer/model metadata and falling back to the entity integration name; their power switches now share the same compact geometry.
+- Shared app entity collections now re-resolve presentation metadata when live HA state arrives after startup, preventing entity IDs from remaining in place of late friendly names.
 - Climate drag gestures now stop at the missing arc segment for the remainder of the gesture, preventing endpoint traversal, and the mode group no longer uses a visually notched form legend.
 - The Climate temperature scale now transitions from cool blue/cyan to a warm orange maximum instead of green/purple, matching the meaning of the range.
 - Climate now draws the arc and handle from one geometry source, keeping the knob on the stroke centreline, and clamps pointer movement in the lower gap to the nearest endpoint instead of wrapping minimum to maximum.

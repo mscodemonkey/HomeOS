@@ -40,6 +40,7 @@ describe("HomeOSShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close Mock Phase Zero Light details" }));
     const advancedToggle = screen.getByRole("button", { name: /Turn off Advanced colour light/ });
     fireEvent.keyDown(advancedToggle, { key: "Enter", shiftKey: true });
+    expect(screen.getByText("Philips · Hue colour lamp")).toBeVisible();
     const power = screen.getByRole("switch", { name: "Turn off Advanced colour light" });
     expect(power).toHaveAttribute("aria-checked", "true");
     fireEvent.click(power);
@@ -80,6 +81,7 @@ describe("HomeOSShell", () => {
     expect(activeClimate).toHaveAttribute("aria-pressed", "false");
     fireEvent.keyDown(activeClimate, { key: "Enter", shiftKey: true });
     expect(screen.getByRole("dialog", { name: "Living room" })).toBeVisible();
+    expect(screen.getByText("Mockair · Breeze 2000")).toBeVisible();
     expect(screen.getByRole("switch", { name: "Turn on Living room" })).toHaveAttribute("aria-checked", "false");
     expect(screen.queryByRole("button", { name: "Set Living room mode to Off" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "Turn on Living room" }));

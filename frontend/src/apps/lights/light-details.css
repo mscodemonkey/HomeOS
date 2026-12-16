@@ -17,10 +17,10 @@
 .detail-glyph.feedback-error { color:var(--feedback-error); }
 .detail-glyph ha-icon { --mdc-icon-size:25px; }
 .power-control .detail-glyph { grid-row:1; }
-.power-toggle { position:relative; width:52px; min-height:30px; height:30px; padding:3px; border:1px solid rgb(255 255 255 / 13%); border-radius:999px; background:rgb(0 0 0 / 24%); transition:background var(--transition); }
-.power-toggle span { display:block; width:22px; height:22px; border-radius:50%; background:#d9e1ea; box-shadow:0 2px 7px rgb(0 0 0 / 28%); transition:transform var(--transition),background var(--transition); }
-.power-toggle[aria-checked="true"] { background:var(--accent); }
-.power-toggle[aria-checked="true"] span { background:white; transform:translateX(20px); }
+.light-detail-controls .light-control-row .power-toggle { position:relative; width:54px; min-height:32px; height:32px; padding:3px; border:0; border-radius:999px; background:rgb(255 255 255 / 16%); transition:background var(--transition); }
+.light-detail-controls .light-control-row .power-toggle span { display:block; width:26px; height:26px; border-radius:50%; background:white; box-shadow:0 2px 8px rgb(0 0 0 / 32%); transition:transform var(--transition); }
+.light-detail-controls .light-control-row .power-toggle[aria-checked="true"] { background:var(--accent); }
+.light-detail-controls .light-control-row .power-toggle[aria-checked="true"] span { transform:translateX(22px); }
 .colour-control .detail-glyph { grid-row:1/2; }
 .colour-choices { grid-column:1/4; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:14px; padding-top:8px; }
 .colour-swatch,.custom-colour { width:48px; height:48px; border-radius:50%; box-shadow:inset 0 0 0 2px #ffffff38,0 4px 14px #0003; }
