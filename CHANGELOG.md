@@ -14,6 +14,7 @@ All notable changes will be documented here.
 - Original yellow Lights launcher icon using Home Assistant's lightbulb glyph and documented platform-inspired HomeOS icon construction rules.
 - Direct-manipulation light details: sliders apply on release/keyboard completion, colours and effects apply on selection, glyph containers show confirmed-state feedback, and the colour control provides warm presets plus a custom colour wheel.
 - Layered liquid-glass treatment for the Lights control overlay and its capability surfaces.
+- Softer liquid-glass perimeter highlights so the control sheet reads as refractive material instead of an outlined card.
 
 - Phase 3 schema 3 foundation for profile-owned appearance, pages, app/folder/widget layout items, dock references and Control Centre configuration.
 - Explicit Phase 2-to-3 migration and backend validation for stable layout IDs and bounded positions.
