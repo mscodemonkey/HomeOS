@@ -3,7 +3,7 @@ import { appRegistry, type AppDefinition } from "../apps/registry";
 import type { AppearanceConfiguration, ConfigurationEnvelope, HomeAssistantAdapter, HomeScreenConfiguration, HomeScreenItem } from "../core/services/adapter";
 import { createLocalId } from "../core/ids/local-id";
 import { addFolderMember, createFolder, deleteFolder, folderMemberAppIds, removeFolderMember, renameFolder, reorderFolderMember, visiblePageItems } from "./folder-management";
-import { columnsForWidth, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, scaleLayoutColumns, type MoveDirection } from "./layout-engine";
+import { columnsForWidth, findProjectedOccupant, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, scaleLayoutColumns, type MoveDirection } from "./layout-engine";
 import { CANONICAL_COLUMNS, createDefaultHomeScreen, LEGACY_CANONICAL_COLUMNS } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
 import { addAppLauncher, removeAppLauncher, setDockMembership } from "./launcher-management";
@@ -135,8 +135,13 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
       const draggedItem = activePage.items.find((item) => item.id === drag.itemId);
       const target = draggedItem ? measuredGridDrop(event.clientX, event.clientY, gridRef.current, columns, draggedItem.position.width, draggedItem.position.height) : undefined;
       if (target) {
-        const desired = { ...draggedItem!.position, x: target.canonicalX, y: target.y };
-        const invalidCollision = activePage.items.some((item) => item.id !== drag.itemId && positionsOverlap(item.position, desired) && (item.position.width !== desired.width || item.position.height !== desired.height));
+        const movableItems = activePage.items.filter((item) => !dockIds.has(item.id) || item.id === drag.itemId);
+        const visibleTarget = { x: target.displayX, y: target.y, width: target.width, height: target.height };
+        const storedOccupant = findProjectedOccupant(movableItems, drag.itemId, visibleTarget, CANONICAL_COLUMNS, columns);
+        const canonicalX = storedOccupant?.position.x ?? target.canonicalX;
+        const canonicalY = storedOccupant?.position.y ?? target.y;
+        const desired = { ...draggedItem!.position, x: canonicalX, y: canonicalY };
+        const invalidCollision = movableItems.some((item) => item.id !== drag.itemId && positionsOverlap(item.position, desired) && (item.position.width !== desired.width || item.position.height !== desired.height));
         if (invalidCollision) {
           setDragPreview(undefined);
           setDragPreviewItems(undefined);
@@ -144,7 +149,9 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
           event.preventDefault();
           return;
         }
-        const items = moveItemWithDisplacement(activePage.items, drag.itemId, target.canonicalX, target.y, CANONICAL_COLUMNS);
+        const movedItems = moveItemWithDisplacement(movableItems, drag.itemId, canonicalX, canonicalY, CANONICAL_COLUMNS);
+        const movedById = new Map(movedItems.map((item) => [item.id, item]));
+        const items = activePage.items.map((item) => movedById.get(item.id) ?? item);
         const preview: DragPreview = target;
         setDragPreview(preview);
         setDragPreviewItems(items);

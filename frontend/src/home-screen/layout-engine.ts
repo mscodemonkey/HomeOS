@@ -67,6 +67,12 @@ export function scaleLayoutColumns<T extends PositionedItem>(items: readonly T[]
   });
 }
 
+export function findProjectedOccupant<T extends PositionedItem>(items: readonly T[], draggedId: string, target: LayoutPosition, sourceColumns: number, targetColumns: number): T | undefined {
+  const projected = projectLayout(items, sourceColumns, targetColumns);
+  const occupant = projected.find((item) => item.id !== draggedId && positionsOverlap(item.position, target));
+  return occupant ? items.find((item) => item.id === occupant.id) : undefined;
+}
+
 export function moveItem<T extends PositionedItem>(items: readonly T[], itemId: string, direction: MoveDirection, columns: number): T[] {
   const item = items.find((candidate) => candidate.id === itemId);
   if (!item) return [...items];

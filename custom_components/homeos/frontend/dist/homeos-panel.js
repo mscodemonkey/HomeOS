@@ -11880,11 +11880,11 @@ function pn(e, t) {
 	return e.x < t.x + t.width && e.x + e.width > t.x && e.y < t.y + t.height && e.y + e.height > t.y;
 }
 function mn(e, t, n, r) {
-	return Cn(t, n) && !e.some((e) => e.id !== r && pn(e.position, t));
+	return wn(t, n) && !e.some((e) => e.id !== r && pn(e.position, t));
 }
 function hn(e, t, n, r, i) {
-	let a = Sn(n, r);
-	if (!Tn(a, i) && mn(e, a, r, t.id)) return wn(t, a);
+	let a = Cn(n, r);
+	if (!En(a, i) && mn(e, a, r, t.id)) return Tn(t, a);
 	let o = Math.max(a.y + e.length * 4 + 8, 16);
 	for (let n = 1; n <= o + r; n += 1) {
 		let s = [];
@@ -11894,10 +11894,10 @@ function hn(e, t, n, r, i) {
 			y: e
 		});
 		s.sort((e, t) => e.y - t.y || e.x - t.x);
-		let c = s.find((n) => !Tn(n, i) && mn(e, n, r, t.id));
-		if (c) return wn(t, c);
+		let c = s.find((n) => !En(n, i) && mn(e, n, r, t.id));
+		if (c) return Tn(t, c);
 	}
-	return wn(t, {
+	return Tn(t, {
 		...a,
 		x: 0,
 		y: o + 1
@@ -11916,14 +11916,18 @@ function gn(e, t, n) {
 function _n(e, t, n) {
 	return t === n ? [...e] : e.map((e) => {
 		let r = Math.min(e.position.width, n), i = Math.max(1, t - e.position.width), a = Math.max(0, n - r);
-		return wn(e, {
+		return Tn(e, {
 			...e.position,
 			x: Math.round(e.position.x / i * a),
 			width: r
 		});
 	});
 }
-function vn(e, t, n, r) {
+function vn(e, t, n, r, i) {
+	let a = gn(e, r, i).find((e) => e.id !== t && pn(e.position, n));
+	return a ? e.find((e) => e.id === a.id) : void 0;
+}
+function yn(e, t, n, r) {
 	let i = e.find((e) => e.id === t);
 	if (!i) return [...e];
 	let a = n === "left" ? [-1, 0] : n === "right" ? [1, 0] : n === "up" ? [0, -1] : [0, 1], o = hn(e, i, {
@@ -11933,35 +11937,35 @@ function vn(e, t, n, r) {
 	}, r, i.position);
 	return e.map((e) => e.id === t ? o : e);
 }
-function yn(e, t, n, r, i) {
+function bn(e, t, n, r, i) {
 	let a = e.find((e) => e.id === t);
 	if (!a) return [...e];
-	let o = Sn({
+	let o = Cn({
 		...a.position,
 		x: n,
 		y: r
 	}, i), s = e.filter((e) => e.id !== t && pn(e.position, o));
 	if (s.some((e) => e.position.width !== a.position.width || e.position.height !== a.position.height)) return [...e];
-	let c = [...e.filter((e) => e.id !== t && !s.some((t) => t.id === e.id)), wn(a, o)];
+	let c = [...e.filter((e) => e.id !== t && !s.some((t) => t.id === e.id)), Tn(a, o)];
 	for (let e of s) c.push(hn(c, e, a.position, i));
 	let l = new Map(c.map((e) => [e.id, e]));
 	return e.map((e) => l.get(e.id) ?? e);
 }
-function bn(e, t, n) {
+function xn(e, t, n) {
 	let r = Number.isFinite(e) && e > 0 ? e : t;
 	return (Number.isFinite(r) && r > 0 ? r : 1) + (Number.isFinite(n) && n > 0 ? n : 0);
 }
-function xn(e, t, n, r, i) {
+function Sn(e, t, n, r, i) {
 	let a = e.find((e) => e.id === t);
 	if (!a) return [...e];
-	let o = Sn({
+	let o = Cn({
 		...a.position,
 		width: n,
 		height: r
 	}, i);
-	return mn(e, o, i, t) ? e.map((e) => e.id === t ? wn(a, o) : e) : [...e];
+	return mn(e, o, i, t) ? e.map((e) => e.id === t ? Tn(a, o) : e) : [...e];
 }
-function Sn(e, t) {
+function Cn(e, t) {
 	let n = Math.max(1, Math.min(Math.trunc(e.width), t)), r = Math.max(1, Math.min(Math.trunc(e.height), 12));
 	return {
 		x: Math.max(0, Math.min(Math.trunc(e.x), t - n)),
@@ -11970,19 +11974,19 @@ function Sn(e, t) {
 		height: r
 	};
 }
-function Cn(e, t) {
+function wn(e, t) {
 	return Number.isInteger(e.x) && Number.isInteger(e.y) && Number.isInteger(e.width) && Number.isInteger(e.height) && e.x >= 0 && e.y >= 0 && e.width >= 1 && e.height >= 1 && e.x + e.width <= t;
 }
-function wn(e, t) {
+function Tn(e, t) {
 	return {
 		...e,
 		position: t
 	};
 }
-function Tn(e, t) {
+function En(e, t) {
 	return !!(t && e.x === t.x && e.y === t.y && e.width === t.width && e.height === t.height);
 }
-function En(e) {
+function Dn(e) {
 	let t = /* @__PURE__ */ new Set(["climate", "switches"]), n = [...e.filter((e) => !t.has(e.id)), ...e.filter((e) => t.has(e.id))].map((e, t) => ({
 		id: `app-${e.id}`,
 		type: "app",
@@ -12005,7 +12009,7 @@ function En(e) {
 	};
 }
 // src/home-screen/page-management.ts
-function Dn(e, t, n) {
+function On(e, t, n) {
 	let r = n.trim();
 	return !r || e.pages.some((e) => e.id === t) ? e : {
 		...e,
@@ -12016,7 +12020,7 @@ function Dn(e, t, n) {
 		}]
 	};
 }
-function On(e, t, n) {
+function kn(e, t, n) {
 	let r = n.trim();
 	return r ? {
 		...e,
@@ -12026,7 +12030,7 @@ function On(e, t, n) {
 		} : e)
 	} : e;
 }
-function kn(e, t, n) {
+function An(e, t, n) {
 	let r = e.pages.findIndex((e) => e.id === t), i = n === "left" ? r - 1 : r + 1;
 	if (r < 0 || i < 0 || i >= e.pages.length) return e;
 	let a = [...e.pages];
@@ -12035,7 +12039,7 @@ function kn(e, t, n) {
 		pages: a
 	};
 }
-function An(e, t, n, r, i) {
+function jn(e, t, n, r, i) {
 	if (n === r) return e;
 	let a = e.pages.find((e) => e.id === n), o = e.pages.find((e) => e.id === r), s = a?.items.find((e) => e.id === t);
 	if (!a || !o || !s || e.dock.includes(t)) return e;
@@ -12051,7 +12055,7 @@ function An(e, t, n, r, i) {
 		} : e)
 	};
 }
-function jn(e, t, n) {
+function Mn(e, t, n) {
 	if (e.pages.length <= 1) return e;
 	let r = e.pages.find((e) => e.id === t), i = e.pages.filter((e) => e.id !== t);
 	if (!r || i.length === e.pages.length) return e;
@@ -12065,7 +12069,7 @@ function jn(e, t, n) {
 	};
 }
 // src/home-screen/launcher-management.ts
-function Mn(e, t, n, r, i) {
+function Nn(e, t, n, r, i) {
 	if (e.pages.some((e) => e.items.some((e) => e.type === "app" && e.appId === r))) return e;
 	let a = e.pages.find((e) => e.id === t);
 	if (!a) return e;
@@ -12080,9 +12084,9 @@ function Mn(e, t, n, r, i) {
 		appId: r,
 		position: o
 	};
-	return Fn(e, t, [...a.items, hn(a.items, s, o, i)]);
+	return In(e, t, [...a.items, hn(a.items, s, o, i)]);
 }
-function Nn(e, t) {
+function Pn(e, t) {
 	let n = e.pages.flatMap((e) => e.items).find((e) => e.id === t);
 	return !n || n.type !== "app" ? e : {
 		...e,
@@ -12096,14 +12100,14 @@ function Nn(e, t) {
 		}))
 	};
 }
-function Pn(e, t, n, r = 6) {
+function Fn(e, t, n, r = 6) {
 	let i = e.pages.flatMap((e) => e.items).find((e) => e.id === t);
 	return !i || i.type !== "app" || n === e.dock.includes(t) || n && e.dock.length >= r ? e : {
 		...e,
 		dock: n ? [...e.dock, t] : e.dock.filter((e) => e !== t)
 	};
 }
-function Fn(e, t, n) {
+function In(e, t, n) {
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === t ? {
@@ -12114,7 +12118,7 @@ function Fn(e, t, n) {
 }
 // src/widgets/registry.tsx
 j();
-function In({ configuration: e }) {
+function Ln({ configuration: e }) {
 	let t = e.showSeconds === !0, n = e.hour12 !== !1, [r, i] = (0, f.useState)(() => /* @__PURE__ */ new Date());
 	return (0, f.useEffect)(() => {
 		let e = window.setInterval(() => i(/* @__PURE__ */ new Date()), t ? 1e3 : 3e4);
@@ -12136,7 +12140,7 @@ function In({ configuration: e }) {
 		}).format(r) })]
 	});
 }
-function Ln(e) {
+function Rn(e) {
 	let [t, n] = (0, f.useState)(!1), [r, i] = (0, f.useState)("");
 	return {
 		pending: t,
@@ -12149,7 +12153,7 @@ function Ln(e) {
 		}
 	};
 }
-function Rn(e, t) {
+function zn(e, t) {
 	let n = typeof e.entityId == "string" ? e.entityId : "";
 	return {
 		entityId: n,
@@ -12157,9 +12161,9 @@ function Rn(e, t) {
 		name: typeof e.name == "string" && e.name.trim() ? e.name.trim() : void 0
 	};
 }
-function zn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = Rn(e, t), { pending: o, message: s, run: c } = Ln(t), l = typeof i?.attributes.brightness == "number" ? Math.round(i.attributes.brightness / 2.55) : 0, [u, d] = (0, f.useState)(), p = u ?? l;
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(Hn, {
+function Bn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = zn(e, t), { pending: o, message: s, run: c } = Rn(t), l = typeof i?.attributes.brightness == "number" ? Math.round(i.attributes.brightness / 2.55) : 0, [u, d] = (0, f.useState)(), p = u ?? l;
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(Un, {
 		name: a || r || "Light",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
@@ -12177,10 +12181,10 @@ function zn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget light-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Gn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: m ? "Unavailable" : i.state === "on" ? "On" : "Off" })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Kn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: m ? "Unavailable" : i.state === "on" ? "On" : "Off" })] }),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
-				"aria-label": `${i.state === "on" ? "Turn off" : "Turn on"} ${a || Gn(i)}`,
+				"aria-label": `${i.state === "on" ? "Turn off" : "Turn on"} ${a || Kn(i)}`,
 				"aria-pressed": i.state === "on",
 				disabled: g,
 				onClick: _,
@@ -12194,7 +12198,7 @@ function zn({ configuration: e, adapter: t, interactive: n }) {
 					max: "100",
 					value: p || 1,
 					disabled: g,
-					"aria-label": `${a || Gn(i)} brightness`,
+					"aria-label": `${a || Kn(i)} brightness`,
 					onChange: (e) => d(Number(e.target.value)),
 					onPointerUp: y,
 					onKeyUp: y
@@ -12208,14 +12212,14 @@ function zn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function Bn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = Rn(e, t), { pending: o, message: s, run: c } = Ln(t);
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(Hn, {
+function Vn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = zn(e, t), { pending: o, message: s, run: c } = Rn(t);
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(Un, {
 		name: a || r || "Climate",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
 	});
-	let l = i.state === "unavailable" || i.state === "unknown", u = Un(i.attributes.current_temperature), d = Un(i.attributes.temperature), f = Un(i.attributes.min_temp) ?? 7, p = Un(i.attributes.max_temp) ?? 35, m = Un(i.attributes.target_temp_step) ?? .5, h = typeof i.attributes.temperature_unit == "string" ? i.attributes.temperature_unit : "°", g = (e) => {
+	let l = i.state === "unavailable" || i.state === "unknown", u = Wn(i.attributes.current_temperature), d = Wn(i.attributes.temperature), f = Wn(i.attributes.min_temp) ?? 7, p = Wn(i.attributes.max_temp) ?? 35, m = Wn(i.attributes.target_temp_step) ?? .5, h = typeof i.attributes.temperature_unit == "string" ? i.attributes.temperature_unit : "°", g = (e) => {
 		if (d === void 0) return;
 		let t = Math.min(p, Math.max(f, Math.round((d + e * m) / m) * m));
 		c({
@@ -12228,14 +12232,14 @@ function Bn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget climate-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Gn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : i.state })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Kn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : i.state })] }),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "climate-readings",
 				children: [/* @__PURE__ */ (0, v.jsxs)("span", { children: ["Current ", /* @__PURE__ */ (0, v.jsxs)("b", { children: [u ?? "—", u !== void 0 && h] })] }), /* @__PURE__ */ (0, v.jsxs)("span", { children: ["Target ", /* @__PURE__ */ (0, v.jsxs)("b", { children: [d ?? "—", d !== void 0 && h] })] })]
 			}),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "stepper",
-				"aria-label": `${a || Gn(i)} target temperature`,
+				"aria-label": `${a || Kn(i)} target temperature`,
 				children: [/* @__PURE__ */ (0, v.jsx)("button", {
 					type: "button",
 					"aria-label": "Decrease target temperature",
@@ -12257,9 +12261,9 @@ function Bn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function Vn({ configuration: e, adapter: t, interactive: n }) {
-	let { entityId: r, entity: i, name: a } = Rn(e, t), { pending: o, message: s, run: c } = Ln(t);
-	if (!i) return /* @__PURE__ */ (0, v.jsx)(Hn, {
+function Hn({ configuration: e, adapter: t, interactive: n }) {
+	let { entityId: r, entity: i, name: a } = zn(e, t), { pending: o, message: s, run: c } = Rn(t);
+	if (!i) return /* @__PURE__ */ (0, v.jsx)(Un, {
 		name: a || r || "Scene",
 		state: r ? "Entity not found" : "Choose an entity",
 		error: !0
@@ -12268,7 +12272,7 @@ function Vn({ configuration: e, adapter: t, interactive: n }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "control-widget scene-widget",
 		children: [
-			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Gn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : "Ready" })] }),
+			/* @__PURE__ */ (0, v.jsxs)("div", { children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: a || Kn(i) }), /* @__PURE__ */ (0, v.jsx)("span", { children: l ? "Unavailable" : "Ready" })] }),
 			/* @__PURE__ */ (0, v.jsx)("button", {
 				type: "button",
 				disabled: !n || l || o,
@@ -12286,24 +12290,24 @@ function Vn({ configuration: e, adapter: t, interactive: n }) {
 		]
 	});
 }
-function Hn({ name: e, state: t, error: n = !1 }) {
+function Un({ name: e, state: t, error: n = !1 }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `entity-widget-state ${n ? "widget-error" : "unavailable"}`,
 		role: "status",
 		children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: e }), /* @__PURE__ */ (0, v.jsx)("span", { children: t })]
 	});
 }
-function Un(e) {
+function Wn(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e : void 0;
 }
-function Wn({ configuration: e, adapter: t }) {
+function Gn({ configuration: e, adapter: t }) {
 	let n = typeof e.entityId == "string" ? e.entityId : "", r = t.getEntity(n), i = typeof e.name == "string" ? e.name.trim() : "";
 	if (!r) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "entity-widget-state widget-error",
 		role: "status",
 		children: [/* @__PURE__ */ (0, v.jsx)("strong", { children: i || n || "Entity" }), /* @__PURE__ */ (0, v.jsx)("span", { children: n ? "Entity not found" : "Choose an entity" })]
 	});
-	let a = i || Gn(r);
+	let a = i || Kn(r);
 	if (r.state === "unavailable" || r.state === "unknown") return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "entity-widget-state unavailable",
 		role: "status",
@@ -12318,19 +12322,19 @@ function Wn({ configuration: e, adapter: t }) {
 		})]
 	});
 }
-function Gn(e) {
+function Kn(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
-function Kn(e) {
+function qn(e) {
 	return typeof e.entityId == "string" && (!e.entityId || e.entityId.includes(".")) && typeof e.name == "string" && e.name.length <= 80;
 }
-var qn = [{
+var Jn = [{
 	width: 2,
 	height: 1
 }, {
 	width: 2,
 	height: 2
-}], Jn = [
+}], Yn = [
 	{
 		id: "clock",
 		name: "Clock",
@@ -12359,7 +12363,7 @@ var qn = [{
 			hour12: !0
 		},
 		validateConfiguration: (e) => typeof e.showSeconds == "boolean" && typeof e.hour12 == "boolean",
-		component: In
+		component: Ln
 	},
 	{
 		id: "light",
@@ -12388,9 +12392,9 @@ var qn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: (e) => e.entity_id.startsWith("light."),
-		component: zn
+		component: Bn
 	},
 	{
 		id: "climate",
@@ -12412,9 +12416,9 @@ var qn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: (e) => e.entity_id.startsWith("climate."),
-		component: Bn
+		component: Vn
 	},
 	{
 		id: "scene",
@@ -12436,9 +12440,9 @@ var qn = [{
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: (e) => e.entity_id.startsWith("scene."),
-		component: Vn
+		component: Hn
 	},
 	{
 		id: "sensor",
@@ -12449,14 +12453,14 @@ var qn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...qn],
+		supportedSizes: [...Jn],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: (e) => e.entity_id.startsWith("sensor.") || e.entity_id.startsWith("binary_sensor."),
-		component: Wn
+		component: Gn
 	},
 	{
 		id: "battery",
@@ -12467,14 +12471,14 @@ var qn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...qn],
+		supportedSizes: [...Jn],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: (e) => e.attributes.device_class === "battery",
-		component: Wn
+		component: Gn
 	},
 	{
 		id: "generic",
@@ -12485,20 +12489,20 @@ var qn = [{
 			width: 2,
 			height: 1
 		},
-		supportedSizes: [...qn],
+		supportedSizes: [...Jn],
 		defaultConfiguration: {
 			entityId: "",
 			name: ""
 		},
-		validateConfiguration: Kn,
+		validateConfiguration: qn,
 		supportsEntity: () => !0,
-		component: Wn
+		component: Gn
 	}
 ];
-function Yn(e) {
-	return Jn.find((t) => t.id === e);
+function Xn(e) {
+	return Yn.find((t) => t.id === e);
 }
-var Xn = class extends f.Component {
+var Zn = class extends f.Component {
 	state = { failed: !1 };
 	static getDerivedStateFromError() {
 		return { failed: !0 };
@@ -12513,7 +12517,7 @@ var Xn = class extends f.Component {
 	}
 };
 // src/widgets/widget-management.ts
-function Zn(e, t, n, r, i) {
+function Qn(e, t, n, r, i) {
 	let a = e.pages.find((e) => e.id === t);
 	if (!a || a.items.some((e) => e.id === n)) return e;
 	let o = {
@@ -12527,30 +12531,30 @@ function Zn(e, t, n, r, i) {
 		configuration: structuredClone(r.defaultConfiguration),
 		position: o
 	}, c = hn(a.items, s, o, i);
-	return nr(e, t, [...a.items, c]);
+	return rr(e, t, [...a.items, c]);
 }
-function Qn(e, t, n, r, i) {
-	return i.validateConfiguration(r) ? tr(e, t, n, (e) => ({
+function $n(e, t, n, r, i) {
+	return i.validateConfiguration(r) ? nr(e, t, n, (e) => ({
 		...e,
 		configuration: structuredClone(r)
 	})) : e;
 }
-function $n(e, t, n, r, i, a, o) {
+function er(e, t, n, r, i, a, o) {
 	if (!a.supportedSizes.some((e) => e.width === r && e.height === i)) return e;
 	let s = e.pages.find((e) => e.id === t);
 	if (!s) return e;
-	let c = xn(s.items, n, r, i, o);
-	return c.every((e, t) => e === s.items[t]) ? e : nr(e, t, c);
+	let c = Sn(s.items, n, r, i, o);
+	return c.every((e, t) => e === s.items[t]) ? e : rr(e, t, c);
 }
-function er(e, t, n) {
+function tr(e, t, n) {
 	let r = e.pages.find((e) => e.id === t);
-	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : nr(e, t, r.items.filter((e) => e.id !== n));
+	return !r || !r.items.some((e) => e.id === n && e.type === "widget") ? e : rr(e, t, r.items.filter((e) => e.id !== n));
 }
-function tr(e, t, n, r) {
+function nr(e, t, n, r) {
 	let i = e.pages.find((e) => e.id === t);
-	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : nr(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
+	return !i || !i.items.some((e) => e.id === n && e.type === "widget") ? e : rr(e, t, i.items.map((e) => e.id === n && e.type === "widget" ? r(e) : e));
 }
-function nr(e, t, n) {
+function rr(e, t, n) {
 	return {
 		...e,
 		pages: e.pages.map((e) => e.id === t ? {
@@ -12560,16 +12564,16 @@ function nr(e, t, n) {
 	};
 }
 // src/home-screen/home-screen.css?inline
-var rr = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .sr-only{clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;position:absolute!important;overflow:hidden!important}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{transform-origin:50% 70%;animation:.24s ease-in-out infinite alternate launcher-jiggle}.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .folder-icon{animation-direction:alternate-reverse;animation-delay:-.12s}@keyframes launcher-jiggle{0%{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}@media (prefers-reduced-motion:reduce){.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{outline:2px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:3px;animation:none}}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging,.home-layout.editing .home-widget.dragging{z-index:20;cursor:grabbing;opacity:.88;transform:translate(var(--drag-x),var(--drag-y)) scale(1.08);filter:drop-shadow(0 16px 18px #00000047);transition:none}.home-grid.is-dragging{cursor:grabbing}.grid-drop-preview{z-index:1;width:100%;aspect-ratio:var(--item-width,1) / var(--item-height,1);border:2px solid color-mix(in srgb,var(--focus) 72%,white);background:color-mix(in srgb,var(--focus) 14%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 9%,transparent);box-sizing:border-box;pointer-events:none;border-radius:20px;align-self:start;transition:grid-column .14s,grid-row .14s}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.launcher-edit-bar{z-index:10;pointer-events:none;justify-content:flex-end;gap:8px;height:44px;margin-bottom:12px;display:flex;position:sticky;top:10px;overflow:visible}.launcher-edit-bar button{pointer-events:auto;border:1px solid color-mix(in srgb,var(--edge) 75%,transparent);background:color-mix(in srgb,var(--surface-strong) 88%,transparent);width:44px;height:44px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:999px;place-items:center;padding:0;font-size:1.45rem;font-weight:800;line-height:1;display:grid;box-shadow:0 8px 24px #0000002e}.launcher-edit-bar .done-layout{background:var(--accent-strong);color:#fff}.edit-details{margin-top:12px}.edit-toolbar{border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.home-layout.editing:not(.customizing) .launcher-actions,.home-layout.editing:not(.customizing) .move-page-select,.home-layout.editing:not(.customizing) .widget-edit{display:none}.home-layout.editing:not(.customizing) .launcher-moves{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.home-dock.accepting-drop{border-color:color-mix(in srgb,var(--focus) 70%,var(--edge));box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 10%,transparent)}.dock-drop-preview{border:2px dashed color-mix(in srgb,var(--focus) 75%,white);background:color-mix(in srgb,var(--focus) 12%,transparent);border-radius:20px;flex:0 96px;height:88px}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:100px;gap:6px 10px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:78px;height:78px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:90px;height:90px}.home-layout[data-icon-size=small] .launcher-button .app-icon ha-icon{--mdc-icon-size:38px}.home-layout[data-icon-size=medium] .launcher-button .app-icon ha-icon{--mdc-icon-size:47px}.home-layout[data-icon-size=large] .launcher-button .app-icon ha-icon{--mdc-icon-size:54px}.launcher-button{gap:5px}.launcher-name{font-size:.84rem}.folder-icon{border-radius:20px;grid-template-columns:repeat(2,27px);grid-auto-rows:27px;gap:4px;padding:10px}.app-badge{min-width:24px;min-height:24px;font-size:.72rem;top:-6px;right:-7px}.home-dock{gap:8px;margin-bottom:14px;padding:10px;position:relative}.dock-launcher{flex-basis:104px;height:100px}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}.home-layout[data-icon-size=small] .home-grid{--home-row-height:88px}.home-layout[data-icon-size=large] .home-grid{--home-row-height:114px}.home-layout[data-icon-size=small] .dock-launcher{height:88px}.home-layout[data-icon-size=large] .dock-launcher{height:114px}.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:90px}.home-grid{grid-template-columns:repeat(var(--home-columns),var(--home-launcher-track));box-sizing:border-box;justify-content:center;column-gap:16px;padding-inline:8px}.home-grid .app-icon-wrap,.home-grid .folder-icon,.home-grid .launcher-name{position:relative;left:-6px}.home-grid .app-icon-wrap,.home-grid .folder-icon{justify-self:start}.home-widget{width:100%;height:auto;aspect-ratio:var(--item-width) / var(--item-height);align-self:start}}@media (width<=399px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:58px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:58px;height:58px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:70px;height:70px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:78px;height:78px}}@media (width<=359px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:54px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:54px;height:54px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}}";
+var ir = ".home-layout{min-height:calc(100vh - 96px)}.home-layout .sr-only{clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;position:absolute!important;overflow:hidden!important}.home-layout .section-heading{align-items:center}.edit-layout,.edit-toolbar button,.page-tabs button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:14px;padding:8px 14px}.home-layout-status{min-height:1.3em;color:var(--text-muted);font-size:.78rem}.home-grid{--home-row-height:112px;grid-template-columns:repeat(var(--home-columns),minmax(0,1fr));grid-auto-rows:var(--home-row-height);gap:14px;min-height:112px;display:grid}.home-launcher{min-width:0;position:relative}.launcher-button{width:100%;min-width:44px;height:100%;min-height:44px;color:var(--text-primary);background:0 0;border:0;border-radius:18px;align-content:center;place-items:center;gap:7px;display:grid}.app-icon-wrap{place-items:center;display:grid;position:relative}.launcher-button .app-icon{width:58px;height:58px;margin:0}.launcher-name{text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.76rem;font-weight:800;overflow:hidden}.home-layout[data-show-labels=false] .launcher-name{display:none}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:46px;height:46px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}.app-badge{border:2px solid var(--surface-strong);color:#fff;background:#e24355;border-radius:999px;place-items:center;min-width:22px;min-height:22px;padding:2px 6px;font-size:.67rem;font-weight:900;display:grid;position:absolute;top:-7px;right:-9px}.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{transform-origin:50% 70%;animation:.24s ease-in-out infinite alternate launcher-jiggle}.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:nth-child(2n):not(.dragging) .folder-icon{animation-direction:alternate-reverse;animation-delay:-.12s}@keyframes launcher-jiggle{0%{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}@media (prefers-reduced-motion:reduce){.home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon{outline:2px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:3px;animation:none}}.home-layout.editing .home-launcher:not(.dock-launcher){cursor:grab;touch-action:none}.home-layout.editing .home-launcher.dragging,.home-layout.editing .home-widget.dragging{z-index:20;cursor:grabbing;opacity:.88;transform:translate(var(--drag-x),var(--drag-y)) scale(1.08);filter:drop-shadow(0 16px 18px #00000047);transition:none}.home-grid.is-dragging{cursor:grabbing}.grid-drop-preview{z-index:1;width:100%;aspect-ratio:var(--item-width,1) / var(--item-height,1);border:2px solid color-mix(in srgb,var(--focus) 72%,white);background:color-mix(in srgb,var(--focus) 14%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 9%,transparent);box-sizing:border-box;pointer-events:none;border-radius:20px;align-self:start;transition:grid-column .14s,grid-row .14s}.launcher-moves{z-index:2;pointer-events:none;grid-template-columns:repeat(2,1fr);gap:2px;display:grid;position:absolute;inset:4px}.launcher-moves button{background:var(--surface-strong);min-height:32px;color:var(--text-primary);pointer-events:auto;opacity:.9;border:0;border-radius:9px}.launcher-edit-bar{z-index:10;pointer-events:none;justify-content:flex-end;gap:8px;height:44px;margin-bottom:12px;display:flex;position:sticky;top:10px;overflow:visible}.launcher-edit-bar button{pointer-events:auto;border:1px solid color-mix(in srgb,var(--edge) 75%,transparent);background:color-mix(in srgb,var(--surface-strong) 88%,transparent);width:44px;height:44px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:999px;place-items:center;padding:0;font-size:1.45rem;font-weight:800;line-height:1;display:grid;box-shadow:0 8px 24px #0000002e}.launcher-edit-bar .done-layout{background:var(--accent-strong);color:#fff}.edit-details{margin-top:12px}.edit-toolbar{border:1px solid var(--edge);background:var(--surface-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:18px;justify-content:flex-end;gap:8px;margin:0 0 16px;padding:10px;display:flex}.edit-toolbar .primary{background:var(--accent-strong);color:#fff}.page-tabs{gap:8px;margin-bottom:16px;display:flex}.page-dots{justify-content:center;gap:8px;margin:14px 0 4px;display:flex}.page-dots button{background:color-mix(in srgb,var(--text-primary) 35%,transparent);border:0;border-radius:999px;width:9px;min-width:9px;height:9px;min-height:9px;padding:0}.page-dots button[aria-selected=true]{background:var(--text-primary);width:22px}.launcher-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:10px;margin:0 0 16px;padding:14px;display:grid}.launcher-gallery>div:last-child{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;display:grid}.launcher-gallery button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;justify-items:center;gap:4px;padding:10px;display:grid}.launcher-gallery button:disabled{opacity:.55}.launcher-gallery .app-icon{margin:0}.launcher-gallery small{color:var(--text-muted);text-align:center;font-size:.68rem}.page-tabs button[aria-selected=true]{background:var(--accent-strong)}.page-editor{border:1px solid var(--edge);background:var(--surface);border-radius:18px;grid-template-columns:minmax(150px,1fr) repeat(4,auto);gap:8px;margin:0 0 16px;padding:12px;display:grid}.appearance-editor{border:1px solid var(--edge);background:var(--surface);border-radius:20px;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:0 0 16px;padding:14px;display:grid}.appearance-editor>div:first-child,.badge-apps{grid-column:1/-1}.appearance-editor label{color:var(--text-muted);gap:5px;font-size:.75rem;font-weight:800;display:grid}.appearance-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.badge-apps{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;display:grid}.badge-apps label{align-items:center;gap:6px;display:flex}.page-editor label{color:var(--text-muted);gap:4px;font-size:.72rem;font-weight:800;display:grid}.page-editor input,.page-editor button,.move-page-select{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.move-page-select{z-index:3;width:calc(100% - 8px);font-size:.7rem;position:absolute;bottom:4px;left:4px;right:4px}.launcher-actions{z-index:4;gap:3px;display:grid;position:absolute;inset:auto 4px 4px}.launcher-actions button{border:1px solid var(--edge);background:var(--surface-strong);min-height:30px;color:var(--text-primary);border-radius:8px;font-size:.62rem}.move-page-select+.launcher-actions{bottom:42px}.launcher-actions:has(+.move-page-select){bottom:42px}.home-layout.editing:not(.customizing) .launcher-actions,.home-layout.editing:not(.customizing) .move-page-select,.home-layout.editing:not(.customizing) .widget-edit{display:none}.home-layout.editing:not(.customizing) .launcher-moves{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}.folder-editor,.folder-contents{border:1px solid var(--edge);background:var(--surface);border-radius:20px;margin:0 0 16px;padding:14px}.folder-editor{gap:10px;display:grid}.folder-editor input,.folder-editor select,.folder-editor button,.folder-contents button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.folder-candidates{flex-wrap:wrap;gap:10px;display:flex}.folder-candidates label{align-items:center;gap:6px;display:flex}.folder-icon{background:var(--accent-soft);border-radius:14px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px;gap:3px;padding:7px;font-size:.9rem;display:grid}.selected-folder-editor{border-top:1px solid var(--edge);grid-template-columns:1fr auto auto;gap:8px;padding-top:10px;display:grid}.selected-folder-editor h4,.selected-folder-editor ol{grid-column:1/-1}.selected-folder-editor li{grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-bottom:6px;display:grid}.folder-apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;display:grid}.folder-apps button{place-items:center;gap:6px;display:grid}.widget-gallery{border:1px solid var(--edge);background:var(--surface);border-radius:20px;gap:12px;margin:0 0 16px;padding:14px;display:grid}.widget-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.widget-gallery-grid>button{text-align:left;border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:14px;grid-template-columns:auto 1fr;gap:3px 8px;padding:12px;display:grid}.widget-gallery-grid>button span{grid-row:1/3;font-size:1.5rem}.widget-gallery-grid small{color:var(--text-muted)}.home-widget{border:1px solid var(--edge);background:var(--surface);min-width:0;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;place-items:center;display:grid;position:relative;overflow:hidden}.clock-widget{place-items:center;gap:4px;display:grid}.clock-widget time{letter-spacing:-.04em;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:800}.clock-widget span{color:var(--text-muted);font-size:.78rem}.entity-widget-state{text-align:center;place-items:center;gap:8px;padding:14px;display:grid}.entity-widget-state strong{text-overflow:ellipsis;white-space:nowrap;max-width:100%;overflow:hidden}.entity-widget-value{letter-spacing:-.04em;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;line-height:1}.entity-widget-value small{color:var(--text-muted);letter-spacing:0;font-size:.45em}.entity-widget-state.unavailable{color:var(--text-muted)}.control-widget{align-content:center;gap:10px;width:100%;height:100%;padding:14px;display:grid}.control-widget>div:first-child{justify-content:space-between;align-items:center;gap:8px;display:flex}.control-widget>div:first-child span,.control-widget small{color:var(--text-muted);font-size:.72rem}.control-widget>button,.stepper button{border:1px solid var(--edge);background:var(--surface-strong);min-height:42px;color:var(--text-primary);border-radius:13px}.light-widget>button[aria-pressed=true]{background:color-mix(in srgb,#ffd166 45%,var(--surface-strong))}.light-widget label{grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.72rem;display:grid}.light-widget input{min-width:0;accent-color:var(--accent)}.climate-readings{grid-template-columns:1fr 1fr;gap:8px;display:grid}.climate-readings span{color:var(--text-muted);font-size:.7rem;display:grid}.climate-readings b{color:var(--text-primary);font-size:1.35rem}.stepper{grid-template-columns:1fr 1fr;gap:8px;display:grid}.scene-widget>button{background:color-mix(in srgb,var(--accent-strong) 70%,var(--surface))}.widget-edit{z-index:3;border:1px solid var(--edge);background:var(--surface-strong);min-height:32px;color:var(--text-primary);border-radius:9px;position:absolute;bottom:8px;left:8px;right:8px}.selected-widget-editor{border-top:1px solid var(--edge);grid-template-columns:repeat(auto-fit,minmax(150px,auto));gap:10px;padding-top:10px;display:grid}.selected-widget-editor h4{grid-column:1/-1}.selected-widget-editor label{align-items:center;gap:7px;display:flex}.selected-widget-editor select,.selected-widget-editor input,.selected-widget-editor button{border:1px solid var(--edge);background:var(--surface-strong);min-height:36px;color:var(--text-primary);border-radius:10px;padding:7px 10px}.widget-sizes{flex-wrap:wrap;gap:6px;display:flex}.widget-sizes button[aria-pressed=true]{background:var(--accent-strong);color:#fff}.widget-error{color:var(--danger,#b42318);padding:12px}.home-dock{border:1px solid var(--edge);background:var(--surface-strong);width:min(520px,100%);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:24px;justify-content:center;gap:12px;margin:22px auto 0;padding:12px;display:flex}.home-dock.accepting-drop{border-color:color-mix(in srgb,var(--focus) 70%,var(--edge));box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 10%,transparent)}.dock-drop-preview{border:2px dashed color-mix(in srgb,var(--focus) 75%,white);background:color-mix(in srgb,var(--focus) 12%,transparent);border-radius:20px;flex:0 96px;height:88px}.dock-launcher{flex:0 96px;height:88px}.dock-launcher .launcher-name{display:none}.home-placeholder{border:1px solid var(--edge);background:var(--surface);color:var(--text-secondary);border-radius:22px;place-items:center;display:grid}@media (width<=599px){.home-grid{--home-row-height:100px;gap:6px 10px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:78px;height:78px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:90px;height:90px}.home-layout[data-icon-size=small] .launcher-button .app-icon ha-icon{--mdc-icon-size:38px}.home-layout[data-icon-size=medium] .launcher-button .app-icon ha-icon{--mdc-icon-size:47px}.home-layout[data-icon-size=large] .launcher-button .app-icon ha-icon{--mdc-icon-size:54px}.launcher-button{gap:5px}.launcher-name{font-size:.84rem}.folder-icon{border-radius:20px;grid-template-columns:repeat(2,27px);grid-auto-rows:27px;gap:4px;padding:10px}.app-badge{min-width:24px;min-height:24px;font-size:.72rem;top:-6px;right:-7px}.home-dock{gap:8px;margin-bottom:14px;padding:10px;position:relative}.dock-launcher{flex-basis:104px;height:100px}.edit-toolbar{flex-wrap:wrap}.edit-toolbar button{flex:1}.page-editor{grid-template-columns:1fr 1fr}.page-editor label{grid-column:1/-1}.appearance-editor{grid-template-columns:1fr 1fr}.home-layout[data-icon-size=small] .home-grid{--home-row-height:88px}.home-layout[data-icon-size=large] .home-grid{--home-row-height:114px}.home-layout[data-icon-size=small] .dock-launcher{height:88px}.home-layout[data-icon-size=large] .dock-launcher{height:114px}.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:90px}.home-grid{grid-template-columns:repeat(var(--home-columns),var(--home-launcher-track));box-sizing:border-box;justify-content:center;column-gap:16px;padding-inline:8px}.home-grid .app-icon-wrap,.home-grid .folder-icon,.home-grid .launcher-name{position:relative;left:-6px}.home-grid .app-icon-wrap,.home-grid .folder-icon{justify-self:start}.home-widget{width:100%;height:auto;aspect-ratio:var(--item-width) / var(--item-height);align-self:start}}@media (width<=399px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:58px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:78px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:58px;height:58px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:70px;height:70px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:78px;height:78px}}@media (width<=359px){.home-layout[data-icon-size=small] .home-grid{--home-launcher-track:54px}.home-layout[data-icon-size=medium] .home-grid{--home-launcher-track:64px}.home-layout[data-icon-size=large] .home-grid{--home-launcher-track:70px}.home-layout[data-icon-size=small] .launcher-button .app-icon{width:54px;height:54px}.home-layout[data-icon-size=medium] .launcher-button .app-icon{width:64px;height:64px}.home-layout[data-icon-size=large] .launcher-button .app-icon{width:70px;height:70px}}";
 // src/home-screen/HomeScreen.tsx
-function ir({ adapter: e, apps: t, onOpenApp: n }) {
+function ar({ adapter: e, apps: t, onOpenApp: n }) {
 	let [r, i] = (0, f.useState)(), [a, o] = (0, f.useState)(!1), [s, c] = (0, f.useState)(), [l, u] = (0, f.useState)(), [d, p] = (0, f.useState)(), [m, h] = (0, f.useState)(), [g, _] = (0, f.useState)([]), [y, b] = (0, f.useState)("main"), [x, S] = (0, f.useState)(!1), [C, w] = (0, f.useState)(!1), [T, E] = (0, f.useState)("Loading layout…"), [D, ee] = (0, f.useState)(() => window.innerWidth), [te, ne] = (0, f.useState)(), [re, ie] = (0, f.useState)({
 		x: 0,
 		y: 0
-	}), [ae, oe] = (0, f.useState)(), [O, k] = (0, f.useState)(), [A, se] = (0, f.useState)(""), [j, ce] = (0, f.useState)(""), [le, ue] = (0, f.useState)(""), [de, fe] = (0, f.useState)([]), [pe, me] = (0, f.useState)(), [he, ge] = (0, f.useState)(""), [_e, ve] = (0, f.useState)(), M = (0, f.useRef)(null), N = (0, f.useRef)(null), ye = (0, f.useRef)(void 0), be = (0, f.useRef)({}), xe = (0, f.useRef)(void 0), P = (0, f.useRef)(!1), Se = (0, f.useMemo)(() => En(t), [t]);
+	}), [ae, oe] = (0, f.useState)(), [O, k] = (0, f.useState)(), [A, se] = (0, f.useState)(""), [j, ce] = (0, f.useState)(""), [le, ue] = (0, f.useState)(""), [de, fe] = (0, f.useState)([]), [pe, me] = (0, f.useState)(), [he, ge] = (0, f.useState)(""), [_e, ve] = (0, f.useState)(), M = (0, f.useRef)(null), N = (0, f.useRef)(null), ye = (0, f.useRef)(void 0), be = (0, f.useRef)({}), xe = (0, f.useRef)(void 0), P = (0, f.useRef)(!1), Se = (0, f.useMemo)(() => Dn(t), [t]);
 	if ((0, f.useEffect)(() => {
 		Promise.all([e.getConfiguration(), e.getInfo()]).then(([e, t]) => {
-			let n = e.configuration.profiles[e.configuration.activeProfileId], r = _r(fr(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : Se));
+			let n = e.configuration.profiles[e.configuration.activeProfileId], r = vr(pr(n && n.homeScreen.pages.some((e) => e.items.length > 0) ? n.homeScreen : Se));
 			if (i(e), o(t.isAdmin), c(structuredClone(r)), u(structuredClone(r)), n) {
 				let e = {
 					...n.appearance,
@@ -12578,7 +12582,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 				p(structuredClone(e)), h(structuredClone(e));
 			}
 			b(r.pages[0]?.id ?? "main"), ce(r.pages[0]?.name ?? "Home"), E(n?.homeScreen.pages.some((e) => e.items.length > 0) ? "Layout loaded." : "Recommended layout ready to save.");
-		}).catch((e) => E(`Could not load layout: ${yr(e)}`));
+		}).catch((e) => E(`Could not load layout: ${br(e)}`));
 	}, [e, Se]), (0, f.useEffect)(() => {
 		let e = () => ee(window.innerWidth);
 		return window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
@@ -12608,7 +12612,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 	}, Me = (e, t) => {
 		let n = s.pages.map((n) => n.id === F.id ? {
 			...n,
-			items: vn(n.items, e, t, 12)
+			items: yn(n.items, e, t, 12)
 		} : n);
 		I({
 			...s,
@@ -12630,7 +12634,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 			y: e.clientY - t.startY
 		});
 		let n = N.current?.getBoundingClientRect();
-		if (n && dr(e.clientX, e.clientY, n)) {
+		if (n && fr(e.clientX, e.clientY, n)) {
 			let r = s.dock.filter((e) => e !== t.itemId);
 			if (!s.dock.includes(t.itemId) && r.length >= 6) {
 				oe(void 0), k(void 0), be.current = {}, e.preventDefault();
@@ -12643,21 +12647,26 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 			oe(a), k(void 0), be.current = { preview: a }, e.preventDefault();
 		} else {
 			if (M.current) {
-				let n = F.items.find((e) => e.id === t.itemId), r = n ? ur(e.clientX, e.clientY, M.current, Ce, n.position.width, n.position.height) : void 0;
+				let n = F.items.find((e) => e.id === t.itemId), r = n ? dr(e.clientX, e.clientY, M.current, Ce, n.position.width, n.position.height) : void 0;
 				if (r) {
-					let i = {
+					let i = F.items.filter((e) => !we.has(e.id) || e.id === t.itemId), a = {
+						x: r.displayX,
+						y: r.y,
+						width: r.width,
+						height: r.height
+					}, o = vn(i, t.itemId, a, 12, Ce), s = o?.position.x ?? r.canonicalX, c = o?.position.y ?? r.y, l = {
 						...n.position,
-						x: r.canonicalX,
-						y: r.y
+						x: s,
+						y: c
 					};
-					if (F.items.some((e) => e.id !== t.itemId && pn(e.position, i) && (e.position.width !== i.width || e.position.height !== i.height))) {
+					if (i.some((e) => e.id !== t.itemId && pn(e.position, l) && (e.position.width !== l.width || e.position.height !== l.height))) {
 						oe(void 0), k(void 0), be.current = {}, e.preventDefault();
 						return;
 					}
-					let a = yn(F.items, t.itemId, r.canonicalX, r.y, 12), o = r;
-					oe(o), k(a), be.current = {
-						preview: o,
-						items: a
+					let u = bn(i, t.itemId, s, c, 12), d = new Map(u.map((e) => [e.id, e])), f = F.items.map((e) => d.get(e.id) ?? e), p = r;
+					oe(p), k(f), be.current = {
+						preview: p,
+						items: f
 					};
 				}
 			}
@@ -12711,7 +12720,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 			}, o = await e.saveConfiguration(n.revision, a);
 			i(o), u(structuredClone(s)), h(structuredClone(d)), _([]), S(!1), w(!1), E(`Layout saved at revision ${o.revision}.`);
 		} catch (e) {
-			E(`Layout save failed: ${yr(e)}`);
+			E(`Layout save failed: ${br(e)}`);
 		}
 	}, Le = () => {
 		l && c(structuredClone(l)), m && p(structuredClone(m)), _([]), S(!1), w(!1), E("Layout changes cancelled.");
@@ -12749,21 +12758,21 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 		let e = A.trim();
 		if (!e) return;
 		let t = Ut("page");
-		I(Dn(s, t, e)), b(t), ce(e), se("");
+		I(On(s, t, e)), b(t), ce(e), se("");
 	}, Ue = () => {
-		let e = jn(s, F.id, 12);
+		let e = Mn(s, F.id, 12);
 		e !== s && (I(e), b(e.pages[0].id), ce(e.pages[0].name));
 	}, We = (e, t) => {
-		I(An(s, e, F.id, t, 12)), E("Launcher moved. Save to keep it.");
+		I(jn(s, e, F.id, t, 12)), E("Launcher moved. Save to keep it.");
 	}, Ge = F.items.find((e) => e.id === pe && e.type === "folder"), Ke = tn(F), qe = F.items.filter((e) => e.type === "app" && !we.has(e.id) && !Ke.has(e.appId)), Je = () => {
 		let e = Ut("folder"), t = rn(s, F.id, e, le, de);
 		t !== s && (I(t), me(e), ge(le.trim()), ue(""), fe([]));
 	}, Ye = F.items.find((e) => e.id === _e && e.type === "widget"), Xe = (e) => {
-		let t = Yn(e);
+		let t = Xn(e);
 		if (!t) return;
 		let n = Ut("widget");
-		I(Zn(s, F.id, n, t, 12)), ve(n);
-	}, Ze = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), Qe = (e) => I(Mn(s, F.id, Ut("app"), e, 12)), $e = (e) => I(Nn(s, e)), et = (e) => I(Pn(s, e, !s.dock.includes(e))), tt = (e) => {
+		I(Qn(s, F.id, n, t, 12)), ve(n);
+	}, Ze = new Set(s.pages.flatMap((e) => e.items.filter((e) => e.type === "app").map((e) => e.appId))), Qe = (e) => I(Nn(s, F.id, Ut("app"), e, 12)), $e = (e) => I(Pn(s, e)), et = (e) => I(Fn(s, e, !s.dock.includes(e))), tt = (e) => {
 		P.current ? P.current = !1 : n(e);
 	};
 	return /* @__PURE__ */ (0, v.jsxs)("section", {
@@ -12778,7 +12787,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 		children: [
 			/* @__PURE__ */ (0, v.jsx)("style", {
 				"data-homeos-styles": "home-screen",
-				children: rr
+				children: ir
 			}),
 			/* @__PURE__ */ (0, v.jsxs)("div", {
 				className: "section-heading",
@@ -12971,19 +12980,19 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 							})] }),
 							/* @__PURE__ */ (0, v.jsx)("button", {
 								type: "button",
-								onClick: () => I(On(s, F.id, j)),
+								onClick: () => I(kn(s, F.id, j)),
 								disabled: !j.trim() || j.trim() === F.name,
 								children: "Rename"
 							}),
 							/* @__PURE__ */ (0, v.jsx)("button", {
 								type: "button",
-								onClick: () => I(kn(s, F.id, "left")),
+								onClick: () => I(An(s, F.id, "left")),
 								disabled: s.pages[0]?.id === F.id,
 								children: "Move page left"
 							}),
 							/* @__PURE__ */ (0, v.jsx)("button", {
 								type: "button",
-								onClick: () => I(kn(s, F.id, "right")),
+								onClick: () => I(An(s, F.id, "right")),
 								disabled: s.pages.at(-1)?.id === F.id,
 								children: "Move page right"
 							}),
@@ -13018,7 +13027,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 							disabled: Ze.has(e.id),
 							onClick: () => Qe(e.id),
 							children: [
-								/* @__PURE__ */ (0, v.jsx)(hr, { app: e }),
+								/* @__PURE__ */ (0, v.jsx)(gr, { app: e }),
 								/* @__PURE__ */ (0, v.jsx)("span", { children: e.name }),
 								/* @__PURE__ */ (0, v.jsx)("small", { children: Ze.has(e.id) ? "Already added" : e.description })
 							]
@@ -13055,7 +13064,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 								disabled: !le.trim() || de.length === 0,
 								children: "Add folder"
 							}),
-							Ge && /* @__PURE__ */ (0, v.jsx)(lr, {
+							Ge && /* @__PURE__ */ (0, v.jsx)(ur, {
 								folder: Ge,
 								apps: At,
 								pageItems: F.items,
@@ -13080,7 +13089,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 							}), /* @__PURE__ */ (0, v.jsx)("h3", { children: "Add a widget" })] }),
 							/* @__PURE__ */ (0, v.jsx)("div", {
 								className: "widget-gallery-grid",
-								children: Jn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
+								children: Yn.map((e) => /* @__PURE__ */ (0, v.jsxs)("button", {
 									type: "button",
 									onClick: () => Xe(e.id),
 									children: [
@@ -13093,14 +13102,14 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 									]
 								}, e.id))
 							}),
-							Ye && /* @__PURE__ */ (0, v.jsx)(or, {
+							Ye && /* @__PURE__ */ (0, v.jsx)(sr, {
 								item: Ye,
 								adapter: e,
 								configuration: s,
 								pageId: F.id,
 								onUpdate: I,
 								onDelete: () => {
-									I(er(s, F.id, Ye.id)), ve(void 0);
+									I(tr(s, F.id, Ye.id)), ve(void 0);
 								}
 							})
 						]
@@ -13123,7 +13132,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 						"--item-width": ae.width,
 						"--item-height": ae.height
 					}
-				}), Oe.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(cr, {
+				}), Oe.map((t) => t.type === "folder" ? /* @__PURE__ */ (0, v.jsx)(lr, {
 					item: t,
 					apps: At,
 					editing: x,
@@ -13132,7 +13141,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 						me(t.id), ge(t.name);
 					},
 					onMove: Me
-				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, v.jsx)(ar, {
+				}, t.id) : t.type === "widget" ? /* @__PURE__ */ (0, v.jsx)(or, {
 					item: t,
 					adapter: e,
 					editing: x,
@@ -13143,14 +13152,14 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 					onPointerMove: Pe,
 					onPointerUp: Fe,
 					onPointerCancel: Fe
-				}, t.id) : /* @__PURE__ */ (0, v.jsx)(mr, {
+				}, t.id) : /* @__PURE__ */ (0, v.jsx)(hr, {
 					item: t,
 					apps: At,
 					editing: x,
 					dragging: te === t.id,
 					pages: s.pages.filter((e) => e.id !== F.id),
 					docked: s.dock.includes(t.id),
-					badge: d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? gr(t.appId, e) : void 0,
+					badge: d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? _r(t.appId, e) : void 0,
 					onOpenApp: tt,
 					onMove: Me,
 					onMoveToPage: We,
@@ -13192,7 +13201,7 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 							type: "button",
 							onClick: () => n(r.id),
 							"aria-label": `${r.name}: ${r.description}`,
-							children: [/* @__PURE__ */ (0, v.jsx)(hr, { app: r }), /* @__PURE__ */ (0, v.jsx)("span", { children: r.name })]
+							children: [/* @__PURE__ */ (0, v.jsx)(gr, { app: r }), /* @__PURE__ */ (0, v.jsx)("span", { children: r.name })]
 						}, e);
 					})
 				})]
@@ -13201,16 +13210,16 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 				ref: N,
 				className: `home-dock ${ae?.destination === "dock" ? "accepting-drop" : ""}`,
 				"aria-label": "Dock",
-				children: pr(Ae, ae).map((t, n) => t === null ? /* @__PURE__ */ (0, v.jsx)("div", {
+				children: mr(Ae, ae).map((t, n) => t === null ? /* @__PURE__ */ (0, v.jsx)("div", {
 					className: "dock-drop-preview",
 					"aria-hidden": "true"
-				}, `dock-preview-${n}`) : /* @__PURE__ */ (0, v.jsx)(mr, {
+				}, `dock-preview-${n}`) : /* @__PURE__ */ (0, v.jsx)(hr, {
 					item: t,
 					apps: At,
 					editing: x,
 					dragging: te === t.id,
 					docked: !0,
-					badge: t.type === "app" && d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? gr(t.appId, e) : void 0,
+					badge: t.type === "app" && d.badgesEnabled && d.badgeApps[t.appId] !== !1 ? _r(t.appId, e) : void 0,
 					onOpenApp: tt,
 					onMove: Me,
 					onRemove: $e,
@@ -13225,11 +13234,11 @@ function ir({ adapter: e, apps: t, onOpenApp: n }) {
 		]
 	});
 }
-function ar({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove: a, onPointerDown: o, onPointerMove: s, onPointerUp: c, onPointerCancel: l }) {
-	let u = Yn(e.widgetType);
+function or({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove: a, onPointerDown: o, onPointerMove: s, onPointerUp: c, onPointerCancel: l }) {
+	let u = Xn(e.widgetType);
 	if (!u) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "home-widget widget-error",
-		style: vr(e),
+		style: yr(e),
 		role: "alert",
 		children: [
 			"Unknown widget: ",
@@ -13245,12 +13254,12 @@ function ar({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 	let d = u.component;
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `home-widget ${r ? "dragging" : ""}`,
-		style: vr(e),
+		style: yr(e),
 		onPointerDown: (t) => o(e.id, t),
 		onPointerMove: s,
 		onPointerUp: c,
 		onPointerCancel: l,
-		children: [/* @__PURE__ */ (0, v.jsx)(Xn, {
+		children: [/* @__PURE__ */ (0, v.jsx)(Zn, {
 			name: u.name,
 			children: /* @__PURE__ */ (0, v.jsx)(d, {
 				configuration: e.configuration,
@@ -13294,8 +13303,8 @@ function ar({ item: e, adapter: t, editing: n, dragging: r, onSelect: i, onMove:
 		})] })]
 	});
 }
-function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onDelete: a }) {
-	let o = Yn(e.widgetType);
+function sr({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onDelete: a }) {
+	let o = Xn(e.widgetType);
 	if (!o) return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-widget-editor",
 		role: "alert",
@@ -13305,7 +13314,7 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 			children: "Remove widget"
 		})]
 	});
-	let s = o.supportsEntity ? t.getStates().filter(o.supportsEntity).sort((e, t) => sr(e).localeCompare(sr(t))) : [];
+	let s = o.supportsEntity ? t.getStates().filter(o.supportsEntity).sort((e, t) => cr(e).localeCompare(cr(t))) : [];
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-widget-editor",
 		children: [
@@ -13313,14 +13322,14 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 			o.id === "clock" && /* @__PURE__ */ (0, v.jsxs)(v.Fragment, { children: [/* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 				type: "checkbox",
 				checked: e.configuration.showSeconds === !0,
-				onChange: (t) => i(Qn(n, r, e.id, {
+				onChange: (t) => i($n(n, r, e.id, {
 					...e.configuration,
 					showSeconds: t.target.checked
 				}, o))
 			}), "Show seconds"] }), /* @__PURE__ */ (0, v.jsxs)("label", { children: [/* @__PURE__ */ (0, v.jsx)("input", {
 				type: "checkbox",
 				checked: e.configuration.hour12 !== !1,
-				onChange: (t) => i(Qn(n, r, e.id, {
+				onChange: (t) => i($n(n, r, e.id, {
 					...e.configuration,
 					hour12: t.target.checked
 				}, o))
@@ -13329,7 +13338,7 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 				/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Entity", /* @__PURE__ */ (0, v.jsxs)("select", {
 					"aria-label": `${o.name} entity`,
 					value: typeof e.configuration.entityId == "string" ? e.configuration.entityId : "",
-					onChange: (t) => i(Qn(n, r, e.id, {
+					onChange: (t) => i($n(n, r, e.id, {
 						...e.configuration,
 						entityId: t.target.value
 					}, o)),
@@ -13339,14 +13348,14 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 						children: "Choose an entity…"
 					}), s.map((e) => /* @__PURE__ */ (0, v.jsx)("option", {
 						value: e.entity_id,
-						children: sr(e)
+						children: cr(e)
 					}, e.entity_id))]
 				})] }),
 				/* @__PURE__ */ (0, v.jsxs)("label", { children: ["Custom name", /* @__PURE__ */ (0, v.jsx)("input", {
 					"aria-label": `${o.name} custom name`,
 					maxLength: 80,
 					value: typeof e.configuration.name == "string" ? e.configuration.name : "",
-					onChange: (t) => i(Qn(n, r, e.id, {
+					onChange: (t) => i($n(n, r, e.id, {
 						...e.configuration,
 						name: t.target.value
 					}, o))
@@ -13362,7 +13371,7 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 				children: o.supportedSizes.map((t) => /* @__PURE__ */ (0, v.jsxs)("button", {
 					type: "button",
 					"aria-pressed": e.position.width === t.width && e.position.height === t.height,
-					onClick: () => i($n(n, r, e.id, t.width, t.height, o, 12)),
+					onClick: () => i(er(n, r, e.id, t.width, t.height, o, 12)),
 					children: [
 						t.width,
 						" × ",
@@ -13378,14 +13387,14 @@ function or({ item: e, adapter: t, configuration: n, pageId: r, onUpdate: i, onD
 		]
 	});
 }
-function sr(e) {
+function cr(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
-function cr({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
+function lr({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a }) {
 	let o = e.appIds.map((e) => t.find((t) => t.id === e)).filter((e) => !!e);
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "home-launcher folder-launcher",
-		style: vr(e),
+		style: yr(e),
 		children: [/* @__PURE__ */ (0, v.jsxs)("button", {
 			type: "button",
 			className: "launcher-button",
@@ -13431,7 +13440,7 @@ function cr({ item: e, apps: t, editing: n, onOpenApp: r, onSelect: i, onMove: a
 		})]
 	});
 }
-function lr({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
+function ur({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageId: a, onNameChange: o, onUpdate: s, onDelete: c }) {
 	let l = n.filter((t) => t.type === "app" && !e.appIds.includes(t.appId) && !i.dock.includes(t.id));
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "selected-folder-editor",
@@ -13501,10 +13510,10 @@ function lr({ folder: e, apps: t, pageItems: n, name: r, configuration: i, pageI
 		]
 	});
 }
-function ur(e, t, n, r, i, a) {
+function dr(e, t, n, r, i, a) {
 	let o = n.getBoundingClientRect(), s = window.getComputedStyle(n), c = s.gridTemplateColumns.split(/\s+/).map(Number.parseFloat).filter(Number.isFinite), l = Number.parseFloat(s.columnGap || s.gap || "0") || 0, u = Number.parseFloat(s.rowGap || s.gap || "0") || 0, d = Number.parseFloat(s.paddingLeft) || 0, f = Number.parseFloat(s.paddingRight) || 0;
 	c.length !== r && (c = Array.from({ length: r }, () => Math.max(1, (o.width - d - f - l * Math.max(0, r - 1)) / r)));
-	let p = c[0] ?? 1, m = c.reduce((e, t) => e + t, 0) + l * Math.max(0, r - 1), h = Math.max(0, o.width - d - f), g = o.left + d + Math.max(0, (h - m) / 2), _ = Math.min(i, r), v = Math.max(0, r - _), y = Math.round((e - g - p / 2) / Math.max(1, p + l)), b = Math.max(0, Math.min(v, y)), x = n.querySelector(".home-launcher,.home-widget")?.getBoundingClientRect().height ?? 0, S = Number.parseFloat(s.getPropertyValue("--home-row-height")), C = bn(S, x, u);
+	let p = c[0] ?? 1, m = c.reduce((e, t) => e + t, 0) + l * Math.max(0, r - 1), h = Math.max(0, o.width - d - f), g = o.left + d + Math.max(0, (h - m) / 2), _ = Math.min(i, r), v = Math.max(0, r - _), y = Math.round((e - g - p / 2) / Math.max(1, p + l)), b = Math.max(0, Math.min(v, y)), x = n.querySelector(".home-launcher,.home-widget")?.getBoundingClientRect().height ?? 0, S = Number.parseFloat(s.getPropertyValue("--home-row-height")), C = xn(S, x, u);
 	if (e < o.left || e > o.right || t < o.top - C / 2 || t > o.bottom + C * 3) return;
 	let w = Math.max(0, Math.round((t - o.top - Math.max(S, x) / 2) / C)), T = Math.max(0, 12 - i);
 	return {
@@ -13516,10 +13525,10 @@ function ur(e, t, n, r, i, a) {
 		height: a
 	};
 }
-function dr(e, t, n) {
+function fr(e, t, n) {
 	return e >= n.left && e <= n.right && t >= n.top && t <= n.bottom;
 }
-function fr(e) {
+function pr(e) {
 	let t = e.columns ?? 4;
 	return t === 12 ? e : {
 		...e,
@@ -13530,21 +13539,21 @@ function fr(e) {
 		}))
 	};
 }
-function pr(e, t) {
+function mr(e, t) {
 	if (t?.destination !== "dock") return e;
 	let n = [...e];
 	return n.splice(Math.min(t.index, n.length), 0, null), n;
 }
-function mr({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], docked: a = !1, badge: o, onOpenApp: s, onMove: c, onMoveToPage: l, onRemove: u, onToggleDock: d, onPointerDown: f, onPointerMove: p, onPointerUp: m, onPointerCancel: h, dock: g = !1 }) {
+function hr({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], docked: a = !1, badge: o, onOpenApp: s, onMove: c, onMoveToPage: l, onRemove: u, onToggleDock: d, onPointerDown: f, onPointerMove: p, onPointerUp: m, onPointerCancel: h, dock: g = !1 }) {
 	if (e.type !== "app") return /* @__PURE__ */ (0, v.jsx)("div", {
 		className: "home-placeholder",
-		style: g ? void 0 : vr(e),
+		style: g ? void 0 : yr(e),
 		children: e.type === "folder" ? e.name : e.widgetType
 	});
 	let _ = t.find((t) => t.id === e.appId);
 	return _ ? /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: `home-launcher ${g ? "dock-launcher" : ""} ${r ? "dragging" : ""}`,
-		style: g ? void 0 : vr(e),
+		style: g ? void 0 : yr(e),
 		onPointerDown: (t) => f?.(e.id, t),
 		onPointerMove: p,
 		onPointerUp: m,
@@ -13557,7 +13566,7 @@ function mr({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 			"aria-describedby": n && !g ? `${e.id}-drag-help` : void 0,
 			children: [/* @__PURE__ */ (0, v.jsxs)("span", {
 				className: "app-icon-wrap",
-				children: [/* @__PURE__ */ (0, v.jsx)(hr, { app: _ }), !!o && /* @__PURE__ */ (0, v.jsx)("span", {
+				children: [/* @__PURE__ */ (0, v.jsx)(gr, { app: _ }), !!o && /* @__PURE__ */ (0, v.jsx)("span", {
 					className: "app-badge",
 					"aria-hidden": "true",
 					children: o
@@ -13633,7 +13642,7 @@ function mr({ item: e, apps: t, editing: n, dragging: r = !1, pages: i = [], doc
 		] })]
 	}) : null;
 }
-function hr({ app: e }) {
+function gr({ app: e }) {
 	let t = e.iconTheme, n = t ? {
 		"--app-icon-start": t.gradientStart,
 		"--app-icon-end": t.gradientEnd,
@@ -13648,7 +13657,7 @@ function hr({ app: e }) {
 		children: e.icon.startsWith("mdi:") ? (0, f.createElement)("ha-icon", { icon: e.icon }) : e.icon
 	});
 }
-function gr(e, t) {
+function _r(e, t) {
 	return t.getStates().filter((t) => {
 		let n = t.entity_id.split(".")[0];
 		return e === "lights" ? n === "light" && t.state === "on" : e === "access" ? n === "lock" && t.state === "unlocked" : e === "climate" ? n === "climate" && ![
@@ -13662,9 +13671,9 @@ function gr(e, t) {
 		].includes(t.state) : e === "automations" && n === "automation" && t.state === "on";
 	}).length || void 0;
 }
-function _r(e) {
+function vr(e) {
 	let t = structuredClone(e);
-	for (let e of ["devices", "settings"]) t.pages.some((t) => t.items.some((t) => t.type === "app" && t.appId === e)) || (t = Mn(t, t.pages[0].id, `app-${e}`, e, 12));
+	for (let e of ["devices", "settings"]) t.pages.some((t) => t.items.some((t) => t.type === "app" && t.appId === e)) || (t = Nn(t, t.pages[0].id, `app-${e}`, e, 12));
 	let n = new Set(t.pages.flatMap((e) => e.items.filter((e) => e.type === "app" && ["devices", "settings"].includes(e.appId)).map((e) => e.id))), r = [
 		"app-lights",
 		"app-climate",
@@ -13675,7 +13684,7 @@ function _r(e) {
 		dock: t.dock.filter((e) => !n.has(e) && !(i && e === "app-lights"))
 	};
 }
-function vr(e) {
+function yr(e) {
 	return {
 		gridColumn: `${e.position.x + 1} / span ${e.position.width}`,
 		gridRow: `${e.position.y + 1} / span ${e.position.height}`,
@@ -13683,7 +13692,7 @@ function vr(e) {
 		"--item-height": e.position.height
 	};
 }
-function yr(e) {
+function br(e) {
 	if (e instanceof Error) return e.message;
 	if (typeof e == "object" && e) {
 		let t = e, n = typeof t.message == "string" ? t.message : void 0, r = typeof t.code == "string" ? t.code : void 0;
@@ -13693,9 +13702,9 @@ function yr(e) {
 	return String(e);
 }
 // src/control-centre/control-centre.css?inline
-var br = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
+var xr = ".control-centre-trigger{z-index:18;border:1px solid var(--edge);background:var(--surface-strong);width:48px;height:48px;color:var(--text-primary);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-radius:16px;font-size:1.4rem;position:fixed;top:18px;right:22px}.control-centre{z-index:30;border:1px solid var(--edge);background:color-mix(in srgb,var(--surface-strong) 94%,transparent);width:min(430px,100% - 24px);color:var(--text-primary);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-radius:28px;padding:20px;position:fixed;inset:12px 12px 12px auto;overflow:auto;box-shadow:0 24px 80px #0009}.control-centre header,.control-centre footer{justify-content:space-between;align-items:center;gap:10px;display:flex}.control-centre header p{color:var(--accent);letter-spacing:.14em;margin:0;font-size:.68rem;font-weight:900}.control-centre h2{margin:3px 0}.control-centre header button,.control-centre footer button,.control-editor button{border:1px solid var(--edge);background:var(--surface);color:var(--text-primary);border-radius:12px;padding:8px 13px}.control-message{min-height:1.2em;color:var(--text-muted);font-size:.75rem}.control-editor{border:1px solid var(--edge);background:var(--surface);border-radius:16px;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;display:grid}.control-editor label{gap:4px;font-size:.7rem;font-weight:800;display:grid}.control-editor select{border:1px solid var(--edge);background:var(--surface-strong);min-height:40px;color:var(--text-primary);border-radius:10px;padding:7px}.control-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;display:grid}.control-item{border:1px solid var(--edge);background:var(--surface);border-radius:20px;min-height:104px;position:relative;overflow:hidden}.control-item.wide{grid-column:1/-1}.control-item>button{width:100%;height:100%;color:var(--text-primary);text-align:left;background:0 0;border:0;align-content:center;justify-items:start;gap:5px;padding:16px;display:grid}.control-item>button span,.control-item small{color:var(--text-muted);font-size:.72rem}.control-item small{position:absolute;bottom:8px;left:16px}.control-edit-actions{grid-template-columns:1fr 1fr;gap:3px;display:grid;position:absolute;inset:4px}.control-edit-actions button{border:1px solid var(--edge);background:var(--surface-strong);color:var(--text-primary);border-radius:8px;font-size:.68rem}.control-centre footer{justify-content:flex-end}@media (width<=599px){.control-centre-trigger{top:auto;bottom:86px;right:20px}.control-centre{width:calc(100% - 16px);inset:8px}.control-editor{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr 1fr}}";
 // src/control-centre/ControlCentre.tsx
-function xr({ adapter: e, onOpenApp: t }) {
+function Sr({ adapter: e, onOpenApp: t }) {
 	let [n, r] = (0, f.useState)(!1), [i, a] = (0, f.useState)(!1), [o, s] = (0, f.useState)(), [c, l] = (0, f.useState)([]), [u, d] = (0, f.useState)([]), [p, m] = (0, f.useState)(!1), [h, g] = (0, f.useState)("entity"), [_, y] = (0, f.useState)(""), [b, x] = (0, f.useState)(""), S = async () => {
 		let [t, n] = await Promise.all([e.getConfiguration(), e.getInfo()]), r = t.configuration.profiles[t.configuration.activeProfileId]?.controlCentre.items ?? [];
 		s(t), l(structuredClone(r)), d(structuredClone(r)), m(n.isAdmin);
@@ -13711,7 +13720,7 @@ function xr({ adapter: e, onOpenApp: t }) {
 		name: e.name
 	})) : e.getStates().filter((e) => h === "scene" ? e.entity_id.startsWith("scene.") : h === "script" ? e.entity_id.startsWith("script.") : !e.entity_id.startsWith("scene.") && !e.entity_id.startsWith("script.")).map((e) => ({
 		id: e.entity_id,
-		name: Cr(e)
+		name: wr(e)
 	})).sort((e, t) => e.name.localeCompare(t.name)), [
 		e,
 		h,
@@ -13755,7 +13764,7 @@ function xr({ adapter: e, onOpenApp: t }) {
 	return /* @__PURE__ */ (0, v.jsxs)(v.Fragment, { children: [
 		/* @__PURE__ */ (0, v.jsx)("style", {
 			"data-homeos-styles": "control-centre",
-			children: br
+			children: xr
 		}),
 		/* @__PURE__ */ (0, v.jsx)("button", {
 			type: "button",
@@ -13837,7 +13846,7 @@ function xr({ adapter: e, onOpenApp: t }) {
 				}),
 				/* @__PURE__ */ (0, v.jsxs)("div", {
 					className: "control-grid",
-					children: [c.length === 0 && /* @__PURE__ */ (0, v.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, v.jsx)(Sr, {
+					children: [c.length === 0 && /* @__PURE__ */ (0, v.jsx)("p", { children: "No controls yet." }), c.map((n, a) => /* @__PURE__ */ (0, v.jsx)(Cr, {
 						item: n,
 						adapter: e,
 						profile: C,
@@ -13876,7 +13885,7 @@ function xr({ adapter: e, onOpenApp: t }) {
 		})
 	] });
 }
-function Sr({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: l, last: u }) {
+function Cr({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemove: a, onResize: o, onMoveUp: s, onMoveDown: c, first: l, last: u }) {
 	let [d, p] = (0, f.useState)(""), m = t.getEntity(e.targetId), h = async () => {
 		if (e.type === "app") return r(e.targetId);
 		if (e.type === "group") {
@@ -13953,11 +13962,11 @@ function Sr({ item: e, adapter: t, profile: n, onOpenApp: r, editing: i, onRemov
 		]
 	});
 }
-function Cr(e) {
+function wr(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
 // src/shell/HomeOSShell.tsx
-function wr({ adapter: e }) {
+function Tr({ adapter: e }) {
 	let [, t] = (0, f.useState)(0), [n, r] = (0, f.useState)("home"), [i, a] = (0, f.useState)(), [o, s] = (0, f.useState)(), [c, l] = (0, f.useState)(Qt);
 	(0, f.useEffect)(() => e.subscribe(() => t((e) => e + 1)), [e]), (0, f.useEffect)(() => {
 		e.getInfo().then(s);
@@ -13978,7 +13987,7 @@ function wr({ adapter: e }) {
 				adapter: e,
 				onBack: () => r("settings")
 			}),
-			/* @__PURE__ */ (0, v.jsx)(xr, {
+			/* @__PURE__ */ (0, v.jsx)(Sr, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -13993,7 +14002,7 @@ function wr({ adapter: e }) {
 				adapter: e,
 				onBack: () => r("home")
 			}),
-			/* @__PURE__ */ (0, v.jsx)(xr, {
+			/* @__PURE__ */ (0, v.jsx)(Sr, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -14013,7 +14022,7 @@ function wr({ adapter: e }) {
 					onManage: () => r("manage")
 				})
 			}),
-			/* @__PURE__ */ (0, v.jsx)(xr, {
+			/* @__PURE__ */ (0, v.jsx)(Sr, {
 				adapter: e,
 				onOpenApp: m
 			})
@@ -14032,11 +14041,11 @@ function wr({ adapter: e }) {
 			/* @__PURE__ */ (0, v.jsx)("main", {
 				id: "homeos-content",
 				className: "shell-content",
-				children: n === "home" ? /* @__PURE__ */ (0, v.jsx)(ir, {
+				children: n === "home" ? /* @__PURE__ */ (0, v.jsx)(ar, {
 					adapter: e,
 					apps: p,
 					onOpenApp: m
-				}) : /* @__PURE__ */ (0, v.jsx)(Tr, {
+				}) : /* @__PURE__ */ (0, v.jsx)(Er, {
 					appearance: c,
 					onChange: l,
 					onBack: () => r("home"),
@@ -14044,14 +14053,14 @@ function wr({ adapter: e }) {
 					version: o?.version
 				})
 			}),
-			/* @__PURE__ */ (0, v.jsx)(xr, {
+			/* @__PURE__ */ (0, v.jsx)(Sr, {
 				adapter: e,
 				onOpenApp: m
 			})
 		]
 	});
 }
-function Tr({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
+function Er({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: i }) {
 	return /* @__PURE__ */ (0, v.jsxs)("div", {
 		className: "settings-shell",
 		children: [
@@ -14148,7 +14157,7 @@ function Tr({ appearance: e, onChange: t, onBack: n, onDiagnostics: r, version: 
 	});
 }
 // src/main.tsx
-var Er = class extends HTMLElement {
+var Dr = class extends HTMLElement {
 	root;
 	adapter;
 	set hass(e) {
@@ -14159,7 +14168,7 @@ var Er = class extends HTMLElement {
 		this.root?.unmount(), this.root = void 0;
 	}
 	mount(e) {
-		this.root = (0, p.createRoot)(this), this.root.render(/* @__PURE__ */ (0, v.jsx)(f.StrictMode, { children: /* @__PURE__ */ (0, v.jsx)(y, { children: /* @__PURE__ */ (0, v.jsx)(wr, { adapter: e }) }) }));
+		this.root = (0, p.createRoot)(this), this.root.render(/* @__PURE__ */ (0, v.jsx)(f.StrictMode, { children: /* @__PURE__ */ (0, v.jsx)(y, { children: /* @__PURE__ */ (0, v.jsx)(Tr, { adapter: e }) }) }));
 	}
 };
-customElements.get("homeos-panel") || customElements.define("homeos-panel", Er);
+customElements.get("homeos-panel") || customElements.define("homeos-panel", Dr);

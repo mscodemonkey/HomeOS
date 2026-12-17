@@ -7,6 +7,7 @@ All notable changes will be documented here.
 ### Added
 
 - Responsive launcher drops now preserve genuinely empty visible cells by upgrading legacy four-column layouts to a twelve-column canonical grid; the drop outline matches the square launcher cell.
+- Occupied responsive cells now resolve to the visible occupant's exact stored coordinate, so dropping on Access displaces Access while dropping in the adjacent empty cell leaves it untouched.
 - Spatial launcher dragging now uses measured grid tracks, a lifted pointer-following preview, a visible snap outline, live same-size collision displacement, and first-class Dock insertion/removal instead of guessing a destination after release.
 - Home-screen editing now opens as a focused launcher rearrangement mode: icons jiggle, drag-and-drop snaps to the grid, and a top checkmark saves and exits. Structural, widget and appearance tools remain available behind a separate `＋` control instead of expanding across the home screen.
 - Climate detail controls now expose capability-driven fan speed: Auto is a separate switch and HA-advertised manual speeds form a discrete, endpoint-aligned slider with confirmation feedback.
