@@ -57,6 +57,16 @@ export function projectLayout<T extends PositionedItem>(items: readonly T[], sou
   }, []);
 }
 
+export function scaleLayoutColumns<T extends PositionedItem>(items: readonly T[], sourceColumns: number, targetColumns: number): T[] {
+  if (sourceColumns === targetColumns) return [...items];
+  return items.map((item) => {
+    const width = Math.min(item.position.width, targetColumns);
+    const sourceRange = Math.max(1, sourceColumns - item.position.width);
+    const targetRange = Math.max(0, targetColumns - width);
+    return withPosition(item, { ...item.position, x: Math.round((item.position.x / sourceRange) * targetRange), width });
+  });
+}
+
 export function moveItem<T extends PositionedItem>(items: readonly T[], itemId: string, direction: MoveDirection, columns: number): T[] {
   const item = items.find((candidate) => candidate.id === itemId);
   if (!item) return [...items];

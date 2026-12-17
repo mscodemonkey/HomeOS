@@ -3,8 +3,8 @@ import { appRegistry, type AppDefinition } from "../apps/registry";
 import type { AppearanceConfiguration, ConfigurationEnvelope, HomeAssistantAdapter, HomeScreenConfiguration, HomeScreenItem } from "../core/services/adapter";
 import { createLocalId } from "../core/ids/local-id";
 import { addFolderMember, createFolder, deleteFolder, folderMemberAppIds, removeFolderMember, renameFolder, reorderFolderMember, visiblePageItems } from "./folder-management";
-import { columnsForWidth, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, type MoveDirection } from "./layout-engine";
-import { CANONICAL_COLUMNS, createDefaultHomeScreen } from "./default-layout";
+import { columnsForWidth, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, scaleLayoutColumns, type MoveDirection } from "./layout-engine";
+import { CANONICAL_COLUMNS, createDefaultHomeScreen, LEGACY_CANONICAL_COLUMNS } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
 import { addAppLauncher, removeAppLauncher, setDockMembership } from "./launcher-management";
 import { getWidgetDefinition, WidgetErrorBoundary, widgetRegistry } from "../widgets/registry";
@@ -48,7 +48,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
     Promise.all([adapter.getConfiguration(), adapter.getInfo()]).then(([configuration, info]) => {
       const profile = configuration.configuration.profiles[configuration.configuration.activeProfileId];
       const storedLayout = profile && profile.homeScreen.pages.some((page) => page.items.length > 0) ? profile.homeScreen : defaults;
-      const layout = ensureSystemLaunchers(storedLayout);
+      const layout = ensureSystemLaunchers(normalizeLayoutColumns(storedLayout));
       setEnvelope(configuration);
       setIsAdmin(info.isAdmin);
       setDraft(structuredClone(layout));
@@ -324,7 +324,7 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
       <section className="widget-gallery" aria-label="Widget gallery"><div><p className="eyebrow">Widgets</p><h3>Add a widget</h3></div><div className="widget-gallery-grid">{widgetRegistry.map((definition) => <button type="button" key={definition.id} onClick={() => addWidgetInstance(definition.id)}><span aria-hidden="true">{definition.icon}</span><strong>{definition.name}</strong><small>{definition.description}</small></button>)}</div>{selectedWidget && <WidgetEditor item={selectedWidget} adapter={adapter} configuration={draft} pageId={activePage.id} onUpdate={updateLayout} onDelete={() => { updateLayout(removeWidget(draft, activePage.id, selectedWidget.id)); setSelectedWidgetId(undefined); }} />}</section>
       </div>}
       <div ref={gridRef} className={`home-grid ${draggingId ? "is-dragging" : ""}`} style={{ "--home-columns": columns } as CSSProperties} onPointerDown={startHomeGesture} onPointerUp={finishHomeGesture} onPointerCancel={finishHomeGesture}>
-        {dragPreview?.destination === "grid" && <div className="grid-drop-preview" aria-hidden="true" style={{ gridColumn: `${dragPreview.displayX + 1} / span ${dragPreview.width}`, gridRow: `${dragPreview.y + 1} / span ${dragPreview.height}` }} />}
+        {dragPreview?.destination === "grid" && <div className="grid-drop-preview" aria-hidden="true" style={{ gridColumn: `${dragPreview.displayX + 1} / span ${dragPreview.width}`, gridRow: `${dragPreview.y + 1} / span ${dragPreview.height}`, "--item-width": dragPreview.width, "--item-height": dragPreview.height } as CSSProperties} />}
         {pageItems.map((item) => item.type === "folder" ? <FolderLauncher key={item.id} item={item} apps={appRegistry} editing={editing} onOpenApp={openLauncher} onSelect={() => { setSelectedFolderId(item.id); setFolderName(item.name); }} onMove={move} /> : item.type === "widget" ? <WidgetLauncher key={item.id} item={item} adapter={adapter} editing={editing} dragging={draggingId === item.id} onSelect={() => setSelectedWidgetId(item.id)} onMove={move} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} /> : <Launcher key={item.id} item={item} apps={appRegistry} editing={editing} dragging={draggingId === item.id} pages={draft.pages.filter((page) => page.id !== activePage.id)} docked={draft.dock.includes(item.id)} badge={appearance.badgesEnabled && appearance.badgeApps[item.appId] !== false ? badgeForApp(item.appId, adapter) : undefined} onOpenApp={openLauncher} onMove={move} onMoveToPage={moveToPage} onRemove={removeLauncher} onToggleDock={toggleDock} onPointerDown={startDrag} onPointerMove={continueDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} />)}
       </div>
       {draft.pages.length > 1 && !editing && <div className="page-dots" role="tablist" aria-label="Home screen pages">{draft.pages.map((page) => <button type="button" role="tab" aria-label={`Open ${page.name} page`} aria-selected={page.id === activePage.id} key={page.id} onClick={() => selectPage(page.id)} />)}</div>}
@@ -395,6 +395,16 @@ function measuredGridDrop(clientX: number, clientY: number, grid: HTMLElement, c
 
 function pointInside(x: number, y: number, bounds: DOMRect): boolean {
   return x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+}
+
+function normalizeLayoutColumns(configuration: HomeScreenConfiguration): HomeScreenConfiguration {
+  const sourceColumns = configuration.columns ?? LEGACY_CANONICAL_COLUMNS;
+  if (sourceColumns === CANONICAL_COLUMNS) return configuration;
+  return {
+    ...configuration,
+    columns: CANONICAL_COLUMNS,
+    pages: configuration.pages.map((page) => ({ ...page, items: scaleLayoutColumns(page.items, sourceColumns, CANONICAL_COLUMNS) })),
+  };
 }
 
 function dockPresentation(items: HomeScreenItem[], preview: DragPreview | undefined): Array<HomeScreenItem | null> {

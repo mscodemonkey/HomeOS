@@ -36,6 +36,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "homeScreen": {
                 "pages": [{"id": "main", "name": "Home", "items": []}],
                 "dock": [],
+                "columns": 12,
             },
             "controlCentre": {"items": []},
         }
@@ -300,10 +301,13 @@ class HomeOSStorage:
             raise InvalidConfigError("homeScreen must be an object")
         pages = value.get("pages")
         dock = value.get("dock")
+        columns = value.get("columns", 4)
         if not isinstance(pages, list) or not pages or len(pages) > 20:
             raise InvalidConfigError("homeScreen requires 1 to 20 pages")
         if not isinstance(dock, list) or len(dock) > 8:
             raise InvalidConfigError("homeScreen dock must contain at most 8 item IDs")
+        if not isinstance(columns, int) or not 4 <= columns <= 12:
+            raise InvalidConfigError("homeScreen columns must be between 4 and 12")
         if any(
             not isinstance(item_id, str) or not item_id or len(item_id) > 64 for item_id in dock
         ):
@@ -356,7 +360,7 @@ class HomeOSStorage:
             raise InvalidConfigError("Dock items must reference home screen items")
         if set(dock).intersection(folder_member_item_ids):
             raise InvalidConfigError("Dock apps cannot also be folder members")
-        return {"pages": validated_pages, "dock": list(dict.fromkeys(dock))}
+        return {"pages": validated_pages, "dock": list(dict.fromkeys(dock)), "columns": columns}
 
     @staticmethod
     def _validate_layout_item(value: Any) -> dict[str, Any]:

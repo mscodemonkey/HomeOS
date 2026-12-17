@@ -27,7 +27,7 @@ export type HomeScreenItem =
   | { id: string; type: "folder"; name: string; appIds: string[]; position: LayoutPosition }
   | { id: string; type: "widget"; widgetType: string; configuration: Record<string, unknown>; position: LayoutPosition };
 export interface HomeScreenPage { id: string; name: string; items: HomeScreenItem[]; }
-export interface HomeScreenConfiguration { pages: HomeScreenPage[]; dock: string[]; }
+export interface HomeScreenConfiguration { pages: HomeScreenPage[]; dock: string[]; columns?: number; }
 export interface AppearanceConfiguration { wallpaper: string; iconSize: "small" | "medium" | "large"; showLabels: boolean; badgesEnabled: boolean; badgeApps: Record<string, boolean>; }
 export interface ControlCentreItem { id: string; type: "entity" | "scene" | "script" | "app" | "group"; targetId: string; name: string; size: "small" | "wide"; }
 export interface ControlCentreConfiguration { items: ControlCentreItem[]; }

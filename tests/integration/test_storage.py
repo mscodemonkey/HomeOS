@@ -94,6 +94,7 @@ async def test_storage_migrates_phase_two_layout_defaults(hass):
     assert profile["homeScreen"] == {
         "pages": [{"id": "main", "name": "Home", "items": []}],
         "dock": [],
+        "columns": 12,
     }
 
 
@@ -129,6 +130,7 @@ async def test_storage_validates_phase_three_layout(hass):
     saved = await storage.async_update(0, configuration)
 
     assert saved["configuration"]["profiles"]["default"]["homeScreen"]["dock"] == ["lights-app"]
+    assert saved["configuration"]["profiles"]["default"]["homeScreen"]["columns"] == 4
 
 
 async def test_storage_rejects_dock_reference_to_missing_item(hass):

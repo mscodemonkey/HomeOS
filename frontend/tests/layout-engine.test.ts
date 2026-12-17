@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalDropPosition, columnsForWidth, hasLayoutCollisions, moveItem, moveItemToPosition, moveItemWithDisplacement, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, type PositionedItem } from "../src/home-screen/layout-engine";
+import { canonicalDropPosition, columnsForWidth, hasLayoutCollisions, moveItem, moveItemToPosition, moveItemWithDisplacement, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, scaleLayoutColumns, type PositionedItem } from "../src/home-screen/layout-engine";
 
 const item = (id: string, x: number, y: number, width = 1, height = 1): PositionedItem => ({ id, position: { x, y, width, height } });
 
@@ -21,6 +21,15 @@ describe("home-screen layout engine", () => {
     expect(moved.find((candidate) => candidate.id === "a")?.position).toMatchObject({ x: 1, y: 0 });
     expect(moved.find((candidate) => candidate.id === "b")?.position).toMatchObject({ x: 0, y: 0 });
     expect(hasLayoutCollisions(moved, 4)).toBe(false);
+  });
+
+  it("preserves an empty responsive cell between launchers when upgrading legacy coordinates", () => {
+    const legacy = [item("cameras", 1, 1), item("access", 2, 1)];
+    const canonical = scaleLayoutColumns(legacy, 4, 12);
+    expect(projectLayout(canonical, 12, 5).map(({ id, position }) => [id, position.x])).toEqual([["cameras", 1], ["access", 3]]);
+
+    const moved = moveItemWithDisplacement(canonical, "cameras", 6, 1, 12);
+    expect(projectLayout(moved, 12, 5).map(({ id, position }) => [id, position.x])).toEqual([["cameras", 2], ["access", 3]]);
   });
 
   it("uses edge-touching rectangles without reporting a collision", () => {

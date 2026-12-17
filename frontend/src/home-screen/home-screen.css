@@ -17,7 +17,7 @@
 .home-layout.editing .home-launcher:not(.dock-launcher) { cursor:grab; touch-action:none; }
 .home-layout.editing .home-launcher.dragging,.home-layout.editing .home-widget.dragging { z-index:20; cursor:grabbing; opacity:.88; transform:translate(var(--drag-x),var(--drag-y)) scale(1.08); filter:drop-shadow(0 16px 18px rgba(0,0,0,.28)); transition:none; }
 .home-grid.is-dragging { cursor:grabbing; }
-.grid-drop-preview { z-index:1; margin:3px; border:2px solid color-mix(in srgb,var(--focus) 72%,white); border-radius:20px; background:color-mix(in srgb,var(--focus) 14%,transparent); box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 9%,transparent); pointer-events:none; transition:grid-column .14s ease,grid-row .14s ease; }
+.grid-drop-preview { z-index:1; width:100%; aspect-ratio:var(--item-width,1) / var(--item-height,1); align-self:start; border:2px solid color-mix(in srgb,var(--focus) 72%,white); border-radius:20px; background:color-mix(in srgb,var(--focus) 14%,transparent); box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 9%,transparent); box-sizing:border-box; pointer-events:none; transition:grid-column .14s ease,grid-row .14s ease; }
 .launcher-moves { position:absolute; z-index:2; inset:4px; display:grid; grid-template-columns:repeat(2,1fr); gap:2px; pointer-events:none; }
 .launcher-moves button { min-height:32px; border:0; border-radius:9px; background:var(--surface-strong); color:var(--text-primary); pointer-events:auto; opacity:.9; }
 .launcher-edit-bar { position:sticky; z-index:10; top:10px; display:flex; justify-content:flex-end; gap:8px; height:44px; margin-bottom:12px; overflow:visible; pointer-events:none; }

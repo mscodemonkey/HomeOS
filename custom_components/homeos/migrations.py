@@ -35,7 +35,11 @@ def migrate_envelope(value: dict[str, Any]) -> dict[str, Any]:
                     "badgesEnabled": True,
                     "badgeApps": {},
                 },
-                "homeScreen": {"pages": [{"id": "main", "name": "Home", "items": []}], "dock": []},
+                "homeScreen": {
+                    "pages": [{"id": "main", "name": "Home", "items": []}],
+                    "dock": [],
+                    "columns": 12,
+                },
                 "controlCentre": {"items": []},
             }
             for profile_id, profile in profiles.items()
