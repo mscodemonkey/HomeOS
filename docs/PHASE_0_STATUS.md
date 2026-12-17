@@ -4,6 +4,8 @@ Last updated: 2026-12-16 (Australia/Brisbane)
 
 **Gate: PASSED — Phase 1 authorised on 2026-12-05.** Technical foundations were validated on real and isolated Home Assistant instances; the owner selected local deployment plus hosted HACS validation until launch preparation.
 
+Latest reuse of the validated local deployment path: HomeOS 0.4.48 passed `ha core check` and restarted successfully on Home Assistant 2026.12.2. The secure endpoint returned HTTP 200 and the installed launcher bundle contained the touch-selection, copy-callout and tap-highlight safeguards; no entity command or configuration mutation was issued during validation.
+
 ## Exit criteria
 
 | Criterion | Status | Required evidence |
