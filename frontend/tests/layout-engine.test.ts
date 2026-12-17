@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalDropPosition, columnsForWidth, findProjectedOccupant, hasLayoutCollisions, moveItem, moveItemToPosition, moveItemWithDisplacement, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, scaleLayoutColumns, type PositionedItem } from "../src/home-screen/layout-engine";
+import { canonicalDropPosition, columnsForWidth, findProjectedOccupant, hasLayoutCollisions, insertItemInProjectedOrder, moveItem, moveItemToPosition, moveItemWithDisplacement, placeAtNearestSlot, positionsOverlap, projectLayout, resizeItem, resolveRowStep, scaleLayoutColumns, type PositionedItem } from "../src/home-screen/layout-engine";
 
 const item = (id: string, x: number, y: number, width = 1, height = 1): PositionedItem => ({ id, position: { x, y, width, height } });
 
@@ -38,8 +38,21 @@ describe("home-screen layout engine", () => {
     expect(occupant?.id).toBe("access");
     expect(occupant?.position.x).toBe(7);
 
-    const moved = moveItemWithDisplacement(canonical, "cameras", occupant!.position.x, occupant!.position.y, 12);
-    expect(moved.find((candidate) => candidate.id === "access")?.position.x).toBe(4);
+    const moved = insertItemInProjectedOrder(canonical, "cameras", 3, 1, 12, 5);
+    expect(projectLayout(moved, 12, 5).map(({ id, position }) => [id, position.x])).toEqual([["access", 2], ["cameras", 3]]);
+  });
+
+  it("shifts horizontally through a row edge in both directions", () => {
+    const layout = [item("a", 8, 0), item("b", 11, 0), item("c", 0, 1)];
+    const movedRight = insertItemInProjectedOrder(layout, "a", 0, 1, 12, 4);
+    expect(projectLayout(movedRight, 12, 4).map(({ id, position }) => [id, position.x, position.y])).toEqual([
+      ["b", 2, 0], ["c", 3, 0], ["a", 0, 1],
+    ]);
+
+    const movedLeft = insertItemInProjectedOrder(movedRight, "a", 2, 0, 12, 4);
+    expect(projectLayout(movedLeft, 12, 4).map(({ id, position }) => [id, position.x, position.y])).toEqual([
+      ["a", 2, 0], ["b", 3, 0], ["c", 0, 1],
+    ]);
   });
 
   it("uses edge-touching rectangles without reporting a collision", () => {

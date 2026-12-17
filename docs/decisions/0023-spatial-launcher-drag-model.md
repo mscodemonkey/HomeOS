@@ -17,7 +17,7 @@ Apple's Home Screen behaviour and drag-and-drop guidance establish the expected 
 - Resolve pointer positions from the browser's measured grid tracks, padding and gaps rather than from the outer rectangle alone.
 - Show a lifted, translucent launcher that follows the pointer throughout the gesture.
 - Render a single outlined placeholder at the currently resolved destination.
-- Preview collision displacement before drop. A same-sized occupant moves into the dragged item's vacated position; incompatible widget collisions are rejected rather than silently choosing another cell.
+- Preview collision displacement before drop. One-cell launchers use row-major insertion: intervening icons shift horizontally toward the vacated position and wrap only at row edges. Incompatible widget collisions are rejected rather than silently choosing another cell.
 - Treat the Dock as a first-class drop destination with an insertion placeholder and a six-item capacity.
 - Commit one history entry on drop; pointer movement never writes persistent configuration.
 - Retain directional controls for keyboard and assistive-technology users.

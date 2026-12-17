@@ -73,6 +73,49 @@ export function findProjectedOccupant<T extends PositionedItem>(items: readonly 
   return occupant ? items.find((item) => item.id === occupant.id) : undefined;
 }
 
+export function insertItemInProjectedOrder<T extends PositionedItem>(items: readonly T[], itemId: string, targetX: number, targetY: number, sourceColumns: number, targetColumns: number): T[] {
+  const projected = projectLayout(items, sourceColumns, targetColumns);
+  const dragged = projected.find((item) => item.id === itemId);
+  if (!dragged || dragged.position.width !== 1 || dragged.position.height !== 1) return [...items];
+  const sourceIndex = dragged.position.y * targetColumns + dragged.position.x;
+  const targetIndex = targetY * targetColumns + targetX;
+  if (sourceIndex === targetIndex) return [...items];
+
+  const lower = Math.min(sourceIndex, targetIndex);
+  const upper = Math.max(sourceIndex, targetIndex);
+  const occupants = new Map<number, T>();
+  for (const item of projected) {
+    if (item.id === itemId) continue;
+    const index = item.position.y * targetColumns + item.position.x;
+    if (index < lower || index > upper) continue;
+    if (item.position.width !== 1 || item.position.height !== 1) return [...items];
+    occupants.set(index, item);
+  }
+
+  const destinations = new Map<string, number>();
+  if (targetIndex > sourceIndex) {
+    for (let index = sourceIndex + 1; index <= targetIndex; index += 1) {
+      const occupant = occupants.get(index);
+      if (occupant) destinations.set(occupant.id, index - 1);
+    }
+  } else {
+    for (let index = sourceIndex - 1; index >= targetIndex; index -= 1) {
+      const occupant = occupants.get(index);
+      if (occupant) destinations.set(occupant.id, index + 1);
+    }
+  }
+  destinations.set(itemId, targetIndex);
+
+  return items.map((item) => {
+    const index = destinations.get(item.id);
+    if (index === undefined) return item;
+    const displayX = index % targetColumns;
+    const displayY = Math.floor(index / targetColumns);
+    const canonicalX = targetColumns === 1 ? 0 : Math.round((displayX / (targetColumns - 1)) * (sourceColumns - 1));
+    return withPosition(item, { ...item.position, x: canonicalX, y: displayY });
+  });
+}
+
 export function moveItem<T extends PositionedItem>(items: readonly T[], itemId: string, direction: MoveDirection, columns: number): T[] {
   const item = items.find((candidate) => candidate.id === itemId);
   if (!item) return [...items];

@@ -17,6 +17,7 @@ HomeOS stored four logical columns but can render three to twelve responsive col
 - Treat configurations without a column count as legacy four-column layouts and scale their horizontal positions once when loaded. The next explicit user save persists the upgraded coordinates; loading alone does not write configuration.
 - Continue projecting canonical coordinates to the active responsive column count for presentation.
 - When a visible destination is occupied, resolve its stable item ID through the projected layout and use that item's exact canonical coordinate for displacement; only empty destinations use proportional inverse mapping.
+- Treat an occupied launcher destination as an insertion point, shifting intervening one-cell launchers through row-major cells toward the source. Do not swap distant cells or search arbitrary vertical positions; reject paths blocked by widgets.
 
 ## Consequences
 

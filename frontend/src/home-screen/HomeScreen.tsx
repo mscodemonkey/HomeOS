@@ -3,7 +3,7 @@ import { appRegistry, type AppDefinition } from "../apps/registry";
 import type { AppearanceConfiguration, ConfigurationEnvelope, HomeAssistantAdapter, HomeScreenConfiguration, HomeScreenItem } from "../core/services/adapter";
 import { createLocalId } from "../core/ids/local-id";
 import { addFolderMember, createFolder, deleteFolder, folderMemberAppIds, removeFolderMember, renameFolder, reorderFolderMember, visiblePageItems } from "./folder-management";
-import { columnsForWidth, findProjectedOccupant, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, scaleLayoutColumns, type MoveDirection } from "./layout-engine";
+import { columnsForWidth, findProjectedOccupant, insertItemInProjectedOrder, moveItem, moveItemWithDisplacement, positionsOverlap, projectLayout, resolveRowStep, scaleLayoutColumns, type MoveDirection } from "./layout-engine";
 import { CANONICAL_COLUMNS, createDefaultHomeScreen, LEGACY_CANONICAL_COLUMNS } from "./default-layout";
 import { addPage, deletePage, moveItemBetweenPages, renamePage, reorderPage } from "./page-management";
 import { addAppLauncher, removeAppLauncher, setDockMembership } from "./launcher-management";
@@ -149,7 +149,9 @@ export function HomeScreen({ adapter, apps, onOpenApp }: { adapter: HomeAssistan
           event.preventDefault();
           return;
         }
-        const movedItems = moveItemWithDisplacement(movableItems, drag.itemId, canonicalX, canonicalY, CANONICAL_COLUMNS);
+        const movedItems = storedOccupant
+          ? insertItemInProjectedOrder(movableItems, drag.itemId, target.displayX, target.y, CANONICAL_COLUMNS, columns)
+          : moveItemWithDisplacement(movableItems, drag.itemId, canonicalX, canonicalY, CANONICAL_COLUMNS);
         const movedById = new Map(movedItems.map((item) => [item.id, item]));
         const items = activePage.items.map((item) => movedById.get(item.id) ?? item);
         const preview: DragPreview = target;
