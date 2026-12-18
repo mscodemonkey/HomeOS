@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MockHomeAssistantAdapter } from "../src/mock/mock-adapter";
 import { HomeOSShell } from "../src/shell/HomeOSShell";
@@ -252,6 +252,23 @@ describe("HomeOSShell", () => {
     fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     expect(screen.getByText("Layout changed. Choose Done to keep it.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Undo last home screen change" })).toBeEnabled();
+  });
+
+  it("keeps the long-pressed launcher picked up when edit mode begins", async () => {
+    const { container } = render(<HomeOSShell adapter={new MockHomeAssistantAdapter()} />);
+    await screen.findByText("Recommended layout ready to save.");
+    const cameras = screen.getByRole("button", { name: /Cameras:/ }).closest(".home-launcher")!;
+    vi.useFakeTimers();
+    try {
+      fireEvent.pointerDown(cameras, { pointerId: 41, clientX: 180, clientY: 180 });
+      act(() => { vi.advanceTimersByTime(550); });
+      expect(screen.getByRole("button", { name: "Done editing" })).toBeVisible();
+      expect(cameras).toHaveClass("dragging");
+      expect(container.querySelector(".launcher-edit-bar")).toBeInTheDocument();
+      fireEvent.pointerUp(cameras, { pointerId: 41, clientX: 180, clientY: 180 });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("moves launchers into and back out of the Dock with the same drag gesture", async () => {

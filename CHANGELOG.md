@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Home-screen edit controls now float at the viewport's safe-area-aware top-right without shifting the launcher grid, and a launcher long press enters edit mode with that launcher already lifted for the same continuous drag gesture.
 - Occupied launcher drops now displace only the shortest destination-local chain into the nearest free cell, so inserting Cameras beside Settings moves Settings right without collapsing unrelated launchers toward Cameras' old position.
 - Touch launchers now suppress native text selection, image dragging, copy callouts and browser tap-highlight flashes while retaining normal tapping, accessible keyboard focus and edit-mode pointer dragging.
 - Responsive launcher drops now preserve genuinely empty visible cells by upgrading legacy four-column layouts to a twelve-column canonical grid; the drop outline matches the square launcher cell.
