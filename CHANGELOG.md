@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- The neutral pickup ring is reduced from 4 px to 2 px and begins at 0.98× before reaching 1.09×, making its compact outward movement readable instead of appearing as a stationary fade.
 - Pickup feedback now uses a neutral high-contrast system ring—white in dark mode and black in light mode, including automatic OS theme resolution—instead of potentially low-contrast app accent colours.
 - The one-shot pickup pulse now uses a broad 4 px band with compact 1.09× travel and no glow, avoiding both a thin error-outline appearance and excessive spread.
 - Pickup pulse state is now a 700 ms one-shot independent of the persistent drag state, preventing responsive collision previews from restarting it; the ring is reduced to 1.5 px, 58% peak opacity and 1.18× travel without glow.

@@ -1057,7 +1057,7 @@ wheels = [
 
 [[package]]
 name = "homeos"
-version = "0.4.55"
+version = "0.4.56"
 source = { virtual = "." }
 
 [package.dev-dependencies]
