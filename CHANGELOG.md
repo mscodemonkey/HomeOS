@@ -6,6 +6,7 @@ All notable changes will be documented here.
 
 ### Added
 
+- Occupied launcher drops now displace only the shortest destination-local chain into the nearest free cell, so inserting Cameras beside Settings moves Settings right without collapsing unrelated launchers toward Cameras' old position.
 - Touch launchers now suppress native text selection, image dragging, copy callouts and browser tap-highlight flashes while retaining normal tapping, accessible keyboard focus and edit-mode pointer dragging.
 - Responsive launcher drops now preserve genuinely empty visible cells by upgrading legacy four-column layouts to a twelve-column canonical grid; the drop outline matches the square launcher cell.
 - Occupied responsive cells now resolve to the visible occupant's exact stored coordinate, so dropping on Access displaces Access while dropping in the adjacent empty cell leaves it untouched.

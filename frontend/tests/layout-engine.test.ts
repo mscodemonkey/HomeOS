@@ -42,16 +42,25 @@ describe("home-screen layout engine", () => {
     expect(projectLayout(moved, 12, 5).map(({ id, position }) => [id, position.x])).toEqual([["access", 2], ["cameras", 3]]);
   });
 
-  it("shifts horizontally through a row edge in both directions", () => {
+  it("shifts only the destination-local chain into the nearest vacancy", () => {
+    const layout = [item("cameras", 1, 1), item("media", 0, 2), item("automations", 1, 2), item("settings", 2, 2)];
+    const moved = insertItemInProjectedOrder(layout, "cameras", 2, 2, 4, 4);
+    expect(moved.map(({ id, position }) => [id, position.x, position.y])).toEqual([
+      ["cameras", 2, 2], ["media", 0, 2], ["automations", 1, 2], ["settings", 3, 2],
+    ]);
+    expect(hasLayoutCollisions(moved, 4)).toBe(false);
+  });
+
+  it("shifts across a row edge only when it is the nearest destination vacancy", () => {
     const layout = [item("a", 8, 0), item("b", 11, 0), item("c", 0, 1)];
     const movedRight = insertItemInProjectedOrder(layout, "a", 0, 1, 12, 4);
     expect(projectLayout(movedRight, 12, 4).map(({ id, position }) => [id, position.x, position.y])).toEqual([
-      ["b", 2, 0], ["c", 3, 0], ["a", 0, 1],
+      ["b", 3, 0], ["a", 0, 1], ["c", 1, 1],
     ]);
 
     const movedLeft = insertItemInProjectedOrder(movedRight, "a", 2, 0, 12, 4);
     expect(projectLayout(movedLeft, 12, 4).map(({ id, position }) => [id, position.x, position.y])).toEqual([
-      ["a", 2, 0], ["b", 3, 0], ["c", 0, 1],
+      ["a", 2, 0], ["b", 3, 0], ["c", 1, 1],
     ]);
   });
 

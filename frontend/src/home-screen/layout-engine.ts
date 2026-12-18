@@ -81,27 +81,49 @@ export function insertItemInProjectedOrder<T extends PositionedItem>(items: read
   const targetIndex = targetY * targetColumns + targetX;
   if (sourceIndex === targetIndex) return [...items];
 
-  const lower = Math.min(sourceIndex, targetIndex);
-  const upper = Math.max(sourceIndex, targetIndex);
   const occupants = new Map<number, T>();
   for (const item of projected) {
     if (item.id === itemId) continue;
-    const index = item.position.y * targetColumns + item.position.x;
-    if (index < lower || index > upper) continue;
-    if (item.position.width !== 1 || item.position.height !== 1) return [...items];
-    occupants.set(index, item);
+    for (let y = item.position.y; y < item.position.y + item.position.height; y += 1) {
+      for (let x = item.position.x; x < item.position.x + item.position.width; x += 1) occupants.set(y * targetColumns + x, item);
+    }
   }
 
-  const destinations = new Map<string, number>();
-  if (targetIndex > sourceIndex) {
-    for (let index = sourceIndex + 1; index <= targetIndex; index += 1) {
+  const targetOccupant = occupants.get(targetIndex);
+  if (!targetOccupant) {
+    const canonicalX = targetColumns === 1 ? 0 : Math.round((targetX / (targetColumns - 1)) * (sourceColumns - 1));
+    return items.map((item) => item.id === itemId ? withPosition(item, { ...item.position, x: canonicalX, y: targetY }) : item);
+  }
+  if (targetOccupant.position.width !== 1 || targetOccupant.position.height !== 1) return [...items];
+
+  const maxIndex = (Math.max(targetY, ...projected.map((item) => item.position.y + item.position.height - 1)) + 2) * targetColumns - 1;
+  const findVacancy = (direction: -1 | 1): number | undefined => {
+    for (let index = targetIndex + direction; index >= 0 && index <= maxIndex; index += direction) {
       const occupant = occupants.get(index);
-      if (occupant) destinations.set(occupant.id, index - 1);
+      if (!occupant) return index;
+      if (occupant.position.width !== 1 || occupant.position.height !== 1) return undefined;
+    }
+    return undefined;
+  };
+  const leftVacancy = findVacancy(-1);
+  const rightVacancy = findVacancy(1);
+  const preferredDirection = sourceIndex < targetIndex ? -1 : 1;
+  const candidates = [leftVacancy, rightVacancy].filter((index): index is number => index !== undefined);
+  if (candidates.length === 0) return [...items];
+  candidates.sort((a, b) => Math.abs(a - targetIndex) - Math.abs(b - targetIndex)
+    || (Math.sign(a - targetIndex) === preferredDirection ? -1 : 1));
+  const vacancy = candidates[0]!;
+
+  const destinations = new Map<string, number>();
+  if (vacancy > targetIndex) {
+    for (let index = vacancy; index > targetIndex; index -= 1) {
+      const occupant = occupants.get(index - 1);
+      if (occupant) destinations.set(occupant.id, index);
     }
   } else {
-    for (let index = sourceIndex - 1; index >= targetIndex; index -= 1) {
-      const occupant = occupants.get(index);
-      if (occupant) destinations.set(occupant.id, index + 1);
+    for (let index = vacancy; index < targetIndex; index += 1) {
+      const occupant = occupants.get(index + 1);
+      if (occupant) destinations.set(occupant.id, index);
     }
   }
   destinations.set(itemId, targetIndex);

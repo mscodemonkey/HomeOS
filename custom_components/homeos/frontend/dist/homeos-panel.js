@@ -11932,26 +11932,38 @@ function yn(e, t, n, r, i, a) {
 	if (!s || s.position.width !== 1 || s.position.height !== 1) return [...e];
 	let c = s.position.y * a + s.position.x, l = r * a + n;
 	if (c === l) return [...e];
-	let u = Math.min(c, l), d = Math.max(c, l), f = /* @__PURE__ */ new Map();
-	for (let n of o) {
-		if (n.id === t) continue;
-		let r = n.position.y * a + n.position.x;
-		if (!(r < u || r > d)) {
-			if (n.position.width !== 1 || n.position.height !== 1) return [...e];
-			f.set(r, n);
+	let u = /* @__PURE__ */ new Map();
+	for (let e of o) if (e.id !== t) for (let t = e.position.y; t < e.position.y + e.position.height; t += 1) for (let n = e.position.x; n < e.position.x + e.position.width; n += 1) u.set(t * a + n, e);
+	let d = u.get(l);
+	if (!d) {
+		let o = a === 1 ? 0 : Math.round(n / (a - 1) * (i - 1));
+		return e.map((e) => e.id === t ? En(e, {
+			...e.position,
+			x: o,
+			y: r
+		}) : e);
+	}
+	if (d.position.width !== 1 || d.position.height !== 1) return [...e];
+	let f = (Math.max(r, ...o.map((e) => e.position.y + e.position.height - 1)) + 2) * a - 1, p = (e) => {
+		for (let t = l + e; t >= 0 && t <= f; t += e) {
+			let e = u.get(t);
+			if (!e) return t;
+			if (e.position.width !== 1 || e.position.height !== 1) return;
 		}
+	}, m = p(-1), h = p(1), g = c < l ? -1 : 1, _ = [m, h].filter((e) => e !== void 0);
+	if (_.length === 0) return [...e];
+	_.sort((e, t) => Math.abs(e - l) - Math.abs(t - l) || (Math.sign(e - l) === g ? -1 : 1));
+	let v = _[0], y = /* @__PURE__ */ new Map();
+	if (v > l) for (let e = v; e > l; --e) {
+		let t = u.get(e - 1);
+		t && y.set(t.id, e);
 	}
-	let p = /* @__PURE__ */ new Map();
-	if (l > c) for (let e = c + 1; e <= l; e += 1) {
-		let t = f.get(e);
-		t && p.set(t.id, e - 1);
+	else for (let e = v; e < l; e += 1) {
+		let t = u.get(e + 1);
+		t && y.set(t.id, e);
 	}
-	else for (let e = c - 1; e >= l; --e) {
-		let t = f.get(e);
-		t && p.set(t.id, e + 1);
-	}
-	return p.set(t, l), e.map((e) => {
-		let t = p.get(e.id);
+	return y.set(t, l), e.map((e) => {
+		let t = y.get(e.id);
 		if (t === void 0) return e;
 		let n = t % a, r = Math.floor(t / a), o = a === 1 ? 0 : Math.round(n / (a - 1) * (i - 1));
 		return En(e, {
