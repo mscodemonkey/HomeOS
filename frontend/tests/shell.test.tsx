@@ -249,6 +249,7 @@ describe("HomeOSShell", () => {
     const sensors = screen.getByRole("button", { name: /Sensors:/ }).closest(".home-launcher")!;
     fireEvent.pointerDown(sensors, { pointerId: 1, clientX: 10, clientY: 10 });
     expect(sensors).toHaveClass("dragging");
+    expect(sensors).toHaveClass("pickup-feedback");
     fireEvent.pointerMove(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     expect(screen.getByText("Layout changed. Choose Done to keep it.")).toBeVisible();
@@ -265,8 +266,12 @@ describe("HomeOSShell", () => {
       act(() => { vi.advanceTimersByTime(550); });
       expect(screen.getByRole("button", { name: "Done editing" })).toBeVisible();
       expect(cameras).toHaveClass("dragging");
+      expect(cameras).toHaveClass("pickup-feedback");
       expect((cameras.querySelector(".app-icon") as HTMLElement).style.getPropertyValue("--pickup-ring")).not.toBe("");
       expect(container.querySelector(".launcher-edit-bar")).toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(700); });
+      expect(cameras).toHaveClass("dragging");
+      expect(cameras).not.toHaveClass("pickup-feedback");
       fireEvent.pointerUp(cameras, { pointerId: 41, clientX: 180, clientY: 180 });
     } finally {
       vi.useRealTimers();
