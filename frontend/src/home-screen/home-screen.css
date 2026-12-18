@@ -7,17 +7,22 @@
 .home-launcher { position:relative; min-width:0; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .launcher-button { width:100%; height:100%; min-width:44px; min-height:44px; display:grid; place-items:center; align-content:center; gap:7px; border:0; border-radius:18px; background:transparent; color:var(--text-primary); -webkit-tap-highlight-color:transparent; }
 .launcher-button * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-user-drag:none; }
-.app-icon-wrap { position:relative; display:grid; place-items:center; }
+.app-icon-wrap { position:relative; isolation:isolate; display:grid; place-items:center; }
+.app-icon-wrap::after { content:""; position:absolute; z-index:-1; inset:0; border:2px solid var(--pickup-ring,var(--accent)); border-radius:var(--radius-icon); opacity:0; pointer-events:none; }
 .launcher-button .app-icon { width:58px; height:58px; margin:0; }
 .launcher-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:.76rem; font-weight:800; white-space:nowrap; }
 .home-layout[data-show-labels="false"] .launcher-name { display:none; }.home-layout[data-icon-size="small"] .launcher-button .app-icon { width:46px; height:46px; }.home-layout[data-icon-size="large"] .launcher-button .app-icon { width:70px; height:70px; }.app-badge { position:absolute; top:-7px; right:-9px; min-width:22px; min-height:22px; display:grid; place-items:center; padding:2px 6px; border:2px solid var(--surface-strong); border-radius:999px; background:#e24355; color:white; font-size:.67rem; font-weight:900; }
 .home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon { animation:launcher-jiggle .24s ease-in-out infinite alternate; transform-origin:50% 70%; }
 .home-layout.editing .home-launcher:nth-child(even):not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:nth-child(even):not(.dragging) .folder-icon { animation-direction:alternate-reverse; animation-delay:-.12s; }
 @keyframes launcher-jiggle { from { transform:rotate(-1.1deg); } to { transform:rotate(1.1deg); } }
-@media (prefers-reduced-motion:reduce) { .home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon { animation:none; outline:2px solid color-mix(in srgb,var(--focus) 55%,transparent); outline-offset:3px; } }
+@keyframes launcher-pickup-ring { 0% { opacity:.72; transform:scale(1); } 100% { opacity:0; transform:scale(1.24); } }
+@media (prefers-reduced-motion:reduce) { .home-layout.editing .home-launcher:not(.dragging) .app-icon-wrap,.home-layout.editing .home-launcher:not(.dragging) .folder-icon { animation:none; outline:2px solid color-mix(in srgb,var(--focus) 55%,transparent); outline-offset:3px; }.home-layout.editing .home-launcher.dragging .app-icon-wrap::after { animation:none; opacity:.62; transform:scale(1.1); } }
 .home-layout.editing .home-launcher { touch-action:none; }
 .home-layout.editing .home-launcher:not(.dock-launcher) { cursor:grab; }
-.home-layout.editing .home-launcher.dragging,.home-layout.editing .home-widget.dragging { z-index:20; cursor:grabbing; opacity:.88; transform:translate(var(--drag-x),var(--drag-y)) scale(1.08); filter:drop-shadow(0 16px 18px rgba(0,0,0,.28)); transition:none; }
+.home-layout.editing .home-launcher.dragging,.home-layout.editing .home-widget.dragging { z-index:20; cursor:grabbing; opacity:.9; transform:translate(var(--drag-x),var(--drag-y)); filter:drop-shadow(0 16px 18px rgba(0,0,0,.28)); transition:none; }
+.home-layout.editing .home-launcher.dragging .launcher-button { transform:scale(1.08); transition:transform 160ms cubic-bezier(.2,.8,.25,1); }
+.home-layout.editing .home-widget.dragging { transform:translate(var(--drag-x),var(--drag-y)) scale(1.08); }
+.home-layout.editing .home-launcher.dragging .app-icon-wrap::after { animation:launcher-pickup-ring .72s cubic-bezier(.18,.72,.24,1) 1; }
 .home-grid.is-dragging { cursor:grabbing; }
 .grid-drop-preview { z-index:1; width:100%; aspect-ratio:var(--item-width,1) / var(--item-height,1); align-self:start; border:2px solid color-mix(in srgb,var(--focus) 72%,white); border-radius:20px; background:color-mix(in srgb,var(--focus) 14%,transparent); box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 9%,transparent); box-sizing:border-box; pointer-events:none; transition:grid-column .14s ease,grid-row .14s ease; }
 .launcher-moves { position:absolute; z-index:2; inset:4px; display:grid; grid-template-columns:repeat(2,1fr); gap:2px; pointer-events:none; }

@@ -17,6 +17,7 @@ Apple's Home Screen behaviour and drag-and-drop guidance establish the expected 
 - Resolve pointer positions from the browser's measured grid tracks, padding and gaps rather than from the outer rectangle alone.
 - Show a lifted, translucent launcher that follows the pointer throughout the gesture.
 - When a launcher long press enters edit mode, retain pointer capture and immediately lift that launcher; the original press continues as the drag rather than requiring a second pickup.
+- Confirm pickup at the threshold, independently of pointer movement, by enlarging the launcher and emitting one restrained ring from the icon in its manifest-owned accent colour. Reduced-motion mode uses a static accent treatment.
 - Render a single outlined placeholder at the currently resolved destination.
 - Preview collision displacement before drop. For a one-cell launcher dropped on another launcher, locate the nearest reachable empty cell around the destination and shift only that local row-major chain into it. The dragged launcher's old position does not pull unrelated launchers across the page. Equal-distance vacancies prefer the side toward the source, matching the insertion direction the gesture implies. Incompatible widget collisions are rejected rather than silently choosing another cell.
 - Treat the Dock as a first-class drop destination with an insertion placeholder and a six-item capacity.
