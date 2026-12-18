@@ -248,6 +248,7 @@ describe("HomeOSShell", () => {
     Object.defineProperty(grid, "getBoundingClientRect", { value: () => ({ left: 0, top: 0, width: 800, height: 500, right: 800, bottom: 500, x: 0, y: 0, toJSON: () => ({}) }) });
     const sensors = screen.getByRole("button", { name: /Sensors:/ }).closest(".home-launcher")!;
     fireEvent.pointerDown(sensors, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(sensors).toHaveClass("dragging");
     fireEvent.pointerMove(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     fireEvent.pointerUp(sensors, { pointerId: 1, clientX: 650, clientY: 150 });
     expect(screen.getByText("Layout changed. Choose Done to keep it.")).toBeVisible();
@@ -264,7 +265,7 @@ describe("HomeOSShell", () => {
       act(() => { vi.advanceTimersByTime(550); });
       expect(screen.getByRole("button", { name: "Done editing" })).toBeVisible();
       expect(cameras).toHaveClass("dragging");
-      expect((cameras.querySelector(".app-icon-wrap") as HTMLElement).style.getPropertyValue("--pickup-ring")).not.toBe("");
+      expect((cameras.querySelector(".app-icon") as HTMLElement).style.getPropertyValue("--pickup-ring")).not.toBe("");
       expect(container.querySelector(".launcher-edit-bar")).toBeInTheDocument();
       fireEvent.pointerUp(cameras, { pointerId: 41, clientX: 180, clientY: 180 });
     } finally {
