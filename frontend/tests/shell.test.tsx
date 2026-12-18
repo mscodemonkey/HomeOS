@@ -267,7 +267,6 @@ describe("HomeOSShell", () => {
       expect(screen.getByRole("button", { name: "Done editing" })).toBeVisible();
       expect(cameras).toHaveClass("dragging");
       expect(cameras).toHaveClass("pickup-feedback");
-      expect((cameras.querySelector(".app-icon") as HTMLElement).style.getPropertyValue("--pickup-ring")).not.toBe("");
       expect(container.querySelector(".launcher-edit-bar")).toBeInTheDocument();
       act(() => { vi.advanceTimersByTime(700); });
       expect(cameras).toHaveClass("dragging");

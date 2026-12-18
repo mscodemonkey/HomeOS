@@ -6,7 +6,8 @@ All notable changes will be documented here.
 
 ### Added
 
-- The one-shot pickup pulse now uses a broad 4 px accent band at 68% peak opacity with compact 1.09× travel and no glow, avoiding both a thin error-outline appearance and excessive spread.
+- Pickup feedback now uses a neutral high-contrast system ring—white in dark mode and black in light mode, including automatic OS theme resolution—instead of potentially low-contrast app accent colours.
+- The one-shot pickup pulse now uses a broad 4 px band with compact 1.09× travel and no glow, avoiding both a thin error-outline appearance and excessive spread.
 - Pickup pulse state is now a 700 ms one-shot independent of the persistent drag state, preventing responsive collision previews from restarting it; the ring is reduced to 1.5 px, 58% peak opacity and 1.18× travel without glow.
 - Every launcher pickup while already editing now scales and pulses immediately on pointer-down, before movement; the pickup ring renders from the icon-container boundary above its background for dependable wallpaper contrast.
 - A long-pressed launcher now grows at the pickup threshold before it moves and emits one restrained outward ring using its app-icon accent colour; reduced-motion mode substitutes a static accent outline.

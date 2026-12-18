@@ -17,7 +17,7 @@ Apple's Home Screen behaviour and drag-and-drop guidance establish the expected 
 - Resolve pointer positions from the browser's measured grid tracks, padding and gaps rather than from the outer rectangle alone.
 - Show a lifted, translucent launcher that follows the pointer throughout the gesture.
 - When a launcher long press enters edit mode, retain pointer capture and immediately lift that launcher; the original press continues as the drag rather than requiring a second pickup.
-- Confirm pickup at the threshold, independently of pointer movement, by enlarging the launcher and emitting one restrained ring from the icon in its manifest-owned accent colour. Reduced-motion mode uses a static accent treatment.
+- Confirm pickup at the threshold, independently of pointer movement, by enlarging the launcher and emitting one restrained, theme-contrasting neutral ring from the icon container. Use white in dark mode and black in light mode so system interaction feedback remains distinct from app state. Reduced-motion mode uses a static treatment.
 - Apply the same confirmation to every later pickup while edit mode is active: pointer-down lifts and pulses the launcher immediately, while the movement threshold continues to prevent accidental layout changes.
 - Model pickup feedback as a short-lived state separate from dragging. Remove it after the one-shot animation so responsive drop-preview reflow cannot restart the pulse while the pointer remains down.
 - Render a single outlined placeholder at the currently resolved destination.
